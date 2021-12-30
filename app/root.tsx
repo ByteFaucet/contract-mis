@@ -1,10 +1,10 @@
 import {
-  Links,
-  LinksFunction,
-  LiveReload,
   Meta,
+  Links,
   Outlet,
   Scripts,
+  LiveReload,
+  LinksFunction,
   ScrollRestoration,
 } from 'remix';
 import type { MetaFunction } from 'remix';
@@ -22,7 +22,7 @@ export const links: LinksFunction = () => {
 };
 
 export const meta: MetaFunction = () => {
-  return { title: 'Contract MIS' };
+  return { title: 'Contract Management Information System' };
 };
 
 export default function App() {

@@ -23,9 +23,12 @@
     "@remix-run/serve": "^1.1.1",
     "@remix-run/vercel": "^1.1.1",
     "dayjs": "^1.10.7",
+    "i18next": "^21.6.4",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
-    "remix": "^1.1.1"
+    "react-i18next": "^11.15.2",
+    "remix": "^1.1.1",
+    "remix-i18next": "^2.1.4"
   },
   "devDependencies": {
     "@prisma/client": "^3.7.0",

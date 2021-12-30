@@ -1,16 +1,33 @@
-import { renderToString } from 'react-dom/server';
 import { RemixServer } from 'remix';
 import type { EntryContext } from 'remix';
-
+import { renderToString } from 'react-dom/server';
 import { injectStylesIntoStaticMarkup } from '@mantine/ssr';
 
-export default function handleRequest(
+export default async function handleRequest(
   request: Request,
   responseStatusCode: number,
   responseHeaders: Headers,
   remixContext: EntryContext
 ) {
-  const markup = renderToString(
+  // (todo): Add Internationalization support
+  // Here you also ned to initialize i18next using initReactI18next, you should
+  // use the same configuration as in your client side.
+  // await i18next.use(initReactI18next).init({
+  //   supportedLngs: ['en', 'es'],
+  //   defaultNS: 'common',
+  //   fallbackLng: 'en',
+  //   react: { useSuspense: false },
+  // });
+
+  // Then you can render your app wrapped in the RemixI18NextProvider as in the
+  // entry.client file
+  // let markup = renderToString(
+  //   <RemixI18NextProvider i18n={i18next}>
+  //     <RemixServer context={remixContext} url={request.url} />
+  //   </RemixI18NextProvider>
+  // );
+
+  let markup = renderToString(
     <RemixServer context={remixContext} url={request.url} />
   );
 
