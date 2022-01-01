@@ -78,11 +78,11 @@ model User {
   // when registering this is by default
   role        UserRole @default(ADMIN)
 
-  office         Office?    @relation(fields: [officeId], references: [id])
+  office         Office     @relation(fields: [officeId], references: [id])
   addedContracts Contract[]
 
   // references
-  officeId String?
+  officeId String
 }
 
 model Contract {
@@ -142,7 +142,7 @@ model Settings {
   emailSchedule String @default("0 0 * * *")
   smsSchedule   String @default("0 0 * * *")
 
-  officeId String @unique
+  officeId String? @unique
 }
 
 model Templates {

@@ -1,3 +1,4 @@
+// remix
 import {
   Meta,
   Links,
@@ -11,7 +12,10 @@ import type { MetaFunction } from 'remix';
 
 // styles
 import tailwindCss from './styles/tailwind.css';
+
+// design-system
 import { MantineProvider } from '@mantine/core';
+import { NotificationsProvider } from '@mantine/notifications';
 
 export const links: LinksFunction = () => {
   return [
@@ -28,7 +32,7 @@ export const meta: MetaFunction = () => {
 
 export default function App() {
   return (
-    <html lang='en'>
+    <html lang='en' className='scroll-smooth'>
       <head>
         <meta charSet='utf-8' />
         <meta name='viewport' content='width=device-width,initial-scale=1' />
@@ -37,7 +41,9 @@ export default function App() {
       </head>
       <body>
         <MantineProvider withGlobalStyles withNormalizeCSS>
-          <Outlet />
+          <NotificationsProvider position='top-right' limit={3}>
+            <Outlet />
+          </NotificationsProvider>
         </MantineProvider>
         <ScrollRestoration />
         <Scripts />

@@ -7,10 +7,12 @@ import { config } from 'dotenv';
 config();
 
 export const CONFIG = {
-  APP_SECRET: process.env.APP_SECRET,
+  NODE_ENV: process.env.NODE_ENV ?? 'development',
+  APP_SECRET: process.env.APP_SECRET ?? 'supersecretadmin',
   APP_SALT_ROUNDS: process.env.APP_SALT_ROUNDS || 10,
 
   COOKIES: {
+    SESSION: '__session__',
     ACCESS_TOKEN: '__session__',
     REFRESH_TOKEN: '__refresh_session__',
   },
