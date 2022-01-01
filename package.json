@@ -15,7 +15,9 @@
     "migrate:dev": "npx prisma migrate dev",
     "migrate:deploy": "npx prisma migrate deploy",
     "migrate:reset": "npx prisma migrate reset",
-    "prisma:generate": "npx prisma generate"
+    "prisma:generate": "npx prisma generate",
+    "studio": "npx prisma studio",
+    "db:staging:push": "dotenv -e .env.staging npx prisma migrate reset"
   },
   "dependencies": {
     "@mantine/core": "^3.4.3",
@@ -47,6 +49,7 @@
     "@types/react": "^17.0.24",
     "@types/react-dom": "^17.0.9",
     "autoprefixer": "^10.4.1",
+    "dotenv-cli": "^4.1.1",
     "esbuild-register": "^3.3.1",
     "npm-run-all": "^4.1.5",
     "prisma": "^3.7.0",
