@@ -1,24 +1,22 @@
+// react
 import { useState } from 'react';
+
+// remix
+import { LoaderFunction, NavLink, Outlet } from 'remix';
+
+// mantine
 import {
-  AppShell,
-  Burger,
-  Header,
-  MediaQuery,
-  Navbar,
   Text,
   Group,
+  Burger,
+  Header,
+  Navbar,
+  AppShell,
+  MediaQuery,
 } from '@mantine/core';
-import { LoaderFunction, NavLink, Outlet, redirect } from 'remix';
 
-export const loader: LoaderFunction = ({ request }) => {
-  const url = new URL(request.url);
-
-  // check if the user can access the admin panel
-
-  // else throw the user to the login page;
-  throw redirect(`/auth/login?next=${url.pathname}`);
-
-  // return {};
+export const loader: LoaderFunction = () => {
+  return {};
 };
 
 export default function AdminLayout() {
