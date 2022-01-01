@@ -10,8 +10,164 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id    String  @id @default(cuid())
-  email String  @unique
-  name  String?
+enum UserRole {
+  USER
+  ADMIN
 }
+
+enum TemplateType {
+  SMS
+  EMAIL
+}
+
+enum EventStatus {
+  PENDING
+  DELIVERED
+  SCHEDULED
+}
+
+// this might be changed
+// and different office might have different contract category
+// for mvp, we will just give these default categories
+// TOOD: After MVP might be able change these and 'admin' can create
+enum ContractCategory {
+  ROAD
+  BRIDGE
+  BUILDING
+}
+
+model Office {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  name String
+
+  // Address According to the new system
+  province     String?
+  district     String
+  municipality String
+  ward         String
+
+  // basic control for sms and email sending total amount
+  remainingSMS   Int @default(1000)
+  remainingEmail Int @default(1000)
+
+  users     User[]
+  contracts Contract[]
+  settings  Settings   @relation(fields: [settingsId], references: [id])
+
+  // references
+  settingsId String @unique
+}
+
+model User {
+  id            String   @id @default(cuid())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  lastLoginDate DateTime @default(now())
+  password      String
+
+  isBlocked          Boolean @default(false)
+  isActive           Boolean @default(true)
+  isFirstPasswordSet Boolean @default(false)
+
+  email       String   @unique
+  name        String?
+  phoneNumber String?
+  // when registering this is by default
+  role        UserRole @default(ADMIN)
+
+  office         Office?    @relation(fields: [officeId], references: [id])
+  addedContracts Contract[]
+
+  // references
+  officeId String?
+}
+
+model Contract {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // office issuing contract
+  office Office? @relation(fields: [officeId], references: [id])
+
+  addedBy User? @relation(fields: [userId], references: [id])
+
+  // contracts according to the excel sheet
+  // contract consist of all the details surrounding
+  // APG and PBG details for now
+  contractNo             String
+  intendedCompletionDate DateTime
+  amount                 Float
+
+  // contractor details
+  contractorName    String
+  contractorAddress String
+  contractorPhone   String
+  contractorEmail   String
+
+  // APG details
+  apgNo             String
+  apgDescription    String
+  apgAmount         Float
+  apgCompletionDate DateTime @default(now())
+  apgIssuedDate     DateTime @default(now())
+
+  // pbg details
+  pbgNo             String
+  pbgDescription    String
+  pbgAmount         Float
+  pbgCompletionDate DateTime @default(now())
+  pbgIssuedDate     DateTime
+
+  // references
+  officeId String?
+  userId   String?
+}
+
+model Settings {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  office Office?
+
+  // deadline threshold for sending email and sms
+  emailThreshold Int @default(45)
+  smsThreshold   Int @default(45)
+
+  // when to send out the email and sms
+  emailSchedule String @default("0 0 * * *")
+  smsSchedule   String @default("0 0 * * *")
+
+  officeId String @unique
+}
+
+model Templates {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  type    TemplateType @default(EMAIL)
+  name    String
+  content String
+}
+
+model Events {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  to     String
+  type   TemplateType
+  status EventStatus  @default(PENDING)
+}
+
+// JWT Structure
+// {
+//   "id": "",
+//    "userId": "",
+//   "officeId": "",
+// }
