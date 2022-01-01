@@ -11,6 +11,7 @@ import type { MetaFunction } from 'remix';
 
 // styles
 import tailwindCss from './styles/tailwind.css';
+import { MantineProvider } from '@mantine/core';
 
 export const links: LinksFunction = () => {
   return [
@@ -35,7 +36,9 @@ export default function App() {
         <Links />
       </head>
       <body>
-        <Outlet />
+        <MantineProvider withGlobalStyles withNormalizeCSS>
+          <Outlet />
+        </MantineProvider>
         <ScrollRestoration />
         <Scripts />
         {process.env.NODE_ENV === 'development' && <LiveReload />}
