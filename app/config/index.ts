@@ -16,7 +16,7 @@ export const CONFIG = {
   },
 
   JWT: {
-    ACCESS_TOKEN_EXPIRES: process.env.JWT_EXPIRES_IN || '1d',
-    REFRESH_TOKEN_EXPIRES: process.env.JWT_REFRESH_EXPIRES_IN || '30d',
+    ACCESS_TOKEN_EXPIRES: process.env.ACCESS_TOKEN_EXPIRES || '1d',
+    REFRESH_TOKEN_EXPIRES: process.env.REFRESH_TOKEN_EXPIRES || '30d',
   },
 };
