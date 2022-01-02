@@ -13,7 +13,7 @@ export default function AdminLayout() {
       <Paper
         padding='xl'
         shadow='xl'
-        className='max-w-xl mx-auto mt-20 md:mt-24 lg:mt-32'
+        className='max-w-xl mx-auto my-20 md:mt-24 lg:mt-32'
       >
         <Text size='xl' weight={500} className='mb-4 text-center'>
           Welcome to Contract Management Information System
