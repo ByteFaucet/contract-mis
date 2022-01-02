@@ -11,6 +11,7 @@ console.log('[Seeding]');
       email: 'gaurav@bytefaucet.com',
       password: hashPassword('password'),
       isFirstPasswordSet: true,
+      name: 'Gaurav Raj Sharma',
       office: {
         create: {
           name: 'Office 1',

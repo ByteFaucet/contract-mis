@@ -10,21 +10,18 @@ import {
   LoaderFunction,
   useActionData,
   redirect,
+  json,
 } from 'remix';
 
 // design-system
-import { Group, Button, TextInput, PasswordInput, Alert } from '@mantine/core';
+import { Group, Button, TextInput, PasswordInput } from '@mantine/core';
 import { useNotifications } from '@mantine/notifications';
 
 // third-party
 import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  LockClosedIcon,
-  EnvelopeClosedIcon,
-  Cross2Icon,
-} from '@radix-ui/react-icons';
+import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // services
 import { authenticator } from '~/services/auth/index.server';
@@ -32,25 +29,54 @@ import { authenticator } from '~/services/auth/index.server';
 // helpers
 import { mapErrorToMessage, toFormData } from '~/utils/form';
 
+// session
+import { notificationSession } from '~/services/session.server';
+
 export let action: ActionFunction = async ({ request }) => {
   // (todo): handle ?next query for redirect
   // (todo): handle stupid auth api from remix-auth
+  const notifySession = await notificationSession.getSession(
+    request.headers.get('Cookie')
+  );
+
   try {
     return await authenticator.authenticate('form-based', request, {
       successRedirect: '/',
       throwOnError: true,
     });
-  } catch (error) {
-    if (error instanceof Response) return error;
+  } catch (errorOrResponse) {
+    if (errorOrResponse instanceof Response) {
+      notifySession.flash('__notification__', {
+        title: 'Login Succesful',
+        type: 'success',
+        message: '',
+      });
 
-    return {
-      formError: {
-        message: 'Invalid email or password',
+      console.log(errorOrResponse.headers);
+
+      errorOrResponse.headers.get('Set-Cookie');
+
+      return errorOrResponse;
+    }
+
+    notifySession.flash('__notification__', {
+      title: 'Login Failed',
+      type: 'error',
+      message: 'Invalid email or password',
+    });
+
+    return json(
+      {
+        formError: {
+          message: 'Invalid email or password',
+        },
       },
-      notify: {
-        message: 'Invalid email or password',
-      },
-    };
+      {
+        headers: {
+          'Set-Cookie': await notificationSession.commitSession(notifySession),
+        },
+      }
+    );
   }
 };
 
@@ -72,8 +98,7 @@ const schema = z.object({
 export default function LoginRoute() {
   const submit = useSubmit();
   const transition = useTransition();
-  const notification = useNotifications();
-  const { errors: actionErrors, notify, formError } = useActionData() ?? {};
+  const { errors: actionErrors } = useActionData() ?? {};
 
   const {
     register,
@@ -82,18 +107,6 @@ export default function LoginRoute() {
   } = useForm<{ email: string; password: string }>({
     resolver: zodResolver(schema),
   });
-
-  useEffect(() => {
-    if (notify?.message)
-      notification.showNotification({
-        message: notify.message,
-        title: 'Login Error',
-        icon: <LockClosedIcon />,
-        autoClose: true,
-        disallowClose: true,
-        color: 'red',
-      });
-  }, [notify]);
 
   const isBusy = transition.state === 'submitting';
 
@@ -106,7 +119,7 @@ export default function LoginRoute() {
         submit(toFormData(values), { method: 'post' });
       })}
     >
-      <Group direction='column' grow spacing='xl' my='lg'>
+      <Group direction='column' grow spacing='xl'>
         <TextInput
           required
           icon={<EnvelopeClosedIcon />}

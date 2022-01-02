@@ -7,6 +7,9 @@ import {
   LiveReload,
   LinksFunction,
   ScrollRestoration,
+  useMatches,
+  LoaderFunction,
+  useLoaderData,
 } from 'remix';
 import type { MetaFunction } from 'remix';
 
@@ -16,6 +19,13 @@ import tailwindCss from './styles/tailwind.css';
 // design-system
 import { MantineProvider } from '@mantine/core';
 import { NotificationsProvider } from '@mantine/notifications';
+
+// assets
+import TypicalNepali from '../public/assets/nepali-back.png';
+import { FlashNotificationProvider } from './hooks/useFlashNotification';
+
+// session
+import { notificationSession } from '~/services/session.server';
 
 export const links: LinksFunction = () => {
   return [
@@ -30,7 +40,21 @@ export const meta: MetaFunction = () => {
   return { title: 'Contract Management Information System' };
 };
 
+export const loader: LoaderFunction = async ({ request }) => {
+  const notifySession = await notificationSession.getSession(
+    request.headers.get('Cookie')
+  );
+  const notification = notifySession.get('__notification__') || null;
+  return { notification };
+};
+
 export default function App() {
+  // check if auth and apply the banner
+  const isAuth =
+    useMatches().filter(({ pathname }) => pathname === '/auth').length > 0;
+
+  const { notification } = useLoaderData();
+
   return (
     <html lang='en' className='scroll-smooth'>
       <head>
@@ -39,10 +63,17 @@ export default function App() {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body
+        className='overflow-x-hidden'
+        style={{
+          backgroundImage: isAuth ? `url(${TypicalNepali})` : 'none',
+        }}
+      >
         <MantineProvider withGlobalStyles withNormalizeCSS>
           <NotificationsProvider position='top-right' limit={3}>
-            <Outlet />
+            <FlashNotificationProvider notification={notification}>
+              <Outlet />
+            </FlashNotificationProvider>
           </NotificationsProvider>
         </MantineProvider>
         <ScrollRestoration />

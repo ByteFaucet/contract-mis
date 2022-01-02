@@ -10,6 +10,8 @@ import {
   LoaderFunction,
   useActionData,
   redirect,
+  useNavigate,
+  json,
 } from 'remix';
 
 // design-system
@@ -19,6 +21,7 @@ import {
   TextInput,
   PasswordInput,
   Divider,
+  ScrollArea,
 } from '@mantine/core';
 import { useNotifications } from '@mantine/notifications';
 
@@ -27,6 +30,9 @@ import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
+
+// sessions
+import { notificationSession } from '~/services/session.server';
 
 // services
 import { authenticator, register } from '~/services/auth/index.server';
@@ -62,6 +68,10 @@ const schema = z
 export let action: ActionFunction = async ({ request }) => {
   // (todo): handle ?next query for redirect
   // (todo): handle stupid auth api from remix-auth
+  const notifySession = await notificationSession.getSession(
+    request.headers.get('Cookie')
+  );
+
   try {
     const formData = await request.formData();
 
@@ -71,24 +81,57 @@ export let action: ActionFunction = async ({ request }) => {
 
     await register({ ...rest, name: `${firstName} ${lastName}` });
 
-    return redirect('/auth/login');
+    notifySession.flash('__notification__', {
+      title: 'Registration Succesful',
+      type: 'success',
+      message: 'You can login into your account',
+    });
+
+    return redirect('/auth/login', {
+      headers: {
+        'Set-Cookie': await notificationSession.commitSession(notifySession),
+      },
+    });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return {
-        errors: Object.fromEntries(
-          error.errors.map((e) => [e.path, e.message])
-        ),
-        notify: {
-          message: 'Registration Failed',
+      notifySession.flash('__notification__', {
+        title: 'Registration Error',
+        type: 'error',
+        message: 'Registration Failed',
+      });
+
+      return json(
+        {
+          errors: Object.fromEntries(
+            error.errors.map((e) => [e.path, e.message])
+          ),
         },
-      };
+        {
+          headers: {
+            'Set-Cookie': await notificationSession.commitSession(
+              notifySession
+            ),
+          },
+        }
+      );
     }
 
-    return {
-      notify: {
-        message: 'Registration Failed',
+    notifySession.flash('__notification__', {
+      title: 'Registration Error',
+      type: 'error',
+      message: 'Registration Failed',
+    });
+
+    return json(
+      {
+        errors: {},
       },
-    };
+      {
+        headers: {
+          'Set-Cookie': await notificationSession.commitSession(notifySession),
+        },
+      }
+    );
   }
 };
 
@@ -113,9 +156,10 @@ type RegistrationFormProps = {
 
 export default function RegisterRoute() {
   const submit = useSubmit();
+  const navigate = useNavigate();
   const transition = useTransition();
   const notification = useNotifications();
-  const { errors: actionErrors, notify } = useActionData() ?? {};
+  const { errors: actionErrors } = useActionData() ?? {};
 
   const {
     register,
@@ -124,18 +168,6 @@ export default function RegisterRoute() {
   } = useForm<RegistrationFormProps>({
     resolver: zodResolver(schema),
   });
-
-  useEffect(() => {
-    if (notify?.message)
-      notification.showNotification({
-        message: notify.message,
-        title: 'Registration Error',
-        icon: <LockClosedIcon />,
-        autoClose: true,
-        disallowClose: true,
-        color: 'red',
-      });
-  }, [notify]);
 
   const isBusy = transition.state === 'submitting';
 
@@ -148,107 +180,109 @@ export default function RegisterRoute() {
         submit(toFormData(values), { method: 'post' });
       })}
     >
-      <Group direction='column' grow spacing='md' my='lg'>
-        <TextInput
-          required
-          icon={<EnvelopeClosedIcon />}
-          label='Email Address'
-          type='email'
-          placeholder='user@contract.com'
-          description='Please enter your valid email address'
-          error={errors?.email}
-          {...register('email')}
-        />
-        <Group grow>
+      <ScrollArea style={{ height: '70%' }}>
+        <Group direction='column' grow>
           <TextInput
             required
-            label='First name'
-            type='text'
-            placeholder='Your first name'
-            error={errors?.firstName}
-            {...register('firstName')}
+            icon={<EnvelopeClosedIcon />}
+            label='Email Address'
+            type='email'
+            placeholder='user@contract.com'
+            description='Please enter your valid email address'
+            error={errors?.email}
+            {...register('email')}
           />
-          <TextInput
-            required
-            label='Last name'
-            type='text'
-            placeholder='Your last name'
-            error={errors?.lastName}
-            {...register('lastName')}
-          />
-        </Group>
+          <Group grow align='baseline'>
+            <TextInput
+              required
+              label='First name'
+              type='text'
+              placeholder='Your first name'
+              error={errors?.firstName}
+              {...register('firstName')}
+            />
+            <TextInput
+              required
+              label='Last name'
+              type='text'
+              placeholder='Your last name'
+              error={errors?.lastName}
+              {...register('lastName')}
+            />
+          </Group>
 
-        <Group grow>
-          <PasswordInput
-            required
-            icon={<LockClosedIcon />}
-            label='Password'
-            description='Enter a password'
-            placeholder='Please enter password'
-            error={errors?.password}
-            {...register('password')}
-          />
-          <PasswordInput
-            required
-            icon={<LockClosedIcon />}
-            label='Confirm Password'
-            description='Re-enter a password'
-            placeholder='Please re-enter password'
-            error={errors?.confirmPassword}
-            {...register('confirmPassword')}
-          />
-        </Group>
-
-        <TextInput
-          required
-          label='Office Name'
-          placeholder='IDO Office Lalitpur'
-          description='Please enter your office name'
-          error={errors?.officeName}
-          {...register('officeName')}
-        />
-
-        <Group grow align='baseline'>
-          <TextInput
-            label='Office Province'
-            placeholder='Bagmati'
-            description='Please enter your office province'
-            error={errors?.province}
-            {...register('province')}
-          />
+          <Group grow align='baseline'>
+            <PasswordInput
+              required
+              icon={<LockClosedIcon />}
+              label='Password'
+              description='Enter a password'
+              placeholder='Please enter password'
+              error={errors?.password}
+              {...register('password')}
+            />
+            <PasswordInput
+              required
+              icon={<LockClosedIcon />}
+              label='Confirm Password'
+              description='Re-enter a password'
+              placeholder='Please re-enter password'
+              error={errors?.confirmPassword}
+              {...register('confirmPassword')}
+            />
+          </Group>
 
           <TextInput
             required
-            label='Office District'
-            placeholder='Latitpur'
-            description='Please enter your office district'
-            error={errors?.district}
-            {...register('district')}
-          />
-        </Group>
-        <Group grow align='baseline'>
-          <TextInput
-            label='Office Municipality'
-            placeholder='Your office municipality'
+            label='Office Name'
+            placeholder='IDO Office Lalitpur'
             description='Please enter your office name'
-            error={errors?.municipality}
-            {...register('municipality')}
+            error={errors?.officeName}
+            {...register('officeName')}
           />
 
-          <TextInput
-            required
-            label='Office Ward'
-            placeholder='1'
-            description='Please enter your office ame'
-            error={errors?.ward}
-            {...register('ward')}
-          />
+          <Group grow align='baseline'>
+            <TextInput
+              label='Office Province'
+              placeholder='Bagmati'
+              description='Please enter your office province'
+              error={errors?.province}
+              {...register('province')}
+            />
+
+            <TextInput
+              required
+              label='Office District'
+              placeholder='Latitpur'
+              description='Please enter your office district'
+              error={errors?.district}
+              {...register('district')}
+            />
+          </Group>
+          <Group grow align='baseline'>
+            <TextInput
+              label='Office Municipality'
+              placeholder='Your office municipality'
+              description='Please enter your office name'
+              error={errors?.municipality}
+              {...register('municipality')}
+            />
+
+            <TextInput
+              required
+              label='Office Ward'
+              placeholder='1'
+              description='Please enter your office ame'
+              error={errors?.ward}
+              {...register('ward')}
+            />
+          </Group>
+
+          <Button loading={isBusy} type='submit'>
+            Register
+          </Button>
         </Group>
-
-        <Button loading={isBusy} type='submit'>
-          Register
-        </Button>
-      </Group>
+      </ScrollArea>
     </Form>
   );
 }

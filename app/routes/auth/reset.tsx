@@ -100,7 +100,7 @@ export default function ResetRoute() {
         submit(toFormData(values), { method: 'post' });
       })}
     >
-      <Group direction='column' grow spacing='xl' my='lg'>
+      <Group direction='column' grow spacing='xl'>
         <TextInput
           required
           icon={<EnvelopeClosedIcon />}
