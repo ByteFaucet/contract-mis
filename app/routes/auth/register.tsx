@@ -48,7 +48,7 @@ const schema = z
       .nonempty({ message: 'Email is required' })
       .email({ message: 'Please provide proper email' }),
     province: z.string().optional(),
-    municipality: z.string().optional(),
+    municipality: z.string(),
     ward: z.string().nonempty({ message: 'Ward is required' }),
     district: z.string().nonempty({ message: 'District is required' }),
     lastName: z.string().nonempty({ message: 'Last name is required' }),

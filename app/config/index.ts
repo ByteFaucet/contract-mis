@@ -9,7 +9,8 @@ config();
 export const CONFIG = {
   NODE_ENV: process.env.NODE_ENV ?? 'development',
   APP_SECRET: process.env.APP_SECRET ?? 'supersecretadmin',
-  APP_SALT_ROUNDS: process.env.APP_SALT_ROUNDS || 10,
+  APP_SALT_ROUNDS: process.env.APP_SALT_ROUNDS ?? 10,
+  APP_DOMAIN: process.env.APP_DOMAIN ?? 'http://localhost:3000',
 
   COOKIES: {
     SESSION: '__session__',

@@ -13,6 +13,10 @@ type RegisterProps = {
   password: string;
   officeName: string;
   phoneNumber?: string;
+  province?: string;
+  municipality: string;
+  ward: string;
+  district: string;
 };
 
 type ResetPasswordProps = {

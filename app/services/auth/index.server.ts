@@ -40,6 +40,10 @@ export async function register({
   password,
   officeName,
   phoneNumber,
+  district,
+  ward,
+  municipality,
+  province,
 }: RegisterProps) {
   return await db.user.create({
     data: {
@@ -51,10 +55,10 @@ export async function register({
       office: {
         create: {
           name: officeName,
-          district: '',
-          municipality: '',
-          ward: '',
-          province: '',
+          district,
+          ward,
+          municipality,
+          province,
           settings: {
             create: {},
           },

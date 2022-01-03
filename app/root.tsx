@@ -22,7 +22,7 @@ import { NotificationsProvider } from '@mantine/notifications';
 
 // assets
 import TypicalNepali from '../public/assets/nepali-back.png';
-import { FlashNotificationProvider } from './hooks/useFlashNotification';
+import { FlashNotificationProvider } from './components/common/FlashNotification';
 
 // session
 import { notificationSession } from '~/services/session.server';

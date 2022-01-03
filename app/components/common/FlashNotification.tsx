@@ -1,11 +1,14 @@
+// third-party
+import JSCookies from 'js-cookie';
+
 // design-system
 import { useDidUpdate } from '@mantine/hooks';
 import { useNotifications } from '@mantine/notifications';
 import {
   CheckCircledIcon,
   CrossCircledIcon,
-  InfoCircledIcon,
   ExclamationTriangleIcon,
+  InfoCircledIcon,
 } from '@radix-ui/react-icons';
 
 type NotificationMessage = {
@@ -49,13 +52,11 @@ export function FlashNotificationProvider({
 
   // (note): Only need to show notification after the mounting step
   useDidUpdate(() => {
-    // if (notificationHandler.queue.length > 3) {
-    //   notificationHandler.cleanQueue();
-    // }
+    if (notificationHandler.queue.length > 3) {
+      notificationHandler.cleanQueue();
+    }
 
     if (!notification) return;
-
-    console.log({ notification });
 
     const { type, ...rest } = notification;
 
@@ -67,9 +68,13 @@ export function FlashNotificationProvider({
     });
 
     // delete the cookie
+    // (note): Removing just a temporary way.
+    JSCookies.remove('__notify');
   }, [notification]);
 
   // just an thought to show the notification
+  // can show banner for conditions where javascript
+  // is not properly loaded (only-for-ux-reasons)
   // return (
   //   <>
   //     <noscript>

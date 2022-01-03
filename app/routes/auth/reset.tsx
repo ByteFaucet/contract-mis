@@ -7,7 +7,6 @@ import {
   useSubmit,
   useTransition,
   ActionFunction,
-  LoaderFunction,
   useActionData,
   redirect,
 } from 'remix';
@@ -20,14 +19,10 @@ import { useNotifications } from '@mantine/notifications';
 import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  LockClosedIcon,
-  EnvelopeClosedIcon,
-  Cross2Icon,
-} from '@radix-ui/react-icons';
+import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // services
-import { authenticator, resetPassword } from '~/services/auth/index.server';
+import { resetPassword } from '~/services/auth/index.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/utils/form';
