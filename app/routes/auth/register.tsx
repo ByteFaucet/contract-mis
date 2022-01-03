@@ -156,9 +156,7 @@ type RegistrationFormProps = {
 
 export default function RegisterRoute() {
   const submit = useSubmit();
-  const navigate = useNavigate();
   const transition = useTransition();
-  const notification = useNotifications();
   const { errors: actionErrors } = useActionData() ?? {};
 
   const {

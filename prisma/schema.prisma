@@ -122,6 +122,12 @@ model Contract {
   pbgCompletionDate DateTime @default(now())
   pbgIssuedDate     DateTime
 
+  // bank details
+  bankName          String
+  bankAccountNumber String
+  bankAccountName   String
+  bankBranch        String
+
   // references
   officeId String?
   userId   String?
