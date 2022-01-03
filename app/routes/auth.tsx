@@ -8,23 +8,31 @@ const routes = [
   {
     path: '/auth/login',
     label: 'Already have an account? Login',
+    heading: 'Welcome to Contract Management Information System',
   },
   {
     path: '/auth/register',
     label: "Don't have an account? Register",
+    heading: 'Register for an account',
   },
   {
     path: '/auth/reset',
     label: 'Forgot password?',
+    heading: 'Reset your password',
   },
 ];
 
+type RouteProp = typeof routes[number];
+
 export default function AdminLayout() {
   const matches = useMatches();
+  const pathname = matches.slice(-1)[0].pathname;
 
-  const footerRoutes = routes.filter(
-    (route) => route.path !== matches.slice(-1)[0].pathname
-  );
+  const footerRoutes = routes.filter((route) => route.path !== pathname);
+
+  const { heading } = routes.find(
+    (route) => route.path === pathname
+  ) as RouteProp;
 
   return (
     <div>
@@ -34,7 +42,7 @@ export default function AdminLayout() {
         className='max-w-xl mx-auto my-20 md:mt-24 lg:mt-32'
       >
         <Text size='xl' weight={500} className='mb-4 text-center'>
-          Welcome to Contract Management Information System
+          {heading}
         </Text>
         <Outlet />
         <Group className='py-4'>
