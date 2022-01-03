@@ -29,5 +29,7 @@ export const notificationSession = createCookieSessionStorage({
     httpOnly: false,
     secrets: [CONFIG.APP_SECRET],
     secure: CONFIG.NODE_ENV === 'production',
+    // notification will only stay on for 10 secs at max within the session
+    expires: new Date(Date.now() + 10 * 1000),
   },
 });

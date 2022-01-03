@@ -9,13 +9,12 @@ import {
   ActionFunction,
   LoaderFunction,
   useActionData,
-  redirect,
   json,
+  useLoaderData,
 } from 'remix';
 
 // design-system
 import { Group, Button, TextInput, PasswordInput } from '@mantine/core';
-import { useNotifications } from '@mantine/notifications';
 
 // third-party
 import * as z from 'zod';
@@ -33,15 +32,15 @@ import { mapErrorToMessage, toFormData } from '~/utils/form';
 import { notificationSession } from '~/services/session.server';
 
 export let action: ActionFunction = async ({ request }) => {
-  // (todo): handle ?next query for redirect
-  // (todo): handle stupid auth api from remix-auth
   const notifySession = await notificationSession.getSession(
     request.headers.get('Cookie')
   );
 
+  const next = new URL(request.url).searchParams.get('next');
+
   try {
-    return await authenticator.authenticate('form-based', request, {
-      successRedirect: '/',
+    await authenticator.authenticate('form-based', request, {
+      successRedirect: '/admin/dashboard',
       throwOnError: true,
     });
   } catch (errorOrResponse) {
@@ -51,10 +50,12 @@ export let action: ActionFunction = async ({ request }) => {
         type: 'success',
         message: '',
       });
+      errorOrResponse.headers.append(
+        'Set-Cookie',
+        await notificationSession.commitSession(notifySession)
+      );
 
-      console.log(errorOrResponse.headers);
-
-      errorOrResponse.headers.get('Set-Cookie');
+      if (next) errorOrResponse.headers.set('Location', next);
 
       return errorOrResponse;
     }
@@ -81,9 +82,12 @@ export let action: ActionFunction = async ({ request }) => {
 };
 
 export let loader: LoaderFunction = async ({ request }) => {
-  return await authenticator.isAuthenticated(request, {
+  const next = new URL(request.url).searchParams.get('next');
+  await authenticator.isAuthenticated(request, {
     successRedirect: '/admin/dashboard',
   });
+
+  return { next };
 };
 
 // form validation resolver:
@@ -98,6 +102,7 @@ const schema = z.object({
 export default function LoginRoute() {
   const submit = useSubmit();
   const transition = useTransition();
+  const { next } = useLoaderData();
   const { errors: actionErrors } = useActionData() ?? {};
 
   const {
@@ -112,11 +117,17 @@ export default function LoginRoute() {
 
   const errors = { ...actionErrors, ...mapErrorToMessage(formErrors) };
 
+  const actionWithNext = next ? `/auth/login?next=${next}` : '/auth/login';
+
   return (
     <Form
+      action={actionWithNext}
       method='post'
       onSubmit={handleSubmit((values: { email: string; password: string }) => {
-        submit(toFormData(values), { method: 'post' });
+        submit(toFormData(values), {
+          method: 'post',
+          action: actionWithNext,
+        });
       })}
     >
       <Group direction='column' grow spacing='xl'>

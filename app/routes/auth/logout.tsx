@@ -10,7 +10,7 @@ import { getSession, destroySession } from '~/services/session.server';
 export const loader: LoaderFunction = async ({ request }) => {
   const session = await getSession(request.headers.get('Cookie'));
 
-  return redirect('/', {
+  return redirect('/auth/login', {
     headers: {
       'Set-Cookie': await destroySession(session),
     },
