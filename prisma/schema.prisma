@@ -127,6 +127,7 @@ model Contract {
   bankAccountNumber String
   bankAccountName   String
   bankBranch        String
+  bankEmail         String
 
   // references
   officeId String?
