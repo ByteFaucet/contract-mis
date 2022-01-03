@@ -12,7 +12,7 @@ import { Authenticator, AuthorizationError } from 'remix-auth';
 export async function login({ email, password }: LoginProps) {
   // (todo): Handle Error Checking
   // probably need to throw a response.
-  const user = await db.user.findFirst({
+  const { password: savedPassword, ...user } = await db.user.findFirst({
     where: {
       email,
       isActive: true,
@@ -21,13 +21,14 @@ export async function login({ email, password }: LoginProps) {
     include: {
       office: true,
     },
+
     rejectOnNotFound: () => {
       throw new AuthorizationError('Invalid email or password');
     },
   });
 
   // check if the password is correct
-  if (!comparePassword(password, user.password)) {
+  if (!comparePassword(password, savedPassword)) {
     throw new AuthorizationError('Invalid email or password');
   }
 
@@ -82,7 +83,13 @@ authenticator.use(
     const email = form.get('email') as string;
     const password = form.get('password') as string;
 
-    return await login({ email, password });
+    const user = await login({ email, password });
+
+    return {
+      id: user.id,
+      email: user.email,
+      officeId: user.officeId,
+    };
   }),
   'form-based'
 );

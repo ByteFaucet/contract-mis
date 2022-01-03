@@ -2,7 +2,14 @@
 import { useState } from 'react';
 
 // remix
-import { Form, LoaderFunction, NavLink, Outlet, useLoaderData } from 'remix';
+import {
+  Form,
+  json,
+  LoaderFunction,
+  NavLink,
+  Outlet,
+  useLoaderData,
+} from 'remix';
 
 // design-system
 import {
@@ -17,17 +24,19 @@ import {
 } from '@mantine/core';
 
 // services
+import { getUser } from '~/services/user/index.server';
 import { authenticator } from '~/services/auth/index.server';
+import { User } from '@prisma/client';
 
 export const loader: LoaderFunction = async ({ request }) => {
   const next = new URL(request.url).pathname;
 
   // (note): Protecting all /admin routes with authentication
-  return await authenticator.isAuthenticated(request, {
+  const user = (await authenticator.isAuthenticated(request, {
     failureRedirect: `/auth/login?next=${next}`,
-  });
+  })) as User;
 
-  // (todo): fetch the authenticated user context to be used in the layout
+  return json({ user: await getUser(user.id) });
 };
 
 export default function AdminLayout() {
