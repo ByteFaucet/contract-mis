@@ -2,9 +2,9 @@
 import { useState } from 'react';
 
 // remix
-import { LoaderFunction, NavLink, Outlet } from 'remix';
+import { Form, LoaderFunction, NavLink, Outlet, useLoaderData } from 'remix';
 
-// mantine
+// design-system
 import {
   Text,
   Group,
@@ -13,26 +13,35 @@ import {
   Navbar,
   AppShell,
   MediaQuery,
+  Button,
 } from '@mantine/core';
 
-export const loader: LoaderFunction = () => {
-  return {};
+// services
+import { authenticator } from '~/services/auth/index.server';
+
+export const loader: LoaderFunction = async ({ request }) => {
+  const next = new URL(request.url).pathname;
+
+  // (note): Protecting all /admin routes with authentication
+  return await authenticator.isAuthenticated(request, {
+    failureRedirect: `/auth/login?next=${next}`,
+  });
+
+  // (todo): fetch the authenticated user context to be used in the layout
 };
 
 export default function AdminLayout() {
-  const [opened, setOpened] = useState(false);
+  const [isNavShown, setShowNav] = useState(false);
 
   return (
     <AppShell
-      // navbarOffsetBreakpoint controls when navbar should no longer be offset with padding-left
       navbarOffsetBreakpoint='sm'
-      // fixed prop on AppShell will be automatically added to Header and Navbar
       fixed
       navbar={
         <Navbar
           padding='md'
           hiddenBreakpoint='sm'
-          hidden={!opened}
+          hidden={!isNavShown}
           width={{ sm: 300, lg: 400 }}
         >
           <Navbar.Section>
@@ -40,22 +49,26 @@ export default function AdminLayout() {
           </Navbar.Section>
           <Navbar.Section grow mt='lg'>
             <Group direction='column' grow spacing='xl'>
-              <NavLink to='dashboard' prefetch='render'>
+              <NavLink to='dashboard' prefetch='intent'>
                 Dashboard
               </NavLink>
-              <NavLink to='contracts' prefetch='render'>
+              <NavLink to='contracts' prefetch='intent'>
                 Contracts
               </NavLink>
-              <NavLink to='users' prefetch='render'>
+              <NavLink to='users' prefetch='intent'>
                 Users
               </NavLink>
-              <NavLink to='settings' prefetch='render'>
+              <NavLink to='settings' prefetch='intent'>
                 Settings
               </NavLink>
+              <Form method='get' action='/auth/logout'>
+                <Button type='submit'>Logout</Button>
+              </Form>
             </Group>
           </Navbar.Section>
+
           <Navbar.Section>
-            <h2>Logged In User</h2>
+            <h2>User Card Render Here</h2>
           </Navbar.Section>
         </Navbar>
       }
@@ -65,8 +78,8 @@ export default function AdminLayout() {
           <div className='flex items-center h-full'>
             <MediaQuery largerThan='sm' styles={{ display: 'none' }}>
               <Burger
-                opened={opened}
-                onClick={() => setOpened((o) => !o)}
+                opened={isNavShown}
+                onClick={() => setShowNav((isNavShown) => !isNavShown)}
                 size='sm'
                 mr='xl'
               />

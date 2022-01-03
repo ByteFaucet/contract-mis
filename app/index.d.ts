@@ -8,12 +8,23 @@ type LoginProps = {
 };
 
 type RegisterProps = {
+  name: string;
   email: string;
   password: string;
+  officeName: string;
+  phoneNumber?: string;
+  province?: string;
+  municipality: string;
+  ward: string;
+  district: string;
 };
 
 type ResetPasswordProps = {
   email: string;
   token: string;
+};
+
+type InitiateResetPasswordProps = {
+  email: string;
 };
 // #endregion
