@@ -4,9 +4,27 @@ import { Link, Outlet, useMatches } from 'remix';
 // design-system
 import { Anchor, Group, Paper, Text } from '@mantine/core';
 
+const routes = [
+  {
+    path: '/auth/login',
+    label: 'Already have an account? Login',
+  },
+  {
+    path: '/auth/register',
+    label: "Don't have an account? Register",
+  },
+  {
+    path: '/auth/reset',
+    label: 'Forgot password?',
+  },
+];
+
 export default function AdminLayout() {
   const matches = useMatches();
-  const type = matches.slice(-1)[0].pathname.split('/')[2];
+
+  const footerRoutes = routes.filter(
+    (route) => route.path !== matches.slice(-1)[0].pathname
+  );
 
   return (
     <div>
@@ -20,28 +38,19 @@ export default function AdminLayout() {
         </Text>
         <Outlet />
         <Group className='py-4'>
-          <Anchor
-            component={Link}
-            type='button'
-            color='gray'
-            size='xs'
-            prefetch='render'
-            to={type === 'register' ? '/auth/login' : '/auth/register'}
-          >
-            {type === 'register'
-              ? 'Already have an account? Login'
-              : "Don't have an account? Register"}
-          </Anchor>
-          <Anchor
-            component={Link}
-            type='button'
-            color='gray'
-            size='xs'
-            prefetch='render'
-            to='/auth/reset'
-          >
-            Forgot password?
-          </Anchor>
+          {footerRoutes.map((route) => (
+            <Anchor
+              component={Link}
+              type='button'
+              color='gray'
+              size='xs'
+              prefetch='render'
+              to={route.path}
+              key={route.path}
+            >
+              {route.label}
+            </Anchor>
+          ))}
         </Group>
       </Paper>
     </div>
