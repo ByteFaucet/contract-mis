@@ -144,3 +144,6 @@ dist
 
 .env*
 !.env.example
+
+# (generated) css
+app/styles/generated/*.css

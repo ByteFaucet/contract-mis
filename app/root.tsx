@@ -14,7 +14,7 @@ import {
 import type { MetaFunction } from 'remix';
 
 // styles
-import tailwindCss from './styles/tailwind.css';
+import tailwindCss from './styles/generated/tailwind.css';
 
 // design-system
 import { MantineProvider } from '@mantine/core';
