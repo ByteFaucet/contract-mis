@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 
 // remix
-import { Form, json, LoaderFunction, Outlet, useLoaderData } from 'remix';
+import { Form, json, LoaderFunction, Outlet, useLoaderData, Link } from 'remix';
 
 // design-system
 import {
@@ -17,6 +17,8 @@ import {
   ScrollArea,
   useMantineTheme,
   Image,
+  Anchor,
+  Breadcrumbs,
 } from '@mantine/core';
 
 // components
@@ -31,6 +33,10 @@ import Logo from '../../public/assets/logo.png';
 import LogoSmall from '../../public/assets/logo-small.png';
 
 import clsx from 'clsx';
+
+// constants
+import { NAVLINKS } from '~/constants/navbar';
+import { UserCard } from '~/components/common/UserCard';
 
 export const loader: LoaderFunction = async ({ request }) => {
   const next = new URL(request.url).pathname;
@@ -50,37 +56,37 @@ export default function AdminLayout() {
       navbar={
         <Navbar
           width={{
-            base: 125,
+            base: 100,
             sm: 300,
           }}
           fixed
-          className='shadow bg-gray-50'
+          className='bg-gray-800 shadow-lg text-white overflow-hidden'
         >
-          <Navbar.Section>
-            <h2>Brand</h2>
-          </Navbar.Section>
-          <Navbar.Section grow mt='lg' component={ScrollArea} className='p-4'>
-            <Group direction='column' grow spacing='xl'>
-              <NavLink to='dashboard' prefetch='intent'>
-                Dashboard
-              </NavLink>
-              <NavLink to='contracts' prefetch='intent'>
-                Contracts
-              </NavLink>
-              <NavLink to='users' prefetch='intent'>
-                Users
-              </NavLink>
-              <NavLink to='settings' prefetch='intent'>
-                Settings
-              </NavLink>
-              <Form method='get' action='/auth/logout'>
-                <Button type='submit'>Logout</Button>
-              </Form>
+          <Navbar.Section
+            grow
+            component={ScrollArea}
+            className='p-4 mx-auto sm:mx-0'
+          >
+            <Group direction='column' grow spacing='sm'>
+              {NAVLINKS.map((link) => (
+                <NavLink
+                  icon={link.icon}
+                  key={link.to}
+                  to={link.to}
+                  prefetch='intent'
+                >
+                  {link.label}
+                </NavLink>
+              ))}
             </Group>
           </Navbar.Section>
 
-          <Navbar.Section>
-            <h2>User Card Render Here</h2>
+          <Navbar.Section className='text-center'>
+            <Form method='get' action='/auth/logout'>
+              <Button type='submit'>Logout</Button>
+            </Form>
+            <UserCard />
+            {/* <h2>User Card Render Here</h2> */}
           </Navbar.Section>
         </Navbar>
       }
