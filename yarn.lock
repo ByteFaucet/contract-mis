@@ -379,6 +379,14 @@
     "@remix-run/node" "1.1.1"
     "@remix-run/server-runtime" "1.1.1"
 
+"@remix-run/express@^1.1.1":
+  version "1.1.1"
+  resolved "https://npm.remix.run/download/@remix-run/express/1.1.1/ae19a85ef515661a6cb47339e597553e37dc293339e86ca121e4b9236e0549bb#03ed46082cbf736c010c325514ddc2e5b3c35758"
+  integrity sha512-1StgYiBV9KO0oaTFq3HTbfxiLN7z4iaihFWa774n80E34M/ujyvR2VmXCK1pd5rTN3NVRRz9oA+e3xlF1ZZrFg==
+  dependencies:
+    "@remix-run/node" "1.1.1"
+    "@remix-run/server-runtime" "1.1.1"
+
 "@remix-run/node@1.1.1":
   version "1.1.1"
   resolved "https://registry.yarnpkg.com/@remix-run/node/-/node-1.1.1.tgz#c31bee7c75a2e42b04a9e06cd4a94b016737a842"
@@ -1732,7 +1740,7 @@ exit-hook@2.2.1:
   resolved "https://registry.yarnpkg.com/exit-hook/-/exit-hook-2.2.1.tgz#007b2d92c6428eda2b76e7016a34351586934593"
   integrity sha512-eNTPlAD67BmP31LDINZ3U7HSF8l57TxOY2PmBJ1shpCvpnxBF93mWCE8YHBnXs8qiUZJc9WDcWIeC3a2HIAMfw==
 
-express@^4.17.1:
+express@^4.17.1, express@^4.17.2:
   version "4.17.2"
   resolved "https://registry.yarnpkg.com/express/-/express-4.17.2.tgz#c18369f265297319beed4e5558753cc8c1364cb3"
   integrity sha512-oxlxJxcQlYwqPWKVJJtvQiwHgosH/LrLSPA+H4UxpyvSS6jC5aH+5MoHFM+KABgTOt0APue4w66Ha8jCUo9QGg==

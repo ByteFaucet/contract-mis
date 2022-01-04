@@ -147,3 +147,5 @@ dist
 
 # (generated) css
 app/styles/generated/*.css
+
+build

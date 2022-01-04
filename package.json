@@ -18,6 +18,7 @@
     "prisma:generate": "npx prisma generate",
     "prisma:seed": "npx prisma db seed",
     "studio": "npx prisma studio",
+    "serve": "node ./scripts/server.js",
     "db:staging:push": "dotenv -e .env.staging npx prisma migrate reset"
   },
   "dependencies": {
@@ -29,6 +30,7 @@
     "@mantine/notifications": "^3.4.3",
     "@mantine/ssr": "^3.4.3",
     "@radix-ui/react-icons": "^1.0.3",
+    "@remix-run/express": "^1.1.1",
     "@remix-run/react": "^1.1.1",
     "@remix-run/serve": "^1.1.1",
     "@remix-run/vercel": "^1.1.1",
@@ -39,6 +41,7 @@
     "clsx": "^1.1.1",
     "dayjs": "^1.10.7",
     "dotenv": "^10.0.0",
+    "express": "^4.17.2",
     "i18next": "^21.6.4",
     "js-cookie": "^3.0.1",
     "jsonwebtoken": "^8.5.1",
