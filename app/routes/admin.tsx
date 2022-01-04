@@ -1,15 +1,8 @@
 // react
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 // remix
-import {
-  Form,
-  json,
-  LoaderFunction,
-  NavLink,
-  Outlet,
-  useLoaderData,
-} from 'remix';
+import { Form, json, LoaderFunction, Outlet, useLoaderData } from 'remix';
 
 // design-system
 import {
@@ -21,12 +14,23 @@ import {
   AppShell,
   MediaQuery,
   Button,
+  ScrollArea,
+  useMantineTheme,
+  Image,
 } from '@mantine/core';
+
+// components
+import { NavLink } from '~/components/common/NavLink';
 
 // services
 import { getUser } from '~/services/user/index.server';
 import { authenticator } from '~/services/auth/index.server';
 import { User } from '@prisma/client';
+
+import Logo from '../../public/assets/logo.png';
+import LogoSmall from '../../public/assets/logo-small.png';
+
+import clsx from 'clsx';
 
 export const loader: LoaderFunction = async ({ request }) => {
   const next = new URL(request.url).pathname;
@@ -40,23 +44,22 @@ export const loader: LoaderFunction = async ({ request }) => {
 };
 
 export default function AdminLayout() {
-  const [isNavShown, setShowNav] = useState(false);
-
   return (
     <AppShell
-      navbarOffsetBreakpoint='sm'
       fixed
       navbar={
         <Navbar
-          padding='md'
-          hiddenBreakpoint='sm'
-          hidden={!isNavShown}
-          width={{ sm: 300, lg: 400 }}
+          width={{
+            base: 125,
+            sm: 300,
+          }}
+          fixed
+          className='shadow bg-gray-50'
         >
           <Navbar.Section>
             <h2>Brand</h2>
           </Navbar.Section>
-          <Navbar.Section grow mt='lg'>
+          <Navbar.Section grow mt='lg' component={ScrollArea} className='p-4'>
             <Group direction='column' grow spacing='xl'>
               <NavLink to='dashboard' prefetch='intent'>
                 Dashboard
@@ -80,23 +83,6 @@ export default function AdminLayout() {
             <h2>User Card Render Here</h2>
           </Navbar.Section>
         </Navbar>
-      }
-      header={
-        <Header height={70} padding='md'>
-          {/* Handle other responsive styles with MediaQuery component or createStyles function */}
-          <div className='flex items-center h-full'>
-            <MediaQuery largerThan='sm' styles={{ display: 'none' }}>
-              <Burger
-                opened={isNavShown}
-                onClick={() => setShowNav((isNavShown) => !isNavShown)}
-                size='sm'
-                mr='xl'
-              />
-            </MediaQuery>
-
-            <Text>Application header</Text>
-          </div>
-        </Header>
       }
     >
       <Outlet />
