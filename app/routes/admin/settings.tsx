@@ -1,6 +1,12 @@
 import { useUser } from '~/hooks';
+import { AlertIcon } from '@primer/octicons-react';
+import { Text } from '@mantine/core';
 
 export default function SettingsLayout() {
-  const user = useUser();
-  return <div>Layout for Settings {JSON.stringify(user, null, 2)}</div>;
+  return (
+    <section className='h-full grid place-content-center justify-center '>
+      <AlertIcon size={64} />
+      <Text>Under Construction</Text>
+    </section>
+  );
 }

@@ -47,14 +47,10 @@ export function NavLink(props: NavLinkProps) {
               <ThemeIcon size={32} variant='gradient'>
                 {icon}
               </ThemeIcon>
-              <MediaQuery
-                smallerThan='sm'
-                styles={{
-                  display: 'none',
-                }}
-              >
-                <Text className='text-white'>{children}</Text>
-              </MediaQuery>
+
+              <Text className='hidden sm:inline-block text-white'>
+                {children}
+              </Text>
             </Group>
           </UnstyledButton>
         );

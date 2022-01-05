@@ -60,7 +60,7 @@ export default function AdminLayout() {
             sm: 300,
           }}
           fixed
-          className='bg-gray-800 shadow-lg text-white overflow-hidden'
+          className='bg-gray-800 shadow-lg text-white overflow-hidden w-100px sm:w-[300px]'
         >
           <Navbar.Section
             grow
@@ -82,11 +82,7 @@ export default function AdminLayout() {
           </Navbar.Section>
 
           <Navbar.Section className='text-center'>
-            <Form method='get' action='/auth/logout'>
-              <Button type='submit'>Logout</Button>
-            </Form>
             <UserCard />
-            {/* <h2>User Card Render Here</h2> */}
           </Navbar.Section>
         </Navbar>
       }
