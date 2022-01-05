@@ -37,6 +37,7 @@ import clsx from 'clsx';
 // constants
 import { NAVLINKS } from '~/constants/navbar';
 import { UserCard } from '~/components/common/UserCard';
+import { Emblem } from '~/components/common';
 
 export const loader: LoaderFunction = async ({ request }) => {
   const next = new URL(request.url).pathname;
@@ -55,13 +56,18 @@ export default function AdminLayout() {
       fixed
       navbar={
         <Navbar
+          fixed
           width={{
             base: 100,
-            sm: 300,
+            sm: 232,
           }}
-          fixed
-          className='bg-gray-800 shadow-lg text-white overflow-hidden w-100px sm:w-[300px]'
+          className='bg-gray-800 shadow-lg text-white overflow-hidden w-100px sm:w-[232px]'
         >
+          <Navbar.Section className='grid place-content-center  mt-6'>
+            <div className='h-12 w-12 sm:h-32 sm:w-32'>
+              <Emblem />
+            </div>
+          </Navbar.Section>
           <Navbar.Section
             grow
             component={ScrollArea}
