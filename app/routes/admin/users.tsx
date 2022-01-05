@@ -1,3 +1,5 @@
+import { UnderContruction } from '~/components/common';
+
 export default function UsersLayout() {
-  return <div style={{ height: '500vh' }}>Layout for Users</div>;
+  return <UnderContruction />;
 }
