@@ -1,7 +1,11 @@
 module.exports = {
   content: ['./app/**/*.{html,js,jsx,ts,tsx}'],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        'nav-bg': 'rgb(3,21,39)',
+      },
+    },
   },
   plugins: [],
   corePlugins: {

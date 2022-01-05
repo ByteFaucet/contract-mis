@@ -1,6 +1,5 @@
-import { useUser } from '~/hooks';
+import { UnderContruction } from '~/components/common';
 
 export default function SettingsLayout() {
-  const user = useUser();
-  return <div>Layout for Settings {JSON.stringify(user, null, 2)}</div>;
+  return <UnderContruction />;
 }

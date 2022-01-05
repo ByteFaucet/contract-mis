@@ -17,7 +17,7 @@ import type { MetaFunction } from 'remix';
 import tailwindCss from './styles/generated/tailwind.css';
 
 // design-system
-import { MantineProvider } from '@mantine/core';
+import { MantineProvider, ScrollArea } from '@mantine/core';
 import { NotificationsProvider } from '@mantine/notifications';
 
 // assets
@@ -64,7 +64,7 @@ export default function App() {
         <Links />
       </head>
       <body
-        className='overflow-x-hidden'
+        className='overflow-hidden'
         style={{
           backgroundImage: isAuth ? `url(${TypicalNepali})` : 'none',
         }}
@@ -72,7 +72,9 @@ export default function App() {
         <MantineProvider withGlobalStyles withNormalizeCSS>
           <NotificationsProvider position='top-right' limit={3}>
             <FlashNotificationProvider notification={notification}>
-              <Outlet />
+              <ScrollArea className='h-screen isolate z-5' type='auto'>
+                <Outlet />
+              </ScrollArea>
             </FlashNotificationProvider>
           </NotificationsProvider>
         </MantineProvider>

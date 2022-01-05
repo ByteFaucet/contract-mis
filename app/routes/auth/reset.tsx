@@ -50,9 +50,9 @@ export const action: ActionFunction = async ({ request }) => {
   switch (__type) {
     // (todo): Do after connecting mail service with the application
     case 'INITIATE':
-      return {};
+      return redirect('/auth/login');
     case 'RESET':
-      return {};
+      return redirect('/auth/login');
 
     default:
       throw new Error(`[Unhandled __type]: ${__type}`);
@@ -80,14 +80,6 @@ export const loader: LoaderFunction = async ({ request }) => {
     });
   }
 };
-
-// form validation resolver:
-const schema = z.object({
-  email: z
-    .string()
-    .nonempty({ message: 'Email is required' })
-    .email({ message: 'Please provide proper email' }),
-});
 
 export default function ResetRoute() {
   const {

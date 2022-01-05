@@ -1,15 +1,8 @@
 // react
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 // remix
-import {
-  Form,
-  json,
-  LoaderFunction,
-  NavLink,
-  Outlet,
-  useLoaderData,
-} from 'remix';
+import { Form, json, LoaderFunction, Outlet, useLoaderData, Link } from 'remix';
 
 // design-system
 import {
@@ -21,12 +14,30 @@ import {
   AppShell,
   MediaQuery,
   Button,
+  ScrollArea,
+  useMantineTheme,
+  Image,
+  Anchor,
+  Breadcrumbs,
 } from '@mantine/core';
+
+// components
+import { NavLink } from '~/components/common/NavLink';
 
 // services
 import { getUser } from '~/services/user/index.server';
 import { authenticator } from '~/services/auth/index.server';
 import { User } from '@prisma/client';
+
+import Logo from '../../public/assets/logo.png';
+import LogoSmall from '../../public/assets/logo-small.png';
+
+import clsx from 'clsx';
+
+// constants
+import { NAVLINKS } from '~/constants/navbar';
+import { UserCard } from '~/components/common/UserCard';
+import { Emblem } from '~/components/common';
 
 export const loader: LoaderFunction = async ({ request }) => {
   const next = new URL(request.url).pathname;
@@ -40,63 +51,46 @@ export const loader: LoaderFunction = async ({ request }) => {
 };
 
 export default function AdminLayout() {
-  const [isNavShown, setShowNav] = useState(false);
-
   return (
     <AppShell
-      navbarOffsetBreakpoint='sm'
       fixed
       navbar={
         <Navbar
-          padding='md'
-          hiddenBreakpoint='sm'
-          hidden={!isNavShown}
-          width={{ sm: 300, lg: 400 }}
+          fixed
+          width={{
+            base: 100,
+            sm: 232,
+          }}
+          className='bg-gray-800 shadow-lg text-white overflow-hidden w-100px sm:w-[232px]'
         >
-          <Navbar.Section>
-            <h2>Brand</h2>
+          <Navbar.Section className='grid place-content-center  mt-6'>
+            <div className='h-12 w-12 sm:h-32 sm:w-32'>
+              <Emblem />
+            </div>
           </Navbar.Section>
-          <Navbar.Section grow mt='lg'>
-            <Group direction='column' grow spacing='xl'>
-              <NavLink to='dashboard' prefetch='intent'>
-                Dashboard
-              </NavLink>
-              <NavLink to='contracts' prefetch='intent'>
-                Contracts
-              </NavLink>
-              <NavLink to='users' prefetch='intent'>
-                Users
-              </NavLink>
-              <NavLink to='settings' prefetch='intent'>
-                Settings
-              </NavLink>
-              <Form method='get' action='/auth/logout'>
-                <Button type='submit'>Logout</Button>
-              </Form>
+          <Navbar.Section
+            grow
+            component={ScrollArea}
+            className='p-4 mx-auto sm:mx-0'
+          >
+            <Group direction='column' grow spacing='sm'>
+              {NAVLINKS.map((link) => (
+                <NavLink
+                  icon={link.icon}
+                  key={link.to}
+                  to={link.to}
+                  prefetch='intent'
+                >
+                  {link.label}
+                </NavLink>
+              ))}
             </Group>
           </Navbar.Section>
 
-          <Navbar.Section>
-            <h2>User Card Render Here</h2>
+          <Navbar.Section className='text-center'>
+            <UserCard />
           </Navbar.Section>
         </Navbar>
-      }
-      header={
-        <Header height={70} padding='md'>
-          {/* Handle other responsive styles with MediaQuery component or createStyles function */}
-          <div className='flex items-center h-full'>
-            <MediaQuery largerThan='sm' styles={{ display: 'none' }}>
-              <Burger
-                opened={isNavShown}
-                onClick={() => setShowNav((isNavShown) => !isNavShown)}
-                size='sm'
-                mr='xl'
-              />
-            </MediaQuery>
-
-            <Text>Application header</Text>
-          </div>
-        </Header>
       }
     >
       <Outlet />

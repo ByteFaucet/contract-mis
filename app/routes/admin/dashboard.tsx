@@ -1,3 +1,5 @@
+import { UnderContruction } from '~/components/common';
+
 export default function DashboardLayout() {
-  return <div>Layout for dashboard</div>;
+  return <UnderContruction />;
 }

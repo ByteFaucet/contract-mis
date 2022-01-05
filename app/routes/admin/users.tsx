@@ -1,3 +1,5 @@
+import { UnderContruction } from '~/components/common';
+
 export default function UsersLayout() {
-  return <div>Layout for Users</div>;
+  return <UnderContruction />;
 }

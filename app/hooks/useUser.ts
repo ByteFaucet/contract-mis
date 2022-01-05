@@ -1,4 +1,21 @@
+import type { Office, UserRole } from '@prisma/client';
 import { useMatches } from 'remix';
+
+type AuthenticationUser = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+  lastLoginDate: Date;
+  isBlocked: boolean;
+  isActive: boolean;
+  isFirstPasswordSet: boolean;
+  email: string;
+  name: string | null;
+  phoneNumber: string | null;
+  role: UserRole;
+  officeId: string;
+  office: Office;
+};
 
 export function useUser() {
   // use the useMatch API to get the user from the admin layout route
@@ -7,5 +24,6 @@ export function useUser() {
   // if not throws a warning in the console in dev mode
   const matches = useMatches();
 
-  return matches.find(({ pathname }) => pathname === '/admin')?.data?.user;
+  return matches.find(({ pathname }) => pathname === '/admin')?.data
+    ?.user as AuthenticationUser;
 }
