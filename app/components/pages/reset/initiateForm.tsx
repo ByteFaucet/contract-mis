@@ -12,6 +12,7 @@ export const schema = z.object({
     .string()
     .nonempty({ message: 'Email is required' })
     .email({ message: 'Please provide proper email' }),
+  __type: z.string(),
 });
 
 export default function InitiateResetForm() {
@@ -23,7 +24,7 @@ export default function InitiateResetForm() {
     register,
     handleSubmit,
     formState: { errors: formErrors },
-  } = useForm<{ email: string }>({
+  } = useForm<{ email: string; __type: string }>({
     resolver: zodResolver(schema),
   });
 
@@ -39,7 +40,7 @@ export default function InitiateResetForm() {
       })}
     >
       {/* Just for knowing what type of reset request is this */}
-      <input type='hidden' name='__type' value='INITIATE' />
+      <input type='hidden' value='INITIATE' {...register('__type')} />
       <Group direction='column' grow spacing='xl'>
         <TextInput
           required
