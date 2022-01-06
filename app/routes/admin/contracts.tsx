@@ -1,4 +1,16 @@
-import { Anchor, Drawer, DrawerProps } from '@mantine/core';
+import {
+  Anchor,
+  Button,
+  Drawer,
+  DrawerProps,
+  Pagination,
+  ScrollArea,
+  Select,
+  Table,
+  Text,
+  ThemeIcon,
+  UnstyledButton,
+} from '@mantine/core';
 // import { Contract } from '@prisma/client';
 import {
   Form,
@@ -17,6 +29,8 @@ import { useTable } from 'react-table';
 import { useMemo } from 'react';
 import { findManyContracts } from '~/services/contracts/index.server';
 
+import { PlusIcon } from '@primer/octicons-react';
+
 type Contract = {
   id: string;
   contractNo: string;
@@ -28,6 +42,7 @@ type Contract = {
 
 type LoaderData = {
   contracts: Contract[];
+  count: number;
 };
 
 type TableCell = { row: { original: Contract } };
@@ -36,10 +51,17 @@ export const loader: LoaderFunction = async ({ request }) => {
   const user = await getAuthUser(request);
 
   const total = new URL(request.url).searchParams.get('total');
+  const page = new URL(request.url).searchParams.get('page');
 
   return {
     contracts: await findManyContracts(user.office.id, {
       take: parseInt(total ?? '10'),
+      skip: parseInt(page ?? '1'),
+    }),
+    count: await db.contract.count({
+      where: {
+        officeId: user.office.id,
+      },
     }),
   } as LoaderData;
 };
@@ -53,43 +75,56 @@ function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {
 
   return (
     <Drawer opened={isInChildRoute} onClose={onClose} {...props}>
-      <Outlet context={{ onClose }} />
+      <ScrollArea className='h-screen scroll-smooth'>
+        <Outlet context={{ onClose }} />
+      </ScrollArea>
     </Drawer>
   );
 }
 
 export default function ContractsLayout() {
-  const { contracts } = useLoaderData<LoaderData>();
+  const { contracts, count } = useLoaderData<LoaderData>();
 
   const submit = useSubmit();
 
   const columns = useMemo(() => {
-    return Object.keys(contracts?.[0])
-      .filter((key) => key !== 'id')
-      .map((key) => {
-        switch (key) {
-          case 'contractNo':
-            return {
-              Header: 'Contract No.',
-              id: 'contract-no',
-              Cell: ({ row }: TableCell) => {
-                const { original } = row;
-                return (
-                  <Anchor component={Link} to={original.id} weight={'light'}>
-                    {original.contractNo}
-                  </Anchor>
-                );
-              },
-            };
-
-          default:
-            return {
-              Header: key,
-              accessor: key,
-            };
-        }
-      });
-  }, [contracts]);
+    return [
+      {
+        Header: 'Contract No.',
+        id: 'contract-no',
+        Cell: ({ row }: TableCell) => {
+          const { original } = row;
+          return (
+            <Anchor
+              component={Link}
+              to={original.id}
+              weight={'light'}
+              prefetch='intent'
+              className='text-xs'
+            >
+              {original.contractNo}
+            </Anchor>
+          );
+        },
+      },
+      {
+        Header: 'Amount',
+        accessor: 'amount',
+      },
+      {
+        Header: 'Contractor Email',
+        accessor: 'contractorEmail',
+      },
+      {
+        Header: 'Contractor Phone',
+        accessor: 'contractorPhone',
+      },
+      {
+        Header: 'Intended Completion Date',
+        accessor: 'intendedCompletionDate',
+      },
+    ];
+  }, []);
 
   const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
     // @ts-ignore
@@ -99,73 +134,106 @@ export default function ContractsLayout() {
     <>
       <section>
         <h1>Contracts</h1>
-        <Link to='new'>Create New Entry</Link>
-        <select
-          name='total'
-          onChange={(event) => {
+
+        <Button variant='outline' leftIcon={<PlusIcon />}>
+          <Anchor
+            component={Link}
+            prefetch='render'
+            to='new'
+            variant='gradient'
+          >
+            <span>Create New Entry</span>
+          </Anchor>
+        </Button>
+        <div className='w-32'>
+          <Select
+            label='Contracts per page'
+            placeholder='Select'
+            defaultValue='10'
+            onChange={(total) => {
+              const params = new URLSearchParams({
+                total: total ?? '10',
+              });
+              submit(null, {
+                action: `/admin/contracts?${params.toString()}`,
+                method: 'get',
+              });
+            }}
+            data={[
+              {
+                value: '10',
+                label: '10/per page',
+              },
+              {
+                value: '20',
+                label: '20/per page',
+              },
+              {
+                value: '50',
+                label: '50/per page',
+              },
+              {
+                value: '100',
+                label: '100/per page',
+              },
+            ]}
+          />
+        </div>
+        <Pagination
+          onChange={(page) => {
             const params = new URLSearchParams({
-              total: event.target.value,
+              total: String(contracts.length),
+              page: String(page),
             });
             submit(null, {
               action: `/admin/contracts?${params.toString()}`,
               method: 'get',
             });
+          }}
+          total={count / contracts.length}
+        />
 
-            event.preventDefault();
+        <h2>Total: {count}</h2>
+        {/* Table */}
+        <Table
+          striped
+          highlightOnHover
+          styles={{
+            border: '2px solid red',
           }}
         >
-          <option value='10'>10</option>
-          <option value='35'>35</option>
-          <option value='50'>50</option>
-        </select>
-        <h2>Total: {contracts.length}</h2>
-        {/* Table */}
-        <div className='flex flex-col'>
-          <div className='overflow-x-auto'>
-            <div className='inline-block py-2 min-w-full sm:px-6 '>
-              <div className='overflow-hidden shadow-md sm:rounded-lg'>
-                <table {...getTableProps()} className='table-auto min-w-full'>
-                  <thead className='bg-gray-100 sm:rounded-lg'>
-                    {headerGroups.map((headerGroup) => (
-                      <tr {...headerGroup.getHeaderGroupProps()}>
-                        {headerGroup.headers.map((column) => (
-                          <th
-                            {...column.getHeaderProps()}
-                            className='py-3 px-6 text-xs font-medium tracking-wider text-left text-gray-700 uppercase dark:text-gray-400'
-                          >
-                            {column.render('Header')}
-                          </th>
-                        ))}
-                      </tr>
-                    ))}
-                  </thead>
-                  <tbody
-                    {...getTableBodyProps()}
-                    className='bg-white divide-y divide-gray-200 '
-                  >
-                    {rows.map((row, i) => {
-                      prepareRow(row);
+          <table {...getTableProps()} className='w-full'>
+            <thead className='border border-red-800'>
+              {headerGroups.map((headerGroup) => (
+                <tr {...headerGroup.getHeaderGroupProps()}>
+                  {headerGroup.headers.map((column) => (
+                    <th {...column.getHeaderProps()}>
+                      <Text size='md'>{column.render('Header')}</Text>
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
+            <tbody {...getTableBodyProps()}>
+              {rows.map((row, i) => {
+                prepareRow(row);
+                return (
+                  <tr {...row.getRowProps()}>
+                    {row.cells.map((cell) => {
                       return (
-                        <tr
-                          {...row.getRowProps()}
-                          className=' odd:bg-white even:bg-gray-50 border-b odd:dark:bg-gray-800 even:dark:bg-gray-700 dark:border-gray-600'
-                        >
-                          {row.cells.map((cell) => {
-                            return (
-                              <td {...cell.getCellProps()} className='p-4'>
-                                {cell.render('Cell')}
-                              </td>
-                            );
-                          })}
-                        </tr>
+                        <td {...cell.getCellProps()}>
+                          <span className='border border-black'>
+                            {cell.render('Cell')}
+                          </span>
+                        </td>
                       );
                     })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </Table>
 
         {/* Must be a drawer */}
         <DrawerOutlet size='xl' position='right' noCloseOnClickOutside />

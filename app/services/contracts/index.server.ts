@@ -3,6 +3,7 @@ import { db } from '~/utils/db.server';
 
 type FindContractProps = {
   take: number;
+  skip: number;
 };
 
 function clamp(value: number | undefined, min: number, max: number) {
@@ -18,6 +19,7 @@ export async function findManyContracts(
 ) {
   return await db.contract.findMany({
     take: clamp(props?.take, 10, 100),
+    skip: clamp(props?.skip, 0, 100),
     where: {
       officeId,
     },

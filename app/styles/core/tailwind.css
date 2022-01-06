@@ -2,3 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 @tailwind screens;
+
+a {
+  text-decoration: none !important;
+  color: initial;
+}

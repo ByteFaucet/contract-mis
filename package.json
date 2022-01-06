@@ -35,6 +35,8 @@
     "@remix-run/react": "^1.1.1",
     "@remix-run/serve": "^1.1.1",
     "@remix-run/vercel": "^1.1.1",
+    "@rmwc/data-table": "^6.1.4",
+    "@rmwc/icon": "^6.1.4",
     "@types/bcrypt": "^5.0.0",
     "@types/js-cookie": "^3.0.1",
     "@types/jsonwebtoken": "^8.5.6",
