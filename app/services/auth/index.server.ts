@@ -8,6 +8,7 @@ import { sessionStorage } from '../session.server';
 
 // thrid-party
 import { Authenticator, AuthorizationError } from 'remix-auth';
+import { getUser } from '../user/index.server';
 
 export async function login({ email, password }: LoginProps) {
   // (todo): Handle Error Checking
@@ -74,6 +75,18 @@ export async function resetPassword({}: ResetPasswordProps) {
 }
 
 export const authenticator = new Authenticator(sessionStorage);
+
+export async function getAuthUser(request: Request) {
+  const { id } = (await authenticator.isAuthenticated(request)) as {
+    id: string;
+  };
+
+  const user = await getUser(id);
+
+  if (!user) throw new Error('User Not Found');
+
+  return user;
+}
 
 // load authenticator with form strategy for handling login
 authenticator.use(

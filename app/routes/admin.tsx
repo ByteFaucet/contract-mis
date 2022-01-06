@@ -93,7 +93,9 @@ export default function AdminLayout() {
         </Navbar>
       }
     >
-      <Outlet />
+      <section className='mb-8 w-full h-full'>
+        <Outlet />
+      </section>
     </AppShell>
   );
 }

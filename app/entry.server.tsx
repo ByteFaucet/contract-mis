@@ -1,7 +1,7 @@
 import { RemixServer } from 'remix';
 import type { EntryContext } from 'remix';
 import { renderToString } from 'react-dom/server';
-import { injectStylesIntoStaticMarkup } from '@mantine/ssr';
+import { injectStylesIntoStaticMarkup, getSSRStyles } from '@mantine/ssr';
 
 export default async function handleRequest(
   request: Request,
