@@ -2,9 +2,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Group, Button, PasswordInput } from '@mantine/core';
 import { LockClosedIcon } from '@radix-ui/react-icons';
 import { useForm } from 'react-hook-form';
-import { Form, useActionData, useSubmit, useTransition } from 'remix';
+import { useActionData, useSubmit, useTransition } from 'remix';
 import { mapErrorToMessage, toFormData } from '~/utils/form';
 import * as z from 'zod';
+import { Form } from '~/components/common/remix';
 
 // form validation resolver:
 export const schema = z.object({
@@ -36,6 +37,7 @@ export default function InitiateResetForm({ token }: { token: string }) {
 
   return (
     <Form
+      preserveParams
       method='post'
       onSubmit={handleSubmit((values: { email: string; password: string }) => {
         submit(toFormData(values), { method: 'post' });

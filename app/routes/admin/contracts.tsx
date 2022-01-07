@@ -6,20 +6,16 @@ import {
   Pagination,
   ScrollArea,
   Select,
-  Table,
   Text,
-  ThemeIcon,
-  UnstyledButton,
 } from '@mantine/core';
-// import { Contract } from '@prisma/client';
 import {
-  Form,
-  Link,
+  json,
   LoaderFunction,
   Outlet,
   useLoaderData,
   useNavigate,
   useOutlet,
+  useSearchParams,
   useSubmit,
 } from 'remix';
 import { getAuthUser } from '~/services/auth/index.server';
@@ -29,7 +25,10 @@ import { useTable } from 'react-table';
 import { useMemo } from 'react';
 import { findManyContracts } from '~/services/contracts/index.server';
 
+import { Link } from '~/components/common/remix';
+
 import { PlusIcon } from '@primer/octicons-react';
+import { AppHeader } from '~/components/common';
 
 type Contract = {
   id: string;
@@ -53,29 +52,37 @@ export const loader: LoaderFunction = async ({ request }) => {
   const total = new URL(request.url).searchParams.get('total');
   const page = new URL(request.url).searchParams.get('page');
 
-  return {
-    contracts: await findManyContracts(user.office.id, {
-      take: parseInt(total ?? '10'),
-      skip: parseInt(page ?? '1'),
-    }),
-    count: await db.contract.count({
-      where: {
-        officeId: user.office.id,
+  return json(
+    {
+      contracts: await findManyContracts(user.office.id, {
+        total: parseInt(total ?? '10'),
+        page: parseInt(page ?? '1'),
+      }),
+      count: await db.contract.count({
+        where: {
+          officeId: user.office.id,
+        },
+      }),
+    },
+    {
+      headers: {
+        'Cache-Control': `private, stale-while-revalidate=10`,
       },
-    }),
-  } as LoaderData;
+    }
+  );
 };
 
 function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {
   const childRoute = useOutlet();
   const isInChildRoute = Boolean(childRoute);
+  const [searchParams] = useSearchParams();
 
   const navigate = useNavigate();
-  const onClose = () => navigate('/admin/contracts');
+  const onClose = () => navigate(`/admin/contracts?${searchParams.toString()}`);
 
   return (
     <Drawer opened={isInChildRoute} onClose={onClose} {...props}>
-      <ScrollArea className='h-screen scroll-smooth'>
+      <ScrollArea className='h-screen  mb-12'>
         <Outlet context={{ onClose }} />
       </ScrollArea>
     </Drawer>
@@ -86,6 +93,16 @@ export default function ContractsLayout() {
   const { contracts, count } = useLoaderData<LoaderData>();
 
   const submit = useSubmit();
+
+  const [searchParams] = useSearchParams({
+    total: '10',
+    page: '1',
+  });
+
+  const { total, page } = Object.fromEntries(searchParams.entries()) as {
+    total: string;
+    page: string;
+  };
 
   const columns = useMemo(() => {
     return [
@@ -100,9 +117,9 @@ export default function ContractsLayout() {
               to={original.id}
               weight={'light'}
               prefetch='intent'
-              className='text-xs'
+              preserveParams
             >
-              {original.contractNo}
+              <span className='text-sm'>{original.contractNo}</span>
             </Anchor>
           );
         },
@@ -133,116 +150,143 @@ export default function ContractsLayout() {
   return (
     <>
       <section>
-        <h1>Contracts</h1>
-
-        <Button variant='outline' leftIcon={<PlusIcon />}>
+        <AppHeader title='Contracts' />
+        <Button variant='outline' leftIcon={<PlusIcon size={12} />}>
           <Anchor
             component={Link}
             prefetch='render'
             to='new'
+            preserveParams
             variant='gradient'
           >
             <span>Create New Entry</span>
           </Anchor>
         </Button>
-        <div className='w-32'>
-          <Select
-            label='Contracts per page'
-            placeholder='Select'
-            defaultValue='10'
-            onChange={(total) => {
-              const params = new URLSearchParams({
-                total: total ?? '10',
-              });
-              submit(null, {
-                action: `/admin/contracts?${params.toString()}`,
-                method: 'get',
-              });
-            }}
-            data={[
-              {
-                value: '10',
-                label: '10/per page',
-              },
-              {
-                value: '20',
-                label: '20/per page',
-              },
-              {
-                value: '50',
-                label: '50/per page',
-              },
-              {
-                value: '100',
-                label: '100/per page',
-              },
-            ]}
-          />
-        </div>
-        <Pagination
-          onChange={(page) => {
-            const params = new URLSearchParams({
-              total: String(contracts.length),
-              page: String(page),
-            });
-            submit(null, {
-              action: `/admin/contracts?${params.toString()}`,
-              method: 'get',
-            });
-          }}
-          total={count / contracts.length}
-        />
 
-        <h2>Total: {count}</h2>
-        {/* Table */}
-        <Table
-          striped
-          highlightOnHover
-          styles={{
-            border: '2px solid red',
-          }}
-        >
-          <table {...getTableProps()} className='w-full'>
-            <thead className='border border-red-800'>
+        <section className='grid gap-y-4 mt-8 min-w-full'>
+          <table
+            {...getTableProps()}
+            className='w-full  divide-y divide-gray-200 border rounded border-gray-200 shadow '
+          >
+            <thead className='bg-gray-50 '>
               {headerGroups.map((headerGroup) => (
                 <tr {...headerGroup.getHeaderGroupProps()}>
                   {headerGroup.headers.map((column) => (
-                    <th {...column.getHeaderProps()}>
-                      <Text size='md'>{column.render('Header')}</Text>
+                    <th
+                      {...column.getHeaderProps()}
+                      className='px-4 py-2 text-left text-md font-medium text-gray-500 capitalize m-0'
+                    >
+                      {column.render('Header')}
                     </th>
                   ))}
                 </tr>
               ))}
             </thead>
-            <tbody {...getTableBodyProps()}>
-              {rows.map((row, i) => {
-                prepareRow(row);
-                return (
-                  <tr {...row.getRowProps()}>
-                    {row.cells.map((cell) => {
-                      return (
-                        <td {...cell.getCellProps()}>
-                          <span className='border border-black'>
-                            {cell.render('Cell')}
-                          </span>
-                        </td>
-                      );
-                    })}
-                  </tr>
-                );
-              })}
+            <tbody
+              {...getTableBodyProps()}
+              className=' divide-y divide-gray-800'
+            >
+              {contracts.length ? (
+                rows.map((row, i) => {
+                  prepareRow(row);
+                  return (
+                    <tr
+                      {...row.getRowProps()}
+                      className='px-6 py-4 whitespace-nowrap text-sm'
+                    >
+                      {row.cells.map((cell) => {
+                        return (
+                          <td {...cell.getCellProps()} className='px-3 py-4'>
+                            <span>{cell.render('Cell')}</span>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr className='w-full text-center h-48'>
+                  <td colSpan={columns.length}>
+                    <Text size='md'>No contracts found</Text>
+                    <Button variant='white' leftIcon={<PlusIcon size={12} />}>
+                      <Anchor
+                        component={Link}
+                        prefetch='render'
+                        to='new'
+                        preserveParams
+                        variant='gradient'
+                      >
+                        <span>Create New Entry</span>
+                      </Anchor>
+                    </Button>
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
-        </Table>
+          <section className='flex w-full justify-between'>
+            <div className='w-32'>
+              <Select
+                disabled={!contracts.length}
+                placeholder='Select'
+                defaultValue={total ?? '10'}
+                onChange={(total) => {
+                  searchParams.set('total', String(total));
+                  submit(null, {
+                    action: `/admin/contracts?${searchParams.toString()}`,
+                    method: 'get',
+                  });
+                }}
+                data={[
+                  {
+                    value: '10',
+                    label: '10/per page',
+                  },
+                  {
+                    value: '20',
+                    label: '20/per page',
+                  },
+                  {
+                    value: '50',
+                    label: '50/per page',
+                  },
+                  {
+                    value: '100',
+                    label: '100/per page',
+                  },
+                ]}
+              />
+            </div>
+            <Pagination
+              page={contracts.length ? +page ?? 1 : 0}
+              onChange={(page) => {
+                searchParams.set('page', String(page));
+                submit(null, {
+                  action: `/admin/contracts?${searchParams.toString()}`,
+                  method: 'get',
+                });
+              }}
+              total={contracts.length ? count / contracts.length : 0}
+            />
+          </section>
+        </section>
+        {/* Table */}
 
         {/* Must be a drawer */}
-        <DrawerOutlet size='xl' position='right' noCloseOnClickOutside />
+        <DrawerOutlet size='70vw' position='right' noCloseOnClickOutside />
       </section>
     </>
   );
 }
 
 export const ErrorBoundary = (...props: any[]) => {
-  console.log({ props });
-  return <div>Oops</div>;
+  return (
+    <div>
+      <a href='/admin/contracts'>
+        <Button variant='outline' leftIcon={<PlusIcon size={12} />}>
+          <span>Back</span>
+        </Button>
+      </a>
+    </div>
+  );
 };

@@ -2,8 +2,8 @@ import { isNumber } from 'lodash';
 import { db } from '~/utils/db.server';
 
 type FindContractProps = {
-  take: number;
-  skip: number;
+  total: number;
+  page: number;
 };
 
 function clamp(value: number | undefined, min: number, max: number) {
@@ -17,11 +17,18 @@ export async function findManyContracts(
   officeId: string,
   props?: Partial<FindContractProps>
 ) {
+  const take = clamp(props?.total, 10, 100);
+
+  const skip = ((props?.page ?? 1) - 1) * take;
+
   return await db.contract.findMany({
-    take: clamp(props?.take, 10, 100),
-    skip: clamp(props?.skip, 0, 100),
+    take,
+    skip,
     where: {
       officeId,
+    },
+    orderBy: {
+      updatedAt: 'desc',
     },
     select: {
       id: true,

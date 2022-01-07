@@ -10,6 +10,7 @@ import {
   useMatches,
   LoaderFunction,
   useLoaderData,
+  useCatch,
 } from 'remix';
 import type { MetaFunction } from 'remix';
 
@@ -17,7 +18,7 @@ import type { MetaFunction } from 'remix';
 import tailwindCss from './styles/generated/tailwind.css';
 
 // design-system
-import { MantineProvider, ScrollArea } from '@mantine/core';
+import { MantineProvider, ScrollArea, Button } from '@mantine/core';
 import { NotificationsProvider } from '@mantine/notifications';
 
 // assets
@@ -26,6 +27,7 @@ import { FlashNotificationProvider } from './components/common/FlashNotification
 
 // session
 import { notificationSession } from '~/services/session.server';
+import { ArrowLeftIcon } from '@primer/octicons-react';
 
 export const links: LinksFunction = () => {
   return [
@@ -85,6 +87,34 @@ export default function App() {
         <ScrollRestoration />
         <Scripts />
         {process.env.NODE_ENV === 'development' && <LiveReload />}
+      </body>
+    </html>
+  );
+}
+
+export function CatchBoundary() {
+  const caught = useCatch();
+
+  if (caught.status !== 404) {
+    throw new Error('Unexpected error');
+  }
+
+  return (
+    <html>
+      <head>
+        <meta charSet='utf-8' />
+        <meta name='viewport' content='width=device-width,initial-scale=1' />
+        <Links />
+      </head>
+      <body>
+        <div className='h-screen w-screen grid place-content-center gap-4 justify-center items-center'>
+          <a href='/'>
+            <Button variant='outline' leftIcon={<ArrowLeftIcon size={12} />}>
+              <span>Go Back</span>
+            </Button>
+          </a>
+          <h2 className='font-bold text-gray-700 text-2xl'>Page Not Found</h2>
+        </div>
       </body>
     </html>
   );

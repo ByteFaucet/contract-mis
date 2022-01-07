@@ -2,7 +2,15 @@
 import { useEffect, useState } from 'react';
 
 // remix
-import { Form, json, LoaderFunction, Outlet, useLoaderData, Link } from 'remix';
+import {
+  Form,
+  json,
+  LoaderFunction,
+  Outlet,
+  useLoaderData,
+  Link,
+  useTransition,
+} from 'remix';
 
 // design-system
 import {
@@ -19,6 +27,7 @@ import {
   Image,
   Anchor,
   Breadcrumbs,
+  LoadingOverlay,
 } from '@mantine/core';
 
 // components
@@ -38,6 +47,10 @@ import clsx from 'clsx';
 import { NAVLINKS } from '~/constants/navbar';
 import { UserCard } from '~/components/common/UserCard';
 import { Emblem } from '~/components/common';
+import { transitions } from '@mantine/core/lib/components/Transition/transitions';
+import { useNotifications } from '@mantine/notifications';
+import { useDebouncedValue, useScrollLock } from '@mantine/hooks';
+import { PlusIcon } from '@primer/octicons-react';
 
 export const loader: LoaderFunction = async ({ request }) => {
   const next = new URL(request.url).pathname;
@@ -51,6 +64,38 @@ export const loader: LoaderFunction = async ({ request }) => {
 };
 
 export default function AdminLayout() {
+  const transition = useTransition();
+  // const notifications = useNotifications();
+
+  const isBusy =
+    transition.state === 'submitting' || transition.state === 'loading';
+
+  const [isBusyDebounced] = useDebouncedValue(isBusy, 250, {
+    leading: false,
+  });
+
+  // useEffect(() => {
+  //   const id = setTimeout(() => {
+  //     if (isBusy) {
+  //       notifications.showNotification({
+  //         loading: true,
+  //         id: 'Loading Content',
+  //         title: 'Loading Content',
+  //         message: '',
+  //         disallowClose: true,
+  //         autoClose: false,
+  //       });
+  //     }
+  //     // only show the loading notification if the transition is still in progress
+  //   }, 1000);
+
+  //   return () => {
+  //     cancel();
+  //     clearTimeout(id);
+  //     notifications.hideNotification('Loading Content');
+  //   };
+  // }, [isBusyDebounced]);
+
   return (
     <AppShell
       fixed
@@ -61,7 +106,7 @@ export default function AdminLayout() {
             base: 100,
             sm: 232,
           }}
-          className='bg-gray-800 shadow-lg text-white overflow-hidden w-100px sm:w-[232px]'
+          className='bg-gray-800 shadow-lg text-white overflow-hidden w-100px sm:w-[232px] border-0'
         >
           <Navbar.Section className='grid place-content-center  mt-6'>
             <div className='h-12 w-12 sm:h-32 sm:w-32'>
@@ -93,9 +138,22 @@ export default function AdminLayout() {
         </Navbar>
       }
     >
-      <section className='mb-8 w-full h-full'>
+      <section className='mb-8 w-full h-full relative'>
+        <LoadingOverlay visible={isBusyDebounced} />
         <Outlet />
       </section>
     </AppShell>
   );
 }
+
+export const ErrorBoundary = (...props: any[]) => {
+  return (
+    <div>
+      <a href='/admin/dashboard'>
+        <Button variant='outline' leftIcon={<PlusIcon size={12} />}>
+          <span>Back</span>
+        </Button>
+      </a>
+    </div>
+  );
+};
