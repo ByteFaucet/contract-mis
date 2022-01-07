@@ -1,56 +1,36 @@
-// react
-import { useEffect, useState } from 'react';
-
 // remix
-import {
-  Form,
-  json,
-  LoaderFunction,
-  Outlet,
-  useLoaderData,
-  Link,
-  useTransition,
-} from 'remix';
+import { json, Outlet, useTransition, LoaderFunction } from 'remix';
 
 // design-system
 import {
-  Text,
   Group,
-  Burger,
-  Header,
   Navbar,
-  AppShell,
-  MediaQuery,
   Button,
+  AppShell,
   ScrollArea,
-  useMantineTheme,
-  Image,
-  Anchor,
-  Breadcrumbs,
   LoadingOverlay,
 } from '@mantine/core';
 
+// hooks
+import { useDebouncedValue } from '@mantine/hooks';
+
 // components
+import { Emblem } from '~/components/common';
 import { NavLink } from '~/components/common/NavLink';
+import { UserCard } from '~/components/common/UserCard';
+
+// constants
+import { NAVLINKS } from '~/constants/navbar';
 
 // services
 import { getUser } from '~/services/user/index.server';
 import { authenticator } from '~/services/auth/index.server';
-import { User } from '@prisma/client';
 
-import Logo from '../../public/assets/logo.png';
-import LogoSmall from '../../public/assets/logo-small.png';
-
-import clsx from 'clsx';
-
-// constants
-import { NAVLINKS } from '~/constants/navbar';
-import { UserCard } from '~/components/common/UserCard';
-import { Emblem } from '~/components/common';
-import { transitions } from '@mantine/core/lib/components/Transition/transitions';
-import { useNotifications } from '@mantine/notifications';
-import { useDebouncedValue, useScrollLock } from '@mantine/hooks';
+// third-party
 import { PlusIcon } from '@primer/octicons-react';
+
+// types
+import type { User } from '@prisma/client';
 
 export const loader: LoaderFunction = async ({ request }) => {
   const next = new URL(request.url).pathname;
@@ -65,7 +45,6 @@ export const loader: LoaderFunction = async ({ request }) => {
 
 export default function AdminLayout() {
   const transition = useTransition();
-  // const notifications = useNotifications();
 
   const isBusy =
     transition.state === 'submitting' || transition.state === 'loading';
@@ -73,28 +52,6 @@ export default function AdminLayout() {
   const [isBusyDebounced] = useDebouncedValue(isBusy, 250, {
     leading: false,
   });
-
-  // useEffect(() => {
-  //   const id = setTimeout(() => {
-  //     if (isBusy) {
-  //       notifications.showNotification({
-  //         loading: true,
-  //         id: 'Loading Content',
-  //         title: 'Loading Content',
-  //         message: '',
-  //         disallowClose: true,
-  //         autoClose: false,
-  //       });
-  //     }
-  //     // only show the loading notification if the transition is still in progress
-  //   }, 1000);
-
-  //   return () => {
-  //     cancel();
-  //     clearTimeout(id);
-  //     notifications.hideNotification('Loading Content');
-  //   };
-  // }, [isBusyDebounced]);
 
   return (
     <AppShell
@@ -146,7 +103,7 @@ export default function AdminLayout() {
   );
 }
 
-export const ErrorBoundary = (...props: any[]) => {
+export const ErrorBoundary = () => {
   return (
     <div>
       <a href='/admin/dashboard'>

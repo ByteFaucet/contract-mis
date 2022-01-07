@@ -1,9 +1,10 @@
+// third-party
 import {
-  PeopleIcon,
   GearIcon,
   StackIcon,
-  CodespacesIcon,
+  PeopleIcon,
   DuplicateIcon,
+  CodespacesIcon,
 } from '@primer/octicons-react';
 
 // (note): We are using relative routes right now

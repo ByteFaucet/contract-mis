@@ -1,23 +1,24 @@
-//(note)
+// react
+import { useState } from 'react';
+
+// remix
 import { Form } from 'remix';
 
+// design-system
+import {
+  Text,
+  Group,
+  Avatar,
+  Popover,
+  ThemeIcon,
+  UnstyledButton,
+} from '@mantine/core';
+
+// third-party
 import { PersonIcon, ChevronUpIcon, SignOutIcon } from '@primer/octicons-react';
 
-import {
-  Group,
-  Image,
-  Avatar,
-  Text,
-  Grid,
-  Col,
-  MediaQuery,
-  Popover,
-  Button,
-  UnstyledButton,
-  ThemeIcon,
-} from '@mantine/core';
+// hooks
 import { useUser } from '~/hooks';
-import { useState } from 'react';
 
 function UserSettingPopup() {
   const [show, setShow] = useState(false);

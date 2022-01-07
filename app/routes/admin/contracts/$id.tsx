@@ -1,14 +1,14 @@
-import { Contract } from '@prisma/client';
-import {
-  LoaderFunction,
-  useLoaderData,
-  useNavigate,
-  useOutlet,
-  useOutletContext,
-  useTransition,
-} from 'remix';
-import { getAuthUser } from '~/services/auth/index.server';
+// remix
+import { LoaderFunction, useLoaderData } from 'remix';
+
+// prisma
 import { db } from '~/utils/db.server';
+
+// services
+import { getAuthUser } from '~/services/auth/index.server';
+
+// types
+import type { Contract } from '@prisma/client';
 
 export const loader: LoaderFunction = async ({ request, params }) => {
   const user = await getAuthUser(request);

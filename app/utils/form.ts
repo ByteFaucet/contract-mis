@@ -1,6 +1,4 @@
-// handles all form related helper functions
-
-// react-hook-form
+// third-party
 import { FieldError } from 'react-hook-form';
 
 function toFormData(values: Record<string, any>): FormData {

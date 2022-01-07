@@ -1,3 +1,4 @@
+// prisma
 import { db } from '~/utils/db.server';
 
 export function getUser(userId: string) {

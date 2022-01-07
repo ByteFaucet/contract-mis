@@ -52,7 +52,6 @@ function generateContract() {
 
 // #region (Auth Test)
 (async () => {
-  console.log(Array.from({ length: 2000 }).map(() => generateContract())[0]);
   await db.user.upsert({
     where: { email: 'gaurav@bytefaucet.com' },
     create: {

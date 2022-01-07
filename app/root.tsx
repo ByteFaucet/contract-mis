@@ -4,13 +4,13 @@ import {
   Links,
   Outlet,
   Scripts,
-  LiveReload,
-  LinksFunction,
-  ScrollRestoration,
-  useMatches,
-  LoaderFunction,
-  useLoaderData,
   useCatch,
+  LiveReload,
+  useMatches,
+  LinksFunction,
+  useLoaderData,
+  LoaderFunction,
+  ScrollRestoration,
 } from 'remix';
 import type { MetaFunction } from 'remix';
 
@@ -18,16 +18,20 @@ import type { MetaFunction } from 'remix';
 import tailwindCss from './styles/generated/tailwind.css';
 
 // design-system
-import { MantineProvider, ScrollArea, Button } from '@mantine/core';
 import { NotificationsProvider } from '@mantine/notifications';
+import { MantineProvider, ScrollArea, Button } from '@mantine/core';
+
+// third-party
+import { ArrowLeftIcon } from '@primer/octicons-react';
+
+// components
+import { FlashNotificationProvider } from './components/common/FlashNotification';
 
 // assets
 import TypicalNepali from '../public/assets/nepali-back.png';
-import { FlashNotificationProvider } from './components/common/FlashNotification';
 
 // session
 import { notificationSession } from '~/services/session.server';
-import { ArrowLeftIcon } from '@primer/octicons-react';
 
 export const links: LinksFunction = () => {
   return [
@@ -106,7 +110,12 @@ export function CatchBoundary() {
         <meta name='viewport' content='width=device-width,initial-scale=1' />
         <Links />
       </head>
-      <body>
+      <body
+        className='overflow-hidden'
+        style={{
+          backgroundImage: `url(${TypicalNepali})`,
+        }}
+      >
         <div className='h-screen w-screen grid place-content-center gap-4 justify-center items-center'>
           <a href='/'>
             <Button variant='outline' leftIcon={<ArrowLeftIcon size={12} />}>

@@ -1,4 +1,5 @@
-import { createCookie, createCookieSessionStorage } from 'remix';
+// remix
+import { createCookieSessionStorage } from 'remix';
 
 // config
 import { CONFIG } from '../config';

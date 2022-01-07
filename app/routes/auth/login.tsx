@@ -1,16 +1,13 @@
-// react
-import { useEffect } from 'react';
-
 // remix
 import {
   Form,
+  json,
   useSubmit,
   useTransition,
+  useActionData,
+  useLoaderData,
   ActionFunction,
   LoaderFunction,
-  useActionData,
-  json,
-  useLoaderData,
 } from 'remix';
 
 // design-system
@@ -24,12 +21,10 @@ import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // services
 import { authenticator } from '~/services/auth/index.server';
+import { notificationSession } from '~/services/session.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/utils/form';
-
-// session
-import { notificationSession } from '~/services/session.server';
 
 export let action: ActionFunction = async ({ request }) => {
   const notifySession = await notificationSession.getSession(

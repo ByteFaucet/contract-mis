@@ -1,34 +1,44 @@
+// react
+import { useMemo } from 'react';
+
+// remix
 import {
+  json,
+  Outlet,
+  useOutlet,
+  useSubmit,
+  useNavigate,
+  useLoaderData,
+  LoaderFunction,
+  useSearchParams,
+} from 'remix';
+
+// design-system
+import {
+  Text,
   Anchor,
   Button,
   Drawer,
-  DrawerProps,
+  Select,
   Pagination,
   ScrollArea,
-  Select,
-  Text,
+  DrawerProps,
 } from '@mantine/core';
-import {
-  json,
-  LoaderFunction,
-  Outlet,
-  useLoaderData,
-  useNavigate,
-  useOutlet,
-  useSearchParams,
-  useSubmit,
-} from 'remix';
-import { getAuthUser } from '~/services/auth/index.server';
-import { db } from '~/utils/db.server';
 
-import { useTable } from 'react-table';
-import { useMemo } from 'react';
-import { findManyContracts } from '~/services/contracts/index.server';
-
+// components
+import { AppHeader } from '~/components/common';
 import { Link } from '~/components/common/remix';
 
+// prisma
+import { db } from '~/utils/db.server';
+
+// services
+import { getAuthUser } from '~/services/auth/index.server';
+import { findManyContracts } from '~/services/contracts/index.server';
+
+// third-party
+import { useTable } from 'react-table';
 import { PlusIcon } from '@primer/octicons-react';
-import { AppHeader } from '~/components/common';
 
 type Contract = {
   id: string;

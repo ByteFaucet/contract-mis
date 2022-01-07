@@ -108,7 +108,9 @@ model Contract {
   contractorPhone   String
   contractorEmail   String
 
-  // APG details
+  // (todo) APG details
+  // this can be multiple think about it
+  // also it's called ABG (Advanced Bank Guarantee)
   apgNo             String
   apgDescription    String
   apgAmount         Float

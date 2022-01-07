@@ -33,6 +33,9 @@ export default async function handleRequest(
 
   responseHeaders.set('Content-Type', 'text/html');
 
+  // (todo): find a way to extract styles to file such that
+  // it will be cache and fast
+
   return new Response(
     '<!DOCTYPE html>' + injectStylesIntoStaticMarkup(markup),
     {

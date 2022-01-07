@@ -5,10 +5,10 @@ import JSCookies from 'js-cookie';
 import { useDidUpdate } from '@mantine/hooks';
 import { useNotifications } from '@mantine/notifications';
 import {
+  InfoCircledIcon,
   CheckCircledIcon,
   CrossCircledIcon,
   ExclamationTriangleIcon,
-  InfoCircledIcon,
 } from '@radix-ui/react-icons';
 
 type NotificationMessage = {

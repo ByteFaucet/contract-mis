@@ -4,11 +4,11 @@ import { FormStrategy } from './strategies/form';
 // services
 import { db } from '~/utils/db.server';
 import { comparePassword, hashPassword } from '../crypto.server';
+import { getUser } from '../user/index.server';
 import { sessionStorage } from '../session.server';
 
 // thrid-party
 import { Authenticator, AuthorizationError } from 'remix-auth';
-import { getUser } from '../user/index.server';
 
 export async function login({ email, password }: LoginProps) {
   // (todo): Handle Error Checking

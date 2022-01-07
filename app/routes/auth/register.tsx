@@ -1,17 +1,13 @@
-// react
-import { useEffect } from 'react';
-
 // remix
 import {
   Form,
+  json,
+  redirect,
   useSubmit,
   useTransition,
+  useActionData,
   ActionFunction,
   LoaderFunction,
-  useActionData,
-  redirect,
-  useNavigate,
-  json,
 } from 'remix';
 
 // design-system
@@ -19,11 +15,9 @@ import {
   Group,
   Button,
   TextInput,
-  PasswordInput,
-  Divider,
   ScrollArea,
+  PasswordInput,
 } from '@mantine/core';
-import { useNotifications } from '@mantine/notifications';
 
 // third-party
 import * as z from 'zod';
@@ -31,10 +25,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
-// sessions
-import { notificationSession } from '~/services/session.server';
-
 // services
+import { notificationSession } from '~/services/session.server';
 import { authenticator, register } from '~/services/auth/index.server';
 
 // helpers

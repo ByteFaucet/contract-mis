@@ -1,5 +1,8 @@
-import { AlertIcon } from '@primer/octicons-react';
+// design-system
 import { Group, Text } from '@mantine/core';
+
+// third-party
+import { AlertIcon } from '@primer/octicons-react';
 
 export function UnderContruction() {
   return (

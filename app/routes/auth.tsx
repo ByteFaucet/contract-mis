@@ -3,6 +3,8 @@ import { Link, Outlet, useMatches } from 'remix';
 
 // design-system
 import { Anchor, Group, Paper, Text } from '@mantine/core';
+
+// components
 import { Emblem } from '~/components/common';
 
 const routes = [

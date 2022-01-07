@@ -22,7 +22,7 @@ app.all(
     // loaders and actions. This is where you can bridge the gap between Remix
     // and your server
     getLoadContext(req, res) {
-      console.log(req.url);
+      console.log('[Requesting URL]: ', req.url);
       return {};
     },
   })
