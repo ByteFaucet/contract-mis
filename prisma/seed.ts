@@ -46,7 +46,7 @@ function generateContract() {
     bankAccountName: faker.finance.accountName(),
     bankBranch: faker.finance.account(),
     bankEmail: faker.internet.email(),
-    contractNo: faker.finance.bitcoinAddress(),
+    contractNo: faker.internet.mac(),
   };
 }
 

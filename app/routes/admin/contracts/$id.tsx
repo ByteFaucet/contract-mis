@@ -8,6 +8,8 @@ import {
   useCatch,
   useNavigate,
   Outlet,
+  useTransition,
+  ActionFunction,
 } from 'remix';
 
 // prisma
@@ -29,9 +31,17 @@ import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
 import { HiddenInputFieldset } from '~/components/common';
+import { MailIcon, PaperAirplaneIcon } from '@primer/octicons-react';
 
 type LoaderData = {
   contract: Contract;
+};
+
+export const action: ActionFunction = () => {
+  return {};
+};
+export const handle = {
+  title: 'Contract Details',
 };
 
 export const loader: LoaderFunction = async ({ request, params }) => {
@@ -60,9 +70,14 @@ export const loader: LoaderFunction = async ({ request, params }) => {
 export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
 
+  const transition = useTransition();
+
+  const isBusy =
+    transition.state === 'submitting' || transition.state === 'loading';
+
   return (
     <section className='mb-12 overflow-x-hidden'>
-      <section className='flex justify-between'>
+      <section className='flex'>
         <Form preserveParams method='post'>
           {/* (todo): Later can be migrated so that we can handle templates */}
           <HiddenInputFieldset
@@ -72,11 +87,16 @@ export default function ContractDetails() {
               content: 'Your contract is expiring soon please update!',
             }}
           />
-          <Button color='indigo' type='submit'>
+          <Button
+            loading={isBusy}
+            leftIcon={<MailIcon />}
+            color='indigo'
+            type='submit'
+          >
             Send Email
           </Button>
         </Form>
-        <Form preserveParams method='post'>
+        <Form preserveParams method='post' className='ml-4'>
           <HiddenInputFieldset
             values={{
               __action: 'sendSMS',
@@ -85,7 +105,12 @@ export default function ContractDetails() {
             }}
           />
           {/* (todo): Later can be migrated so that we can handle templates */}
-          <Button color='indigo' type='submit'>
+          <Button
+            loading={isBusy}
+            leftIcon={<PaperAirplaneIcon />}
+            color='indigo'
+            type='submit'
+          >
             Send SMS
           </Button>
         </Form>

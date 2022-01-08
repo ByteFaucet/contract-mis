@@ -1,5 +1,5 @@
 // react
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 // remix
 import {
@@ -28,22 +28,32 @@ import {
   ModalProps,
   Modal,
   Group,
+  TextInput,
 } from '@mantine/core';
 
 // components
 import { AppHeader } from '~/components/common';
-import { Link } from '~/components/common/remix';
+import { Form, Link } from '~/components/common/remix';
 
 // prisma
 import { db } from '~/utils/db.server';
 
 // services
 import { getAuthUser } from '~/services/auth/index.server';
-import { findManyContracts } from '~/services/contracts/index.server';
+import {
+  findManyContracts,
+  countContracts,
+} from '~/services/contracts/index.server';
 
 // third-party
 import { useTable } from 'react-table';
-import { PlusIcon, PencilIcon, TrashIcon } from '@primer/octicons-react';
+import {
+  PlusIcon,
+  PencilIcon,
+  TrashIcon,
+  SearchIcon,
+} from '@primer/octicons-react';
+import clsx from 'clsx';
 
 type Contract = {
   id: string;
@@ -52,6 +62,7 @@ type Contract = {
   contractorEmail: string;
   contractorPhone: string;
   intendedCompletionDate: Date;
+  status: 'on-going' | 'about to expire' | 'expired';
 };
 
 type LoaderData = {
@@ -66,17 +77,17 @@ export const loader: LoaderFunction = async ({ request }) => {
 
   const total = new URL(request.url).searchParams.get('total');
   const page = new URL(request.url).searchParams.get('page');
+  const search = new URL(request.url).searchParams.get('search') ?? undefined;
 
   return json(
     {
       contracts: await findManyContracts(user.office.id, {
         total: parseInt(total ?? '10'),
         page: parseInt(page ?? '1'),
+        search,
       }),
-      count: await db.contract.count({
-        where: {
-          officeId: user.office.id,
-        },
+      count: await countContracts(user.office.id, {
+        search,
       }),
     }
     // (todo): First find a way to detect the browser version
@@ -132,6 +143,8 @@ function ModalOutlet(props: Omit<ModalProps, 'opened' | 'onClose'>) {
 export default function ContractsLayout() {
   const { contracts, count } = useLoaderData<LoaderData>();
 
+  const [searchInput, setSearchInput] = useState('');
+
   const isDeleteOutlet =
     useMatches().filter((match) => match.pathname.includes('delete')).length >
     0;
@@ -156,17 +169,17 @@ export default function ContractsLayout() {
         Cell: ({ row }: TableCell) => {
           const { original } = row;
           return (
-            <div className='flex items-center justify-between'>
-              <Anchor
-                component={Link}
-                to={original.id}
-                weight={'light'}
-                prefetch='intent'
-                preserveParams
-              >
-                <span className='text-sm '>{original.contractNo}</span>
-              </Anchor>
-            </div>
+            <Anchor
+              component={Link}
+              to={original.id}
+              weight={'light'}
+              prefetch='intent'
+              preserveParams
+            >
+              <span className='text-sm text-ellipsis'>
+                {original.contractNo}
+              </span>
+            </Anchor>
           );
         },
       },
@@ -185,6 +198,27 @@ export default function ContractsLayout() {
       {
         Header: 'Intended Completion Date',
         accessor: 'intendedCompletionDate',
+      },
+      {
+        Header: 'Status',
+        id: 'status',
+        Cell: ({ row }: TableCell) => {
+          const { original } = row;
+          return (
+            <div className='flex justify-center'>
+              <span
+                className={clsx('px-2 py-1 text-sm rounded-full', {
+                  'bg-blue-200 text-blue-800 ': original.status === 'on-going',
+                  'bg-yellow-200 text-yellow-800 ':
+                    original.status === 'about to expire',
+                  'bg-red-200 text-red-800 ': original.status === 'expired',
+                })}
+              >
+                {original.status}
+              </span>
+            </div>
+          );
+        },
       },
       {
         Header: '',
@@ -232,11 +266,40 @@ export default function ContractsLayout() {
       <section>
         <AppHeader title='Contracts' />
 
-        <Anchor component={Link} prefetch='render' to='new' preserveParams>
-          <Button variant='filled' leftIcon={<PlusIcon size={12} />}>
-            Create New Entry
+        <Form method='get' className='mb-4 flex items-end'>
+          <TextInput
+            name='search'
+            className='w-full'
+            icon={<SearchIcon />}
+            label={<span className='text-lg'>Search</span>}
+            description='Search by Contract No. or Contractor Email'
+          />
+
+          <Button
+            color='indigo'
+            type='submit'
+            variant='outline'
+            className='ml-4'
+            leftIcon={<SearchIcon />}
+          >
+            Search
           </Button>
-        </Anchor>
+        </Form>
+
+        <section className='flex justify-between items-center'>
+          <Anchor component={Link} prefetch='render' to='new' preserveParams>
+            <Button
+              color='indigo'
+              variant='filled'
+              leftIcon={<PlusIcon size={12} />}
+            >
+              Create New Entry
+            </Button>
+          </Anchor>
+          <Text size='xl' className='font-bold ml-4 text-gray-500'>
+            Total: {count}
+          </Text>
+        </section>
 
         <section className='grid gap-y-4 mt-8 min-w-full'>
           <table

@@ -3,11 +3,12 @@ import { db } from '~/utils/db.server';
 
 // third-party
 import { isNumber } from 'lodash';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow, isPast, sub } from 'date-fns';
 
 type FindContractProps = {
   total: number;
   page: number;
+  search: string;
 };
 
 function clamp(value: number | undefined, min: number, max: number) {
@@ -17,40 +18,110 @@ function clamp(value: number | undefined, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
 
+function getStatus(completionDate: Date, threshold = 45) {
+  if (isPast(completionDate)) return 'expired';
+
+  if (isPast(sub(completionDate, { days: threshold })))
+    return 'about to expire';
+
+  return 'on-going';
+}
+
+export async function countContracts(
+  officeId: string,
+  props?: Partial<FindContractProps>
+) {
+  const searchParty: any = props?.search
+    ? {
+        OR: [
+          {
+            contractNo: {
+              contains: props?.search,
+              mode: 'insensitive',
+            },
+          },
+          {
+            contractorEmail: {
+              contains: props?.search,
+              mode: 'insensitive',
+            },
+          },
+        ],
+      }
+    : {};
+  try {
+    return await db.contract.count({
+      where: {
+        officeId,
+        ...searchParty,
+      },
+      orderBy: {
+        updatedAt: 'desc',
+      },
+    });
+  } catch (error) {
+    return 0;
+  }
+}
+
 export async function findManyContracts(
   officeId: string,
   props?: Partial<FindContractProps>
 ) {
   const take = clamp(props?.total, 10, 100);
-
   const skip = ((props?.page ?? 1) - 1) * take;
 
-  const contracts = await db.contract.findMany({
-    take,
-    skip,
-    where: {
-      officeId,
-    },
-    orderBy: {
-      updatedAt: 'desc',
-    },
-    select: {
-      id: true,
-      contractNo: true,
-      amount: true,
-      contractorEmail: true,
-      contractorPhone: true,
-      intendedCompletionDate: true,
-    },
-  });
+  const searchParty: any = props?.search
+    ? {
+        OR: [
+          {
+            contractNo: {
+              contains: props?.search,
+              mode: 'insensitive',
+            },
+          },
+          {
+            contractorEmail: {
+              contains: props?.search,
+              mode: 'insensitive',
+            },
+          },
+        ],
+      }
+    : {};
 
-  return contracts.map((contract) => {
-    return {
-      ...contract,
-      intendedCompletionDate: formatDistanceToNow(
-        contract.intendedCompletionDate,
-        { addSuffix: true }
-      ),
-    };
-  });
+  try {
+    const contracts = await db.contract.findMany({
+      take,
+      skip,
+      where: {
+        officeId,
+        ...searchParty,
+      },
+      orderBy: {
+        updatedAt: 'desc',
+      },
+      select: {
+        id: true,
+        contractNo: true,
+        amount: true,
+        contractorEmail: true,
+        contractorPhone: true,
+        intendedCompletionDate: true,
+      },
+    });
+
+    return contracts.map((contract) => {
+      return {
+        ...contract,
+        intendedCompletionDate: formatDistanceToNow(
+          contract.intendedCompletionDate,
+          { addSuffix: true }
+        ),
+        status: getStatus(contract.intendedCompletionDate),
+      };
+    });
+  } catch (error) {
+    return [];
+  }
 }

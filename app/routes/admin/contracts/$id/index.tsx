@@ -34,10 +34,6 @@ type OutletData = {
   contract: Contract;
 };
 
-export const handle = {
-  title: 'Contract Details',
-};
-
 export default function ContractDetails() {
   const { contract } = useOutletContext<OutletData>();
 

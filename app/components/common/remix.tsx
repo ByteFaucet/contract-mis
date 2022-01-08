@@ -38,7 +38,7 @@ function Form(props: RemixFormProps & PreserveParamsProps) {
 
   action = `${action ?? ''}${querySymbol}${searchParams.toString()}`;
 
-  return <RemixForm {...props} action={action} />;
+  return <RemixForm {...rest} action={action} />;
 }
 
 export { Link, Form };
