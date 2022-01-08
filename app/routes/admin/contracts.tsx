@@ -105,7 +105,7 @@ function ModalOutlet(props: Omit<ModalProps, 'opened' | 'onClose'>) {
   const onClose = () => navigate(`/admin/contracts?${searchParams.toString()}`);
 
   return (
-    <Modal opened={isInChildRoute} onClose={onClose}>
+    <Modal size='lg' opened={isInChildRoute} onClose={onClose}>
       <Outlet context={{ onClose }} />
     </Modal>
   );
