@@ -53,7 +53,7 @@ export function FlashNotificationProvider({
   // (note): Only need to show notification after the mounting step
   useDidUpdate(() => {
     if (notificationHandler.queue.length > 3) {
-      notificationHandler.cleanQueue();
+      notificationHandler.clean();
     }
 
     if (!notification) return;

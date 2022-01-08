@@ -19,7 +19,7 @@ import tailwindCss from './styles/generated/tailwind.css';
 
 // design-system
 import { NotificationsProvider } from '@mantine/notifications';
-import { MantineProvider, ScrollArea, Button } from '@mantine/core';
+import { MantineProvider, ScrollArea, Button, Paper } from '@mantine/core';
 
 // third-party
 import { ArrowLeftIcon } from '@primer/octicons-react';
@@ -32,6 +32,7 @@ import TypicalNepali from '../public/assets/nepali-back.png';
 
 // session
 import { notificationSession } from '~/services/session.server';
+import { Emblem } from './components/common';
 
 export const links: LinksFunction = () => {
   return [
@@ -116,14 +117,34 @@ export function CatchBoundary() {
           backgroundImage: `url(${TypicalNepali})`,
         }}
       >
-        <div className='h-screen w-screen grid place-content-center gap-4 justify-center items-center'>
-          <a href='/'>
-            <Button variant='outline' leftIcon={<ArrowLeftIcon size={12} />}>
-              <span>Go Back</span>
-            </Button>
-          </a>
-          <h2 className='font-bold text-gray-700 text-2xl'>Page Not Found</h2>
+        <div className='h-screen w-screen '>
+          <Paper
+            padding='xl'
+            shadow='xl'
+            className='max-w-lg mx-auto my-20 md:mt-24 lg:mt-32 grid gap-4'
+          >
+            <div className='grid place-content-center'>
+              <div className='h-48 w-48'>
+                <Emblem />
+              </div>
+            </div>
+            <h2 className='font-bold text-gray-700 text-2xl text-center'>
+              Page Not Found
+            </h2>
+            <section className='flex justify-center'>
+              <a href='/'>
+                <Button
+                  variant='outline'
+                  leftIcon={<ArrowLeftIcon size={12} />}
+                >
+                  <span>Go Back</span>
+                </Button>
+              </a>
+            </section>
+          </Paper>
         </div>
+        <Scripts />
+        <LiveReload />
       </body>
     </html>
   );
