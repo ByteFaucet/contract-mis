@@ -67,17 +67,27 @@ export const loader: LoaderFunction = async ({ request }) => {
   const total = new URL(request.url).searchParams.get('total');
   const page = new URL(request.url).searchParams.get('page');
 
-  return json({
-    contracts: await findManyContracts(user.office.id, {
-      total: parseInt(total ?? '10'),
-      page: parseInt(page ?? '1'),
-    }),
-    count: await db.contract.count({
-      where: {
-        officeId: user.office.id,
-      },
-    }),
-  });
+  return json(
+    {
+      contracts: await findManyContracts(user.office.id, {
+        total: parseInt(total ?? '10'),
+        page: parseInt(page ?? '1'),
+      }),
+      count: await db.contract.count({
+        where: {
+          officeId: user.office.id,
+        },
+      }),
+    }
+    // (todo): First find a way to detect the browser version
+    // such that it can accept the 'Clear-Site-Data' header works
+    // without it this doesn't make sense
+    // {
+    //   headers: {
+    //     'Cache-Control': 'private, max-age=20, stale-while-revalidate=20 ',
+    //   },
+    // }
+  );
 };
 
 function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {

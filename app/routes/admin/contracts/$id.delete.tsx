@@ -48,6 +48,7 @@ export const action: ActionFunction = async ({ request }) => {
   } finally {
     return redirect(redirectTo, {
       headers: {
+        'Clear-Site-Data': '"cache"',
         'Set-Cookie': await notificationSession.commitSession(notifySession),
       },
     });
