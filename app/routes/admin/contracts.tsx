@@ -231,17 +231,12 @@ export default function ContractsLayout() {
     <>
       <section>
         <AppHeader title='Contracts' />
-        <Button variant='outline' leftIcon={<PlusIcon size={12} />}>
-          <Anchor
-            component={Link}
-            prefetch='render'
-            to='new'
-            preserveParams
-            variant='gradient'
-          >
-            <span>Create New Entry</span>
-          </Anchor>
-        </Button>
+
+        <Anchor component={Link} prefetch='render' to='new' preserveParams>
+          <Button variant='filled' leftIcon={<PlusIcon size={12} />}>
+            Create New Entry
+          </Button>
+        </Anchor>
 
         <section className='grid gap-y-4 mt-8 min-w-full'>
           <table

@@ -28,6 +28,7 @@ import { Anchor, Button } from '@mantine/core';
 import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
+import { HiddenInputFieldset } from '~/components/common';
 
 type LoaderData = {
   contract: Contract;
@@ -55,16 +56,6 @@ export const loader: LoaderFunction = async ({ request, params }) => {
     }
   );
 };
-
-function HiddenInputFieldset({ values }: { values: Record<string, string> }) {
-  return (
-    <>
-      {Object.entries(values).map(([key, value]) => (
-        <input key={key} name={key} value={value} type='hidden' />
-      ))}
-    </>
-  );
-}
 
 export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
