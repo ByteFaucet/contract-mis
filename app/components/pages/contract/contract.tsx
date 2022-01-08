@@ -41,7 +41,14 @@ export default function ContractForm(props: ContractFormProps) {
   const submit = useSubmit();
 
   const { register, setValue, handleSubmit, getValues } = useForm<Contract>({
-    defaultValues: contract ?? {},
+    defaultValues: contract
+      ? Object.fromEntries(
+          Object.entries(contract).map(([key, value]) => {
+            if (key.includes('Date')) return [key, new Date(value as Date)];
+            return [key, value];
+          })
+        )
+      : {},
   });
 
   return (
@@ -71,9 +78,11 @@ export default function ContractForm(props: ContractFormProps) {
               {...register('amount')}
             />
             <DatePicker
+              clearable={false}
               label='Intended Completion Date'
               description='The date the contract is intended to be completed'
               {...register('intendedCompletionDate')}
+              defaultValue={getValues('intendedCompletionDate')}
               onChange={(value) => {
                 if (!value) return;
                 setValue('intendedCompletionDate', new Date(value));
@@ -121,18 +130,22 @@ export default function ContractForm(props: ContractFormProps) {
               description='The amount of the PBG'
             />
             <DatePicker
+              clearable={false}
               label='PBG Issued Date'
               description='The date the PBG was issued'
               {...register('pbgIssuedDate')}
+              defaultValue={getValues('pbgIssuedDate')}
               onChange={(value) => {
                 if (!value) return;
                 setValue('pbgIssuedDate', new Date(value));
               }}
             />
             <DatePicker
+              clearable={false}
               label='PBG Completion Date'
               description='The date the PBG is expected to be completed'
               {...register('pbgCompletionDate')}
+              defaultValue={getValues('pbgCompletionDate')}
               onChange={(value) => {
                 if (!value) return;
                 setValue('pbgCompletionDate', new Date(value));
@@ -157,18 +170,22 @@ export default function ContractForm(props: ContractFormProps) {
               {...register('apgAmount')}
             />
             <DatePicker
+              clearable={false}
               label='ABG Issued Date'
               description='The date the ABG was issued'
               {...register('apgIssuedDate')}
+              defaultValue={getValues('apgIssuedDate')}
               onChange={(value) => {
                 if (!value) return;
                 setValue('pbgCompletionDate', new Date(value));
               }}
             />
             <DatePicker
+              clearable={false}
               label='ABG Completion Date'
               description='The date the ABG is expected to be completed'
               {...register('apgCompletionDate')}
+              defaultValue={getValues('apgCompletionDate')}
               onChange={(value) => {
                 if (!value) return;
                 setValue('pbgCompletionDate', new Date(value));

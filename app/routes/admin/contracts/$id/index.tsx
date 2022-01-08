@@ -34,15 +34,15 @@ type OutletData = {
   contract: Contract;
 };
 
+export const handle = {
+  title: 'Contract Details',
+};
+
 export default function ContractDetails() {
   const { contract } = useOutletContext<OutletData>();
 
   return (
     <section className='mb-12 overflow-x-hidden'>
-      <Link preserveParams to={`/admin/contracts/${contract.id}/edit`}>
-        Edit
-      </Link>
-
       <section>
         <ContractForm disabled contract={contract} />
       </section>

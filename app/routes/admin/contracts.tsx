@@ -92,6 +92,11 @@ export const loader: LoaderFunction = async ({ request }) => {
 
 function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {
   const childRoute = useOutlet();
+  const { title } = (useMatches()
+    .filter((match) => match.handle?.title)
+    .map((match) => ({ title: match.handle.title }))?.[0] as {
+    title: string;
+  }) ?? { title: '' };
   const isInChildRoute = Boolean(childRoute);
   const [searchParams] = useSearchParams();
 
@@ -100,7 +105,10 @@ function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {
 
   return (
     <Drawer opened={isInChildRoute} onClose={onClose} {...props}>
-      <ScrollArea className='h-screen mb-12'>
+      <section className='px-8 border-b border-gray-200 font-semibold capitalize'>
+        <h1 className='text-xl'>{title}</h1>
+      </section>
+      <ScrollArea className='h-screen mb-12 p-8'>
         <Outlet context={{ onClose }} />
       </ScrollArea>
     </Drawer>
@@ -350,7 +358,7 @@ export default function ContractsLayout() {
         {isDeleteOutlet ? (
           <ModalOutlet />
         ) : (
-          <DrawerOutlet size='45vw' position='right' noCloseOnClickOutside />
+          <DrawerOutlet size='50vw' position='right' noCloseOnClickOutside />
         )}
       </section>
     </>

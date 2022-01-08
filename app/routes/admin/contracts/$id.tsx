@@ -24,7 +24,7 @@ import { Form } from '~/components/common/remix';
 
 // types
 import type { Contract } from '@prisma/client';
-import { Anchor } from '@mantine/core';
+import { Anchor, Button } from '@mantine/core';
 import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
@@ -56,19 +56,47 @@ export const loader: LoaderFunction = async ({ request, params }) => {
   );
 };
 
+function HiddenInputFieldset({ values }: { values: Record<string, string> }) {
+  return (
+    <>
+      {Object.entries(values).map(([key, value]) => (
+        <input key={key} name={key} value={value} type='hidden' />
+      ))}
+    </>
+  );
+}
+
 export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
 
   return (
     <section className='mb-12 overflow-x-hidden'>
-      <section>
-        <Form preserveParams>
+      <section className='flex justify-between'>
+        <Form preserveParams method='post'>
           {/* (todo): Later can be migrated so that we can handle templates */}
-          <button type='submit'>Send Email</button>
+          <HiddenInputFieldset
+            values={{
+              __action: 'sendEmail',
+              email: contract.contractorEmail,
+              content: 'Your contract is expiring soon please update!',
+            }}
+          />
+          <Button color='indigo' type='submit'>
+            Send Email
+          </Button>
         </Form>
-        <Form preserveParams>
+        <Form preserveParams method='post'>
+          <HiddenInputFieldset
+            values={{
+              __action: 'sendSMS',
+              email: contract.contractorPhone,
+              content: 'Your contract is expiring soon please update!',
+            }}
+          />
           {/* (todo): Later can be migrated so that we can handle templates */}
-          <button type='submit'>Send SMS</button>
+          <Button color='indigo' type='submit'>
+            Send SMS
+          </Button>
         </Form>
       </section>
 
