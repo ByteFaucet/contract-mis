@@ -76,7 +76,7 @@ export const loader: LoaderFunction = async ({ request }) => {
     },
     {
       headers: {
-        'Cache-Control': `private, stale-while-revalidate=10`,
+        'Cache-Control': `private, max-age=10, stale-while-revalidate=10`,
       },
     }
   );
@@ -92,7 +92,7 @@ function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {
 
   return (
     <Drawer opened={isInChildRoute} onClose={onClose} {...props}>
-      <ScrollArea className='h-screen  mb-12'>
+      <ScrollArea className='h-screen mb-12'>
         <Outlet context={{ onClose }} />
       </ScrollArea>
     </Drawer>

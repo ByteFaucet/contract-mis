@@ -31,6 +31,8 @@ import { PlusIcon } from '@primer/octicons-react';
 
 // types
 import type { User } from '@prisma/client';
+import { db } from '~/utils/db.server';
+import { generateEtag } from '~/utils/etag.server';
 
 export const loader: LoaderFunction = async ({ request }) => {
   const next = new URL(request.url).pathname;
@@ -40,7 +42,29 @@ export const loader: LoaderFunction = async ({ request }) => {
     failureRedirect: `/auth/login?next=${next}`,
   })) as User;
 
-  return json({ user: await getUser(user.id) });
+  const { updatedAt } = await db.user.findFirst({
+    where: {
+      id: user.id,
+    },
+    select: {
+      updatedAt: true,
+    },
+    rejectOnNotFound: () => {
+      throw new Response('Not-found', {
+        status: 404,
+      });
+    },
+  });
+
+  return json(
+    { user: await getUser(user.id) },
+    {
+      headers: {
+        'Cache-Control': 'private, max-age=5, stale-while-revalidate=5',
+        ETag: generateEtag(updatedAt.toDateString()),
+      },
+    }
+  );
 };
 
 export default function AdminLayout() {

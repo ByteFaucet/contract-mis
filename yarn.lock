@@ -4438,6 +4438,14 @@ remix-utils@^2.2.0:
     type-fest "^2.5.2"
     uuid "^8.3.2"
 
+remix-utils@^2.4.0:
+  version "2.4.0"
+  resolved "https://registry.yarnpkg.com/remix-utils/-/remix-utils-2.4.0.tgz#a614508369a00fd77a0633fd636d76c1526ea58e"
+  integrity sha512-qwzlPwjvRHIrPULnl7AFZAbjku6sihid2412QLMc8bPC6mm1XpUKnJtebW30WtO6wgwQu2CAwhIFQ2HsBQLXTw==
+  dependencies:
+    type-fest "^2.5.2"
+    uuid "^8.3.2"
+
 remix@^1.1.1:
   version "1.1.1"
   resolved "https://registry.npmjs.org/remix/-/remix-1.1.1.tgz"

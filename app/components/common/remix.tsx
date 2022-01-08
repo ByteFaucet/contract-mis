@@ -1,17 +1,17 @@
 // remix
 import {
-  LinkProps,
-  FormProps,
   useSearchParams,
   Link as RemixLink,
   Form as RemixForm,
+  LinkProps as RemixLinkProps,
+  FormProps as RemixFormProps,
 } from 'remix';
 
 type PreserveParamsProps = {
   preserveParams?: boolean;
 };
 
-function Link(props: LinkProps & PreserveParamsProps) {
+function Link(props: RemixLinkProps & PreserveParamsProps) {
   const [searchParams] = useSearchParams();
   let { to, preserveParams, ...rest } = props;
 
@@ -26,7 +26,7 @@ function Link(props: LinkProps & PreserveParamsProps) {
   return <RemixLink {...rest} to={to} />;
 }
 
-function Form(props: FormProps & PreserveParamsProps) {
+function Form(props: RemixFormProps & PreserveParamsProps) {
   const [searchParams] = useSearchParams();
   let { action, preserveParams, ...rest } = props;
 
