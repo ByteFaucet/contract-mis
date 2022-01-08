@@ -9,6 +9,7 @@ import {
   useNavigate,
   Form,
   useOutletContext,
+  ActionFunction,
 } from 'remix';
 
 // prisma
@@ -26,9 +27,17 @@ import { Anchor } from '@mantine/core';
 import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
+import ContractForm from '~/components/pages/contract/contract';
 
 type OutletData = {
   contract: Contract;
+};
+
+export const action: ActionFunction = async ({ request }) => {
+  const form = await request.formData();
+
+  console.log({ data: Object.fromEntries(form.entries()) });
+  return {};
 };
 
 export default function ContractDetails() {
@@ -37,7 +46,9 @@ export default function ContractDetails() {
   return (
     <section className='mb-12 overflow-x-hidden'>
       Edit Form
-      <section>{/* Render a disabled fieldset for viewing */}</section>
+      <section>
+        <ContractForm contract={contract} />
+      </section>
     </section>
   );
 }

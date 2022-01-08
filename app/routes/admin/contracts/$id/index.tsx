@@ -26,6 +26,7 @@ import { Anchor } from '@mantine/core';
 import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
+import ContractForm from '~/components/pages/contract/contract';
 
 type OutletData = {
   contract: Contract;
@@ -38,7 +39,9 @@ export default function ContractDetails() {
     <section className='mb-12 overflow-x-hidden'>
       <Link to={`/admin/contracts/${contract.id}/edit`}>Edit</Link>
 
-      <section>{/* Render a disabled fieldset for viewing */}</section>
+      <section>
+        <ContractForm disabled contract={contract} />
+      </section>
     </section>
   );
 }

@@ -41,12 +41,6 @@ export const loader: LoaderFunction = async ({ request, params }) => {
           id: params.id,
           officeId: user.office.id,
         },
-        select: {
-          id: true,
-          contractNo: true,
-          contractorEmail: true,
-          intendedCompletionDate: true,
-        },
         rejectOnNotFound: () => {
           throw notFound({ id: params.id });
         },

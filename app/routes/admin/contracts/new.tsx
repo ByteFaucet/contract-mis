@@ -1,3 +1,5 @@
+import ContractForm from '~/components/pages/contract/contract';
+
 export default function ContractNew() {
-  return <div>render a editable form</div>;
+  return <ContractForm />;
 }
