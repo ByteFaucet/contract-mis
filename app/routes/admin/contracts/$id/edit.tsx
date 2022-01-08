@@ -35,8 +35,11 @@ type OutletData = {
 
 export const action: ActionFunction = async ({ request }) => {
   const form = await request.formData();
-
-  console.log({ data: Object.fromEntries(form.entries()) });
+  const data = Object.fromEntries(form.entries()) as unknown as Contract;
+  console.log({
+    data,
+    date: new Date(data.intendedCompletionDate).toUTCString(),
+  });
   return {};
 };
 
@@ -45,8 +48,7 @@ export default function ContractDetails() {
 
   return (
     <section className='mb-12 overflow-x-hidden'>
-      Edit Form
-      <section>
+      <section className='px-8'>
         <ContractForm contract={contract} />
       </section>
     </section>

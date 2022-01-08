@@ -7,7 +7,6 @@ import {
   ErrorBoundaryComponent,
   useCatch,
   useNavigate,
-  Form,
   Outlet,
 } from 'remix';
 
@@ -19,6 +18,9 @@ import { getAuthUser } from '~/services/auth/index.server';
 
 // third-party
 import { notFound } from 'remix-utils';
+
+// components
+import { Form } from '~/components/common/remix';
 
 // types
 import type { Contract } from '@prisma/client';
@@ -60,11 +62,11 @@ export default function ContractDetails() {
   return (
     <section className='mb-12 overflow-x-hidden'>
       <section>
-        <Form>
+        <Form preserveParams>
           {/* (todo): Later can be migrated so that we can handle templates */}
           <button type='submit'>Send Email</button>
         </Form>
-        <Form>
+        <Form preserveParams>
           {/* (todo): Later can be migrated so that we can handle templates */}
           <button type='submit'>Send SMS</button>
         </Form>
@@ -109,6 +111,8 @@ export const CatchBoundary: CatchBoundaryComponent = () => {
       navigate('/admin/contracts');
     }
   }, [caught.status]);
+
+  console.log({ caught });
 
   switch (caught.status) {
     case 404:

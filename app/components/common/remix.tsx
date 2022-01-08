@@ -36,7 +36,7 @@ function Form(props: RemixFormProps & PreserveParamsProps) {
 
   const querySymbol = action?.toString().includes('?') ? '&' : '?';
 
-  action = `${action}${querySymbol}${searchParams.toString()}`;
+  action = `${action ?? ''}${querySymbol}${searchParams.toString()}`;
 
   return <RemixForm {...props} action={action} />;
 }

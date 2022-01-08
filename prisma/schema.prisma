@@ -134,6 +134,9 @@ model Contract {
   // references
   officeId String?
   userId   String?
+
+
+  @@unique([id, officeId])
 }
 
 model Settings {

@@ -55,12 +55,14 @@ function generateContract() {
   await db.user.upsert({
     where: { email: 'gaurav@bytefaucet.com' },
     create: {
+      id: 'demo-account',
       email: 'gaurav@bytefaucet.com',
       password: hashPassword('password'),
       isFirstPasswordSet: true,
       name: 'Gaurav Raj Sharma',
       office: {
         create: {
+          id: 'demo-office',
           name: 'Office 1',
           district: 'District 1',
           municipality: 'Municipality 1',

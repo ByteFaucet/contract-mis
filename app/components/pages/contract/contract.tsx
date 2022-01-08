@@ -40,7 +40,7 @@ export default function ContractForm(props: ContractFormProps) {
   const { disabled, contract, ...formProps } = props;
   const submit = useSubmit();
 
-  const { register, setValue, handleSubmit } = useForm<Contract>({
+  const { register, setValue, handleSubmit, getValues } = useForm<Contract>({
     defaultValues: contract ?? {},
   });
 
@@ -48,12 +48,10 @@ export default function ContractForm(props: ContractFormProps) {
     <Form
       {...formProps}
       method='post'
-      action=''
       preserveParams
       onChange={handleSubmit((values) => {
         console.log({ values });
         submit(toFormData(values), {
-          action: '',
           method: 'post',
         });
       })}
@@ -73,12 +71,13 @@ export default function ContractForm(props: ContractFormProps) {
               {...register('amount')}
             />
             <DatePicker
-              name='intendedCompletionDate'
               label='Intended Completion Date'
               description='The date the contract is intended to be completed'
-              onChange={(value: Date) =>
-                setValue('intendedCompletionDate', value)
-              }
+              {...register('intendedCompletionDate')}
+              onChange={(value) => {
+                if (!value) return;
+                setValue('intendedCompletionDate', new Date(value));
+              }}
             />
           </FormGroup>
           <FormGroup title='Contractor Details'>
@@ -122,14 +121,22 @@ export default function ContractForm(props: ContractFormProps) {
               description='The amount of the PBG'
             />
             <DatePicker
-              name='pgbIssuedDate'
               label='PBG Issued Date'
               description='The date the PBG was issued'
+              {...register('pbgIssuedDate')}
+              onChange={(value) => {
+                if (!value) return;
+                setValue('pbgIssuedDate', new Date(value));
+              }}
             />
             <DatePicker
-              name='pgbCompletionDate'
               label='PBG Completion Date'
               description='The date the PBG is expected to be completed'
+              {...register('pbgCompletionDate')}
+              onChange={(value) => {
+                if (!value) return;
+                setValue('pbgCompletionDate', new Date(value));
+              }}
             />
           </FormGroup>
           <FormGroup title='ABG Details'>
@@ -149,17 +156,24 @@ export default function ContractForm(props: ContractFormProps) {
               description='The amount of the ABG'
               {...register('apgAmount')}
             />
-            {/* <DatePicker
-              {...register('apgIssuedDate')}
+            <DatePicker
               label='ABG Issued Date'
               description='The date the ABG was issued'
+              {...register('apgIssuedDate')}
+              onChange={(value) => {
+                if (!value) return;
+                setValue('pbgCompletionDate', new Date(value));
+              }}
             />
             <DatePicker
               label='ABG Completion Date'
               description='The date the ABG is expected to be completed'
               {...register('apgCompletionDate')}
-
-            /> */}
+              onChange={(value) => {
+                if (!value) return;
+                setValue('pbgCompletionDate', new Date(value));
+              }}
+            />
           </FormGroup>
         </section>
         <button type='submit' className='disabled:hidden'>

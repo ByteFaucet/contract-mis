@@ -11,6 +11,7 @@ import {
   useLoaderData,
   LoaderFunction,
   useSearchParams,
+  useMatches,
 } from 'remix';
 
 // design-system
@@ -24,6 +25,9 @@ import {
   ScrollArea,
   DrawerProps,
   ActionIcon,
+  ModalProps,
+  Modal,
+  Group,
 } from '@mantine/core';
 
 // components
@@ -63,24 +67,17 @@ export const loader: LoaderFunction = async ({ request }) => {
   const total = new URL(request.url).searchParams.get('total');
   const page = new URL(request.url).searchParams.get('page');
 
-  return json(
-    {
-      contracts: await findManyContracts(user.office.id, {
-        total: parseInt(total ?? '10'),
-        page: parseInt(page ?? '1'),
-      }),
-      count: await db.contract.count({
-        where: {
-          officeId: user.office.id,
-        },
-      }),
-    },
-    {
-      headers: {
-        'Cache-Control': `private, max-age=10, stale-while-revalidate=10`,
+  return json({
+    contracts: await findManyContracts(user.office.id, {
+      total: parseInt(total ?? '10'),
+      page: parseInt(page ?? '1'),
+    }),
+    count: await db.contract.count({
+      where: {
+        officeId: user.office.id,
       },
-    }
-  );
+    }),
+  });
 };
 
 function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {
@@ -99,9 +96,27 @@ function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {
     </Drawer>
   );
 }
+function ModalOutlet(props: Omit<ModalProps, 'opened' | 'onClose'>) {
+  const childRoute = useOutlet();
+  const isInChildRoute = Boolean(childRoute);
+  const [searchParams] = useSearchParams();
+
+  const navigate = useNavigate();
+  const onClose = () => navigate(`/admin/contracts?${searchParams.toString()}`);
+
+  return (
+    <Modal opened={isInChildRoute} onClose={onClose}>
+      <Outlet context={{ onClose }} />
+    </Modal>
+  );
+}
 
 export default function ContractsLayout() {
   const { contracts, count } = useLoaderData<LoaderData>();
+
+  const isDeleteOutlet =
+    useMatches().filter((match) => match.pathname.includes('delete')).length >
+    0;
 
   const submit = useSubmit();
 
@@ -175,7 +190,7 @@ export default function ContractsLayout() {
               <Anchor
                 className='ml-2'
                 component={Link}
-                to={`${original.id}/edit`}
+                to={`${original.id}/delete`}
                 prefetch='intent'
                 preserveParams
               >
@@ -313,14 +328,20 @@ export default function ContractsLayout() {
                   method: 'get',
                 });
               }}
-              total={contracts.length ? count / contracts.length : 0}
+              total={
+                contracts.length ? Math.floor(count / contracts.length) : 0
+              }
             />
           </section>
         </section>
         {/* Table */}
 
         {/* Must be a drawer */}
-        <DrawerOutlet size='70vw' position='right' noCloseOnClickOutside />
+        {isDeleteOutlet ? (
+          <ModalOutlet />
+        ) : (
+          <DrawerOutlet size='45vw' position='right' noCloseOnClickOutside />
+        )}
       </section>
     </>
   );

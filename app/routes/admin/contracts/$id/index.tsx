@@ -1,6 +1,5 @@
 // remix
 import {
-  Link,
   LoaderFunction,
   useLoaderData,
   json,
@@ -20,6 +19,9 @@ import { getAuthUser } from '~/services/auth/index.server';
 // third-party
 import { notFound } from 'remix-utils';
 
+// components
+import { Link } from '~/components/common/remix';
+
 // types
 import type { Contract } from '@prisma/client';
 import { Anchor } from '@mantine/core';
@@ -37,7 +39,9 @@ export default function ContractDetails() {
 
   return (
     <section className='mb-12 overflow-x-hidden'>
-      <Link to={`/admin/contracts/${contract.id}/edit`}>Edit</Link>
+      <Link preserveParams to={`/admin/contracts/${contract.id}/edit`}>
+        Edit
+      </Link>
 
       <section>
         <ContractForm disabled contract={contract} />
