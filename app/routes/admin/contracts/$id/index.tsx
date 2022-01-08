@@ -1,0 +1,44 @@
+// remix
+import {
+  Link,
+  LoaderFunction,
+  useLoaderData,
+  json,
+  ErrorBoundaryComponent,
+  useCatch,
+  useNavigate,
+  Form,
+  useOutletContext,
+} from 'remix';
+
+// prisma
+import { db } from '~/utils/db.server';
+
+// services
+import { getAuthUser } from '~/services/auth/index.server';
+
+// third-party
+import { notFound } from 'remix-utils';
+
+// types
+import type { Contract } from '@prisma/client';
+import { Anchor } from '@mantine/core';
+import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
+import { useNotifications } from '@mantine/notifications';
+import { useEffect } from 'react';
+
+type OutletData = {
+  contract: Contract;
+};
+
+export default function ContractDetails() {
+  const { contract } = useOutletContext<OutletData>();
+
+  return (
+    <section className='mb-12 overflow-x-hidden'>
+      <Link to={`/admin/contracts/${contract.id}/edit`}>Edit</Link>
+
+      <section>{/* Render a disabled fieldset for viewing */}</section>
+    </section>
+  );
+}

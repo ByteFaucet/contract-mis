@@ -3,6 +3,7 @@ import { db } from '~/utils/db.server';
 
 // third-party
 import { isNumber } from 'lodash';
+import { formatDistanceToNow } from 'date-fns';
 
 type FindContractProps = {
   total: number;
@@ -24,7 +25,7 @@ export async function findManyContracts(
 
   const skip = ((props?.page ?? 1) - 1) * take;
 
-  return await db.contract.findMany({
+  const contracts = await db.contract.findMany({
     take,
     skip,
     where: {
@@ -41,5 +42,15 @@ export async function findManyContracts(
       contractorPhone: true,
       intendedCompletionDate: true,
     },
+  });
+
+  return contracts.map((contract) => {
+    return {
+      ...contract,
+      intendedCompletionDate: formatDistanceToNow(
+        contract.intendedCompletionDate,
+        { addSuffix: true }
+      ),
+    };
   });
 }

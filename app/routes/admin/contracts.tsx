@@ -23,6 +23,7 @@ import {
   Pagination,
   ScrollArea,
   DrawerProps,
+  ActionIcon,
 } from '@mantine/core';
 
 // components
@@ -38,7 +39,7 @@ import { findManyContracts } from '~/services/contracts/index.server';
 
 // third-party
 import { useTable } from 'react-table';
-import { PlusIcon } from '@primer/octicons-react';
+import { PlusIcon, PencilIcon, TrashIcon } from '@primer/octicons-react';
 
 type Contract = {
   id: string;
@@ -122,15 +123,17 @@ export default function ContractsLayout() {
         Cell: ({ row }: TableCell) => {
           const { original } = row;
           return (
-            <Anchor
-              component={Link}
-              to={original.id}
-              weight={'light'}
-              prefetch='intent'
-              preserveParams
-            >
-              <span className='text-sm'>{original.contractNo}</span>
-            </Anchor>
+            <div className='flex items-center justify-between'>
+              <Anchor
+                component={Link}
+                to={original.id}
+                weight={'light'}
+                prefetch='intent'
+                preserveParams
+              >
+                <span className='text-sm '>{original.contractNo}</span>
+              </Anchor>
+            </div>
           );
         },
       },
@@ -149,6 +152,40 @@ export default function ContractsLayout() {
       {
         Header: 'Intended Completion Date',
         accessor: 'intendedCompletionDate',
+      },
+      {
+        Header: '',
+        id: 'actions',
+        Cell: ({ row }: TableCell) => {
+          const { original } = row;
+
+          return (
+            <div className='flex justify-center'>
+              <Anchor
+                className='ml-2'
+                component={Link}
+                to={`${original.id}/edit`}
+                prefetch='intent'
+                preserveParams
+              >
+                <ActionIcon color='indigo' variant='filled'>
+                  <PencilIcon />
+                </ActionIcon>
+              </Anchor>
+              <Anchor
+                className='ml-2'
+                component={Link}
+                to={`${original.id}/edit`}
+                prefetch='intent'
+                preserveParams
+              >
+                <ActionIcon color='red' variant='filled'>
+                  <TrashIcon />
+                </ActionIcon>
+              </Anchor>
+            </div>
+          );
+        },
       },
     ];
   }, []);
@@ -184,7 +221,7 @@ export default function ContractsLayout() {
                   {headerGroup.headers.map((column) => (
                     <th
                       {...column.getHeaderProps()}
-                      className='px-4 py-2 text-left text-md font-medium text-gray-500 capitalize m-0'
+                      className='px-4 py-2 text-left text-xs font-medium text-gray-500 capitalize m-0'
                     >
                       {column.render('Header')}
                     </th>

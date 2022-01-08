@@ -7,6 +7,8 @@ import {
   ErrorBoundaryComponent,
   useCatch,
   useNavigate,
+  Form,
+  Outlet,
 } from 'remix';
 
 // prisma
@@ -63,12 +65,25 @@ export default function ContractDetails() {
 
   return (
     <section className='mb-12 overflow-x-hidden'>
-      {<pre className='p-2'>{JSON.stringify(contract, null, 2)}</pre>}
+      <section>
+        <Form>
+          {/* (todo): Later can be migrated so that we can handle templates */}
+          <button type='submit'>Send Email</button>
+        </Form>
+        <Form>
+          {/* (todo): Later can be migrated so that we can handle templates */}
+          <button type='submit'>Send SMS</button>
+        </Form>
+      </section>
+
+      <Outlet context={{ contract }} />
     </section>
   );
 }
 
-export const ErrorBoundary: ErrorBoundaryComponent = ({ children }) => {
+export const ErrorBoundary: ErrorBoundaryComponent = ({ children, error }) => {
+  console.error('Handling $id error;', error);
+
   return (
     <div>
       Oops contract retriving error

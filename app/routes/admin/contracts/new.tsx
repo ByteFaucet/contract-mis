@@ -1,3 +1,3 @@
 export default function ContractNew() {
-  return null;
+  return <div>render a editable form</div>;
 }
