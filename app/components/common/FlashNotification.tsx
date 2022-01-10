@@ -17,7 +17,6 @@ type NotificationMessage = {
   message: string;
 };
 type FlashNotificationProps = {
-  children: any;
   notification?: NotificationMessage;
 };
 
@@ -44,7 +43,6 @@ function mapTypeToProps({ type }: Pick<NotificationMessage, 'type'>) {
 }
 
 export function FlashNotificationProvider({
-  children,
   notification,
 }: FlashNotificationProps) {
   // handles the notificaiton system, and the flash notification
@@ -84,5 +82,5 @@ export function FlashNotificationProvider({
   //   </>
   // );
 
-  return children;
+  return null;
 }

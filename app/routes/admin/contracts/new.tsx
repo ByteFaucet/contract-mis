@@ -8,7 +8,7 @@ export default function ContractNew() {
   return (
     <section className='mb-24 overflow-x-hidden'>
       <section>
-        <ContractForm />
+        <ContractForm action='/admin/contracts/upsert' />
       </section>
     </section>
   );

@@ -78,15 +78,14 @@ export default function App() {
       >
         <MantineProvider withGlobalStyles withNormalizeCSS>
           <NotificationsProvider position='top-right' limit={3}>
-            <FlashNotificationProvider notification={notification}>
-              <ScrollArea
-                className='h-screen isolate z-5'
-                type='auto'
-                offsetScrollbars
-              >
-                <Outlet />
-              </ScrollArea>
-            </FlashNotificationProvider>
+            <FlashNotificationProvider notification={notification} />
+            <ScrollArea
+              className='h-screen isolate z-5'
+              type='auto'
+              offsetScrollbars
+            >
+              <Outlet />
+            </ScrollArea>
           </NotificationsProvider>
         </MantineProvider>
         <ScrollRestoration />

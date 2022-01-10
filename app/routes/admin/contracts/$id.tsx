@@ -32,14 +32,13 @@ import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
 import { HiddenInputFieldset } from '~/components/common';
 import { MailIcon, PaperAirplaneIcon } from '@primer/octicons-react';
+import { sendMail } from '~/services/mail.server';
+import { sendSMS } from '~/services/sms.service';
 
 type LoaderData = {
   contract: Contract;
 };
 
-export const action: ActionFunction = () => {
-  return {};
-};
 export const handle = {
   title: 'Contract Details',
 };
@@ -78,7 +77,7 @@ export default function ContractDetails() {
   return (
     <section className='mb-12 overflow-x-hidden'>
       <section className='flex'>
-        <Form preserveParams method='post'>
+        <Form method='post' action='/admin/contracts/send'>
           {/* (todo): Later can be migrated so that we can handle templates */}
           <HiddenInputFieldset
             values={{
@@ -96,11 +95,11 @@ export default function ContractDetails() {
             Send Email
           </Button>
         </Form>
-        <Form preserveParams method='post' className='ml-4'>
+        <Form method='post' className='ml-4' action='/admin/contracts/send'>
           <HiddenInputFieldset
             values={{
               __action: 'sendSMS',
-              email: contract.contractorPhone,
+              phone: contract.contractorPhone,
               content: 'Your contract is expiring soon please update!',
             }}
           />

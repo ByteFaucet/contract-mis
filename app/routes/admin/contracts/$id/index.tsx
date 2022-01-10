@@ -8,6 +8,7 @@ import {
   useNavigate,
   Form,
   useOutletContext,
+  ActionFunction,
 } from 'remix';
 
 // prisma
@@ -24,10 +25,6 @@ import { Link } from '~/components/common/remix';
 
 // types
 import type { Contract } from '@prisma/client';
-import { Anchor } from '@mantine/core';
-import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
-import { useNotifications } from '@mantine/notifications';
-import { useEffect } from 'react';
 import ContractForm from '~/components/pages/contract/contract';
 
 type OutletData = {

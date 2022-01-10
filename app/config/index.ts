@@ -23,4 +23,14 @@ export const CONFIG = {
     ACCESS_TOKEN_EXPIRES: process.env.ACCESS_TOKEN_EXPIRES || '1d',
     REFRESH_TOKEN_EXPIRES: process.env.REFRESH_TOKEN_EXPIRES || '30d',
   },
+
+  SMS: {
+    BASE_URL: 'https://api.sparrowsms.com/v2',
+    SPARROW_TOKEN: process.env.SPARROW_TOKEN || '',
+  },
+
+  EMAIL: {
+    user: process.env.EMAIL_USER || '',
+    password: process.env.EMAIL_PASSWORD || '',
+  },
 };

@@ -99,7 +99,7 @@ model Contract {
 
   // contracts according to the excel sheet
   // contract consist of all the details surrounding
-  // APG and PBG details for now
+  // ABG and PBG details for now
   contractNo             String
   intendedCompletionDate DateTime
   amount                 Float
@@ -110,14 +110,14 @@ model Contract {
   contractorPhone   String
   contractorEmail   String
 
-  // (todo) APG details
+  // (todo) ABG details
   // this can be multiple think about it
   // also it's called ABG (Advanced Bank Guarantee)
-  apgNo             String
-  apgDescription    String
-  apgAmount         Float
-  apgCompletionDate DateTime @default(now())
-  apgIssuedDate     DateTime @default(now())
+  abgNo             String
+  abgDescription    String
+  abgAmount         Float
+  abgCompletionDate DateTime @default(now())
+  abgIssuedDate     DateTime @default(now())
 
   // pbg details
   pbgNo             String

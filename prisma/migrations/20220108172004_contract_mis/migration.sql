@@ -41,7 +41,7 @@ CREATE TABLE "User" (
     "name" TEXT,
     "phoneNumber" TEXT,
     "role" "UserRole" NOT NULL DEFAULT E'ADMIN',
-    "officeId" TEXT,
+    "officeId" TEXT NOT NULL,
 
     CONSTRAINT "User_pkey" PRIMARY KEY ("id")
 );
@@ -58,16 +58,21 @@ CREATE TABLE "Contract" (
     "contractorAddress" TEXT NOT NULL,
     "contractorPhone" TEXT NOT NULL,
     "contractorEmail" TEXT NOT NULL,
-    "apgNo" TEXT NOT NULL,
-    "apgDescription" TEXT NOT NULL,
-    "apgAmount" DOUBLE PRECISION NOT NULL,
-    "apgCompletionDate" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "apgIssuedDate" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "abgNo" TEXT NOT NULL,
+    "abgDescription" TEXT NOT NULL,
+    "abgAmount" DOUBLE PRECISION NOT NULL,
+    "abgCompletionDate" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "abgIssuedDate" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "pbgNo" TEXT NOT NULL,
     "pbgDescription" TEXT NOT NULL,
     "pbgAmount" DOUBLE PRECISION NOT NULL,
     "pbgCompletionDate" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "pbgIssuedDate" TIMESTAMP(3) NOT NULL,
+    "bankName" TEXT NOT NULL,
+    "bankAccountNumber" TEXT NOT NULL,
+    "bankAccountName" TEXT NOT NULL,
+    "bankBranch" TEXT NOT NULL,
+    "bankEmail" TEXT NOT NULL,
     "officeId" TEXT,
     "userId" TEXT,
 
@@ -83,7 +88,7 @@ CREATE TABLE "Settings" (
     "smsThreshold" INTEGER NOT NULL DEFAULT 45,
     "emailSchedule" TEXT NOT NULL DEFAULT E'0 0 * * *',
     "smsSchedule" TEXT NOT NULL DEFAULT E'0 0 * * *',
-    "officeId" TEXT NOT NULL,
+    "officeId" TEXT,
 
     CONSTRAINT "Settings_pkey" PRIMARY KEY ("id")
 );
@@ -119,13 +124,16 @@ CREATE UNIQUE INDEX "Office_settingsId_key" ON "Office"("settingsId");
 CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "Contract_id_officeId_key" ON "Contract"("id", "officeId");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "Settings_officeId_key" ON "Settings"("officeId");
 
 -- AddForeignKey
 ALTER TABLE "Office" ADD CONSTRAINT "Office_settingsId_fkey" FOREIGN KEY ("settingsId") REFERENCES "Settings"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "User" ADD CONSTRAINT "User_officeId_fkey" FOREIGN KEY ("officeId") REFERENCES "Office"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "User" ADD CONSTRAINT "User_officeId_fkey" FOREIGN KEY ("officeId") REFERENCES "Office"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Contract" ADD CONSTRAINT "Contract_officeId_fkey" FOREIGN KEY ("officeId") REFERENCES "Office"("id") ON DELETE SET NULL ON UPDATE CASCADE;

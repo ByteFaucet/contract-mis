@@ -19,14 +19,14 @@ function generateContract() {
     contractorAddress: faker.address.streetAddress(),
     contractorPhone: faker.phone.phoneNumber('(###) ###-####'),
     contractorEmail: faker.internet.email(),
-    apgNo: faker.phone.phoneNumber('(###) ###-####'),
-    apgDescription: faker.lorem.words(20),
-    apgAmount: parseFloat(faker.commerce.price(5_00_000, 10_00_000)),
-    apgCompletionDate: faker.date.between(
+    abgNo: faker.phone.phoneNumber('(###) ###-####'),
+    abgDescription: faker.lorem.words(20),
+    abgAmount: parseFloat(faker.commerce.price(5_00_000, 10_00_000)),
+    abgCompletionDate: faker.date.between(
       new Date(2022, 1, 1),
       new Date(2024, 1, 1)
     ),
-    apgIssuedDate: faker.date.between(
+    abgIssuedDate: faker.date.between(
       new Date(2022, 1, 1),
       new Date(2024, 1, 1)
     ),
