@@ -1,5 +1,7 @@
+// design-system
 import { Image } from '@mantine/core';
 
+// assets
 import NepalEmblem from '../../../public/assets/Emblem-Nepal.png';
 
 export function Emblem() {

@@ -4,6 +4,7 @@ import { FormStrategy } from './strategies/form';
 // services
 import { db } from '~/utils/db.server';
 import { comparePassword, hashPassword } from '../crypto.server';
+import { getUser } from '../user/index.server';
 import { sessionStorage } from '../session.server';
 
 // thrid-party
@@ -74,6 +75,18 @@ export async function resetPassword({}: ResetPasswordProps) {
 }
 
 export const authenticator = new Authenticator(sessionStorage);
+
+export async function getAuthUser(request: Request) {
+  const { id } = (await authenticator.isAuthenticated(request)) as {
+    id: string;
+  };
+
+  const user = await getUser(id);
+
+  if (!user) throw new Error('User Not Found');
+
+  return user;
+}
 
 // load authenticator with form strategy for handling login
 authenticator.use(

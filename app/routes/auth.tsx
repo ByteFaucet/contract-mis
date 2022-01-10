@@ -4,6 +4,9 @@ import { Link, Outlet, useMatches } from 'remix';
 // design-system
 import { Anchor, Group, Paper, Text } from '@mantine/core';
 
+// components
+import { Emblem } from '~/components/common';
+
 const routes = [
   {
     path: '/auth/login',
@@ -39,11 +42,17 @@ export default function AdminLayout() {
       <Paper
         padding='xl'
         shadow='xl'
-        className='max-w-xl mx-auto my-20 md:mt-24 lg:mt-32'
+        className='max-w-lg mx-auto my-20 md:mt-24 lg:mt-32'
       >
+        <div className='grid place-content-center'>
+          <div className='h-48 w-48'>
+            <Emblem />
+          </div>
+        </div>
         <Text size='xl' weight={500} className='mb-4 text-center'>
           {heading}
         </Text>
+
         <Outlet />
         <Group className='py-4'>
           {footerRoutes.map((route) => (

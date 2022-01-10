@@ -1,7 +1,9 @@
+// third-party
 import {
-  PeopleIcon,
   GearIcon,
   StackIcon,
+  PeopleIcon,
+  DuplicateIcon,
   CodespacesIcon,
 } from '@primer/octicons-react';
 
@@ -22,6 +24,11 @@ export const navlinks = () => [
     label: 'Users',
     to: 'users',
     icon: <PeopleIcon />,
+  },
+  {
+    label: 'Templates',
+    to: 'templates',
+    icon: <DuplicateIcon />,
   },
   {
     label: 'Settings',

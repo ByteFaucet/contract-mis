@@ -1,24 +1,11 @@
 // remix
 import {
-  Form,
-  useSubmit,
-  useTransition,
-  ActionFunction,
-  useActionData,
-  redirect,
-  LoaderFunction,
   json,
+  redirect,
   useLoaderData,
+  ActionFunction,
+  LoaderFunction,
 } from 'remix';
-
-// design-system
-import { Group, Button, TextInput } from '@mantine/core';
-
-// third-party
-import * as z from 'zod';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // components
 import InitiateResetForm, {
@@ -63,6 +50,7 @@ export const loader: LoaderFunction = async ({ request }) => {
   const encodedToken = new URL(request.url).searchParams.get('token') ?? '';
 
   try {
+    // (todo): add validation after email service is built
     // const token = verify(encodedToken);
     if (!encodedToken) throw new Error('Invalid token');
     return {

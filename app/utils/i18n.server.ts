@@ -1,3 +1,4 @@
+// third-party
 import { RemixI18Next } from 'remix-i18next';
 import { FileSystemBackend } from 'remix-i18next';
 

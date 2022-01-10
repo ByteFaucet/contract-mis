@@ -1,5 +1,8 @@
-import type { Office, UserRole } from '@prisma/client';
+// remix
 import { useMatches } from 'remix';
+
+// types
+import type { Office, UserRole } from '@prisma/client';
 
 type AuthenticationUser = {
   id: string;

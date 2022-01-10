@@ -1,11 +1,10 @@
+// remix
 import {
   NavLink as RemixNavlink,
   NavLinkProps as RemixNavLinkProps,
 } from 'remix';
 
-import { createStyles } from '@mantine/styles';
-
-import clsx from 'clsx';
+// design-system
 import {
   Group,
   ThemeIcon,
@@ -13,6 +12,9 @@ import {
   UnstyledButton,
   MediaQuery,
 } from '@mantine/core';
+
+// third-party
+import clsx from 'clsx';
 
 type ReactNode =
   | React.ReactChild

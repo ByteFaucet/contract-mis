@@ -5,10 +5,10 @@ import JSCookies from 'js-cookie';
 import { useDidUpdate } from '@mantine/hooks';
 import { useNotifications } from '@mantine/notifications';
 import {
+  InfoCircledIcon,
   CheckCircledIcon,
   CrossCircledIcon,
   ExclamationTriangleIcon,
-  InfoCircledIcon,
 } from '@radix-ui/react-icons';
 
 type NotificationMessage = {
@@ -17,7 +17,6 @@ type NotificationMessage = {
   message: string;
 };
 type FlashNotificationProps = {
-  children: any;
   notification?: NotificationMessage;
 };
 
@@ -44,7 +43,6 @@ function mapTypeToProps({ type }: Pick<NotificationMessage, 'type'>) {
 }
 
 export function FlashNotificationProvider({
-  children,
   notification,
 }: FlashNotificationProps) {
   // handles the notificaiton system, and the flash notification
@@ -53,7 +51,7 @@ export function FlashNotificationProvider({
   // (note): Only need to show notification after the mounting step
   useDidUpdate(() => {
     if (notificationHandler.queue.length > 3) {
-      notificationHandler.cleanQueue();
+      notificationHandler.clean();
     }
 
     if (!notification) return;
@@ -84,5 +82,5 @@ export function FlashNotificationProvider({
   //   </>
   // );
 
-  return children;
+  return null;
 }
