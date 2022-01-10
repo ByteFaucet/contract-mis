@@ -143,8 +143,6 @@ function ModalOutlet(props: Omit<ModalProps, 'opened' | 'onClose'>) {
 export default function ContractsLayout() {
   const { contracts, count } = useLoaderData<LoaderData>();
 
-  const [searchInput, setSearchInput] = useState('');
-
   const isDeleteOutlet =
     useMatches().filter((match) => match.pathname.includes('delete')).length >
     0;
@@ -154,6 +152,7 @@ export default function ContractsLayout() {
   const [searchParams] = useSearchParams({
     total: '10',
     page: '1',
+    search: '',
   });
 
   const { total, page } = Object.fromEntries(searchParams.entries()) as {
@@ -272,6 +271,7 @@ export default function ContractsLayout() {
             className='w-full'
             icon={<SearchIcon />}
             label={<span className='text-lg'>Search</span>}
+            defaultValue={searchParams.get('search') as string}
             description='Search by Contract No. or Contractor Email'
           />
 

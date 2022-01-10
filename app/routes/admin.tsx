@@ -35,7 +35,8 @@ import { db } from '~/utils/db.server';
 import { generateEtag } from '~/utils/etag.server';
 
 export const loader: LoaderFunction = async ({ request }) => {
-  const next = new URL(request.url).pathname;
+  const url = new URL(request.url);
+  const next = `${url.pathname}?${url.searchParams.toString()}`;
 
   // (note): Protecting all /admin routes with authentication
   const user = (await authenticator.isAuthenticated(request, {
