@@ -21,6 +21,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 type ContractFormProps = React.ComponentProps<typeof Form> & {
   disabled?: boolean;
   contract?: Contract;
+  type: 'edit' | 'create' | 'readonly';
 };
 
 const FormGroup: React.FC<{ title: string }> = ({ title, children }) => {
@@ -38,7 +39,8 @@ const FormGroup: React.FC<{ title: string }> = ({ title, children }) => {
 };
 
 export const contractFormSchema = z.object({
-  id: z.string(),
+  id: z.string().optional(),
+  type: z.string(),
   contractNo: z.string().nonempty({ message: 'Required Field' }),
   intendedCompletionDate: z.string(),
   amount: z.string().regex(/^\d+$/).transform(Number),
@@ -52,9 +54,11 @@ export const contractFormSchema = z.object({
   pbgNo: z.string().nonempty({ message: 'Required Field' }),
   pbgIssuedDate: z.string().nonempty({ message: 'Required field' }),
   pbgCompletionDate: z.string().nonempty({ message: 'Required field' }),
+  pbgDescription: z.string().nonempty({ message: 'Required field' }),
   pbgAmount: z.string().regex(/^\d+$/).transform(Number),
   abgNo: z.string().nonempty({ message: 'Required Field' }),
   abgIssuedDate: z.string().nonempty({ message: 'Required field' }),
+  abgDescription: z.string().nonempty({ message: 'Required field' }),
   abgCompletionDate: z.string().nonempty({ message: 'Required field' }),
   abgAmount: z.string().regex(/^\d+$/).transform(Number),
 });
@@ -65,8 +69,10 @@ function validateDateFormat(value: string | null) {
 }
 
 export default function ContractForm(props: ContractFormProps) {
-  const { disabled, contract, ...formProps } = props;
+  const { disabled, contract, type, ...formProps } = props;
   const submit = useSubmit();
+
+  console.log({ contract });
 
   const {
     register,
@@ -88,6 +94,7 @@ export default function ContractForm(props: ContractFormProps) {
       abgIssuedDate: string;
       pbgIssuedDate: string;
       pbgCompletionDate: string;
+      type: string;
     }
   >({
     defaultValues: contract
@@ -118,6 +125,7 @@ export default function ContractForm(props: ContractFormProps) {
       className='overflow-hidden'
     >
       {contract && <input hidden value={contract.id} {...register('id')} />}
+      <input hidden value={type} {...register('type')} />
       <section className='scroll-smooth'>
         <FormGroup title='Contract Details'>
           <TextInput

@@ -37,7 +37,7 @@ export default function ContractDetails() {
   return (
     <section className='mb-12 overflow-x-hidden'>
       <section>
-        <ContractForm disabled contract={contract} />
+        <ContractForm type='readonly' disabled contract={contract} />
       </section>
     </section>
   );

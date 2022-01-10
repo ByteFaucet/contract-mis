@@ -16,42 +16,76 @@ export const action: ActionFunction = async ({ request }) => {
     request.headers.get('Cookie')
   );
 
-  const { officeId, ...rest } = Object.fromEntries(
+  const { officeId, type, ...rest } = Object.fromEntries(
     Object.entries(data).map(([key, value]) => {
       if (key.includes('Amount') || key.includes('amount'))
         return [key, Number(value)];
+
+      if (key.includes('Date') || key.includes('date'))
+        return [key, new Date(value as string | Date)];
+
       return [key, value];
     })
-  ) as Contract;
+  ) as Contract & {
+    type: 'create' | 'edit';
+  };
+
+  console.log({ rest });
 
   try {
-    await db.contract.upsert({
-      create: {
-        ...rest,
-        abgDescription: '',
-        pbgDescription: '',
-        bankName: '',
-        bankAccountName: '',
-        bankAccountNumber: '',
-        bankBranch: '',
-        bankEmail: '',
-      },
-      update: {
-        ...rest,
-      },
-      where: {
-        id_officeId: {
-          id: data.id,
-          officeId: user.officeId,
-        },
-      },
-    });
+    switch (type) {
+      case 'create':
+        await db.contract.create({
+          data: {
+            ...rest,
+            bankName: '',
+            bankAccountName: '',
+            bankAccountNumber: '',
+            bankBranch: '',
+            officeId: user.officeId,
+            bankEmail: '',
+          },
+        });
 
-    notifySession.flash('__notification__', {
-      title: 'Contract Successfully updated',
-      type: 'success',
-      message: 'Contract updated',
-    });
+        notifySession.flash('__notification__', {
+          title: 'Contract Successfully created',
+          type: 'success',
+          message: 'Contract created',
+        });
+        break;
+      case 'edit':
+        await db.contract.update({
+          where: {
+            id_officeId: {
+              id: data.id,
+              officeId: user.officeId,
+            },
+          },
+          data: {
+            ...rest,
+            bankName: '',
+            bankAccountName: '',
+            bankAccountNumber: '',
+            bankBranch: '',
+            officeId: user.officeId,
+            bankEmail: '',
+          },
+        });
+
+        notifySession.flash('__notification__', {
+          title: 'Contract Successfully updated',
+          type: 'success',
+          message: 'Contract updated',
+        });
+        break;
+      default:
+        console.log(`Unknown type: ${type}`);
+        notifySession.flash('__notification__', {
+          title: `Contract creating/updating failed`,
+          type: 'error',
+          message: `Error while creating/updating contract`,
+        });
+    }
   } catch (error) {
     console.error('Unable to Create/Edit contract:', error);
     notifySession.flash('__notification__', {

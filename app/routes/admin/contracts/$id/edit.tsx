@@ -20,7 +20,11 @@ export default function ContractDetails() {
   return (
     <section className='mb-12 overflow-x-hidden'>
       <section>
-        <ContractForm action='/admin/contracts/upsert' contract={contract} />
+        <ContractForm
+          type='edit'
+          action='/admin/contracts/upsert'
+          contract={contract}
+        />
       </section>
     </section>
   );
