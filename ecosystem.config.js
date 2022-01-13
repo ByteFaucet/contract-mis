@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      script: './server',
+      script: 'node -r esbuild-register ./server',
     },
   ],
 };
