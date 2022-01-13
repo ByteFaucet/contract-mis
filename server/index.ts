@@ -1,14 +1,16 @@
 // remix
-const { createRequestHandler } = require('@remix-run/express');
+import { createRequestHandler } from '@remix-run/express';
 
 // third-party
-const express = require('express');
-const morgan = require('morgan');
-const compression = require('compression');
+import express from 'express';
+import morgan from 'morgan';
+import compression from 'compression';
+
+import { CORN_ID } from './cron';
 
 // constants
 const PUBLIC_DIR = `${process.cwd()}/public`;
-const BUILD_DIR = `${process.cwd()}/server/build`;
+const BUILD_DIR = `${process.cwd()}/dist/build`;
 const MODE = process.env.NODE_ENV || 'development';
 const PORT = process.env.PORT || 3000;
 
@@ -50,10 +52,13 @@ app.all(
       })
     : (req, res, next) => {
         purgeRequireCache();
-        const build = require('./build');
+        const build = require(BUILD_DIR);
         return createRequestHandler({ build, mode: MODE })(req, res, next);
       }
 );
+
+// (todo): Start all the cron processing here
+console.log(`todo: [Cron]: Starting ${CORN_ID}`);
 
 app.listen(PORT, () => {
   console.log(`Express server listening on port ${PORT}`);

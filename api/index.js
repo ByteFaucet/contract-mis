@@ -4,5 +4,5 @@ const { createRequestHandler } = require('@remix-run/vercel');
 // but uses the express server for staging and production deployments
 
 module.exports = createRequestHandler({
-  build: require('../server/build'),
+  build: require('../dist/build'),
 });
