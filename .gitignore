@@ -149,3 +149,4 @@ dist
 app/styles/generated/*.css
 
 build
+server/build

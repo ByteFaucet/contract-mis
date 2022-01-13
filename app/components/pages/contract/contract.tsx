@@ -1,13 +1,6 @@
 import { Form } from '~/components/common/remix';
 
-import {
-  Button,
-  Divider,
-  Input,
-  NumberInput,
-  PasswordInput,
-  TextInput,
-} from '@mantine/core';
+import { Button, Divider, TextInput } from '@mantine/core';
 import { DatePicker } from '@mantine/dates';
 import * as z from 'zod';
 
@@ -71,8 +64,6 @@ function validateDateFormat(value: string | null) {
 export default function ContractForm(props: ContractFormProps) {
   const { disabled, contract, type, ...formProps } = props;
   const submit = useSubmit();
-
-  console.log({ contract });
 
   const {
     register,
