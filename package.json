@@ -21,7 +21,7 @@
     "prisma:generate": "npx prisma generate",
     "prisma:seed": "npx prisma db seed",
     "studio": "npx prisma studio",
-    "serve": "node -r esbuild-register ./server",
+    "serve": "cross-env NODE_ENV=production node -r esbuild-register ./server",
     "db:staging:push": "dotenv -e .env.staging npx prisma migrate reset"
   },
   "dependencies": {
@@ -53,6 +53,7 @@
     "dayjs": "^1.10.7",
     "dotenv": "^10.0.0",
     "express": "^4.17.2",
+    "express-basic-auth": "^1.2.1",
     "faker": "^4.1.0",
     "i18next": "^21.6.4",
     "js-cookie": "^3.0.1",

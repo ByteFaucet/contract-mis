@@ -13,11 +13,12 @@ const routes = [
     label: 'Already have an account? Login',
     heading: 'Welcome to Contract Management Information System',
   },
-  {
-    path: '/auth/register',
-    label: "Don't have an account? Register",
-    heading: 'Register for an account',
-  },
+  // (note): is protected through basic auth
+  // {
+  //   path: '/auth/register',
+  //   label: "Don't have an account? Register",
+  //   heading: 'Register for an account',
+  // },
   {
     path: '/auth/reset',
     label: 'Forgot password?',
@@ -33,9 +34,13 @@ export default function AdminLayout() {
 
   const footerRoutes = routes.filter((route) => route.path !== pathname);
 
-  const { heading } = routes.find(
+  const { heading } = (routes.find(
     (route) => route.path === pathname
-  ) as RouteProp;
+  ) as RouteProp) ?? {
+    path: '/auth/register',
+    label: "Don't have an account? Register",
+    heading: 'Register for an account',
+  };
 
   return (
     <div>

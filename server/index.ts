@@ -4,6 +4,7 @@ import { createRequestHandler } from '@remix-run/express';
 // third-party
 import express from 'express';
 import morgan from 'morgan';
+import basicAuth from 'express-basic-auth';
 import compression from 'compression';
 
 import { CORN_ID } from './cron';
@@ -34,6 +35,20 @@ app.use(
 app.use(morgan(MODE === 'production' ? 'combined' : 'dev'));
 
 // needs to handle all verbs (GET, POST, etc.)
+// (note): Register router must be protected by the basic auth for production
+
+if (MODE === 'production')
+  app.get(
+    '/auth/register',
+    basicAuth({
+      challenge: true,
+      users: {
+        bytefaucet: process.env.ADMIN_PASSWORD || 'supersecretpassword',
+      },
+    }),
+    createRequestHandler({ build: require(BUILD_DIR), mode: MODE })
+  );
+
 app.all(
   '*',
   MODE === 'production'

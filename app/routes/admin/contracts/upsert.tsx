@@ -30,8 +30,6 @@ export const action: ActionFunction = async ({ request }) => {
     type: 'create' | 'edit';
   };
 
-  console.log({ rest });
-
   try {
     switch (type) {
       case 'create':

@@ -4,7 +4,11 @@ import { createCookieSessionStorage } from 'remix';
 // config
 import { CONFIG } from '../config';
 
-const ONE_WEEK = 1000 * 60 * 60 * 24 * 7; // one in ms
+const ONE_WEEK = 1000 * 60 * 60 * 24 * 7; // one week in ms
+
+// (bug): With TTL notification is not working in production build
+// make sure to test it before using this
+const NOTIFICATION_TTL = 5; // 15 secs in ms
 
 export const sessionStorage = createCookieSessionStorage({
   cookie: {
@@ -29,8 +33,8 @@ export const notificationSession = createCookieSessionStorage({
     path: '/',
     httpOnly: false,
     secrets: [CONFIG.APP_SECRET],
-    secure: CONFIG.NODE_ENV === 'production',
-    // notification will only stay on for 10 secs at max within the session
-    expires: new Date(Date.now() + 10 * 1000),
+    secure: false,
+    // notification will only stay on for 15 secs at max within the session
+    maxAge: NOTIFICATION_TTL,
   },
 });

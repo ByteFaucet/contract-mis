@@ -58,8 +58,6 @@ const schema = z
   });
 
 export let action: ActionFunction = async ({ request }) => {
-  // (todo): handle ?next query for redirect
-  // (todo): handle stupid auth api from remix-auth
   const notifySession = await notificationSession.getSession(
     request.headers.get('Cookie')
   );
