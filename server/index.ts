@@ -76,6 +76,9 @@ app.all(
 console.log(`todo: [Cron]: Starting ${CORN_ID}`);
 
 app.listen(PORT, () => {
+  // (note): pre-loading the build-dir before starting the server
+  // so it has a very fast initial response
+  require(BUILD_DIR);
   console.log(`Express server listening on port ${PORT}`);
 });
 
