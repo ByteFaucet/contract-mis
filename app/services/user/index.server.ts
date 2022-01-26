@@ -14,6 +14,7 @@ export function getUser(userId: string) {
       name: true,
       phoneNumber: true,
       office: true,
+      updatedAt: true,
     },
   });
 }

@@ -68,9 +68,7 @@ export function FlashNotificationProvider({
 
     // delete the cookie
     // (note): Removing just a temporary way.
-    () => {
-      JSCookies.remove('__notify');
-    };
+    JSCookies.remove('__notify');
   }, [notification]);
 
   // just an thought to show the notification

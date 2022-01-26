@@ -33,50 +33,35 @@ import { PlusIcon } from '@primer/octicons-react';
 import type { User } from '@prisma/client';
 import { db } from '~/utils/db.server';
 import { generateEtag } from '~/utils/etag.server';
+import { useTimedBusy } from '~/hooks/useTimedBusy';
+import { notFound } from 'remix-utils';
 
 export const loader: LoaderFunction = async ({ request }) => {
   const url = new URL(request.url);
   const next = `${url.pathname}?${url.searchParams.toString()}`;
 
   // (note): Protecting all /admin routes with authentication
-  const user = (await authenticator.isAuthenticated(request, {
+  const authUser = (await authenticator.isAuthenticated(request, {
     failureRedirect: `/auth/login?next=${next}`,
   })) as User;
 
-  const { updatedAt } = await db.user.findFirst({
-    where: {
-      id: user.id,
-    },
-    select: {
-      updatedAt: true,
-    },
-    rejectOnNotFound: () => {
-      throw new Response('Not-found', {
-        status: 404,
-      });
-    },
-  });
+  const user = await getUser(authUser.id);
+
+  if (!user) throw notFound({ message: 'User not found' });
 
   return json(
-    { user: await getUser(user.id) },
+    { user },
     {
       headers: {
-        'Cache-Control': 'private, max-age=5, stale-while-revalidate=5',
-        ETag: generateEtag(updatedAt.toDateString()),
+        'Cache-Control': 'private, max-age=300, stale-while-revalidate=300',
+        ETag: generateEtag(user.updatedAt.toDateString()),
       },
     }
   );
 };
 
 export default function AdminLayout() {
-  const transition = useTransition();
-
-  const isBusy =
-    transition.state === 'submitting' || transition.state === 'loading';
-
-  const [isBusyDebounced] = useDebouncedValue(isBusy, 250, {
-    leading: false,
-  });
+  const [isBusy] = useTimedBusy();
 
   return (
     <AppShell
@@ -121,7 +106,7 @@ export default function AdminLayout() {
       }
     >
       <section className='mb-8 w-full h-full relative'>
-        <LoadingOverlay visible={isBusyDebounced} />
+        <LoadingOverlay visible={isBusy} />
         <Outlet />
       </section>
     </AppShell>

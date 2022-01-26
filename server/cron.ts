@@ -11,3 +11,28 @@
 // 5. Send the warning
 
 export const CORN_ID = 'contract-mis-cron';
+
+// function addSchedule(props: AddScheduleProps) {}
+
+// function deleteSchedule(props: { id: string }) {}
+
+// for one office -> 2 jobs always running
+// office-about-to-expire-schedule
+// office-bank-warning-scheudle
+
+// createPdfFromTemplate({ html, context }): FileBuffer {}
+// createSMSTemplate({ template, context }): string {}
+
+// (responsibility):
+// 1. Send Email to the contractor (from template)
+// 2. Send SMS to the contractor (from template)
+// 3. Notify Office Personnel
+// aboutToExpireNotify({ office, contract }){}
+
+// aboutToExpireNotifyBank({ office, contract }){}
+
+// notifyOfficePersonnel({office, contract}) {}
+
+// morning 6-10 samma ma sakincha
+
+// templates
