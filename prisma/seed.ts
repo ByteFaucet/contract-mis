@@ -19,17 +19,19 @@ function generateContract() {
     contractorAddress: faker.address.streetAddress(),
     contractorPhone: faker.phone.phoneNumber('(###) ###-####'),
     contractorEmail: faker.internet.email(),
-    abgNo: faker.phone.phoneNumber('(###) ###-####'),
-    abgDescription: faker.lorem.words(20),
-    abgAmount: parseFloat(faker.commerce.price(5_00_000, 10_00_000)),
-    abgCompletionDate: faker.date.between(
+
+    insuranceAmount: parseFloat(faker.commerce.price(5_00_000, 10_00_000)),
+    insuranceCompanyName: faker.name.findName(),
+    insuranceCompletionDate: faker.date.between(
       new Date(2022, 1, 1),
       new Date(2024, 1, 1)
     ),
-    abgIssuedDate: faker.date.between(
+    insuranceDescription: '',
+    insuranceIssuedDate: faker.date.between(
       new Date(2022, 1, 1),
       new Date(2024, 1, 1)
     ),
+
     pbgNo: faker.phone.phoneNumber('(###) ###-####'),
     pbgDescription: faker.lorem.words(20),
     pbgAmount: parseFloat(faker.commerce.price(5_00_000, 100_000_000)),
@@ -41,12 +43,19 @@ function generateContract() {
       new Date(2022, 1, 1),
       new Date(2024, 1, 1)
     ),
-    bankName: '',
-    bankAccountNumber: faker.finance.account(),
-    bankAccountName: faker.finance.accountName(),
-    bankBranch: faker.finance.account(),
-    bankEmail: faker.internet.email(),
     contractNo: faker.internet.mac(),
+    pbgBankEmail: faker.internet.email(),
+    pbgBankName: faker.name.findName(),
+    workScheduleBankEmail: faker.internet.email(),
+    workScheduleBankName: faker.name.findName(),
+    workScheduleEnd: faker.date.between(
+      new Date(2022, 1, 1),
+      new Date(2024, 1, 1)
+    ),
+    workScheduleStart: faker.date.between(
+      new Date(2022, 1, 1),
+      new Date(2024, 1, 1)
+    ),
   };
 }
 

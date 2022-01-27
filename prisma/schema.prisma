@@ -55,9 +55,10 @@ model Office {
   remainingSMS   Int @default(1000)
   remainingEmail Int @default(1000)
 
-  users     User[]
-  contracts Contract[]
-  settings  Settings   @relation(fields: [settingsId], references: [id])
+  users                     User[]
+  contracts                 Contract[]
+  advancedPaymentGuarantees AdvancedPaymentGuarantee[]
+  settings                  Settings                   @relation(fields: [settingsId], references: [id])
 
   // references
   settingsId String @unique
@@ -110,35 +111,56 @@ model Contract {
   contractorPhone   String
   contractorEmail   String
 
-  // (todo) ABG details
-  // this can be multiple think about it
-  // also it's called ABG (Advanced Bank Guarantee)
-  abgNo             String
-  abgDescription    String
-  abgAmount         Float
-  abgCompletionDate DateTime @default(now())
-  abgIssuedDate     DateTime @default(now())
+  // apg details
+  advancedPaymentGuarantees AdvancedPaymentGuarantee[]
 
   // pbg details
   pbgNo             String
-  pbgDescription    String
+  pbgDescription    String?
   pbgAmount         Float
   pbgCompletionDate DateTime @default(now())
   pbgIssuedDate     DateTime
+  pbgBankName       String
+  pbgBankEmail      String
 
-  // bank details
-  bankName          String
-  bankAccountNumber String
-  bankAccountName   String
-  bankBranch        String
-  bankEmail         String
+  // insurance details
+  insuranceCompanyName    String
+  insuranceAmount         Float
+  insuranceIssuedDate     DateTime @default(now())
+  insuranceCompletionDate DateTime
+  insuranceDescription    String?
+
+  // work schedule
+  workScheduleStart     DateTime
+  workScheduleEnd       DateTime
+  workScheduleBankName  String
+  workScheduleBankEmail String
 
   // references
   officeId String?
   userId   String?
 
-
   @@unique([id, officeId])
+}
+
+model AdvancedPaymentGuarantee {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  no             String
+  description    String
+  amount         Float
+  completionDate DateTime @default(now())
+  issuedDate     DateTime @default(now())
+  bankName       String
+  bankEmail      String
+
+  contract   Contract? @relation(fields: [contractId], references: [id])
+  contractId String?
+
+  office   Office? @relation(fields: [officeId], references: [id])
+  officeId String?
 }
 
 model Settings {
@@ -178,10 +200,3 @@ model Events {
   type   TemplateType
   status EventStatus  @default(PENDING)
 }
-
-// JWT Structure
-// {
-//   "id": "",
-//    "userId": "",
-//   "officeId": "",
-// }
