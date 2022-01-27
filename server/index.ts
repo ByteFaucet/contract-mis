@@ -18,6 +18,12 @@ const PORT = process.env.PORT || 3000;
 const app = express();
 app.use(compression());
 
+// marking product as bytefaucet
+app.use((req, res, next) => {
+  res.set('X-Powered-By', 'bytefaucet');
+  next();
+});
+
 // (loading static assets)
 app.use(
   express.static(PUBLIC_DIR, {
