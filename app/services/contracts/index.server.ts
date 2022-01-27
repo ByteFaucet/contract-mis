@@ -27,7 +27,7 @@ function getStatus(completionDate: Date, threshold = 45) {
   return 'on-going';
 }
 
-export async function countContracts(
+async function countContracts(
   officeId: string,
   props?: Partial<FindContractProps>
 ) {
@@ -64,7 +64,7 @@ export async function countContracts(
   }
 }
 
-export async function findManyContracts(
+async function findManyContracts(
   officeId: string,
   props?: Partial<FindContractProps>
 ) {
@@ -125,3 +125,50 @@ export async function findManyContracts(
     return [];
   }
 }
+
+// (note): CURD Operations for contract
+async function createContract() {}
+
+async function updateContract() {}
+
+async function deleteContract({
+  id,
+  officeId,
+}: {
+  id: string;
+  officeId: string;
+}) {
+  await db.contract.delete({
+    where: {
+      id_officeId: {
+        id,
+        officeId,
+      },
+    },
+  });
+}
+
+type ApgBase = {
+  id: string;
+  contractId: string;
+  officeId: string;
+};
+
+type UpdateApgProps = ApgBase & {
+  data: Record<string, any>;
+};
+
+// (note): CURD operations for apg items
+async function createApg({
+  contractId,
+  officeId,
+  data,
+}: Pick<ApgBase, 'contractId' | 'officeId'> & {
+  data: Record<string, any>;
+}) {}
+
+async function deleteApg({ id, contractId, officeId }: ApgBase) {}
+
+async function updateApg({ id, contractId, officeId, data }: UpdateApgProps) {}
+
+export { countContracts, findManyContracts };

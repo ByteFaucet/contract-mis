@@ -13,6 +13,9 @@ import { Authenticator, AuthorizationError } from 'remix-auth';
 export async function login({ email, password }: LoginProps) {
   // (todo): Handle Error Checking
   // probably need to throw a response.
+  // (todo): fetch all the user and add it to the session itself
+  // probably don't need the fetch everytime
+  // our permission is handled by the officeId and it's own system.
   const { password: savedPassword, ...user } = await db.user.findFirst({
     where: {
       email,
@@ -96,13 +99,7 @@ authenticator.use(
     const email = form.get('email') as string;
     const password = form.get('password') as string;
 
-    const user = await login({ email, password });
-
-    return {
-      id: user.id,
-      email: user.email,
-      officeId: user.officeId,
-    };
+    return await login({ email, password });
   }),
   'form-based'
 );

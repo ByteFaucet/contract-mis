@@ -1,7 +1,9 @@
 // prisma
+import { Office, User } from '@prisma/client';
 import { db } from '~/utils/db.server';
+import { authenticator } from '../auth/index.server';
 
-export function getUser(userId: string) {
+function getUser(userId: string) {
   return db.user.findFirst({
     where: {
       id: userId,
@@ -18,3 +20,16 @@ export function getUser(userId: string) {
     },
   });
 }
+
+async function getUserFromRequest(request: Request) {
+  let url = new URL(request.url);
+  let next = `${url.pathname}?${url.searchParams.toString()}`;
+
+  let user = await authenticator.isAuthenticated(request, {
+    failureRedirect: next ? `/auth/login?next=${next}` : '/auth/login',
+  });
+
+  return user as User & Office;
+}
+
+export { getUser, getUserFromRequest };

@@ -27,6 +27,10 @@ export function useUser() {
   // if not throws a warning in the console in dev mode
   const matches = useMatches();
 
-  return matches.find(({ pathname }) => pathname === '/admin')?.data
+  let user = matches.find(({ pathname }) => pathname === '/admin')?.data
     ?.user as AuthenticationUser;
+
+  if (!user) throw new Error('Using user without authentication');
+
+  return user;
 }

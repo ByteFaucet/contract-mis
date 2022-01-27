@@ -1,18 +1,8 @@
 // remix
-import { json, Outlet, useTransition, LoaderFunction } from 'remix';
+import { json, Outlet, LoaderFunction, ShouldReloadFunction } from 'remix';
 
 // design-system
-import {
-  Group,
-  Navbar,
-  Button,
-  AppShell,
-  ScrollArea,
-  LoadingOverlay,
-} from '@mantine/core';
-
-// hooks
-import { useDebouncedValue } from '@mantine/hooks';
+import { Group, Navbar, Button, AppShell, ScrollArea } from '@mantine/core';
 
 // components
 import { Emblem } from '~/components/common';
@@ -23,46 +13,36 @@ import { UserCard } from '~/components/common/UserCard';
 import { NAVLINKS } from '~/constants/navbar';
 
 // services
-import { getUser } from '~/services/user/index.server';
-import { authenticator } from '~/services/auth/index.server';
+import { getUserFromRequest, getUser } from '~/services/user/index.server';
 
 // third-party
 import { PlusIcon } from '@primer/octicons-react';
 
 // types
-import type { User } from '@prisma/client';
-import { db } from '~/utils/db.server';
-import { generateEtag } from '~/utils/etag.server';
-import { useTimedBusy } from '~/hooks/useTimedBusy';
-import { notFound } from 'remix-utils';
+import { generateEtag, notModified } from '~/utils/etag.server';
 
 export const loader: LoaderFunction = async ({ request }) => {
-  const url = new URL(request.url);
-  const next = `${url.pathname}?${url.searchParams.toString()}`;
+  let { id } = await getUserFromRequest(request);
+  let user = await getUser(id);
 
-  // (note): Protecting all /admin routes with authentication
-  const authUser = (await authenticator.isAuthenticated(request, {
-    failureRedirect: `/auth/login?next=${next}`,
-  })) as User;
+  let etag = generateEtag(JSON.stringify(user));
+  let notModifiedResponse = notModified(request, etag);
 
-  const user = await getUser(authUser.id);
-
-  if (!user) throw notFound({ message: 'User not found' });
-
-  return json(
-    { user },
-    {
-      headers: {
-        'Cache-Control': 'private, max-age=300, stale-while-revalidate=300',
-        ETag: generateEtag(user.updatedAt.toDateString()),
-      },
-    }
+  return (
+    notModifiedResponse ??
+    json(
+      { user },
+      {
+        headers: {
+          ETag: etag,
+          Vary: 'cookie',
+        },
+      }
+    )
   );
 };
 
 export default function AdminLayout() {
-  const [isBusy] = useTimedBusy();
-
   return (
     <AppShell
       fixed
@@ -106,7 +86,6 @@ export default function AdminLayout() {
       }
     >
       <section className='mb-8 w-full h-full relative'>
-        <LoadingOverlay visible={isBusy} />
         <Outlet />
       </section>
     </AppShell>
@@ -114,6 +93,7 @@ export default function AdminLayout() {
 }
 
 export const ErrorBoundary = () => {
+  // (todo): add better error boundary for the layout admin route.
   return (
     <div>
       <a href='/admin/dashboard'>

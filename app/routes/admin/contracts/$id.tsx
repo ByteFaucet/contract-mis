@@ -10,6 +10,7 @@ import {
   Outlet,
   useTransition,
   ActionFunction,
+  useFetcher,
 } from 'remix';
 
 // prisma
@@ -30,7 +31,7 @@ import { Anchor, Button } from '@mantine/core';
 import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
-import { HiddenInputFieldset } from '~/components/common';
+import { ActionButton, HiddenInputFieldset } from '~/components/common';
 import { MailIcon, PaperAirplaneIcon } from '@primer/octicons-react';
 import { sendMail } from '~/services/mail.server';
 import { sendSMS } from '~/services/sms.service';
@@ -43,8 +44,24 @@ export const handle = {
   title: 'Contract Details',
 };
 
+export let action: ActionFunction = async ({ request }) => {
+  let form = await request.formData();
+  let action = form.get('_action');
+  switch (action) {
+    case 'sendEmail':
+      break;
+    case 'sendSMS':
+      break;
+  }
+
+  return { ok: true };
+};
+
 export const loader: LoaderFunction = async ({ request, params }) => {
   const user = await getAuthUser(request);
+
+  // (todo): we can fetch the contract leter no
+  // no need to fetch for unnecessary routes
 
   return json(
     {
@@ -69,50 +86,33 @@ export const loader: LoaderFunction = async ({ request, params }) => {
 export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
 
-  const transition = useTransition();
-
-  const isBusy =
-    transition.state === 'submitting' || transition.state === 'loading';
+  // (todo): remove the similar component
+  // just use it inside routes
 
   return (
     <section className='mb-12 overflow-x-hidden'>
       <section className='flex'>
-        <Form method='post' action='/admin/contracts/send'>
-          {/* (todo): Later can be migrated so that we can handle templates */}
-          <HiddenInputFieldset
-            values={{
-              __action: 'sendEmail',
-              email: contract.contractorEmail,
-              content: 'Your contract is expiring soon please update!',
-            }}
-          />
-          <Button
-            loading={isBusy}
-            leftIcon={<MailIcon />}
-            color='indigo'
-            type='submit'
-          >
-            Send Email
-          </Button>
-        </Form>
-        <Form method='post' className='ml-4' action='/admin/contracts/send'>
-          <HiddenInputFieldset
-            values={{
-              __action: 'sendSMS',
-              phone: contract.contractorPhone,
-              content: 'Your contract is expiring soon please update!',
-            }}
-          />
-          {/* (todo): Later can be migrated so that we can handle templates */}
-          <Button
-            loading={isBusy}
-            leftIcon={<PaperAirplaneIcon />}
-            color='indigo'
-            type='submit'
-          >
-            Send SMS
-          </Button>
-        </Form>
+        <ActionButton
+          icon={<MailIcon />}
+          action='sendEmail'
+          payload={{
+            email: contract.contractorEmail,
+            content: 'Your contract is expiring soon please update!',
+          }}
+        >
+          Send Email
+        </ActionButton>
+        <ActionButton
+          icon={<PaperAirplaneIcon />}
+          className='ml-4'
+          action='sendSms'
+          payload={{
+            phone: contract.contractorPhone,
+            content: 'Your contract is expiring soon please update!',
+          }}
+        >
+          Send SMS
+        </ActionButton>
       </section>
 
       <Outlet context={{ contract }} />
@@ -120,6 +120,7 @@ export default function ContractDetails() {
   );
 }
 
+// error-boundary
 export const ErrorBoundary: ErrorBoundaryComponent = ({ children, error }) => {
   console.error('Handling $id error;', error);
 
@@ -134,6 +135,7 @@ export const ErrorBoundary: ErrorBoundaryComponent = ({ children, error }) => {
   );
 };
 
+// catch-boundary
 export const CatchBoundary: CatchBoundaryComponent = () => {
   const caught = useCatch();
   const navigate = useNavigate();

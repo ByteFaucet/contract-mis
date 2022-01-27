@@ -14,6 +14,8 @@ export const handle = {
   title: 'Edit Contract',
 };
 
+// (todo): Add validation and action for update
+
 export default function ContractDetails() {
   const { contract } = useOutletContext<OutletData>();
 

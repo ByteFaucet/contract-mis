@@ -12,6 +12,9 @@ import {
   LoaderFunction,
   useSearchParams,
   useMatches,
+  ActionFunction,
+  useTransition,
+  redirect,
 } from 'remix';
 
 // design-system
@@ -54,6 +57,8 @@ import {
   SearchIcon,
 } from '@primer/octicons-react';
 import clsx from 'clsx';
+import { ConfirmContractDelete } from '~/components/pages/contract';
+import { getNotifySession } from '~/utils/notification.server';
 
 type Contract = {
   id: string;
@@ -101,6 +106,52 @@ export const loader: LoaderFunction = async ({ request }) => {
   );
 };
 
+export let action: ActionFunction = async ({ request }) => {
+  let form = await request.formData();
+  let action = form.get('_action');
+
+  let notification = await getNotifySession(request);
+
+  switch (action) {
+    case 'deleteContract':
+      const { id, officeId } = Object.fromEntries(form.entries()) as {
+        id: string;
+        officeId: string;
+      };
+
+      try {
+        await db.contract.delete({
+          where: {
+            id_officeId: {
+              id,
+              officeId,
+            },
+          },
+        });
+        notification.notify({
+          title: 'Successfully Deleted',
+          type: 'success',
+          message: 'Contract has been deleted',
+        });
+      } catch (error) {
+        console.log('Deleting contract error: ', error);
+        notification.notify({
+          title: 'Error Deleting Contract',
+          type: 'error',
+          message: 'Contract could not be deleted',
+        });
+      } finally {
+        return redirect(request.url, {
+          headers: {
+            'Set-Cookie': await notification.commit(),
+          },
+        });
+      }
+  }
+
+  return {};
+};
+
 function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {
   const childRoute = useOutlet();
   const { title } = (useMatches()
@@ -125,18 +176,30 @@ function DrawerOutlet(props: Omit<DrawerProps, 'opened' | 'onClose'>) {
     </Drawer>
   );
 }
-function ModalOutlet(props: Omit<ModalProps, 'opened' | 'onClose'>) {
-  const childRoute = useOutlet();
-  const isInChildRoute = Boolean(childRoute);
-  const [searchParams] = useSearchParams();
 
-  const navigate = useNavigate();
-  const onClose = () => navigate(`/admin/contracts?${searchParams.toString()}`);
+function ContractRow({ row }: any) {
+  let transition = useTransition();
+
+  let isDeleting =
+    transition.submission?.formData?.get('_action') === 'deleteContract' &&
+    transition.state === 'submitting' &&
+    transition.submission.formData.get('id') === row.original.id;
 
   return (
-    <Modal size='lg' opened={isInChildRoute} onClose={onClose}>
-      <Outlet context={{ onClose }} />
-    </Modal>
+    <tr
+      {...row.getRowProps()}
+      className={clsx('px-6 py-4 whitespace-nowrap text-sm', {
+        'opacity-20 bg-red-200': isDeleting,
+      })}
+    >
+      {row.cells.map((cell: any) => {
+        return (
+          <td {...cell.getCellProps()} className='px-3 py-4'>
+            <span>{cell.render('Cell')}</span>
+          </td>
+        );
+      })}
+    </tr>
   );
 }
 
@@ -238,17 +301,7 @@ export default function ContractsLayout() {
                   <PencilIcon />
                 </ActionIcon>
               </Anchor>
-              <Anchor
-                className='ml-2'
-                component={Link}
-                to={`${original.id}/delete`}
-                prefetch='intent'
-                preserveParams
-              >
-                <ActionIcon color='red' variant='filled'>
-                  <TrashIcon />
-                </ActionIcon>
-              </Anchor>
+              <ConfirmContractDelete id={original.id} />
             </div>
           );
         },
@@ -327,20 +380,7 @@ export default function ContractsLayout() {
               {contracts.length ? (
                 rows.map((row, i) => {
                   prepareRow(row);
-                  return (
-                    <tr
-                      {...row.getRowProps()}
-                      className='px-6 py-4 whitespace-nowrap text-sm'
-                    >
-                      {row.cells.map((cell) => {
-                        return (
-                          <td {...cell.getCellProps()} className='px-3 py-4'>
-                            <span>{cell.render('Cell')}</span>
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
+                  return <ContractRow key={row.original.id} row={row} />;
                 })
               ) : (
                 <tr className='w-full text-center h-48'>
@@ -412,12 +452,7 @@ export default function ContractsLayout() {
         </section>
         {/* Table */}
 
-        {/* Must be a drawer */}
-        {isDeleteOutlet ? (
-          <ModalOutlet />
-        ) : (
-          <DrawerOutlet size='50vw' position='right' noCloseOnClickOutside />
-        )}
+        <DrawerOutlet size='50vw' position='right' noCloseOnClickOutside />
       </section>
     </>
   );

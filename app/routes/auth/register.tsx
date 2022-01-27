@@ -26,11 +26,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // services
-import { notificationSession } from '~/services/session.server';
 import { authenticator, register } from '~/services/auth/index.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/utils/form';
+import { getNotifySession } from '~/utils/notification.server';
 
 // form validation resolver:
 const schema = z
@@ -58,9 +58,7 @@ const schema = z
   });
 
 export let action: ActionFunction = async ({ request }) => {
-  const notifySession = await notificationSession.getSession(
-    request.headers.get('Cookie')
-  );
+  let notification = await getNotifySession(request);
 
   try {
     const formData = await request.formData();
@@ -71,7 +69,7 @@ export let action: ActionFunction = async ({ request }) => {
 
     await register({ ...rest, name: `${firstName} ${lastName}` });
 
-    notifySession.flash('__notification__', {
+    notification.notify({
       title: 'Registration Succesful',
       type: 'success',
       message: 'You can login into your account',
@@ -79,12 +77,12 @@ export let action: ActionFunction = async ({ request }) => {
 
     return redirect('/auth/login', {
       headers: {
-        'Set-Cookie': await notificationSession.commitSession(notifySession),
+        'Set-Cookie': await notification.commit(),
       },
     });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      notifySession.flash('__notification__', {
+      notification.notify({
         title: 'Registration Error',
         type: 'error',
         message: 'Registration Failed',
@@ -98,15 +96,13 @@ export let action: ActionFunction = async ({ request }) => {
         },
         {
           headers: {
-            'Set-Cookie': await notificationSession.commitSession(
-              notifySession
-            ),
+            'Set-Cookie': await notification.commit(),
           },
         }
       );
     }
 
-    notifySession.flash('__notification__', {
+    notification.notify({
       title: 'Registration Error',
       type: 'error',
       message: 'Registration Failed',
@@ -118,7 +114,7 @@ export let action: ActionFunction = async ({ request }) => {
       },
       {
         headers: {
-          'Set-Cookie': await notificationSession.commitSession(notifySession),
+          'Set-Cookie': await notification.commit(),
         },
       }
     );

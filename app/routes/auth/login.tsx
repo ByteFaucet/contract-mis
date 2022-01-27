@@ -25,11 +25,10 @@ import { notificationSession } from '~/services/session.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/utils/form';
+import { getNotifySession } from '~/utils/notification.server';
 
 export let action: ActionFunction = async ({ request }) => {
-  const notifySession = await notificationSession.getSession(
-    request.headers.get('Cookie')
-  );
+  let notification = await getNotifySession(request);
 
   const next = new URL(request.url).searchParams.get('next');
 
@@ -40,22 +39,19 @@ export let action: ActionFunction = async ({ request }) => {
     });
   } catch (errorOrResponse) {
     if (errorOrResponse instanceof Response) {
-      notifySession.flash('__notification__', {
+      notification.notify({
         title: 'Login Succesful',
         type: 'success',
-        message: '',
       });
-      errorOrResponse.headers.append(
-        'Set-Cookie',
-        await notificationSession.commitSession(notifySession)
-      );
+
+      errorOrResponse.headers.append('Set-Cookie', await notification.commit());
 
       if (next) errorOrResponse.headers.set('Location', next);
 
       return errorOrResponse;
     }
 
-    notifySession.flash('__notification__', {
+    notification.notify({
       title: 'Login Failed',
       type: 'error',
       message: 'Invalid email or password',
@@ -69,7 +65,7 @@ export let action: ActionFunction = async ({ request }) => {
       },
       {
         headers: {
-          'Set-Cookie': await notificationSession.commitSession(notifySession),
+          'Set-Cookie': await notification.commit(),
         },
       }
     );

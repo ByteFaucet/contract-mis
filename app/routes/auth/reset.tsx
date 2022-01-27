@@ -23,13 +23,12 @@ import { notificationSession } from '~/services/session.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/utils/form';
+import { getNotifySession } from '~/utils/notification.server';
 
 export const action: ActionFunction = async ({ request }) => {
   // (todo): handle ?next query for redirect
   // (todo): handle stupid auth api from remix-auth
-  const notifySession = await notificationSession.getSession(
-    request.headers.get('Cookie')
-  );
+  let notification = await getNotifySession(request);
   const formData = await request.formData();
 
   const __type = formData.get('__type');

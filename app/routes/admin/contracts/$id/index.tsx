@@ -31,6 +31,9 @@ type OutletData = {
   contract: Contract;
 };
 
+// (todo): add the loader her to fetch the contract here
+// rather than fetching data in the layout route.
+
 export default function ContractDetails() {
   const { contract } = useOutletContext<OutletData>();
 
