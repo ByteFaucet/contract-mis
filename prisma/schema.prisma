@@ -93,10 +93,12 @@ model Contract {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // office issuing contract
-  office Office? @relation(fields: [officeId], references: [id])
+  // metadata
+  isContractClosed Boolean @default(false)
 
-  addedBy User? @relation(fields: [userId], references: [id])
+  // office issuing contract
+  office  Office? @relation(fields: [officeId], references: [id])
+  addedBy User?   @relation(fields: [userId], references: [id])
 
   // contracts according to the excel sheet
   // contract consist of all the details surrounding
@@ -177,6 +179,14 @@ model Settings {
   // when to send out the email and sms
   emailSchedule String @default("0 0 * * *")
   smsSchedule   String @default("0 0 * * *")
+
+  // thresholds (in days)
+  // (note): only fetch the contracts
+  // that have exact match to the threshold
+  bankThreshold         Int @default(1)
+  insuranceThreshold    Int @default(1)
+  contractorThreshold   Int @default(15)
+  workScheduleThreshold Int @default(5)
 
   officeId String? @unique
 }

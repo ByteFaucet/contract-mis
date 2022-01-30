@@ -17,7 +17,7 @@ function generateContract() {
     amount: parseFloat(faker.commerce.price(5_00_000, 100_000_000)),
     contractorName: faker.name.findName(),
     contractorAddress: faker.address.streetAddress(),
-    contractorPhone: faker.phone.phoneNumber('(###) ###-####'),
+    contractorPhone: faker.phone.phoneNumber('98########'),
     contractorEmail: faker.internet.email(),
 
     insuranceAmount: parseFloat(faker.commerce.price(5_00_000, 10_00_000)),
@@ -32,7 +32,7 @@ function generateContract() {
       new Date(2024, 1, 1)
     ),
 
-    pbgNo: faker.phone.phoneNumber('(###) ###-####'),
+    pbgNo: faker.phone.phoneNumber('98########'),
     pbgDescription: faker.lorem.words(20),
     pbgAmount: parseFloat(faker.commerce.price(5_00_000, 100_000_000)),
     pbgCompletionDate: faker.date.between(
@@ -61,9 +61,8 @@ function generateContract() {
 
 // #region (Auth Test)
 (async () => {
-  await db.user.upsert({
-    where: { email: 'gaurav@bytefaucet.com' },
-    create: {
+  await db.user.create({
+    data: {
       id: 'demo-account',
       email: 'gaurav@bytefaucet.com',
       password: hashPassword('password'),
@@ -82,13 +81,11 @@ function generateContract() {
           contracts: {
             createMany: {
               data: Array.from({ length: 2000 }).map(() => generateContract()),
-              skipDuplicates: true,
             },
           },
         },
       },
     },
-    update: {},
   });
 
   console.log(
