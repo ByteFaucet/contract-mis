@@ -13,7 +13,7 @@ export const loader: LoaderFunction = async ({ request }) => {
   return redirect('/auth/login', {
     headers: {
       'Set-Cookie': await destroySession(session),
-      'Clear-Site-Data': 'cache',
+      'Clear-Site-Data': '"cookies"',
     },
   });
 };

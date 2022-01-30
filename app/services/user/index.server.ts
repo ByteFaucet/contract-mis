@@ -15,7 +15,11 @@ function getUser(userId: string) {
       isFirstPasswordSet: true,
       name: true,
       phoneNumber: true,
-      office: true,
+      office: {
+        include: {
+          settings: true,
+        },
+      },
       updatedAt: true,
     },
   });
@@ -29,7 +33,7 @@ async function getUserFromRequest(request: Request) {
     failureRedirect: next ? `/auth/login?next=${next}` : '/auth/login',
   });
 
-  return user as User & Office;
+  return user as User & { office: Office };
 }
 
 export { getUser, getUserFromRequest };

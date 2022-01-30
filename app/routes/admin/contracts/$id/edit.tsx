@@ -12,6 +12,7 @@ type OutletData = {
 
 export const handle = {
   title: 'Edit Contract',
+  showBack: true,
 };
 
 // (todo): Add validation and action for update
@@ -20,14 +21,10 @@ export default function ContractDetails() {
   const { contract } = useOutletContext<OutletData>();
 
   return (
-    <section className='mb-12 overflow-x-hidden'>
-      <section>
-        <ContractForm
-          type='edit'
-          action='/admin/contracts/upsert'
-          contract={contract}
-        />
-      </section>
-    </section>
+    <ContractForm
+      type='edit'
+      action='/admin/contracts/upsert'
+      contract={contract}
+    />
   );
 }

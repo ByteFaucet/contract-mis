@@ -1,6 +1,5 @@
 // remix
 import {
-  Link,
   LoaderFunction,
   useLoaderData,
   json,
@@ -23,7 +22,9 @@ import { getAuthUser } from '~/services/auth/index.server';
 import { notFound } from 'remix-utils';
 
 // components
-import { Form } from '~/components/common/remix';
+import { Link } from '~/components/common/remix';
+
+import { PlusIcon, TelescopeIcon, ArrowLeftIcon } from '@primer/octicons-react';
 
 // types
 import type { Contract } from '@prisma/client';
@@ -31,17 +32,10 @@ import { Anchor, Button } from '@mantine/core';
 import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
-import { ActionButton, HiddenInputFieldset } from '~/components/common';
-import { MailIcon, PaperAirplaneIcon } from '@primer/octicons-react';
-import { sendMail } from '~/services/mail.server';
-import { sendSMS } from '~/services/sms.service';
+import { useScrollIntoView } from '@mantine/hooks';
 
 type LoaderData = {
   contract: Contract;
-};
-
-export const handle = {
-  title: 'Contract Details',
 };
 
 export let action: ActionFunction = async ({ request }) => {
@@ -70,6 +64,13 @@ export const loader: LoaderFunction = async ({ request, params }) => {
           id: params.id,
           officeId: user.office.id,
         },
+        include: {
+          advancedPaymentGuarantees: {
+            orderBy: {
+              completionDate: 'desc',
+            },
+          },
+        },
         rejectOnNotFound: () => {
           throw notFound({ id: params.id });
         },
@@ -86,36 +87,20 @@ export const loader: LoaderFunction = async ({ request, params }) => {
 export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
 
-  // (todo): remove the similar component
-  // just use it inside routes
+  useEffect(() => {
+    window.scroll({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }, []);
 
   return (
     <section className='mb-12 overflow-x-hidden'>
-      <section className='flex'>
-        <ActionButton
-          icon={<MailIcon />}
-          action='sendEmail'
-          payload={{
-            email: contract.contractorEmail,
-            content: 'Your contract is expiring soon please update!',
-          }}
-        >
-          Send Email
-        </ActionButton>
-        <ActionButton
-          icon={<PaperAirplaneIcon />}
-          className='ml-4'
-          action='sendSms'
-          payload={{
-            phone: contract.contractorPhone,
-            content: 'Your contract is expiring soon please update!',
-          }}
-        >
-          Send SMS
-        </ActionButton>
+      <section className='mb-12 overflow-x-hidden'>
+        <section>
+          <Outlet context={{ contract }} />
+        </section>
       </section>
-
-      <Outlet context={{ contract }} />
     </section>
   );
 }
@@ -125,13 +110,25 @@ export const ErrorBoundary: ErrorBoundaryComponent = ({ children, error }) => {
   console.error('Handling $id error;', error);
 
   return (
-    <div>
-      Oops contract retriving error
-      <Anchor component={Link} to='/admin/contracts'>
-        Go back
-      </Anchor>
-      {children}
-    </div>
+    <section className='w-full grid place-content-center h-64 bg-gray-50 rounded border'>
+      <section className='text-center text-gray-500'>
+        <TelescopeIcon size={32} />
+      </section>
+      <p className='font-bold text-gray-500'>
+        Error retriving contract. Please try again
+      </p>
+
+      <section className='grid place-content-center my-4 w-full'>
+        <Link
+          to='/admin/contracts'
+          className='flex items-center text-blue-600 mr-2 flex-shrink-0 mb-2'
+          preserveParams
+        >
+          <ArrowLeftIcon />
+          <span className='ml-2 text-sm flex-shrink-0'>Go back</span>
+        </Link>
+      </section>
+    </section>
   );
 };
 
@@ -164,12 +161,25 @@ export const CatchBoundary: CatchBoundaryComponent = () => {
       return null;
     default:
       return (
-        <div>
-          Oops contract retriving error
-          <Anchor component={Link} to='/admin/contracts'>
-            Go back
-          </Anchor>
-        </div>
+        <section className='w-full grid place-content-center h-64 bg-gray-50 rounded border'>
+          <section className='text-center text-gray-500'>
+            <TelescopeIcon size={32} />
+          </section>
+          <p className='font-bold text-gray-500'>
+            Error retriving contract. Please try again
+          </p>
+
+          <section className='grid place-content-center my-4 w-full'>
+            <Link
+              to='/admin/contracts'
+              className='flex items-center text-blue-600 mr-2 flex-shrink-0 mb-2'
+              preserveParams
+            >
+              <ArrowLeftIcon />
+              <span className='ml-2 text-sm flex-shrink-0'>Go back</span>
+            </Link>
+          </section>
+        </section>
       );
   }
 };

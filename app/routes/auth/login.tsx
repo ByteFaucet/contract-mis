@@ -21,7 +21,6 @@ import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // services
 import { authenticator } from '~/services/auth/index.server';
-import { notificationSession } from '~/services/session.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/utils/form';

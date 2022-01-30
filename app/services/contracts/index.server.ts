@@ -99,7 +99,7 @@ async function findManyContracts(
         ...searchParty,
       },
       orderBy: {
-        updatedAt: 'desc',
+        createdAt: 'desc',
       },
       select: {
         id: true,

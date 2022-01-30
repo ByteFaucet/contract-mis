@@ -13,6 +13,7 @@ import { UserCard } from '~/components/common/UserCard';
 import { NAVLINKS } from '~/constants/navbar';
 
 // services
+import * as jwt from '~/services/jwt.server';
 import { getUserFromRequest, getUser } from '~/services/user/index.server';
 
 // third-party
@@ -36,6 +37,7 @@ export const loader: LoaderFunction = async ({ request }) => {
         headers: {
           ETag: etag,
           Vary: 'cookie',
+          'x-user': jwt.sign({ user }),
         },
       }
     )

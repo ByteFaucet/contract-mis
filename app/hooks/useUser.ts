@@ -2,7 +2,7 @@
 import { useMatches } from 'remix';
 
 // types
-import type { Office, UserRole } from '@prisma/client';
+import type { Office, UserRole, Settings } from '@prisma/client';
 
 type AuthenticationUser = {
   id: string;
@@ -17,7 +17,7 @@ type AuthenticationUser = {
   phoneNumber: string | null;
   role: UserRole;
   officeId: string;
-  office: Office;
+  office: Office & { settings: Settings };
 };
 
 export function useUser() {

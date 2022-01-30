@@ -1,47 +1,48 @@
 // remix
-import {
-  LoaderFunction,
-  useLoaderData,
-  json,
-  ErrorBoundaryComponent,
-  useCatch,
-  useNavigate,
-  Form,
-  useOutletContext,
-  ActionFunction,
-} from 'remix';
-
-// prisma
-import { db } from '~/utils/db.server';
-
-// services
-import { getAuthUser } from '~/services/auth/index.server';
-
-// third-party
-import { notFound } from 'remix-utils';
-
-// components
+import { Group, Button, Anchor } from '@mantine/core';
+import { useOutletContext } from 'remix';
 import { Link } from '~/components/common/remix';
 
-// types
-import type { Contract } from '@prisma/client';
-import ContractForm from '~/components/pages/contract/contract';
+import { PencilIcon } from '@primer/octicons-react';
+
+// components
+import { ContractDetails } from '~/components/pages/contract';
 
 type OutletData = {
-  contract: Contract;
+  contract: TContractDetails;
+};
+
+export let handle = {
+  title: 'Contract Details',
+  showBack: true,
 };
 
 // (todo): add the loader her to fetch the contract here
 // rather than fetching data in the layout route.
 
-export default function ContractDetails() {
+export default function ContractDetailsRoute() {
   const { contract } = useOutletContext<OutletData>();
 
   return (
-    <section className='mb-12 overflow-x-hidden'>
-      <section>
-        <ContractForm type='readonly' disabled contract={contract} />
-      </section>
+    <section>
+      <Group position='right' className='mb-4 -mt-2'>
+        <Anchor
+          component={Link}
+          prefetch='render'
+          to='edit'
+          preserveParams
+          variant='link'
+        >
+          <Button
+            variant='light'
+            className='mt-4'
+            leftIcon={<PencilIcon size={12} />}
+          >
+            <span>Edit Contract</span>
+          </Button>
+        </Anchor>
+      </Group>
+      <ContractDetails contract={contract} />
     </section>
   );
 }

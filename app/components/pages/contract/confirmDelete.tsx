@@ -53,7 +53,7 @@ export function ConfirmContractDelete({ id }: { id: string }) {
             </div>
           </div>
           <div className='px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse'>
-            <Form method='post' preserveParams>
+            <Form method='post' action='?index' preserveParams>
               <input hidden name='officeId' value={office.id} />
               <input hidden name='id' value={id} />
               <button
