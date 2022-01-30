@@ -148,6 +148,11 @@
   resolved "https://registry.npmjs.org/@mantine/hooks/-/hooks-3.4.3.tgz"
   integrity sha512-ThhObzxsoDoV/C9zBmRaPutxxOgr2NgIkyj1HVh+oou9f1yUhTHXYurPCo91iseaOjzfyZd+h0CgumAYO1Tgow==
 
+"@mantine/modals@^3.6.3":
+  version "3.6.3"
+  resolved "https://registry.yarnpkg.com/@mantine/modals/-/modals-3.6.3.tgz#e03cf28008e9728164bc87c0ee2092fd328994a1"
+  integrity sha512-2QoG3p5bD7cli73db3tjIdSsI2nF0z2UBmWdPEvgBEdhh/7wvk1gtqyNjNDGfvxAEBqd3IeTKw4fD9q5tMKDRw==
+
 "@mantine/notifications@^3.4.3":
   version "3.4.3"
   resolved "https://registry.npmjs.org/@mantine/notifications/-/notifications-3.4.3.tgz"
@@ -3787,6 +3792,11 @@ neo-async@^2.6.0:
   version "2.6.2"
   resolved "https://registry.yarnpkg.com/neo-async/-/neo-async-2.6.2.tgz#b4aafb93e3aeb2d8174ca53cf163ab7d7308305f"
   integrity sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==
+
+nepali-date-converter@^3.3.1:
+  version "3.3.1"
+  resolved "https://registry.yarnpkg.com/nepali-date-converter/-/nepali-date-converter-3.3.1.tgz#7b81c4b0a97572dd5ccfb69f2a973ad41d1ca15c"
+  integrity sha512-oiYJ+uWJGmdSEdJ+IEIZ4z1/vh5oTIgsEbzyoTR4tRn3vwJXtmuXOxiFzfWDUObbjPC68GoKotrm0rbD7Br8og==
 
 nice-try@^1.0.4:
   version "1.0.5"
