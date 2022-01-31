@@ -99,7 +99,7 @@ async function findManyContracts(
         ...searchParty,
       },
       orderBy: {
-        createdAt: 'desc',
+        updatedAt: 'desc',
       },
       select: {
         id: true,
@@ -108,17 +108,17 @@ async function findManyContracts(
         contractorEmail: true,
         contractorPhone: true,
         intendedCompletionDate: true,
+        isContractClosed: true,
       },
     });
 
     return contracts.map((contract) => {
       return {
         ...contract,
-        intendedCompletionDate: formatDistanceToNow(
+        humanizedCompletion: formatDistanceToNow(
           contract.intendedCompletionDate,
           { addSuffix: true }
         ),
-        status: getStatus(contract.intendedCompletionDate),
       };
     });
   } catch (error) {

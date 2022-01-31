@@ -58,6 +58,8 @@ import { PlusIcon, PencilIcon, SearchIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
 import { ConfirmContractDelete } from '~/components/pages/contract';
 import { getNotifySession } from '~/utils/notification.server';
+import { mapDateToStatus } from '~/utils/status';
+import { useUser } from '~/hooks';
 
 type Contract = {
   id: string;
@@ -66,7 +68,8 @@ type Contract = {
   contractorEmail: string;
   contractorPhone: string;
   intendedCompletionDate: Date;
-  status: 'on-going' | 'about to expire' | 'expired';
+  humanizedCompletion: string;
+  isContractClosed: boolean;
 };
 
 type LoaderData = {
@@ -83,26 +86,16 @@ export const loader: LoaderFunction = async ({ request }) => {
     new URL(request.url).searchParams
   );
 
-  return json(
-    {
-      contracts: await findManyContracts(user.office.id, {
-        total: parseInt(total ?? '10'),
-        page: parseInt(page ?? '1'),
-        search,
-      }),
-      count: await countContracts(user.office.id, {
-        search: search ?? undefined,
-      }),
-    }
-    // (todo): First find a way to detect the browser version
-    // such that it can accept the 'Clear-Site-Data' header works
-    // without it this doesn't make sense
-    // {
-    //   headers: {
-    //     'Cache-Control': 'private, max-age=20, stale-while-revalidate=20 ',
-    //   },
-    // }
-  );
+  return json({
+    contracts: await findManyContracts(user.office.id, {
+      total: parseInt(total ?? '10'),
+      page: parseInt(page ?? '1'),
+      search,
+    }),
+    count: await countContracts(user.office.id, {
+      search: search ?? undefined,
+    }),
+  });
 };
 
 export let action: ActionFunction = async ({ request }) => {
@@ -219,6 +212,8 @@ export default function ContractsLayout() {
 
   const submit = useSubmit();
 
+  let settings = useUser().office.settings;
+
   const [searchParams] = useSearchParams({
     total: '10',
     page: '1',
@@ -266,7 +261,7 @@ export default function ContractsLayout() {
       },
       {
         Header: 'Intended Completion Date',
-        accessor: 'intendedCompletionDate',
+        accessor: 'humanizedCompletion',
       },
       {
         Header: 'Status',
@@ -274,16 +269,17 @@ export default function ContractsLayout() {
         Cell: ({ row }: TableCell) => {
           const { original } = row;
 
-          let statusColorMap = {
-            'on-going': 'green',
-            expired: 'red',
-            'about to expire': 'yellow',
-          };
+          let status = original.isContractClosed
+            ? { label: 'project closed', color: 'red' }
+            : mapDateToStatus(
+                original.intendedCompletionDate,
+                settings.contractorThreshold
+              );
 
           return (
             <div className='grid place-content-center'>
-              <Badge color={statusColorMap[original.status]} variant='light'>
-                {original.status}
+              <Badge color={status.color} variant='light'>
+                {status.label}
               </Badge>
             </div>
           );
@@ -315,7 +311,7 @@ export default function ContractsLayout() {
         },
       },
     ];
-  }, []);
+  }, [settings]);
 
   const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
     // @ts-ignore
