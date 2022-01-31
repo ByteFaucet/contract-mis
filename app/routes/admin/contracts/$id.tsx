@@ -67,13 +67,6 @@ export const loader: LoaderFunction = async ({ request, params }) => {
 export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
 
-  useEffect(() => {
-    window.scroll({
-      top: 0,
-      behavior: 'smooth',
-    });
-  }, []);
-
   return (
     <section className='mb-12 overflow-x-hidden'>
       <section className='mb-12 overflow-x-hidden'>

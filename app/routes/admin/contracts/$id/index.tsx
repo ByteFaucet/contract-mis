@@ -15,6 +15,7 @@ import { getAuthUser } from '~/services/auth/index.server';
 import { getContractForId } from '~/services/contracts/index.server';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/utils/etag.server';
+import { useEffect } from 'react';
 
 type LoaderData = {
   contract: TContractDetails;
@@ -50,21 +51,45 @@ export const loader: LoaderFunction = async ({ request, params }) => {
 export default function ContractDetailsRoute() {
   const { contract } = useLoaderData<LoaderData>();
 
+  useEffect(() => {
+    window.scroll({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }, []);
+
   return (
     <section>
       <Group position='apart' className='mb-4 -mt-2 items-center mx-2'>
         <section className='mt-4 flex items-center'>
-          <Anchor
-            component={Link}
-            prefetch='render'
-            to='edit'
-            preserveParams
-            variant='link'
-          >
-            <Button variant='filled' leftIcon={<PencilIcon size={12} />}>
+          {contract.isContractClosed ? (
+            <Button
+              disabled
+              variant='filled'
+              color='indigo'
+              aria-label='Project closed cannot edit'
+              leftIcon={<PencilIcon size={12} />}
+            >
               <span>Edit Contract</span>
             </Button>
-          </Anchor>
+          ) : (
+            <Anchor
+              component={Link}
+              prefetch='render'
+              to='edit'
+              preserveParams
+              variant='link'
+            >
+              <Button
+                variant='filled'
+                color='indigo'
+                leftIcon={<PencilIcon size={12} />}
+              >
+                <span>Edit Contract</span>
+              </Button>
+            </Anchor>
+          )}
+
           <ConfirmContractDelete
             id={contract.id}
             size='large'

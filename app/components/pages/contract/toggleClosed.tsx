@@ -16,7 +16,7 @@ function ToggleProjectActionButton({
 
   return (
     <ActionButton
-      color={isClosed ? 'green' : 'red'}
+      color={isClosed ? 'indigo' : 'red'}
       icon={isClosed ? <UnlockIcon size={12} /> : <LockIcon size={12} />}
       to='/admin/contracts?index'
       action='toggleProjectClosing'

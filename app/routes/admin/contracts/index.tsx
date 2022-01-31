@@ -293,18 +293,29 @@ export default function ContractsLayout() {
 
           return (
             <div className='flex justify-center'>
-              <Anchor
-                className='ml-2'
-                component={Link}
-                to={`${original.id}/edit`}
-                prefetch='intent'
-                preserveParams
-              >
-                <ActionIcon color='indigo' variant='filled'>
+              {original.isContractClosed ? (
+                <ActionIcon
+                  aria-label='Project closed cannot edit'
+                  disabled
+                  color='indigo'
+                  variant='filled'
+                >
                   <PencilIcon />
                 </ActionIcon>
-                <p className='hidden'>Open Edit Page</p>
-              </Anchor>
+              ) : (
+                <Anchor
+                  className='ml-2'
+                  component={Link}
+                  to={`${original.id}/edit`}
+                  prefetch='intent'
+                  preserveParams
+                >
+                  <ActionIcon color='indigo' variant='filled'>
+                    <PencilIcon />
+                  </ActionIcon>
+                  <p className='hidden'>Open Edit Page</p>
+                </Anchor>
+              )}
               <ConfirmContractDelete id={original.id} />
             </div>
           );

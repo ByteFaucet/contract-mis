@@ -569,13 +569,14 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
               to='edit'
               preserveParams
               variant='link'
+              className='text-center'
             >
               <Button
                 variant='light'
                 className='mt-4'
                 leftIcon={<PlusIcon size={12} />}
               >
-                <span>Add Advanced Payment Guarantee</span>
+                <span>Edit Contract to add APG</span>
               </Button>
             </Anchor>
           </section>
