@@ -33,9 +33,10 @@ import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
 import { useScrollIntoView } from '@mantine/hooks';
+import { getContractForId } from '~/services/contracts/index.server';
 
 type LoaderData = {
-  contract: Contract;
+  contract: TContractDetails;
 };
 
 export let action: ActionFunction = async ({ request }) => {
@@ -56,32 +57,11 @@ export const loader: LoaderFunction = async ({ request, params }) => {
 
   // (todo): we can fetch the contract leter no
   // no need to fetch for unnecessary routes
+  let contract = await getContractForId(params.id as string, user.office.id);
 
-  return json(
-    {
-      contract: await db.contract.findFirst({
-        where: {
-          id: params.id,
-          officeId: user.office.id,
-        },
-        include: {
-          advancedPaymentGuarantees: {
-            orderBy: {
-              completionDate: 'desc',
-            },
-          },
-        },
-        rejectOnNotFound: () => {
-          throw notFound({ id: params.id });
-        },
-      }),
-    } as LoaderData,
-    {
-      headers: {
-        'Cache-Control': `private, max-age=10, stale-while-revalidate=10`,
-      },
-    }
-  );
+  if (!contract) throw notFound({ id: params.id });
+
+  return json({ contract } as LoaderData);
 };
 
 export default function ContractDetails() {

@@ -1,5 +1,5 @@
 // remix
-import { json, Outlet, LoaderFunction, ShouldReloadFunction } from 'remix';
+import { json, Outlet, LoaderFunction } from 'remix';
 
 // design-system
 import { Group, Navbar, Button, AppShell, ScrollArea } from '@mantine/core';
@@ -70,6 +70,7 @@ export default function AdminLayout() {
             <Group direction='column' grow spacing='sm'>
               {NAVLINKS.map((link) => (
                 <NavLink
+                  label={link.label}
                   icon={link.icon}
                   key={link.to}
                   to={link.to}

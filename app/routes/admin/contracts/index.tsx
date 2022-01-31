@@ -49,6 +49,7 @@ import { getAuthUser } from '~/services/auth/index.server';
 import {
   findManyContracts,
   countContracts,
+  toggleProjectCloseStatus,
 } from '~/services/contracts/index.server';
 
 // third-party
@@ -112,7 +113,7 @@ export let action: ActionFunction = async ({ request }) => {
 
   switch (action) {
     case 'deleteContract':
-      const { id, officeId } = Object.fromEntries(form.entries()) as {
+      let deletContract = Object.fromEntries(form.entries()) as {
         id: string;
         officeId: string;
       };
@@ -121,8 +122,8 @@ export let action: ActionFunction = async ({ request }) => {
         await db.contract.delete({
           where: {
             id_officeId: {
-              id,
-              officeId,
+              id: deletContract.id,
+              officeId: deletContract.officeId,
             },
           },
         });
@@ -145,9 +146,46 @@ export let action: ActionFunction = async ({ request }) => {
           },
         });
       }
-  }
+    case 'toggleProjectClosing':
+      let toggleProjectClosing = Object.fromEntries(
+        form.entries()
+      ) as unknown as {
+        id: string;
+        officeId: string;
+        isClosed: 'true' | 'false';
+      };
 
-  return {};
+      try {
+        await toggleProjectCloseStatus(
+          toggleProjectClosing.id,
+          toggleProjectClosing.officeId,
+          toggleProjectClosing.isClosed === 'true'
+        );
+        notification.notify({
+          title: `Contract is ${
+            toggleProjectClosing.isClosed === 'true' ? 'opened' : 'closed'
+          }`,
+          type: 'success',
+          message: 'Contract Status has been changed!',
+        });
+      } catch (error) {
+        console.log('Error handling project status: ', error);
+        notification.notify({
+          title: "Contract Status couldn't be changed",
+          type: 'error',
+          message: "Contract Status couldn't be changed",
+        });
+      } finally {
+        return json(
+          { ok: true },
+          {
+            headers: {
+              'Set-Cookie': await notification.commit(),
+            },
+          }
+        );
+      }
+  }
 };
 
 function ContractRow({ row }: any) {
@@ -203,11 +241,11 @@ export default function ContractsLayout() {
             <Anchor
               component={Link}
               to={original.id}
-              weight={'light'}
+              weight={'bold'}
               prefetch='intent'
               preserveParams
             >
-              <span className='text-sm text-ellipsis'>
+              <span className='text-sm text-ellipsis hover:underline underline-offset-2'>
                 {original.contractNo}
               </span>
             </Anchor>
@@ -269,6 +307,7 @@ export default function ContractsLayout() {
                 <ActionIcon color='indigo' variant='filled'>
                   <PencilIcon />
                 </ActionIcon>
+                <p className='hidden'>Open Edit Page</p>
               </Anchor>
               <ConfirmContractDelete id={original.id} />
             </div>

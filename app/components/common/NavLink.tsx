@@ -5,13 +5,7 @@ import {
 } from 'remix';
 
 // design-system
-import {
-  Group,
-  ThemeIcon,
-  Text,
-  UnstyledButton,
-  MediaQuery,
-} from '@mantine/core';
+import { Group, ThemeIcon, Text, UnstyledButton } from '@mantine/core';
 
 // third-party
 import clsx from 'clsx';
@@ -26,10 +20,11 @@ type ReactNode =
 
 type NavLinkProps = RemixNavLinkProps & {
   icon: ReactNode;
+  label: string;
 };
 
 export function NavLink(props: NavLinkProps) {
-  const { children, icon, ...rest } = props;
+  const { children, icon, label, ...rest } = props;
 
   return (
     <RemixNavlink
@@ -41,6 +36,7 @@ export function NavLink(props: NavLinkProps) {
       {({ isActive }) => {
         return (
           <UnstyledButton
+            aria-label={`Go to ${label} page`}
             className={clsx('hover:bg-gray-700 p-2 rounded w-full', {
               'bg-gray-700': isActive,
             })}

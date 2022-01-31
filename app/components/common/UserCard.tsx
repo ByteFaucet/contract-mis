@@ -72,14 +72,14 @@ export function UserCard() {
           </UnstyledButton>
         </Form>
       </div>
-      <section className='flex p-4 gap-4 bg-gray-700 items-center justify-center sm:justify-start'>
+      <section className='flex p-4 gap-4 bg-gray-900 items-center justify-center sm:justify-start'>
         <Avatar color='cyan' radius='xl'>
           <PersonIcon />
         </Avatar>
 
         <section className='hidden  text-left sm:grid '>
           <Text className='text-white text-md'>{user.name}</Text>
-          <Text className='text-gray-400 text-xs'>{user.email}</Text>
+          <Text className='text-gray-50 text-xs'>{user.email}</Text>
         </section>
       </section>
     </>

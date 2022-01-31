@@ -27,7 +27,7 @@ app.use((req, res, next) => {
 // (loading static assets)
 app.use(
   express.static(PUBLIC_DIR, {
-    maxAge: '1w',
+    maxAge: '1y',
   })
 );
 

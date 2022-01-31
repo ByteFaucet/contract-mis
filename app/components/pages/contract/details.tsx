@@ -10,9 +10,11 @@ import {
 import { TelescopeIcon, PlusIcon } from '@primer/octicons-react';
 
 import NepaliDate from 'nepali-date-converter';
-import { differenceInDays, format } from 'date-fns';
+import { differenceInDays, format, sub, isPast } from 'date-fns';
 import { AdvancedPaymentGuarantee, Contract } from '@prisma/client';
 import { Link } from '~/components/common/remix';
+import { useUser } from '~/hooks';
+import invariant from 'tiny-invariant';
 
 type ContractDetailsProps = {
   contract: TContractDetails;
@@ -85,9 +87,18 @@ function ContentSection({
   return (
     <section className='my-4'>
       <p className='text-sm text-gray-500 font-semibold'>{title}</p>
-      <p className='text-md text-gray-800'>{transformedContent}</p>
+      <section className='text-md text-gray-800'>{transformedContent}</section>
     </section>
   );
+}
+
+function mapDateToStatus(date: Date | string, threshold: number = 15) {
+  if (isPast(new Date(date))) return { color: 'red', label: 'expired' };
+
+  if (isPast(sub(new Date(date), { days: threshold })))
+    return { color: 'yellow', label: 'about to expire' };
+
+  return { color: 'green', label: 'on time' };
 }
 
 function PBGDetails(
@@ -112,12 +123,20 @@ function PBGDetails(
     pbgNo,
   } = pbg;
 
+  let user = useUser();
+  let settings = user.office.settings;
+
+  let completionStatus = mapDateToStatus(
+    pbgCompletionDate,
+    settings.contractorThreshold
+  );
+
   return (
     <section className='w-full border rounded p-4'>
       <Group position='apart' style={{ marginBottom: 5 }}>
         <p className='font-bold text-lg'>PBG Information</p>
-        <Badge size='lg' color='green' variant='light'>
-          On Time
+        <Badge size='lg' color={completionStatus.color} variant='light'>
+          {completionStatus.label}
         </Badge>
       </Group>
       <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-items-stretch'>
@@ -174,12 +193,20 @@ function APGDetails(apg: AdvancedPaymentGuarantee) {
     amount,
   } = apg;
 
+  let user = useUser();
+  let settings = user.office.settings;
+
+  let completionStatus = mapDateToStatus(
+    completionDate,
+    settings.contractorThreshold
+  );
+
   return (
     <section className='w-full border rounded p-4'>
       <Group position='apart' style={{ marginBottom: 5 }}>
         <p className='font-bold text-lg'>APG Information</p>
-        <Badge size='lg' color='red' variant='light'>
-          expired
+        <Badge size='lg' color={completionStatus.color} variant='light'>
+          {completionStatus.label}
         </Badge>
       </Group>
       <section className='grid grid-cols-2 w-full justify-items-stretch'>
@@ -242,14 +269,22 @@ function BasicDetails(
     contractorName,
     contractorPhone,
     intendedCompletionDate,
+    isContractClosed,
   } = basic;
+
+  let user = useUser();
+  let settings = user.office.settings;
+
+  let completionStatus = isContractClosed
+    ? { label: 'project closed', color: 'red' }
+    : mapDateToStatus(intendedCompletionDate, settings.contractorThreshold);
 
   return (
     <section className='w-full border rounded p-4'>
       <Group position='apart' style={{ marginBottom: 5 }}>
         <p className='font-bold text-lg'>Basic Information</p>
-        <Badge size='lg' color='red' variant='light'>
-          project closed
+        <Badge size='lg' color={completionStatus.color} variant='light'>
+          {completionStatus.label}
         </Badge>
       </Group>
 
@@ -525,21 +560,21 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
             <p className='font-bold text-gray-500'>
               No Advanced Payment Guarantees found!
             </p>
-            <Button
-              variant='light'
-              className='mt-4'
-              leftIcon={<PlusIcon size={12} />}
+            <Anchor
+              component={Link}
+              prefetch='render'
+              to='edit'
+              preserveParams
+              variant='link'
             >
-              <Anchor
-                component={Link}
-                prefetch='render'
-                to='edit'
-                preserveParams
-                variant='link'
+              <Button
+                variant='light'
+                className='mt-4'
+                leftIcon={<PlusIcon size={12} />}
               >
                 <span>Add Advanced Payment Guarantee</span>
-              </Anchor>
-            </Button>
+              </Button>
+            </Anchor>
           </section>
         )}
       </section>

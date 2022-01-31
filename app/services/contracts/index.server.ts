@@ -127,6 +127,40 @@ async function findManyContracts(
 }
 
 // (note): CURD Operations for contract
+async function getContractForId(id: string, officeId: string) {
+  return await db.contract.findFirst({
+    where: {
+      id,
+      officeId,
+    },
+    include: {
+      advancedPaymentGuarantees: {
+        orderBy: {
+          completionDate: 'desc',
+        },
+      },
+    },
+  });
+}
+
+async function toggleProjectCloseStatus(
+  id: string,
+  officeId: string,
+  currentStatus: boolean = false
+) {
+  return await db.contract.update({
+    where: {
+      id_officeId: {
+        id,
+        officeId,
+      },
+    },
+    data: {
+      isContractClosed: !currentStatus,
+    },
+  });
+}
+
 async function createContract() {}
 
 async function updateContract() {}
@@ -171,4 +205,9 @@ async function deleteApg({ id, contractId, officeId }: ApgBase) {}
 
 async function updateApg({ id, contractId, officeId, data }: UpdateApgProps) {}
 
-export { countContracts, findManyContracts };
+export {
+  countContracts,
+  findManyContracts,
+  getContractForId,
+  toggleProjectCloseStatus,
+};

@@ -15,6 +15,8 @@ type ActionButtonProps = {
   action: string;
   payload: Record<string, any>;
   icon: React.ReactNode;
+  color?: string;
+  to?: string;
 };
 
 let ActionButton: React.FC<ActionButtonProps> = ({
@@ -23,20 +25,27 @@ let ActionButton: React.FC<ActionButtonProps> = ({
   className,
   action,
   payload,
+  to = '?index',
+  color = 'indigo',
 }) => {
   let actionButtonFetcher = useFetcher();
 
   let hasActionDispatched =
-    actionButtonFetcher.submission?.formData.get('_action') === action &&
-    actionButtonFetcher.state === 'submitting';
+    (actionButtonFetcher.submission?.formData.get('_action') === action &&
+      actionButtonFetcher.state === 'submitting') ||
+    actionButtonFetcher.state === 'loading';
 
   return (
-    <actionButtonFetcher.Form method='post' className={clx(className)}>
+    <actionButtonFetcher.Form
+      method='post'
+      action={to}
+      className={clx(className)}
+    >
       <HiddenInputFieldset values={payload} />
       <Button
         loading={hasActionDispatched}
         leftIcon={icon}
-        color='indigo'
+        color={color}
         type='submit'
         name='_action'
         value={action}

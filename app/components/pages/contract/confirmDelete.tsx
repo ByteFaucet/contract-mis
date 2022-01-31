@@ -1,4 +1,4 @@
-import { ActionIcon, Modal } from '@mantine/core';
+import { ActionIcon, Modal, Button } from '@mantine/core';
 import { useTransition } from 'remix';
 import { useUser } from '~/hooks';
 
@@ -6,7 +6,17 @@ import { useEffect, useState } from 'react';
 import { TrashIcon } from '@primer/octicons-react';
 import { Form } from '~/components/common/remix';
 
-export function ConfirmContractDelete({ id }: { id: string }) {
+type ConfirmDeleteProps = {
+  id: string;
+  action?: string;
+  size?: 'small' | 'large';
+};
+
+export function ConfirmContractDelete({
+  id,
+  action = '?index',
+  size = 'small',
+}: ConfirmDeleteProps) {
   let { office } = useUser();
 
   let [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
@@ -24,14 +34,27 @@ export function ConfirmContractDelete({ id }: { id: string }) {
 
   return (
     <section>
-      <ActionIcon
-        color='red'
-        variant='filled'
-        className='ml-2'
-        onClick={() => setDeleteModalOpen(true)}
-      >
-        <TrashIcon />
-      </ActionIcon>
+      {size === 'small' ? (
+        <ActionIcon
+          color='red'
+          variant='filled'
+          className='ml-2'
+          onClick={() => setDeleteModalOpen(true)}
+        >
+          <TrashIcon />
+        </ActionIcon>
+      ) : (
+        <Button
+          variant='filled'
+          color='red'
+          className='ml-2'
+          onClick={() => setDeleteModalOpen(true)}
+          leftIcon={<TrashIcon size={12} />}
+        >
+          <span>Delete Contract</span>
+        </Button>
+      )}
+
       <Modal
         opened={isDeleteModalOpen}
         size='lg'
@@ -53,7 +76,7 @@ export function ConfirmContractDelete({ id }: { id: string }) {
             </div>
           </div>
           <div className='px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse'>
-            <Form method='post' action='?index' preserveParams>
+            <Form method='post' action={action} preserveParams>
               <input hidden name='officeId' value={office.id} />
               <input hidden name='id' value={id} />
               <button

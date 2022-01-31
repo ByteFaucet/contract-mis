@@ -58,7 +58,11 @@ export const links: LinksFunction = () => {
 };
 
 export const meta: MetaFunction = () => {
-  return { title: 'Contract Management Information System' };
+  return {
+    title: 'Contract Management Information System',
+    description:
+      'Information management system for government based contracts for respective public offices. ',
+  };
 };
 
 export const loader: LoaderFunction = async ({ request }) => {
