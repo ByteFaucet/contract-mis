@@ -94,7 +94,7 @@ export default function App() {
         }}
       >
         <MantineProvider withGlobalStyles withNormalizeCSS>
-          <NotificationsProvider position='top-right' limit={3}>
+          <NotificationsProvider position='top-center' limit={3}>
             <FlashNotificationProvider notification={notification} />
             <Outlet />
           </NotificationsProvider>

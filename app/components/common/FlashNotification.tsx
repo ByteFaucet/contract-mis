@@ -52,7 +52,7 @@ export function FlashNotificationProvider({
   // (note): Only need to show notification after the mounting step
   useDidUpdate(() => {
     if (notificationHandler.queue.length > 3) {
-      notificationHandler.clean();
+      notificationHandler.cleanQueue();
     }
 
     if (!notification) return;
@@ -60,7 +60,7 @@ export function FlashNotificationProvider({
     const { type, ...rest } = notification;
 
     notificationHandler.showNotification({
-      autoClose: true,
+      autoClose: 1500,
       disallowClose: true,
       ...rest,
       ...mapTypeToProps({ type }),
