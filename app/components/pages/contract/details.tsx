@@ -14,7 +14,8 @@ import { differenceInDays, format, sub, isPast } from 'date-fns';
 import { AdvancedPaymentGuarantee, Contract } from '@prisma/client';
 import { Link } from '~/components/common/remix';
 import { useUser } from '~/hooks';
-import invariant from 'tiny-invariant';
+
+import { mapDateToStatus } from '~/utils/status';
 
 type ContractDetailsProps = {
   contract: TContractDetails;
@@ -90,15 +91,6 @@ function ContentSection({
       <section className='text-md text-gray-800'>{transformedContent}</section>
     </section>
   );
-}
-
-function mapDateToStatus(date: Date | string, threshold: number = 15) {
-  if (isPast(new Date(date))) return { color: 'red', label: 'expired' };
-
-  if (isPast(sub(new Date(date), { days: threshold })))
-    return { color: 'yellow', label: 'about to expire' };
-
-  return { color: 'green', label: 'on time' };
 }
 
 function PBGDetails(
@@ -232,15 +224,16 @@ function APGDetails(apg: AdvancedPaymentGuarantee) {
         />
 
         {/* Issued and Completion Times */}
+        <ContentSection
+          title='APG Issued Date'
+          content={issuedDate}
+          type='date'
+          showRemaining={false}
+        />
 
         <ContentSection
           title='APG Completion Date'
           content={completionDate}
-          type='date'
-        />
-        <ContentSection
-          title='APG Issued Date'
-          content={issuedDate}
           type='date'
         />
       </section>
@@ -519,6 +512,8 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
     workScheduleStart,
   };
 
+  let settings = useUser().office.settings;
+
   return (
     <>
       <section className='grid grid-cols-1  lg:grid-cols-2 gap-6 justify-between'>
@@ -533,23 +528,31 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
         {advancedPaymentGuarantees?.length !== 0 ? (
           <section className='border rounded'>
             <Accordion offsetIcon={false} iconPosition='right' initialItem={0}>
-              {advancedPaymentGuarantees.map((apg) => (
-                <AccordionItem
-                  label={
-                    <section className='flex items-center justify-between'>
-                      <div className='text-xs text-gray-400'>
-                        APG Number:{' '}
-                        <span className='text-md text-gray-600'>{apg.no}</span>
-                      </div>
-                      <Badge size='sm' color='red' variant='light'>
-                        expired
-                      </Badge>
-                    </section>
-                  }
-                >
-                  <APGDetails key={apg.id} {...apg} />
-                </AccordionItem>
-              ))}
+              {advancedPaymentGuarantees.map((apg) => {
+                let status = mapDateToStatus(
+                  apg.completionDate,
+                  settings.contractorThreshold
+                );
+                return (
+                  <AccordionItem
+                    label={
+                      <section className='flex items-center justify-between'>
+                        <div className='text-xs text-gray-400'>
+                          APG Number:{' '}
+                          <span className='text-md text-gray-600'>
+                            {apg.no}
+                          </span>
+                        </div>
+                        <Badge size='sm' color={status.color} variant='light'>
+                          {status.label}
+                        </Badge>
+                      </section>
+                    }
+                  >
+                    <APGDetails key={apg.id} {...apg} />
+                  </AccordionItem>
+                );
+              })}
             </Accordion>
           </section>
         ) : (
