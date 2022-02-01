@@ -133,7 +133,7 @@ export let action: ActionFunction = async ({ request }) => {
           message: 'Contract could not be deleted',
         });
       } finally {
-        return redirect(request.url, {
+        return redirect('/admin/contracts', {
           headers: {
             'Set-Cookie': await notification.commit(),
           },
