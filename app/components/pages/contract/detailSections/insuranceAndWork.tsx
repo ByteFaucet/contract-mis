@@ -14,6 +14,8 @@ function InsuranceAndWork(
     | 'workScheduleBankName'
     | 'workScheduleEnd'
     | 'workScheduleStart'
+    | 'insuranceCompanyEmail'
+    | 'workFineAmount'
   >
 ) {
   let {
@@ -26,6 +28,8 @@ function InsuranceAndWork(
     workScheduleBankName,
     workScheduleEnd,
     workScheduleStart,
+    workFineAmount,
+    insuranceCompanyEmail,
   } = insuranceAndWorkProps;
 
   return (
@@ -55,6 +59,14 @@ function InsuranceAndWork(
               content={insuranceAmount}
               type='amount'
             />
+
+            <section className='col-span-2'>
+              <ContentSection
+                title='Insurance Company Email'
+                content={insuranceCompanyEmail}
+                type='text'
+              />
+            </section>
             <section className='col-span-2'>
               <ContentSection
                 title='Insurance Description'
@@ -110,6 +122,11 @@ function InsuranceAndWork(
               title='Bank Email'
               content={workScheduleBankEmail}
               type='text'
+            />
+            <ContentSection
+              title='Fine Amount'
+              content={workFineAmount}
+              type='amount'
             />
           </section>
         </section>

@@ -27,6 +27,8 @@ function groupContractForUi({
     pbgCompletionDate,
     pbgDescription,
     pbgIssuedDate,
+    projectLocation,
+    projectName,
     pbgNo,
     advancedPaymentGuarantees,
     amount,
@@ -39,6 +41,7 @@ function groupContractForUi({
     isContractClosed,
     insuranceAmount,
     insuranceCompanyName,
+    insuranceCompanyEmail,
     insuranceCompletionDate,
     insuranceDescription,
     insuranceIssuedDate,
@@ -46,6 +49,7 @@ function groupContractForUi({
     workScheduleBankName,
     workScheduleEnd,
     workScheduleStart,
+    workFineAmount,
   },
 }: {
   contract: TContractDetails;
@@ -69,6 +73,8 @@ function groupContractForUi({
       contractorPhone,
       intendedCompletionDate,
       isContractClosed,
+      projectLocation,
+      projectName,
     },
     insuranceAndWorkSchedule: {
       insuranceAmount,
@@ -80,6 +86,8 @@ function groupContractForUi({
       workScheduleBankName,
       workScheduleEnd,
       workScheduleStart,
+      workFineAmount,
+      insuranceCompanyEmail,
     },
     advancedPaymentGuarantees,
   };

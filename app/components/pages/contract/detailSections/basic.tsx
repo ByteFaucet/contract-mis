@@ -16,6 +16,8 @@ function BasicDetails(
     | 'amount'
     | 'intendedCompletionDate'
     | 'isContractClosed'
+    | 'projectName'
+    | 'projectLocation'
   >
 ) {
   let {
@@ -27,6 +29,8 @@ function BasicDetails(
     contractorPhone,
     intendedCompletionDate,
     isContractClosed,
+    projectLocation,
+    projectName,
   } = basic;
 
   let user = useUser();
@@ -47,7 +51,6 @@ function BasicDetails(
 
       <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-items-stretch'>
         {/* contractNo. */}
-
         <ContentSection
           title='Contract Number'
           content={contractNo}
@@ -58,14 +61,25 @@ function BasicDetails(
           content={amount}
           type='amount'
         />
-
-        {/* Completion Times */}
-
         <ContentSection
-          title='Contract Completion Date'
-          content={intendedCompletionDate}
-          type='date'
+          title='Project Name'
+          content={projectName}
+          type='text'
         />
+        <ContentSection
+          title='Project Location'
+          content={projectLocation}
+          type='text'
+        />
+
+        {/* Completion Time*/}
+        <section className='col-span-2'>
+          <ContentSection
+            title='Contract Completion Date'
+            content={intendedCompletionDate}
+            type='date'
+          />
+        </section>
 
         {/* Contractor Details */}
         <section className='col-span-2'>

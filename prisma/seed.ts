@@ -16,6 +16,8 @@ function generateContract() {
     ),
     amount: parseFloat(faker.commerce.price(5_00_000, 100_000_000)),
     contractorName: faker.name.findName(),
+    projectName: faker.name.findName(),
+    projectLocation: faker.address.streetAddress(),
     contractorAddress: faker.address.streetAddress(),
     contractorPhone: faker.phone.phoneNumber('98########'),
     contractorEmail: faker.internet.email(),
@@ -26,7 +28,8 @@ function generateContract() {
       new Date(2022, 1, 1),
       new Date(2024, 1, 1)
     ),
-    insuranceDescription: '',
+    insuranceCompanyEmail: faker.internet.email(),
+    insuranceDescription: faker.lorem.words(20),
     insuranceIssuedDate: faker.date.between(
       new Date(2022, 1, 1),
       new Date(2024, 1, 1)
@@ -48,6 +51,7 @@ function generateContract() {
     pbgBankName: faker.name.findName(),
     workScheduleBankEmail: faker.internet.email(),
     workScheduleBankName: faker.name.findName(),
+    workFineAmount: parseFloat(faker.commerce.price(50_000, 1_00_000)),
     workScheduleEnd: faker.date.between(
       new Date(2022, 1, 1),
       new Date(2024, 1, 1)

@@ -107,6 +107,8 @@ model Contract {
   contractNo             String
   intendedCompletionDate DateTime
   amount                 Float
+  projectName            String
+  projectLocation        String
 
   // contractor details
   contractorName    String
@@ -128,6 +130,7 @@ model Contract {
 
   // insurance details
   insuranceCompanyName    String
+  insuranceCompanyEmail   String
   insuranceAmount         Float
   insuranceIssuedDate     DateTime @default(now())
   insuranceCompletionDate DateTime
@@ -136,6 +139,7 @@ model Contract {
   // work schedule
   workScheduleStart     DateTime
   workScheduleEnd       DateTime
+  workFineAmount        Float
   workScheduleBankName  String
   workScheduleBankEmail String
 

@@ -46,18 +46,37 @@ export function ContractEditForm({
               label='Contract Amount'
               type='amount'
             />
-
-            {/* Completion Times */}
-
             <ContentEditSection
-              name='intendedCompletionDate'
-              description='The date the contract is intended to be completed'
-              errorMessage={formErrors?.intendedCompletionDate}
+              name='projectName'
+              description='Project Name for the contract'
+              errorMessage={formErrors?.projectName}
               control={control}
               required
-              label='Contract Completion Date'
-              type='date'
+              label='Project Name'
+              type='text'
             />
+            <ContentEditSection
+              name='projectLocation'
+              description='Project Location for the contract'
+              errorMessage={formErrors?.projectLocation}
+              control={control}
+              required
+              label='Project Location'
+              type='text'
+            />
+
+            {/* Completion Times */}
+            <section className='col-span-2'>
+              <ContentEditSection
+                name='intendedCompletionDate'
+                description='The date the contract is intended to be completed'
+                errorMessage={formErrors?.intendedCompletionDate}
+                control={control}
+                required
+                label='Contract Completion Date'
+                type='date'
+              />
+            </section>
 
             {/* Contractor Details */}
             <section className='col-span-2'>
@@ -219,6 +238,16 @@ export function ContractEditForm({
                 />
                 <section className='col-span-2'>
                   <ContentEditSection
+                    name='insuranceCompanyEmail'
+                    description='Contract Insurance Company Email'
+                    errorMessage={formErrors?.insuranceCompanyEmail}
+                    control={control}
+                    label='Insurance Company Email'
+                    type='text'
+                  />
+                </section>
+                <section className='col-span-2'>
+                  <ContentEditSection
                     name='insuranceDescroption'
                     description='Contract Insurance Description'
                     errorMessage={formErrors?.insuranceDescroption}
@@ -295,6 +324,17 @@ export function ContractEditForm({
                   label='Bank Email'
                   type='text'
                 />
+                <section className='col-span-2'>
+                  <ContentEditSection
+                    name='workFineAmount'
+                    description='Work Schedule Fine Amount'
+                    errorMessage={formErrors?.workFineAmount}
+                    control={control}
+                    required
+                    label='Fine Amount'
+                    type='amount'
+                  />
+                </section>
               </section>
             </section>
           </section>
