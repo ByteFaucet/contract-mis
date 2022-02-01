@@ -1,6 +1,7 @@
 import { Group, Accordion, AccordionItem, Button } from '@mantine/core';
 
-import { TelescopeIcon, PlusIcon } from '@primer/octicons-react';
+import { TelescopeIcon, PlusIcon, FileDiffIcon } from '@primer/octicons-react';
+import { useTransition } from 'remix';
 import { APGDetails } from './detailSections';
 
 import { ContentEditSection } from './sections/ContentEditForm';
@@ -14,6 +15,11 @@ export function ContractCreateForm({
   control,
   formErrors,
 }: ContractDetailsProps) {
+  let transition = useTransition();
+
+  let dispatchingEdit =
+    transition.submission?.formData.get('_action') === 'createContract' &&
+    (transition.state === 'submitting' || transition.state === 'loading');
   return (
     <>
       <section className='grid grid-cols-1 lg:grid-cols-2 gap-6 justify-between'>
@@ -339,6 +345,20 @@ export function ContractCreateForm({
           </section>
         </section>
       </section>
+      <Group position='right'>
+        <Button
+          variant='filled'
+          color='indigo'
+          type='submit'
+          name='_action'
+          loading={dispatchingEdit}
+          value='createContract'
+          form='contract-create-form'
+          leftIcon={<FileDiffIcon size={12} />}
+        >
+          <span>Create Contract</span>
+        </Button>
+      </Group>
     </>
   );
 }

@@ -17,6 +17,7 @@ import { useUser } from '~/hooks';
 // utils
 import { mapDateToStatus } from '~/utils/status';
 import { groupContractForUi } from '~/utils/form';
+import { APGForm } from './sections/APGEditForm';
 
 type ContractDetailsProps = {
   contract: TContractDetails;
@@ -78,22 +79,23 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
               No Advanced Payment Guarantees found!
             </p>
             {!contract.isContractClosed && (
-              <Anchor
-                component={Link}
-                prefetch='render'
-                to='edit'
-                preserveParams
-                variant='link'
-                className='text-center'
-              >
-                <Button
-                  variant='light'
-                  className='mt-4'
-                  leftIcon={<PlusIcon size={12} />}
-                >
-                  <span>Edit Contract to add APG</span>
-                </Button>
-              </Anchor>
+              <APGForm
+                type='create'
+                apg={{
+                  amount: undefined,
+                  bankEmail: '',
+                  bankName: '',
+                  completionDate: undefined,
+                  contractId: '',
+                  createdAt: undefined,
+                  description: '',
+                  id: '',
+                  issuedDate: undefined,
+                  no: '',
+                  officeId: '',
+                  updatedAt: undefined,
+                }}
+              />
             )}
           </section>
         )}

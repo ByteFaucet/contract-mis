@@ -8,9 +8,10 @@ import {
   useLocation,
   redirect,
   useTransition,
+  useSubmit,
 } from 'remix';
 
-import { mapErrorToMessage } from '~/utils/form';
+import { mapErrorToMessage, toFormData } from '~/utils/form';
 import {
   ConfirmContractDelete,
   ContractEditForm,
@@ -85,6 +86,7 @@ export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
 
   let transition = useTransition();
+  let submit = useSubmit();
 
   let dispatchingEdit =
     transition.submission?.formData.get('_action') === 'editContract' &&
@@ -95,7 +97,8 @@ export default function ContractDetails() {
   });
   let {
     control,
-    formState: { errors: formErrors },
+    handleSubmit,
+    formState: { errors: formErrors, isDirty },
   } = useForm({
     defaultValues: {
       ...pbg,
@@ -115,11 +118,14 @@ export default function ContractDetails() {
           type='submit'
           name='_action'
           value='editContract'
+          disabled={!isDirty}
           loading={dispatchingEdit}
           form='contract-edit-form'
           leftIcon={<FileDiffIcon size={12} />}
         >
-          <span>Update Contract</span>
+          <span>
+            {!isDirty ? 'Please make changes to update' : 'Update Contract'}
+          </span>
         </Button>
         <section>
           <ToggleProjectActionButton
@@ -128,7 +134,19 @@ export default function ContractDetails() {
           />
         </section>
       </Group>
-      <Form id='contract-edit-form' method='post'>
+      <Form
+        id='contract-edit-form'
+        method='post'
+        onSubmit={handleSubmit((values) => {
+          submit(
+            toFormData({
+              ...values,
+              _action: 'editContract',
+            }),
+            { method: 'post' }
+          );
+        })}
+      >
         <ContractEditForm
           contract={contract}
           control={control}

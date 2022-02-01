@@ -2,6 +2,7 @@ import { Group, Accordion, AccordionItem, Button } from '@mantine/core';
 
 import { TelescopeIcon, PlusIcon } from '@primer/octicons-react';
 import { APGDetails } from './detailSections';
+import { APGForm } from './sections/APGEditForm';
 
 import { ContentEditSection } from './sections/ContentEditForm';
 
@@ -346,13 +347,23 @@ export function ContractEditForm({
           <h2 className='mb-4 text-lg font-bold'>
             Advanced Payment Guarantees
           </h2>
-          <Button
-            variant='filled'
-            className='ml-2 mt-4'
-            leftIcon={<PlusIcon size={12} />}
-          >
-            <span>Create Advanced Payment Guarantees</span>
-          </Button>
+          <APGForm
+            type='create'
+            apg={{
+              amount: undefined,
+              bankEmail: '',
+              bankName: '',
+              completionDate: undefined,
+              contractId: '',
+              createdAt: undefined,
+              description: '',
+              id: '',
+              issuedDate: undefined,
+              no: '',
+              officeId: '',
+              updatedAt: undefined,
+            }}
+          />
         </section>
         {advancedPaymentGuarantees?.length !== 0 ? (
           <section className='border rounded'>
@@ -371,7 +382,12 @@ export function ContractEditForm({
                       </section>
                     }
                   >
-                    <APGDetails key={apg.id} {...apg} />
+                    <section className='grid gap-2'>
+                      <Group position='right'>
+                        <APGForm type='edit' apg={apg} />
+                      </Group>
+                      <APGDetails key={apg.id} {...apg} />
+                    </section>
                   </AccordionItem>
                 );
               })}
@@ -385,13 +401,23 @@ export function ContractEditForm({
             <p className='font-bold text-gray-500'>
               No Advanced Payment Guarantees found!
             </p>
-            <Button
-              variant='light'
-              className='ml-2 mt-4'
-              leftIcon={<PlusIcon size={12} />}
-            >
-              <span>Create Advanced Payment Guarantees</span>
-            </Button>
+            <APGForm
+              type='create'
+              apg={{
+                amount: undefined,
+                bankEmail: '',
+                bankName: '',
+                completionDate: undefined,
+                contractId: '',
+                createdAt: undefined,
+                description: '',
+                id: '',
+                issuedDate: undefined,
+                no: '',
+                officeId: '',
+                updatedAt: undefined,
+              }}
+            />
           </section>
         )}
       </section>

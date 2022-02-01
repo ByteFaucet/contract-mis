@@ -35,10 +35,10 @@ export const handle = {
 export let action: ActionFunction = async ({ request }) => {
   let notification = await getNotifySession(request);
 
-  let {
-    id,
-    office: { id: officeId },
-  } = await getUserFromRequest(request);
+  // let {
+  //   id,
+  //   office: { id: officeId },
+  // } = await getUserFromRequest(request);
   let form = await request.formData();
 
   console.log({ data: Object.fromEntries(form) });
@@ -75,6 +75,13 @@ export default function ContractNew() {
 
   let transition = useTransition();
 
+  console.log({
+    transition,
+    submitData: transition.submission?.formData
+      ? Object.fromEntries(transition.submission.formData)
+      : null,
+  });
+
   let dispatchingEdit =
     transition.submission?.formData.get('_action') === 'createContract' &&
     (transition.state === 'submitting' || transition.state === 'loading');
@@ -89,7 +96,7 @@ export default function ContractNew() {
           color='indigo'
           type='submit'
           name='_action'
-          value='creacteContract'
+          value='createContract'
           loading={dispatchingEdit}
           form='contract-create-form'
           leftIcon={<FileDiffIcon size={12} />}
@@ -101,7 +108,13 @@ export default function ContractNew() {
         id='contract-create-form'
         method='post'
         onSubmit={handleSubmit((values) => {
-          submit(toFormData(values), { method: 'post' });
+          submit(
+            toFormData({
+              ...values,
+              _action: 'createContract',
+            }),
+            { method: 'post' }
+          );
         })}
       >
         <ContractCreateForm control={control} formErrors={errors} />

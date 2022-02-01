@@ -63,6 +63,7 @@ function ContentEditSection(props: ContentEditSectionProps) {
               label={label}
               required={required}
               description={description}
+              error={errorMessage}
             />
           )}
         />
