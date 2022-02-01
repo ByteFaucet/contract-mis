@@ -1,0 +1,108 @@
+// design system
+import { NumberInput, TextInput, Textarea } from '@mantine/core';
+import { DatePicker } from '@mantine/dates';
+
+// third party
+import { Controller } from 'react-hook-form';
+
+type ContentEditSectionProps = {
+  // cannot type this so just keeping this
+  control: any;
+  type: 'text' | 'description' | 'amount' | 'date';
+
+  name: string;
+  label: string;
+  description: string;
+  errorMessage?: string | null;
+  required?: boolean;
+};
+
+function ContentEditSection(props: ContentEditSectionProps) {
+  let { type, control, name, label, description, errorMessage, required } =
+    props;
+
+  switch (type) {
+    case 'date':
+      return (
+        <Controller
+          name={name}
+          control={control}
+          render={({ field }) => (
+            <DatePicker
+              {...field}
+              value={
+                new Date(field.value).toString() !== 'Invalid Date'
+                  ? new Date(field.value)
+                  : undefined
+              }
+              onChange={(date) => {
+                field.onChange(
+                  date && new Date(date).toString() !== 'Invalid Date'
+                    ? new Date(date)
+                    : undefined
+                );
+              }}
+              clearable={false}
+              label={label}
+              required={required}
+              error={errorMessage}
+              description={description}
+            />
+          )}
+        />
+      );
+    case 'amount':
+      return (
+        <Controller
+          name={name}
+          control={control}
+          render={({ field }) => (
+            <NumberInput
+              {...field}
+              hideControls
+              label={label}
+              required={required}
+              description={description}
+            />
+          )}
+        />
+      );
+
+    case 'description':
+      return (
+        <Controller
+          name={name}
+          control={control}
+          render={({ field }) => (
+            <Textarea
+              {...field}
+              minRows={4}
+              label={label}
+              required={required}
+              error={errorMessage}
+              description={description}
+            />
+          )}
+        />
+      );
+    case 'text':
+    default:
+      return (
+        <Controller
+          name={name}
+          control={control}
+          render={({ field }) => (
+            <TextInput
+              {...field}
+              label={label}
+              required={required}
+              error={errorMessage}
+              description={description}
+            />
+          )}
+        />
+      );
+  }
+}
+
+export { ContentEditSection };

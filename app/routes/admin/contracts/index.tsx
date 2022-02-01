@@ -179,6 +179,8 @@ export let action: ActionFunction = async ({ request }) => {
         );
       }
   }
+
+  return {};
 };
 
 function ContractRow({ row }: any) {

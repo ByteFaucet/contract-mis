@@ -17,10 +17,12 @@ import * as jwt from '~/services/jwt.server';
 import { getUserFromRequest, getUser } from '~/services/user/index.server';
 
 // third-party
-import { PlusIcon } from '@primer/octicons-react';
+import { TelescopeIcon, ArrowLeftIcon } from '@primer/octicons-react';
 
 // types
 import { generateEtag, notModified } from '~/utils/etag.server';
+import { Link } from '~/components/common/remix';
+import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
 
 export const loader: LoaderFunction = async ({ request }) => {
   let { id } = await getUserFromRequest(request);
@@ -95,15 +97,4 @@ export default function AdminLayout() {
   );
 }
 
-export const ErrorBoundary = () => {
-  // (todo): add better error boundary for the layout admin route.
-  return (
-    <div>
-      <a href='/admin/dashboard'>
-        <Button variant='outline' leftIcon={<PlusIcon size={12} />}>
-          <span>Back</span>
-        </Button>
-      </a>
-    </div>
-  );
-};
+export let ErrorBoundary = DefaultErrorBoundary;

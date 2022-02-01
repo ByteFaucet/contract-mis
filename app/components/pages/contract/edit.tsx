@@ -1,525 +1,304 @@
-import {
-  Group,
-  Badge,
-  Accordion,
-  AccordionItem,
-  Button,
-  Anchor,
-} from '@mantine/core';
+import { Group, Accordion, AccordionItem, Button } from '@mantine/core';
 
 import { TelescopeIcon, PlusIcon } from '@primer/octicons-react';
+import { APGDetails } from './detailSections';
 
-import NepaliDate from 'nepali-date-converter';
-import { differenceInDays, format, sub, isPast } from 'date-fns';
-import { AdvancedPaymentGuarantee, Contract } from '@prisma/client';
-import { Link } from '~/components/common/remix';
-import { useUser } from '~/hooks';
-
-import { mapDateToStatus } from '~/utils/status';
+import { ContentEditSection } from './sections/ContentEditForm';
 
 type ContractDetailsProps = {
   contract: TContractDetails;
+  control: any;
+  formErrors: Record<string, string>;
 };
 
-type DateSection = {
-  title: string;
-  content: Date | null;
-  type: 'date';
-};
-type AmountSection = {
-  title: string;
-  content: number | null;
-  type: 'amount';
-};
-
-type TextSection = {
-  title: string;
-  content: string | null;
-  type: 'text';
-};
-type ContentSectionProps = DateSection | AmountSection | TextSection;
-
-function ContentEditSection({
-  title,
-  content,
-  type,
-  showRemaining = true,
-}: ContentSectionProps & {
-  showRemaining?: boolean;
-}) {
-  if (!content) return null;
-
-  let transformedContent = <span>{content}</span>;
-
-  switch (type) {
-    case 'amount':
-      transformedContent = (
-        <span>Rs. {new Intl.NumberFormat('hi').format(content as number)}</span>
-      );
-      break;
-    case 'date':
-      transformedContent = (
-        <section className='text-gray-800 grid py-2'>
-          <p className='text-sm'>
-            {format(new Date(content as Date), 'cccc dd, LLLL yyyy')}
-          </p>
-          <p className='text-lg font-bold font-noto'>
-            {new NepaliDate(new Date(content as Date)).format(
-              'ddd DD, MMMM YYYY',
-              'np'
-            )}
-          </p>
-          {showRemaining && (
-            <p className='text-gray-600'>
-              Remaining days:
-              <span className='text-gray-900 ml-2'>
-                {differenceInDays(new Date(content as Date), new Date())}
-              </span>
-            </p>
-          )}
-        </section>
-      );
-      break;
-    case 'text':
-    default:
-      break;
-  }
-
+export function ContractEditForm({
+  contract: { advancedPaymentGuarantees },
+  control,
+  formErrors,
+}: ContractDetailsProps) {
   return (
-    <section className='my-4'>
-      <p className='text-sm text-gray-500 font-semibold'>{title}</p>
-      <textarea
-        name='content-name'
-        className='border rounded p-2 w-full'
-        // @ts-ignore
-        value={content}
-      />
-    </section>
-  );
-}
-
-function PBGDetails(
-  pbg: Pick<
-    Contract,
-    | 'pbgAmount'
-    | 'pbgBankEmail'
-    | 'pbgBankName'
-    | 'pbgCompletionDate'
-    | 'pbgDescription'
-    | 'pbgIssuedDate'
-    | 'pbgNo'
-  >
-) {
-  let {
-    pbgAmount,
-    pbgBankEmail,
-    pbgBankName,
-    pbgCompletionDate,
-    pbgDescription,
-    pbgIssuedDate,
-    pbgNo,
-  } = pbg;
-
-  let user = useUser();
-  let settings = user.office.settings;
-
-  let completionStatus = mapDateToStatus(
-    pbgCompletionDate,
-    settings.contractorThreshold
-  );
-
-  return (
-    <section className='w-full border rounded p-4'>
-      <Group position='apart' style={{ marginBottom: 5 }}>
-        <p className='font-bold text-lg'>PBG Information</p>
-      </Group>
-      <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-items-stretch'>
-        {/* pbgNo. */}
-
-        <ContentEditSection title='PBG Number' content={pbgNo} type='text' />
-        <ContentEditSection
-          title='PBG Amount'
-          content={pbgAmount}
-          type='amount'
-        />
-
-        {/* pbgDescription */}
-        <section className='col-span-2'>
-          <ContentEditSection
-            title='PBG Description'
-            content={pbgDescription}
-            type='text'
-          />
-        </section>
-
-        <ContentEditSection
-          title='PBG Bank Name'
-          content={pbgBankName}
-          type='text'
-        />
-        <ContentEditSection
-          title='PBG Bank Email'
-          content={pbgBankEmail}
-          type='text'
-        />
-
-        {/* Issued and Completion Times */}
-        <ContentEditSection
-          title='PBG Issued Date'
-          content={pbgIssuedDate}
-          type='date'
-          showRemaining={false}
-        />
-        <ContentEditSection
-          title='PBG Completion Date'
-          content={pbgCompletionDate}
-          type='date'
-        />
-      </section>
-    </section>
-  );
-}
-
-function APGDetails(apg: AdvancedPaymentGuarantee) {
-  let {
-    no,
-    bankEmail,
-    bankName,
-    completionDate,
-    description,
-    issuedDate,
-    amount,
-  } = apg;
-
-  let user = useUser();
-  let settings = user.office.settings;
-
-  let completionStatus = mapDateToStatus(
-    completionDate,
-    settings.contractorThreshold
-  );
-
-  return (
-    <section className='w-full border rounded p-4'>
-      <Group position='apart' style={{ marginBottom: 5 }}>
-        <p className='font-bold text-lg'>APG Information</p>
-      </Group>
-      <section className='grid grid-cols-2 w-full justify-items-stretch'>
-        {/* abgNo. */}
-
-        <ContentEditSection title='APG Number' content={no} type='text' />
-        <ContentEditSection title='APG Amount' content={amount} type='amount' />
-
-        {/* apgDescription */}
-        <section className='col-span-2'>
-          <ContentEditSection
-            title='APG Description'
-            content={description}
-            type='text'
-          />
-        </section>
-
-        <ContentEditSection
-          title='APG Bank Name'
-          content={bankName}
-          type='text'
-        />
-        <ContentEditSection
-          title='APG Bank Email'
-          content={bankEmail}
-          type='text'
-        />
-
-        {/* Issued and Completion Times */}
-        <ContentEditSection
-          title='APG Issued Date'
-          content={issuedDate}
-          type='date'
-          showRemaining={false}
-        />
-
-        <ContentEditSection
-          title='APG Completion Date'
-          content={completionDate}
-          type='date'
-        />
-      </section>
-    </section>
-  );
-}
-
-function BasicDetails(
-  basic: Pick<
-    Contract,
-    | 'contractNo'
-    | 'contractorAddress'
-    | 'contractorEmail'
-    | 'contractorName'
-    | 'contractorPhone'
-    | 'amount'
-    | 'intendedCompletionDate'
-    | 'isContractClosed'
-  >
-) {
-  let {
-    amount,
-    contractNo,
-    contractorAddress,
-    contractorEmail,
-    contractorName,
-    contractorPhone,
-    intendedCompletionDate,
-    isContractClosed,
-  } = basic;
-
-  let user = useUser();
-  let settings = user.office.settings;
-
-  let completionStatus = isContractClosed
-    ? { label: 'project closed', color: 'red' }
-    : mapDateToStatus(intendedCompletionDate, settings.contractorThreshold);
-
-  return (
-    <section className='w-full border rounded p-4'>
-      <Group position='apart' style={{ marginBottom: 5 }}>
-        <p className='font-bold text-lg'>Basic Information</p>
-      </Group>
-
-      <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-items-stretch'>
-        {/* contractNo. */}
-
-        <ContentEditSection
-          title='Contract Number'
-          content={contractNo}
-          type='text'
-        />
-        <ContentEditSection
-          title='Contract Amount'
-          content={amount}
-          type='amount'
-        />
-
-        {/* Completion Times */}
-
-        <ContentEditSection
-          title='Contract Completion Date'
-          content={intendedCompletionDate}
-          type='date'
-        />
-
-        {/* Contractor Details */}
-        <section className='col-span-2'>
-          <h2 className='mb-4 text-sm font-bold'>Contractor Information</h2>
-          <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-between border rounded px-4'>
-            <ContentEditSection
-              title='Contractor Name'
-              content={contractorName}
-              type='text'
-            />
-            <ContentEditSection
-              title='Contractor Email'
-              content={contractorEmail}
-              type='text'
-            />
-            <ContentEditSection
-              title='Contractor Phone number'
-              content={contractorPhone}
-              type='text'
-            />
-            <ContentEditSection
-              title='Contract Address'
-              content={contractorAddress}
-              type='text'
-            />
-          </section>
-        </section>
-      </section>
-    </section>
-  );
-}
-
-function InsuranceAndWork(
-  insuranceAndWorkProps: Pick<
-    Contract,
-    | 'insuranceAmount'
-    | 'insuranceCompanyName'
-    | 'insuranceCompletionDate'
-    | 'insuranceDescription'
-    | 'insuranceIssuedDate'
-    | 'workScheduleBankEmail'
-    | 'workScheduleBankName'
-    | 'workScheduleEnd'
-    | 'workScheduleStart'
-  >
-) {
-  let {
-    insuranceAmount,
-    insuranceCompanyName,
-    insuranceCompletionDate,
-    insuranceDescription,
-    insuranceIssuedDate,
-    workScheduleBankEmail,
-    workScheduleBankName,
-    workScheduleEnd,
-    workScheduleStart,
-  } = insuranceAndWorkProps;
-
-  return (
-    <section className='w-full border rounded p-4'>
-      <Group position='apart' style={{ marginBottom: 5 }}>
-        <p className='font-bold text-lg'>
-          Insurance and Work Schedule Information
-        </p>
-      </Group>
-      <section className='grid grid-cols-1 lg:grid-cols-2 gap-x-6'>
-        {/* Insurance Information */}
-        <section>
+    <>
+      <section className='grid grid-cols-1 lg:grid-cols-2 gap-6 justify-between'>
+        {/* Basic Information */}
+        <section className='w-full border rounded p-4'>
           <Group position='apart' style={{ marginBottom: 5 }}>
-            <h2 className='my-4 text-sm font-bold'>Insurance Information</h2>
+            <p className='font-bold text-lg'>Basic Information</p>
           </Group>
-          <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-between border rounded px-4'>
+
+          <section className='grid grid-cols-1 gap-4 lg:grid-cols-2 w-full justify-items-stretch'>
+            {/* contractNo. */}
+
             <ContentEditSection
-              title='Insurance Company Name'
-              content={insuranceCompanyName}
+              name='contractNo'
+              description='Contract Number for the specific contract'
+              errorMessage={formErrors?.contractNo}
+              control={control}
+              required
+              label='Contract Number'
               type='text'
             />
             <ContentEditSection
-              title='Insurance Amount'
-              content={insuranceAmount}
+              name='amount'
+              description='The total amount of the contract'
+              errorMessage={formErrors?.amount}
+              control={control}
+              required
+              label='Contract Amount'
               type='amount'
             />
+
+            {/* Completion Times */}
+
+            <ContentEditSection
+              name='intendedCompletionDate'
+              description='The date the contract is intended to be completed'
+              errorMessage={formErrors?.intendedCompletionDate}
+              control={control}
+              required
+              label='Contract Completion Date'
+              type='date'
+            />
+
+            {/* Contractor Details */}
+            <section className='col-span-2'>
+              <h2 className='mb-4 text-sm font-bold'>Contractor Information</h2>
+              <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
+                <ContentEditSection
+                  name='contractorName'
+                  description='The name of the contractor'
+                  errorMessage={formErrors?.contractorName}
+                  control={control}
+                  required
+                  label='Contractor Name'
+                  type='text'
+                />
+                <ContentEditSection
+                  name='contractorEmail'
+                  description='The address of the contractor'
+                  errorMessage={formErrors?.contractorEmail}
+                  control={control}
+                  required
+                  label='Contractor Email'
+                  type='text'
+                />
+                <ContentEditSection
+                  name='contractorPhone'
+                  description='The phone number of the contractor'
+                  errorMessage={formErrors?.contractorPhone}
+                  control={control}
+                  required
+                  label='Contractor Phone number'
+                  type='text'
+                />
+                <ContentEditSection
+                  name='contractorAddress'
+                  description='The email address of the contractor'
+                  errorMessage={formErrors?.contractorAddress}
+                  control={control}
+                  required
+                  label='Contractor Address'
+                  type='text'
+                />
+              </section>
+            </section>
+          </section>
+        </section>
+        {/* PBG Information */}
+        <section className='w-full border rounded p-4'>
+          <Group position='apart' style={{ marginBottom: 5 }}>
+            <p className='font-bold text-lg'>PBG Information</p>
+          </Group>
+          <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-items-stretch'>
+            {/* pbgNo. */}
+            <ContentEditSection
+              name='pbgNo'
+              description='The PBG number of the contract'
+              errorMessage={formErrors?.pbgNo}
+              control={control}
+              required
+              label='PBG Number'
+              type='text'
+            />
+
+            <ContentEditSection
+              name='pbgAmount'
+              description='The amount of the PBG'
+              errorMessage={formErrors?.pbgAmount}
+              control={control}
+              required
+              label='PBG Amount'
+              type='amount'
+            />
+
+            {/* pbgDescription */}
             <section className='col-span-2'>
               <ContentEditSection
-                title='Insurance Description'
-                content={insuranceDescription}
-                type='text'
+                name='pbgDescription'
+                description='The description of the PBG'
+                errorMessage={formErrors?.pbgDescription}
+                control={control}
+                label='PBG Description'
+                type='description'
               />
             </section>
 
             <ContentEditSection
-              title='Insurance Issued Date'
-              content={insuranceIssuedDate}
-              type='date'
-              showRemaining={false}
+              name='pbgBankName'
+              description='PBG issuing bank name'
+              errorMessage={formErrors?.pbgBankName}
+              control={control}
+              required
+              label='PBG Bank Name'
+              type='text'
             />
             <ContentEditSection
-              title='Insurance Completion Date'
-              content={insuranceCompletionDate}
+              name='pbgBankEmail'
+              description='PBG issuing bank email'
+              errorMessage={formErrors?.pbgBankEmail}
+              control={control}
+              required
+              label='PBG Bank Email'
+              type='text'
+            />
+
+            {/* Issued and Completion Times */}
+            <ContentEditSection
+              name='pbgIssuedDate'
+              description='The date the PBG was issued'
+              errorMessage={formErrors?.pbgIssuedDate}
+              control={control}
+              required
+              label='PBG Issued Date'
+              type='date'
+            />
+            <ContentEditSection
+              name='pbgCompletionDate'
+              description='The date the PBG is expected to be completed'
+              errorMessage={formErrors?.pbgCompletionDate}
+              control={control}
+              required
+              label='PBG Completion Date'
               type='date'
             />
           </section>
         </section>
-
-        {/* Work Schedule Information */}
-        <section>
-          <Group position='apart' style={{ marginBottom: 5 }}>
-            <h2 className='my-4 text-sm font-bold'>
-              Work Schedule Information
-            </h2>
-          </Group>
-          <section className='grid  grid-cols-1 lg:grid-cols-2 w-full justify-between border rounded px-4'>
-            <ContentEditSection
-              title='Schedule Start'
-              content={workScheduleStart}
-              type='date'
-              showRemaining={false}
-            />
-            <ContentEditSection
-              title='Schedule End'
-              content={workScheduleEnd}
-              type='date'
-            />
-
-            <ContentEditSection
-              title='Bank Name'
-              content={workScheduleBankName}
-              type='text'
-            />
-
-            <ContentEditSection
-              title='Bank Email'
-              content={workScheduleBankEmail}
-              type='text'
-            />
-          </section>
-        </section>
-      </section>
-    </section>
-  );
-}
-
-export function ContractEditForm({ contract }: ContractDetailsProps) {
-  let {
-    pbgAmount,
-    pbgBankEmail,
-    pbgBankName,
-    pbgCompletionDate,
-    pbgDescription,
-    pbgIssuedDate,
-    pbgNo,
-    advancedPaymentGuarantees,
-    amount,
-    contractNo,
-    contractorAddress,
-    contractorEmail,
-    contractorName,
-    contractorPhone,
-    intendedCompletionDate,
-    isContractClosed,
-    insuranceAmount,
-    insuranceCompanyName,
-    insuranceCompletionDate,
-    insuranceDescription,
-    insuranceIssuedDate,
-    workScheduleBankEmail,
-    workScheduleBankName,
-    workScheduleEnd,
-    workScheduleStart,
-  } = contract;
-
-  let pbg = {
-    pbgAmount,
-    pbgBankEmail,
-    pbgBankName,
-    pbgCompletionDate,
-    pbgDescription,
-    pbgIssuedDate,
-    pbgNo,
-  };
-
-  let basic = {
-    amount,
-    contractNo,
-    contractorAddress,
-    contractorEmail,
-    contractorName,
-    contractorPhone,
-    intendedCompletionDate,
-    isContractClosed,
-  };
-
-  let insuranceAndWorkSchedule = {
-    insuranceAmount,
-    insuranceCompanyName,
-    insuranceCompletionDate,
-    insuranceDescription,
-    insuranceIssuedDate,
-    workScheduleBankEmail,
-    workScheduleBankName,
-    workScheduleEnd,
-    workScheduleStart,
-  };
-
-  let settings = useUser().office.settings;
-
-  return (
-    <>
-      <section className='grid grid-cols-1  lg:grid-cols-2 gap-6 justify-between'>
-        <BasicDetails {...basic} />
-        <PBGDetails {...pbg} />
       </section>
       <section className='my-4'>
-        <InsuranceAndWork {...insuranceAndWorkSchedule} />
+        <section className='w-full border rounded p-4'>
+          <Group position='apart' style={{ marginBottom: 5 }}>
+            <p className='font-bold text-lg'>
+              Insurance and Work Schedule Information
+            </p>
+          </Group>
+          <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 gap-x-6'>
+            {/* Insurance Information */}
+            <section>
+              <Group position='apart' style={{ marginBottom: 5 }}>
+                <h2 className='my-4 text-sm font-bold'>
+                  Insurance Information
+                </h2>
+              </Group>
+              <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
+                <ContentEditSection
+                  name='insuranceCompanyName'
+                  description='Insurance Issuing Company Name'
+                  errorMessage={formErrors?.insuranceCompanyName}
+                  control={control}
+                  required
+                  label='Insurance Company Name'
+                  type='text'
+                />
+                <ContentEditSection
+                  name='insuranceAmount'
+                  description='Contract Insurance Amount'
+                  errorMessage={formErrors?.insuranceAmount}
+                  control={control}
+                  required
+                  label='Insurance Amount'
+                  type='amount'
+                />
+                <section className='col-span-2'>
+                  <ContentEditSection
+                    name='insuranceDescroption'
+                    description='Contract Insurance Description'
+                    errorMessage={formErrors?.insuranceDescroption}
+                    control={control}
+                    label='Insurance Description'
+                    type='description'
+                  />
+                </section>
+
+                <ContentEditSection
+                  name='insuranceIssuedDate'
+                  description='Contract Insurance Issued Date'
+                  errorMessage={formErrors?.insuranceIssuedDate}
+                  control={control}
+                  label='Insurance Issued Date'
+                  type='date'
+                  required
+                />
+                <ContentEditSection
+                  name='insuranceCompletionDate'
+                  description='Contract Insurance Completion Date'
+                  errorMessage={formErrors?.insuranceCompletionDate}
+                  control={control}
+                  label='Insurance Completion Date'
+                  type='date'
+                  required
+                />
+              </section>
+            </section>
+
+            {/* Work Schedule Information */}
+            <section>
+              <Group position='apart' style={{ marginBottom: 5 }}>
+                <h2 className='my-4 text-sm font-bold'>
+                  Work Schedule Information
+                </h2>
+              </Group>
+              <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
+                <ContentEditSection
+                  name='workScheduleStart'
+                  description='Contract Work Schedule Start Date'
+                  errorMessage={formErrors?.workScheduleStart}
+                  control={control}
+                  required
+                  label='Schedule Start'
+                  type='date'
+                />
+                <ContentEditSection
+                  name='workScheduleEnd'
+                  description='Contract Work Schedule End Date'
+                  errorMessage={formErrors?.workScheduleEnd}
+                  control={control}
+                  required
+                  label='Schedule End'
+                  type='date'
+                />
+
+                <ContentEditSection
+                  name='workScheduleBankName'
+                  description='Work Schedule Fine Processing Bank Name'
+                  errorMessage={formErrors?.workScheduleBankName}
+                  control={control}
+                  required
+                  label='Bank Name'
+                  type='text'
+                />
+
+                <ContentEditSection
+                  name='workScheduleBankEmail'
+                  description='Work Schedule Fine Processing Bank Email'
+                  errorMessage={formErrors?.workScheduleBankEmail}
+                  control={control}
+                  required
+                  label='Bank Email'
+                  type='text'
+                />
+              </section>
+            </section>
+          </section>
+        </section>
       </section>
       <section className='my-4' id='apg-section'>
         <section className='flex justify-between items-baseline my-2 mr-2'>

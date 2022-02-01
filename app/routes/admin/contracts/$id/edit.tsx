@@ -1,5 +1,14 @@
 // remix
-import { useLoaderData, LoaderFunction, json } from 'remix';
+import {
+  useLoaderData,
+  LoaderFunction,
+  json,
+  Form,
+  ActionFunction,
+  useLocation,
+  redirect,
+  useTransition,
+} from 'remix';
 
 import {
   ConfirmContractDelete,
@@ -12,6 +21,9 @@ import { Button, Group } from '@mantine/core';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/utils/etag.server';
 import { PencilIcon, FileDiffIcon } from '@primer/octicons-react';
+import { useForm } from 'react-hook-form';
+import { groupContractForUi } from '~/utils/form';
+import { getNotifySession } from '~/utils/notification.server';
 
 type LoaderData = {
   contract: TContractDetails;
@@ -22,6 +34,26 @@ export const handle = {
   showBack: true,
 };
 
+export let action: ActionFunction = async ({ request, params }) => {
+  let form = await request.formData();
+
+  let notification = await getNotifySession(request);
+
+  console.log({ data: Object.fromEntries(form) });
+
+  notification.notify({
+    title: 'Contract Updated',
+    type: 'success',
+    message: `Contract updated successfully`,
+  });
+
+  return redirect(`/admin/contracts/${params?.id}`, {
+    headers: {
+      'Set-Cookie': await notification.commit(),
+    },
+  });
+};
+
 export const loader: LoaderFunction = async ({ request, params }) => {
   const user = await getAuthUser(request);
 
@@ -30,6 +62,10 @@ export const loader: LoaderFunction = async ({ request, params }) => {
 
   let etag = generateEtag(JSON.stringify(contract));
   let notModifiedResponse = notModified(request, etag);
+
+  if (contract.isContractClosed) {
+    return redirect(`/admin/contracts/${params?.id}`);
+  }
 
   return (
     notModifiedResponse ??
@@ -47,12 +83,35 @@ export const loader: LoaderFunction = async ({ request, params }) => {
 export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
 
+  let transition = useTransition();
+  let location = useLocation();
+
+  let dispatchingEdit =
+    transition.submission?.formData.get('_action') === 'editContract' &&
+    (transition.state === 'submitting' || transition.state === 'loading');
+
+  let { pbg, basic, insuranceAndWorkSchedule } = groupContractForUi({
+    contract,
+  });
+  let { control } = useForm({
+    defaultValues: {
+      ...pbg,
+      ...basic,
+      ...insuranceAndWorkSchedule,
+    },
+  });
+
   return (
     <section>
       <Group position='apart' className='mb-4 mt-2 items-center mx-2'>
         <Button
           variant='filled'
           color='indigo'
+          type='submit'
+          name='_action'
+          value='editContract'
+          loading={dispatchingEdit}
+          form='contract-edit-form'
           leftIcon={<FileDiffIcon size={12} />}
         >
           <span>Update Contract</span>
@@ -64,7 +123,9 @@ export default function ContractDetails() {
           />
         </section>
       </Group>
-      <ContractEditForm contract={contract} />
+      <Form id='contract-edit-form' method='post'>
+        <ContractEditForm contract={contract} control={control} />
+      </Form>
     </section>
   );
 }

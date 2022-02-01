@@ -1,6 +1,8 @@
 // third-party
 import { FieldError } from 'react-hook-form';
 
+const NEPALI_NUMBERS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+
 function toFormData(values: Record<string, any>): FormData {
   return Object.keys(values).reduce((acc, key) => {
     acc.append(key, values[key]);
@@ -17,4 +19,86 @@ function mapErrorToMessage(formErrors: Record<string, FieldError | undefined>) {
   }, {} as Record<string, string>);
 }
 
-export { toFormData, mapErrorToMessage };
+function groupContractForUi({
+  contract: {
+    pbgAmount,
+    pbgBankEmail,
+    pbgBankName,
+    pbgCompletionDate,
+    pbgDescription,
+    pbgIssuedDate,
+    pbgNo,
+    advancedPaymentGuarantees,
+    amount,
+    contractNo,
+    contractorAddress,
+    contractorEmail,
+    contractorName,
+    contractorPhone,
+    intendedCompletionDate,
+    isContractClosed,
+    insuranceAmount,
+    insuranceCompanyName,
+    insuranceCompletionDate,
+    insuranceDescription,
+    insuranceIssuedDate,
+    workScheduleBankEmail,
+    workScheduleBankName,
+    workScheduleEnd,
+    workScheduleStart,
+  },
+}: {
+  contract: TContractDetails;
+}) {
+  return {
+    pbg: {
+      pbgAmount,
+      pbgBankEmail,
+      pbgBankName,
+      pbgCompletionDate,
+      pbgDescription,
+      pbgIssuedDate,
+      pbgNo,
+    },
+    basic: {
+      amount,
+      contractNo,
+      contractorAddress,
+      contractorEmail,
+      contractorName,
+      contractorPhone,
+      intendedCompletionDate,
+      isContractClosed,
+    },
+    insuranceAndWorkSchedule: {
+      insuranceAmount,
+      insuranceCompanyName,
+      insuranceCompletionDate,
+      insuranceDescription,
+      insuranceIssuedDate,
+      workScheduleBankEmail,
+      workScheduleBankName,
+      workScheduleEnd,
+      workScheduleStart,
+    },
+    advancedPaymentGuarantees,
+  };
+}
+
+function toNepaliNumberString(input: string): string {
+  const isNum = new RegExp(/[0-9]/);
+  return input
+    .split('')
+    .map((char) => {
+      if (!isNum.test(char)) return char;
+      return NEPALI_NUMBERS[Number(char)];
+    })
+    .join('');
+}
+
+export {
+  toFormData,
+  mapErrorToMessage,
+  groupContractForUi,
+  toNepaliNumberString,
+};
