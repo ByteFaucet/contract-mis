@@ -79,7 +79,7 @@ function ToggleProjectActionButton({
               </p>
             </div>
           </div>
-          <div className='px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse'>
+          <div className='px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse mt-4'>
             <ActionButton
               color={isClosed ? 'indigo' : 'red'}
               icon={

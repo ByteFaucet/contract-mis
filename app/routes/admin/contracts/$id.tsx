@@ -122,8 +122,6 @@ export const CatchBoundary: CatchBoundaryComponent = () => {
         title: 'Contract Not Found',
         message: `Contract with id ${id} not found`,
       });
-
-      navigate('/admin/contracts');
     }
   }, [caught.status]);
 
@@ -131,7 +129,27 @@ export const CatchBoundary: CatchBoundaryComponent = () => {
 
   switch (caught.status) {
     case 404:
-      return null;
+      return (
+        <section className='w-full grid place-content-center h-64 bg-gray-50 rounded border'>
+          <section className='text-center text-gray-500'>
+            <TelescopeIcon size={32} />
+          </section>
+          <p className='font-bold text-gray-500'>
+            Contract with id {caught.data?.id} not found
+          </p>
+
+          <section className='grid place-content-center my-4 w-full'>
+            <Link
+              to='/admin/contracts'
+              className='flex items-center text-blue-600 mr-2 flex-shrink-0 mb-2'
+              preserveParams
+            >
+              <ArrowLeftIcon />
+              <span className='ml-2 text-sm flex-shrink-0'>Go back</span>
+            </Link>
+          </section>
+        </section>
+      );
     default:
       return (
         <section className='w-full grid place-content-center h-64 bg-gray-50 rounded border'>
