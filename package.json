@@ -75,7 +75,8 @@
     "remix-i18next": "^2.1.4",
     "remix-utils": "^2.4.0",
     "tiny-invariant": "^1.2.0",
-    "zod": "^3.11.6"
+    "zod": "^3.11.6",
+    "zod-form-data": "^1.1.1"
   },
   "devDependencies": {
     "@remix-run/dev": "^1.1.1",

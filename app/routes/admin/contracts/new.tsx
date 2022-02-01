@@ -11,6 +11,7 @@ import { getNotifySession } from '~/utils/notification.server';
 import {
   ActionFunction,
   Form,
+  json,
   redirect,
   useSubmit,
   useTransition,
@@ -23,12 +24,64 @@ import { FileDiffIcon } from '@primer/octicons-react';
 import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
 import { useState } from 'react';
 import * as z from 'zod';
+import { zfd } from 'zod-form-data';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 export const handle = {
   title: 'Create a new contract',
   showBack: true,
 };
+
+let zContract = {
+  amount: ({ message }: { message: string }) =>
+    zfd.numeric(
+      z
+        .number({ required_error: message })
+        .positive({ message: 'Must be positive' })
+    ),
+  date: ({ message }: { message: string }) =>
+    zfd.text(
+      z
+        .custom(
+          (value: any) => {
+            if (typeof value === 'string') {
+              return new Date(value);
+            }
+            return value;
+          },
+          {
+            message,
+          }
+        )
+        .transform((value) => new Date(value as Date))
+    ),
+  mobile: ({ message }: { message: string }) =>
+    zfd.text(
+      z
+        .custom(
+          (data: any) => {
+            const regex = /^98\d{8}$/g;
+            if (regex.test(data)) {
+              return data;
+            }
+          },
+          { message }
+        )
+        .transform((value) => new String(value))
+    ),
+};
+
+const validationSchema = zfd.formData({
+  amount: zContract.amount({ message: 'Amount is required' }),
+  intendedCompletionDate: zContract.date({
+    message: 'Intended completion date is required',
+  }),
+  contractorPhone: zContract.mobile({
+    message: 'Contractor phone number is required',
+  }),
+});
+
+// type ValidationSchema = z.infer<typeof validationSchema>;
 
 // (todo): Add action for creation within this ui
 // no need to transfer into upsert
@@ -41,7 +94,9 @@ export let action: ActionFunction = async ({ request }) => {
   // } = await getUserFromRequest(request);
   let form = await request.formData();
 
-  console.log({ data: Object.fromEntries(form) });
+  let data = validationSchema.parse(form);
+
+  console.log({ iso: data.intendedCompletionDate.toUTCString() });
 
   notification.notify({
     type: 'success',
@@ -49,18 +104,21 @@ export let action: ActionFunction = async ({ request }) => {
     message: 'Contract Successfuly Created',
   });
 
-  return redirect(`/admin/contracts/ckz40e0hx19735pqtrw1jbpz1`, {
-    headers: {
-      'Set-Cookie': await notification.commit(),
-    },
-  });
-};
+  return json(
+    {},
+    {
+      headers: {
+        'Set-Cookie': await notification.commit(),
+      },
+    }
+  );
 
-const validationSchema = z.object({
-  amount: z
-    .number({ required_error: 'Amount for contract is required' })
-    .positive(),
-});
+  // return redirect(`/admin/contracts/ckz40e0hx19735pqtrw1jbpz1`, {
+  //   headers: {
+  //     'Set-Cookie': await notification.commit(),
+  //   },
+  // });
+};
 
 export default function ContractNew() {
   let {
@@ -74,13 +132,6 @@ export default function ContractNew() {
   let submit = useSubmit();
 
   let transition = useTransition();
-
-  console.log({
-    transition,
-    submitData: transition.submission?.formData
-      ? Object.fromEntries(transition.submission.formData)
-      : null,
-  });
 
   let dispatchingEdit =
     transition.submission?.formData.get('_action') === 'createContract' &&
@@ -108,6 +159,10 @@ export default function ContractNew() {
         id='contract-create-form'
         method='post'
         onSubmit={handleSubmit((values) => {
+          console.log(
+            'Timezone',
+            new Intl.DateTimeFormat().resolvedOptions().timeZone
+          );
           submit(
             toFormData({
               ...values,
