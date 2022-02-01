@@ -8,13 +8,22 @@ import { getUserFromRequest } from '~/services/user/index.server';
 import { getNotifySession } from '~/utils/notification.server';
 
 // types
-import { ActionFunction, Form, redirect, useTransition } from 'remix';
+import {
+  ActionFunction,
+  Form,
+  redirect,
+  useSubmit,
+  useTransition,
+} from 'remix';
 import { useForm } from 'react-hook-form';
-import { mapErrorToMessage } from '~/utils/form';
+import { mapErrorToMessage, toFormData } from '~/utils/form';
 import { ContractCreateForm } from '~/components/pages/contract/create';
 import { Group, Button } from '@mantine/core';
 import { FileDiffIcon } from '@primer/octicons-react';
 import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
+import { useState } from 'react';
+import * as z from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 export const handle = {
   title: 'Create a new contract',
@@ -47,16 +56,27 @@ export let action: ActionFunction = async ({ request }) => {
   });
 };
 
+const validationSchema = z.object({
+  amount: z
+    .number({ required_error: 'Amount for contract is required' })
+    .positive(),
+});
+
 export default function ContractNew() {
   let {
     control,
+    handleSubmit,
     formState: { errors: formErrors },
-  } = useForm();
+  } = useForm({
+    resolver: zodResolver(validationSchema),
+  });
+
+  let submit = useSubmit();
 
   let transition = useTransition();
 
   let dispatchingEdit =
-    transition.submission?.formData.get('_action') === 'editContract' &&
+    transition.submission?.formData.get('_action') === 'createContract' &&
     (transition.state === 'submitting' || transition.state === 'loading');
 
   let errors = mapErrorToMessage(formErrors);
@@ -69,7 +89,7 @@ export default function ContractNew() {
           color='indigo'
           type='submit'
           name='_action'
-          value='editContract'
+          value='creacteContract'
           loading={dispatchingEdit}
           form='contract-create-form'
           leftIcon={<FileDiffIcon size={12} />}
@@ -77,7 +97,13 @@ export default function ContractNew() {
           <span>Create Contract</span>
         </Button>
       </Group>
-      <Form id='contract-create-form' method='post'>
+      <Form
+        id='contract-create-form'
+        method='post'
+        onSubmit={handleSubmit((values) => {
+          submit(toFormData(values), { method: 'post' });
+        })}
+      >
         <ContractCreateForm control={control} formErrors={errors} />
       </Form>
     </section>
