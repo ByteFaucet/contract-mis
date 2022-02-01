@@ -63,7 +63,7 @@ export function UserCard() {
             className='hover:bg-gray-900 p-2 rounded w-full'
           >
             <Group>
-              <ThemeIcon size={32} variant='filled'>
+              <ThemeIcon size={32} variant='filled' color='indigo'>
                 <SignOutIcon />
               </ThemeIcon>
 

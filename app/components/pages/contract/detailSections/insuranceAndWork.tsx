@@ -44,7 +44,7 @@ function InsuranceAndWork(
         <section>
           <Group position='apart' style={{ marginBottom: 5 }}>
             <h2 className='my-4 text-sm font-bold'>Insurance Information</h2>
-            <Badge size='lg' color='green' variant='light'>
+            <Badge size='lg' color='green' variant='filled'>
               on time
             </Badge>
           </Group>
@@ -95,7 +95,7 @@ function InsuranceAndWork(
             <h2 className='my-4 text-sm font-bold'>
               Work Schedule Information
             </h2>
-            <Badge size='lg' color='green' variant='light'>
+            <Badge size='lg' color='green' variant='filled'>
               on time
             </Badge>
           </Group>

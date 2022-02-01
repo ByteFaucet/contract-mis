@@ -58,7 +58,7 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
                             {apg.no}
                           </span>
                         </div>
-                        <Badge size='sm' color={status.color} variant='light'>
+                        <Badge size='sm' color={status.color} variant='filled'>
                           {status.label}
                         </Badge>
                       </section>

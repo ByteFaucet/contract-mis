@@ -22,7 +22,7 @@ export default function ContractsLayout() {
 
   return (
     <>
-      <section>
+      <section className='mr-4'>
         <AppHeader
           title={routeWithHandle.title}
           showBack={routeWithHandle.showBack}

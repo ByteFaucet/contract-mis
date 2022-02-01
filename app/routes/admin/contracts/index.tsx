@@ -60,6 +60,7 @@ import { ConfirmContractDelete } from '~/components/pages/contract';
 import { getNotifySession } from '~/utils/notification.server';
 import { mapDateToStatus } from '~/utils/status';
 import { useUser } from '~/hooks';
+import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
 
 type Contract = {
   id: string;
@@ -294,13 +295,14 @@ export default function ContractsLayout() {
           const { original } = row;
 
           return (
-            <div className='flex justify-center'>
+            <div className='flex justify-center w-24'>
               {original.isContractClosed ? (
                 <ActionIcon
                   aria-label='Project closed cannot edit'
                   disabled
                   color='indigo'
                   variant='filled'
+                  className='ml-2'
                 >
                   <PencilIcon />
                 </ActionIcon>
@@ -318,6 +320,11 @@ export default function ContractsLayout() {
                   <p className='hidden'>Open Edit Page</p>
                 </Anchor>
               )}
+              <ToggleProjectActionButton
+                size='small'
+                id={original.id}
+                isClosed={original.isContractClosed}
+              />
               <ConfirmContractDelete id={original.id} />
             </div>
           );

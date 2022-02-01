@@ -38,7 +38,7 @@ function PBGDetails(
     <section className='w-full border rounded p-4'>
       <Group position='apart' style={{ marginBottom: 5 }}>
         <p className='font-bold text-lg'>PBG Information</p>
-        <Badge size='lg' color={completionStatus.color} variant='light'>
+        <Badge size='lg' color={completionStatus.color} variant='filled'>
           {completionStatus.label}
         </Badge>
       </Group>

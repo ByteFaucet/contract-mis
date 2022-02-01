@@ -4,7 +4,7 @@ import { useUser } from '~/hooks';
 import { LockIcon, TrashIcon, UnlockIcon } from '@primer/octicons-react';
 import { useState, useEffect } from 'react';
 import { useFetchers, useTransition } from 'remix';
-import { Button, Modal } from '@mantine/core';
+import { ActionIcon, Button, Modal } from '@mantine/core';
 
 import { Form } from '~/components/common/remix';
 import { useDidUpdate } from '@mantine/hooks';
@@ -12,26 +12,22 @@ import { useDidUpdate } from '@mantine/hooks';
 type ToggleProjectCloseStatusProps = {
   isClosed: boolean;
   id: string;
+  size?: 'large' | 'small';
 };
 
 function ToggleProjectActionButton({
   isClosed,
   id,
+  size = 'large',
 }: ToggleProjectCloseStatusProps) {
   let user = useUser();
 
   let [isProjectToggle, setProjectToggle] = useState(false);
 
-  let projectTogglingTransition = useFetchers().filter(
+  let [projectTogglingTransition] = useFetchers().filter(
     (fetcher) =>
       fetcher.submission?.formData.get('_action') === 'toggleProjectClosing'
-  )?.[0];
-
-  let isProjectToggling =
-    (projectTogglingTransition?.state === 'submitting' ||
-      projectTogglingTransition?.state === 'loading') &&
-    projectTogglingTransition?.submission?.formData.get('_action') ===
-      'toggleProjectClosing';
+  );
 
   useDidUpdate(() => {
     if (!projectTogglingTransition) {
@@ -41,15 +37,29 @@ function ToggleProjectActionButton({
 
   return (
     <>
-      <Button
-        variant='filled'
-        color={isClosed ? 'indigo' : 'red'}
-        className='ml-2'
-        onClick={() => setProjectToggle(true)}
-        leftIcon={isClosed ? <UnlockIcon size={12} /> : <LockIcon size={12} />}
-      >
-        {isClosed ? 'Open Project' : 'Close Project'}
-      </Button>
+      {size === 'small' ? (
+        <ActionIcon
+          color={isClosed ? 'indigo' : 'red'}
+          variant='outline'
+          className='ml-2'
+          onClick={() => setProjectToggle(true)}
+        >
+          {isClosed ? <UnlockIcon /> : <LockIcon />}
+        </ActionIcon>
+      ) : (
+        <Button
+          variant='filled'
+          color={isClosed ? 'indigo' : 'red'}
+          className='ml-2'
+          onClick={() => setProjectToggle(true)}
+          leftIcon={
+            isClosed ? <UnlockIcon size={12} /> : <LockIcon size={12} />
+          }
+        >
+          {isClosed ? 'Open Project' : 'Close Project'}
+        </Button>
+      )}
+
       <Modal
         opened={isProjectToggle}
         size='lg'

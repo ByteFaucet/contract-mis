@@ -42,7 +42,7 @@ export function NavLink(props: NavLinkProps) {
             })}
           >
             <Group>
-              <ThemeIcon size={32} variant='gradient'>
+              <ThemeIcon size={32} variant='filled' color='indigo'>
                 {icon}
               </ThemeIcon>
 
