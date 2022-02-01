@@ -62,11 +62,12 @@ function ContentSection({
             )}
           </p>
           {showRemaining && (
-            <p className='text-gray-600'>
-              Remaining days:
-              <span className='text-gray-900 ml-2'>
+            <p className='font-semibold text-gray-500'>
+              Remaining:
+              <span className='ml-2 '>
                 {differenceInDays(new Date(content as Date), new Date())}
-              </span>
+              </span>{' '}
+              days
             </p>
           )}
         </section>
