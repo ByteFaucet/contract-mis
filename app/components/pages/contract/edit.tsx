@@ -244,6 +244,7 @@ export function ContractEditForm({
                     control={control}
                     label='Insurance Company Email'
                     type='text'
+                    required
                   />
                 </section>
                 <section className='col-span-2'>

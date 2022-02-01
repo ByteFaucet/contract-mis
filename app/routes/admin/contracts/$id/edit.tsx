@@ -10,6 +10,7 @@ import {
   useTransition,
 } from 'remix';
 
+import { mapErrorToMessage } from '~/utils/form';
 import {
   ConfirmContractDelete,
   ContractEditForm,
@@ -84,7 +85,6 @@ export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
 
   let transition = useTransition();
-  let location = useLocation();
 
   let dispatchingEdit =
     transition.submission?.formData.get('_action') === 'editContract' &&
@@ -93,13 +93,18 @@ export default function ContractDetails() {
   let { pbg, basic, insuranceAndWorkSchedule } = groupContractForUi({
     contract,
   });
-  let { control } = useForm({
+  let {
+    control,
+    formState: { errors: formErrors },
+  } = useForm({
     defaultValues: {
       ...pbg,
       ...basic,
       ...insuranceAndWorkSchedule,
     },
   });
+
+  let errors = mapErrorToMessage(formErrors);
 
   return (
     <section>
@@ -124,7 +129,11 @@ export default function ContractDetails() {
         </section>
       </Group>
       <Form id='contract-edit-form' method='post'>
-        <ContractEditForm contract={contract} control={control} />
+        <ContractEditForm
+          contract={contract}
+          control={control}
+          formErrors={errors}
+        />
       </Form>
     </section>
   );
