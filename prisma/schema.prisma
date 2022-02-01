@@ -71,9 +71,10 @@ model User {
   lastLoginDate DateTime @default(now())
   password      String
 
-  isBlocked          Boolean @default(false)
-  isActive           Boolean @default(true)
-  isFirstPasswordSet Boolean @default(false)
+  isAutomationBlocked Boolean @default(false)
+  isBlocked           Boolean @default(false)
+  isActive            Boolean @default(true)
+  isFirstPasswordSet  Boolean @default(false)
 
   email       String   @unique
   name        String?
