@@ -23,7 +23,8 @@
     "prisma:seed": "npx prisma db seed",
     "studio": "npx prisma studio",
     "serve": "cross-env NODE_ENV=production node -r esbuild-register ./server",
-    "db:staging:push": "dotenv -e .env.staging npx prisma migrate reset"
+    "db:staging:push": "dotenv -e .env.staging npx prisma migrate reset",
+    "start": "cross-env NODE_ENV=production electron main.electron.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^2.8.5",
@@ -45,6 +46,7 @@
     "@types/js-cookie": "^3.0.1",
     "@types/jsonwebtoken": "^8.5.6",
     "@types/react-table": "^7.7.9",
+    "electron": "^16.0.7",
     "bcrypt": "^5.0.1",
     "clsx": "^1.1.1",
     "compression": "^1.7.4",
