@@ -43,7 +43,16 @@ model Office {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  name String
+  name            String
+  phoneNumber     String
+  officePaSha     String
+  keyPersonEmails String?
+  officeHead      String
+  postOfficeHead  String
+
+  // images
+  officeHeadSign String?
+  officeStamp    String?
 
   // Address According to the new system
   province     String?
@@ -178,14 +187,6 @@ model Settings {
   updatedAt DateTime @updatedAt
 
   office Office?
-
-  // deadline threshold for sending email and sms
-  emailThreshold Int @default(45)
-  smsThreshold   Int @default(45)
-
-  // when to send out the email and sms
-  emailSchedule String @default("0 0 * * *")
-  smsSchedule   String @default("0 0 * * *")
 
   // thresholds (in days)
   // (note): only fetch the contracts
