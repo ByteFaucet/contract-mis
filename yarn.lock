@@ -4565,11 +4565,6 @@ remix-i18next@^2.1.4:
     lru-cache "^6.0.0"
     use-consistent-value "^1.0.0"
 
-remix-params-helper@^0.2.1:
-  version "0.2.1"
-  resolved "https://registry.yarnpkg.com/remix-params-helper/-/remix-params-helper-0.2.1.tgz#87717b1daa1484476291d33ff4b23e97d65c448b"
-  integrity sha512-9KeSA1pDh3kOmAeK+/DcYM14nFYZcBjI9x0gPfwGxmgDdNVgU0YPSmgkOGMKKg+MsliDtF6jrCIMoFUaOxOzBQ==
-
 remix-utils@^2.2.0, remix-utils@^2.4.0:
   version "2.4.0"
   resolved "https://registry.npmjs.org/remix-utils/-/remix-utils-2.4.0.tgz"

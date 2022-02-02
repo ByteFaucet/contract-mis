@@ -5,9 +5,19 @@ const NEPALI_NUMBERS = ['०', '१', '२', '३', '४', '५', '६', '७', 
 
 function toFormData(values: Record<string, any>): FormData {
   return Object.keys(values).reduce((acc, key) => {
+    if (values[key] === undefined) return acc;
+
     acc.append(key, values[key]);
     return acc;
   }, new FormData());
+}
+
+function toJson(form: FormData): Record<string, any> {
+  return Object.fromEntries(
+    Object.entries(form).filter(([key, value]) => {
+      return value !== 'undefined';
+    })
+  );
 }
 
 function mapErrorToMessage(formErrors: Record<string, FieldError | undefined>) {
@@ -105,6 +115,7 @@ function toNepaliNumberString(input: string): string {
 }
 
 export {
+  toJson,
   toFormData,
   mapErrorToMessage,
   groupContractForUi,

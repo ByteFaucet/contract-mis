@@ -13,6 +13,7 @@ import {
   Form,
   json,
   redirect,
+  useActionData,
   useSubmit,
   useTransition,
 } from 'remix';
@@ -22,112 +23,80 @@ import { ContractCreateForm } from '~/components/pages/contract/create';
 import { Group, Button } from '@mantine/core';
 import { FileDiffIcon } from '@primer/octicons-react';
 import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
-import { useState } from 'react';
-import * as z from 'zod';
-import { zfd } from 'zod-form-data';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { newContractSchema } from '~/schema/contract';
+import { z, ZodError } from 'zod';
+import invariant from 'tiny-invariant';
+import { useUser } from '~/hooks';
+import { db } from 'server/db';
 
 export const handle = {
   title: 'Create a new contract',
   showBack: true,
 };
 
-let zContract = {
-  amount: ({ message }: { message: string }) =>
-    zfd.numeric(
-      z
-        .number({ required_error: message })
-        .positive({ message: 'Must be positive' })
-    ),
-  date: ({ message }: { message: string }) =>
-    zfd.text(
-      z
-        .custom(
-          (value: any) => {
-            if (typeof value === 'string') {
-              return new Date(value);
-            }
-            return value;
-          },
-          {
-            message,
-          }
-        )
-        .transform((value) => new Date(value as Date))
-    ),
-  mobile: ({ message }: { message: string }) =>
-    zfd.text(
-      z
-        .custom(
-          (data: any) => {
-            const regex = /^98\d{8}$/g;
-            if (regex.test(data)) {
-              return data;
-            }
-          },
-          { message }
-        )
-        .transform((value) => new String(value))
-    ),
-};
-
-const validationSchema = zfd.formData({
-  amount: zContract.amount({ message: 'Amount is required' }),
-  intendedCompletionDate: zContract.date({
-    message: 'Intended completion date is required',
-  }),
-  contractorPhone: zContract.mobile({
-    message: 'Contractor phone number is required',
-  }),
-});
-
-// type ValidationSchema = z.infer<typeof validationSchema>;
-
 // (todo): Add action for creation within this ui
 // no need to transfer into upsert
 export let action: ActionFunction = async ({ request }) => {
   let notification = await getNotifySession(request);
 
-  // let {
-  //   id,
-  //   office: { id: officeId },
-  // } = await getUserFromRequest(request);
   let form = await request.formData();
+  try {
+    let { _action, ...rest } = newContractSchema.parse(form);
 
-  let data = validationSchema.parse(form);
+    invariant(_action === 'createContract', 'Invalid Action for this route.');
 
-  console.log({ iso: data.intendedCompletionDate.toUTCString() });
+    let { id } = await db.contract.create({
+      data: {
+        ...rest,
+      },
+      select: {
+        id: true,
+      },
+    });
 
-  notification.notify({
-    type: 'success',
-    title: 'Contract Created',
-    message: 'Contract Successfuly Created',
-  });
+    notification.notify({
+      type: 'success',
+      title: 'Contract Created',
+      message: 'Contract Successfuly Created',
+    });
 
-  return json(
-    {},
-    {
+    return redirect(`/admin/contracts/${id}`, {
       headers: {
         'Set-Cookie': await notification.commit(),
       },
+    });
+  } catch (error) {
+    if (error instanceof ZodError) {
+      return {
+        error: Object.entries(error.flatten().fieldErrors).map(
+          ([key, errors]) => ({ [key]: errors?.[0] })
+        ),
+      };
     }
-  );
 
-  // return redirect(`/admin/contracts/ckz40e0hx19735pqtrw1jbpz1`, {
-  //   headers: {
-  //     'Set-Cookie': await notification.commit(),
-  //   },
-  // });
+    return {};
+  }
 };
+
+type CreateContractSchema = z.infer<typeof newContractSchema>;
 
 export default function ContractNew() {
   let {
     control,
     handleSubmit,
+
     formState: { errors: formErrors },
-  } = useForm({
-    resolver: zodResolver(validationSchema),
+  } = useForm<CreateContractSchema>({
+    defaultValues: {
+      _action: 'createContract',
+    },
+
+    resolver: zodResolver(newContractSchema),
   });
+  let { errors: actionErrors } = useActionData() ?? {};
+
+  let user = useUser();
 
   let submit = useSubmit();
 
@@ -137,7 +106,7 @@ export default function ContractNew() {
     transition.submission?.formData.get('_action') === 'createContract' &&
     (transition.state === 'submitting' || transition.state === 'loading');
 
-  let errors = mapErrorToMessage(formErrors);
+  let errors = { ...actionErrors, ...mapErrorToMessage(formErrors) };
 
   return (
     <section>
@@ -166,6 +135,8 @@ export default function ContractNew() {
           submit(
             toFormData({
               ...values,
+              officeId: user.office.id,
+              userId: user.id,
               _action: 'createContract',
             }),
             { method: 'post' }

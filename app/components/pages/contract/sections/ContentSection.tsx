@@ -75,7 +75,16 @@ function ContentSection({
       break;
     case 'text':
     default:
-      break;
+      transformedContent = (
+        <>
+          {content
+            .toString()
+            .split('\n')
+            .map((line, index) => {
+              return <p key={`${index}-${line}`}>{line}</p>;
+            })}
+        </>
+      );
   }
 
   return (

@@ -1,1 +1,105 @@
-export {};
+// third party
+import * as z from 'zod';
+import { zfd } from 'zod-form-data';
+
+// utils
+import { zContract } from '~/utils/zod-contract';
+
+// types
+import type { Contract } from '@prisma/client';
+
+const newContractSchema = zfd.formData({
+  // basic information
+  contractNo: z
+    .string({ required_error: 'Contract Number is required' })
+    .nonempty(),
+  amount: zContract.amount({ message: 'Amount is required' }),
+  intendedCompletionDate: zContract.date({
+    message: 'Intended completion date is required',
+  }),
+  projectName: z
+    .string({ required_error: 'Project Name is required' })
+    .nonempty(),
+  projectLocation: z
+    .string({
+      required_error: "Project's location is required",
+    })
+    .nonempty(),
+
+  // contractor information
+  contractorName: z
+    .string({
+      required_error: 'Contractor Name is required',
+    })
+    .nonempty(),
+  contractorAddress: z
+    .string({
+      required_error: 'Contractor Address is required',
+    })
+    .nonempty(),
+  contractorPhone: zContract.mobile({
+    message: 'Contractor phone number is required',
+  }),
+  contractorEmail: zContract.email({ message: 'Must be an email' }),
+
+  // pbg Information
+  pbgNo: z
+    .string({
+      required_error: 'PBG Number is required',
+    })
+    .nonempty(),
+  pbgDescription: z
+    .string({
+      required_error: 'PBG Description is required',
+    })
+    .optional(),
+  pbgAmount: zContract.amount({ message: 'Amount is required' }),
+  pbgCompletionDate: zContract.date({ message: 'Completion date is required' }),
+  pbgIssuedDate: zContract.date({ message: 'Issued date is required' }),
+  pbgBankName: z
+    .string({
+      required_error: 'Bank Name is required',
+    })
+    .nonempty(),
+  pbgBankEmail: zContract.email({ message: 'Must be an email' }),
+
+  // insurance Information
+  insuranceCompanyName: z
+    .string({
+      required_error: 'Insurance Company Name is required',
+    })
+    .nonempty(),
+  insuranceCompanyEmail: zContract.email({ message: 'Must be a valid email' }),
+  insuranceAmount: zContract.amount({ message: 'Amount is required' }),
+  insuranceIssuedDate: zContract.date({ message: 'Issued date is required' }),
+  insuranceCompletionDate: zContract.date({
+    message: 'Completion date is required',
+  }),
+  insuranceDescription: z.string().optional(),
+
+  // work schedule information
+  workScheduleStart: zContract.date({
+    message: 'Work schedule start must be a valid date',
+  }),
+  workScheduleEnd: zContract.date({
+    message: 'Work schedule end must be a valid date',
+  }),
+  workFineAmount: zContract.amount({
+    message: 'Work Schedule fine amount is required',
+  }),
+  workScheduleBankName: z
+    .string({
+      required_error: 'Work schedule bank name is required',
+    })
+    .nonempty(),
+  workScheduleBankEmail: zContract.email({ message: 'Must be an email' }),
+
+  // hidden inputs
+  userId: z.string().optional(),
+  officeId: z.string().optional(),
+
+  // for the form work properly
+  _action: z.literal('createContract'),
+});
+
+export { newContractSchema };

@@ -281,7 +281,7 @@ export default function ContractsLayout() {
 
           return (
             <div className='grid place-content-center'>
-              <Badge color={status.color} variant='light'>
+              <Badge color={status.color} variant='filled'>
                 {status.label}
               </Badge>
             </div>

@@ -39,7 +39,7 @@ function ToggleProjectActionButton({
     <>
       {size === 'small' ? (
         <ActionIcon
-          color={isClosed ? 'indigo' : 'red'}
+          color={isClosed ? 'red' : 'indigo'}
           variant='outline'
           className='ml-2'
           onClick={() => setProjectToggle(true)}
@@ -49,7 +49,7 @@ function ToggleProjectActionButton({
       ) : (
         <Button
           variant='filled'
-          color={isClosed ? 'indigo' : 'red'}
+          color={isClosed ? 'red' : 'indigo'}
           className='ml-2'
           onClick={() => setProjectToggle(true)}
           leftIcon={
@@ -91,7 +91,7 @@ function ToggleProjectActionButton({
           </div>
           <div className='px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse mt-4'>
             <ActionButton
-              color={isClosed ? 'indigo' : 'red'}
+              color={isClosed ? 'red' : 'indigo'}
               icon={
                 isClosed ? <UnlockIcon size={12} /> : <LockIcon size={12} />
               }
