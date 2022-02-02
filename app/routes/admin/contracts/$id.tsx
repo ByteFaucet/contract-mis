@@ -10,6 +10,7 @@ import {
   useTransition,
   ActionFunction,
   useFetcher,
+  redirect,
 } from 'remix';
 
 // prisma
@@ -33,23 +34,89 @@ import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
 import { useEffect } from 'react';
 import { useScrollIntoView } from '@mantine/hooks';
-import { getContractForId } from '~/services/contracts/index.server';
+import {
+  getContractForId,
+  createApg,
+  updateApg,
+  deleteApg,
+} from '~/services/contracts/index.server';
+import { editAPGSchema, newAPGSchema } from '~/schema/contract';
+
+import invariant from 'tiny-invariant';
 
 type LoaderData = {
   contract: TContractDetails;
 };
 
-export let action: ActionFunction = async ({ request }) => {
+export let action: ActionFunction = async ({ request, params }) => {
   let form = await request.formData();
-  let action = form.get('_action');
-  switch (action) {
-    case 'sendEmail':
-      break;
-    case 'sendSMS':
-      break;
+  let _action = form.get('_action') as 'editAPG' | 'createAPG' | 'deleteAPG';
+
+  invariant(
+    ['editAPG', 'createAPG', 'deleteAPG'].includes(_action),
+    'Invalid APG Action'
+  );
+
+  try {
+    switch (_action) {
+      case 'createAPG':
+        let {
+          _action: newAction,
+          contractId: createContractId,
+          officeId: createOfficeId,
+          ...createAPGData
+        } = newAPGSchema.parse(form);
+
+        return await createApg(request, {
+          contractId: createContractId as string,
+          officeId: createOfficeId as string,
+          createAPGData: {
+            ...createAPGData,
+            office: {
+              connect: {
+                id: createOfficeId as string,
+              },
+            },
+            contract: {
+              connect: {
+                id: createContractId as string,
+              },
+            },
+          },
+        });
+      case 'editAPG':
+        let {
+          _action: editAction,
+          id,
+          contractId: updateContractId,
+          officeId: updateOfficeId,
+          ...updateAPGData
+        } = editAPGSchema.parse(form);
+
+        return await updateApg(request, {
+          id: id!,
+          contractId: updateContractId!,
+          officeId: updateOfficeId!,
+          updateAPGData,
+        });
+      case 'deleteAPG':
+        let {
+          _action: deleteAction,
+          id: deleteAPGId,
+          contractId: deleteAPGContractId,
+          officeId: deleteAPGOfficeId,
+        } = Object.fromEntries(form);
+        return await deleteApg(request, {
+          id: deleteAPGId as string,
+          contractId: deleteAPGContractId as string,
+          officeId: deleteAPGOfficeId as string,
+        });
+    }
+  } catch (error) {
+    // (todo): handle error for apg create and edit
   }
 
-  return { ok: true };
+  return redirect(`/admin/contracts/${params.id}`);
 };
 
 export const loader: LoaderFunction = async ({ request, params }) => {

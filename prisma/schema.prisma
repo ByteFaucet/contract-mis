@@ -156,18 +156,20 @@ model AdvancedPaymentGuarantee {
   updatedAt DateTime @updatedAt
 
   no             String
-  description    String
+  description    String?
   amount         Float
   completionDate DateTime @default(now())
   issuedDate     DateTime @default(now())
   bankName       String
   bankEmail      String
 
-  contract   Contract? @relation(fields: [contractId], references: [id])
-  contractId String?
+  contract   Contract @relation(fields: [contractId], references: [id])
+  contractId String
 
-  office   Office? @relation(fields: [officeId], references: [id])
-  officeId String?
+  office   Office @relation(fields: [officeId], references: [id])
+  officeId String
+
+  @@unique([id, contractId, officeId])
 }
 
 model Settings {

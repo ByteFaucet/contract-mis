@@ -1,6 +1,8 @@
 import { Group, Accordion, AccordionItem, Button } from '@mantine/core';
 
 import { TelescopeIcon, PlusIcon } from '@primer/octicons-react';
+import { useUser } from '~/hooks';
+import { ConfirmAPGDelete } from './advancedPaymentGuarantee/confirmAPGDelete';
 import { APGDetails } from './detailSections';
 import { APGForm } from './sections/APGEditForm';
 
@@ -13,10 +15,13 @@ type ContractDetailsProps = {
 };
 
 export function ContractEditForm({
-  contract: { advancedPaymentGuarantees },
+  contract: { id, advancedPaymentGuarantees },
   control,
   formErrors,
 }: ContractDetailsProps) {
+  let {
+    office: { id: officeId },
+  } = useUser();
   return (
     <>
       <section className='grid grid-cols-1 lg:grid-cols-2 gap-6 justify-between'>
@@ -347,23 +352,7 @@ export function ContractEditForm({
           <h2 className='mb-4 text-lg font-bold'>
             Advanced Payment Guarantees
           </h2>
-          <APGForm
-            type='create'
-            apg={{
-              amount: undefined,
-              bankEmail: '',
-              bankName: '',
-              completionDate: undefined,
-              contractId: '',
-              createdAt: undefined,
-              description: '',
-              id: '',
-              issuedDate: undefined,
-              no: '',
-              officeId: '',
-              updatedAt: undefined,
-            }}
-          />
+          <APGForm type='create' contractId={id} officeId={officeId} />
         </section>
         {advancedPaymentGuarantees?.length !== 0 ? (
           <section className='border rounded'>
@@ -384,7 +373,19 @@ export function ContractEditForm({
                   >
                     <section className='grid gap-2'>
                       <Group position='right'>
-                        <APGForm type='edit' apg={apg} />
+                        <APGForm
+                          id={apg.id}
+                          contractId={id}
+                          officeId={officeId}
+                          type='edit'
+                          apg={apg}
+                        />
+                        <ConfirmAPGDelete
+                          size='large'
+                          action={`/admin/contracts/${id}`}
+                          id={apg.id}
+                          contractId={id}
+                        />
                       </Group>
                       <APGDetails key={apg.id} {...apg} />
                     </section>
@@ -401,23 +402,7 @@ export function ContractEditForm({
             <p className='font-bold text-gray-500'>
               No Advanced Payment Guarantees found!
             </p>
-            <APGForm
-              type='create'
-              apg={{
-                amount: undefined,
-                bankEmail: '',
-                bankName: '',
-                completionDate: undefined,
-                contractId: '',
-                createdAt: undefined,
-                description: '',
-                id: '',
-                issuedDate: undefined,
-                no: '',
-                officeId: '',
-                updatedAt: undefined,
-              }}
-            />
+            <APGForm type='create' contractId={id} officeId={officeId} />
           </section>
         )}
       </section>

@@ -92,6 +92,7 @@ const CONTRACT_SCHEMA = {
   workScheduleBankEmail: zContract.email({ message: 'Must be an email' }),
 };
 
+// Contract
 const newContractSchema = zfd.formData({
   ...CONTRACT_SCHEMA,
 
@@ -102,7 +103,6 @@ const newContractSchema = zfd.formData({
   // for the form work properly
   _action: z.literal('createContract'),
 });
-
 const editContractSchema = zfd.formData({
   ...CONTRACT_SCHEMA,
 
@@ -115,7 +115,47 @@ const editContractSchema = zfd.formData({
   _action: z.literal('editContract'),
 });
 
+// Advanced Payment Guarantees
+const APG_SCHEMA = {
+  no: z.string({ required_error: 'APG Number is required' }).nonempty(),
+  description: z.string().optional(),
+  amount: zContract.amount({ message: 'Amount is required' }),
+  completionDate: zContract.date({ message: 'Completion date is required' }),
+  issuedDate: zContract.date({ message: 'Issued date is required' }),
+  bankName: z
+    .string({
+      required_error: 'APG bank name is required',
+    })
+    .nonempty(),
+  bankEmail: zContract.email({ message: 'Must be an email' }),
+};
+
+const newAPGSchema = zfd.formData({
+  ...APG_SCHEMA,
+
+  // hidden fields
+  contractId: z.string().optional(),
+  officeId: z.string().optional(),
+
+  // for the form work properly
+  _action: z.literal('createAPG'),
+});
+const editAPGSchema = zfd.formData({
+  ...APG_SCHEMA,
+
+  // hidden fields
+  id: z.string().optional(),
+  contractId: z.string().optional(),
+  officeId: z.string().optional(),
+
+  // for the form work properly
+  _action: z.literal('editAPG'),
+});
+
+// types
+export type CreateAPGValidationSchema = z.infer<typeof newAPGSchema>;
+export type EditAPGValidationSchema = z.infer<typeof editAPGSchema>;
 export type CreateContractValidationSchema = z.infer<typeof newContractSchema>;
 export type EditContractValidationSchema = z.infer<typeof editContractSchema>;
 
-export { newContractSchema, editContractSchema };
+export { newContractSchema, editContractSchema, newAPGSchema, editAPGSchema };

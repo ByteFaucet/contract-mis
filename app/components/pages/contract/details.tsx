@@ -24,7 +24,9 @@ type ContractDetailsProps = {
 };
 
 export function ContractDetails({ contract }: ContractDetailsProps) {
-  let settings = useUser().office.settings;
+  let {
+    office: { id: officeId, settings },
+  } = useUser();
 
   let { pbg, basic, advancedPaymentGuarantees, insuranceAndWorkSchedule } =
     groupContractForUi({ contract });
@@ -81,20 +83,8 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
             {!contract.isContractClosed && (
               <APGForm
                 type='create'
-                apg={{
-                  amount: undefined,
-                  bankEmail: '',
-                  bankName: '',
-                  completionDate: undefined,
-                  contractId: '',
-                  createdAt: undefined,
-                  description: '',
-                  id: '',
-                  issuedDate: undefined,
-                  no: '',
-                  officeId: '',
-                  updatedAt: undefined,
-                }}
+                contractId={contract.id}
+                officeId={officeId}
               />
             )}
           </section>

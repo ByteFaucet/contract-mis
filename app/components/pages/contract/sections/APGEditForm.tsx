@@ -1,75 +1,111 @@
 import { Button, Modal } from '@mantine/core';
-import { AdvancedPaymentGuarantee } from '@prisma/client';
-import { useState } from 'react';
-import { useUser } from '~/hooks';
+
+import { useEffect, useState } from 'react';
 import { PlusIcon } from '@primer/octicons-react';
-import { Form, useFetcher, useFetchers } from 'remix';
 import { ContentEditSection } from './ContentEditForm';
 import { useForm } from 'react-hook-form';
-import { mapErrorToMessage } from '~/utils/form';
+import { mapErrorToMessage, toFormData } from '~/utils/form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
-type Maybe<T> = {
-  [P in keyof T]?: T[P];
-};
+import {
+  newAPGSchema,
+  editAPGSchema,
+  EditAPGValidationSchema,
+  CreateAPGValidationSchema,
+} from '~/schema/contract';
+import { Form, useSubmit } from 'remix';
 
-type APGEditFormProps = {
-  apg: Maybe<AdvancedPaymentGuarantee>;
-  type: 'edit' | 'create';
-};
-
-function APGForm({
+type APGEditProps = {
   apg: {
-    no,
-    amount,
-    bankEmail,
-    bankName,
-    completionDate,
-    description,
-    issuedDate,
-  },
-  type = 'edit',
-}: APGEditFormProps) {
-  let user = useUser();
+    no: string;
+    description?: string | null;
+    amount: number;
+    completionDate: Date;
+    issuedDate: Date;
+    bankName: string;
+    bankEmail: string;
+  };
+  type: 'edit';
+  id: string;
+};
 
+type APGCreateProps = {
+  type: 'create';
+};
+
+type APGFormProps = (APGEditProps | APGCreateProps) & {
+  officeId: string;
+  contractId: string;
+};
+
+function APGForm(props: APGFormProps) {
   let [isEditFormOpen, setEditFormOpen] = useState(false);
   let {
     control,
+    handleSubmit,
+    clearErrors,
+    reset,
     formState: { errors: formErrors },
-  } = useForm({
-    defaultValues: {
-      no,
-      amount,
-      bankEmail,
-      bankName,
-      completionDate,
-      description,
-      issuedDate,
-    },
+  } = useForm<CreateAPGValidationSchema | EditAPGValidationSchema>({
+    defaultValues:
+      props.type === 'edit'
+        ? {
+            ...props.apg,
+            description: props.apg.description ?? '',
+            id: props.id,
+            officeId: props.officeId,
+            contractId: props.contractId,
+            _action: 'editAPG',
+          }
+        : {
+            officeId: props.officeId,
+            contractId: props.contractId,
+            _action: 'createAPG',
+          },
+    resolver: zodResolver(props.type === 'edit' ? editAPGSchema : newAPGSchema),
   });
-
-  let apgFormHandle = useFetcher();
+  let submit = useSubmit();
 
   let errors = mapErrorToMessage(formErrors);
 
+  // Clear errors on unmount
+  useEffect(() => {
+    if (isEditFormOpen) {
+      clearErrors();
+      if (props.type === 'create') reset();
+    }
+  }, [isEditFormOpen, props.type]);
   return (
     <>
       <Button
-        variant={type === 'edit' ? 'light' : 'filled'}
+        variant='filled'
         color='indigo'
         onClick={() => setEditFormOpen(true)}
         leftIcon={<PlusIcon size={12} />}
       >
-        {type === 'edit' ? 'Edit' : 'Create Advanced Payment Guarantees'}
+        {props.type === 'edit' ? 'Edit' : 'Create Advanced Payment Guarantees'}
       </Button>
       <Modal
-        title='Edit Advanced Payment Guarantee'
+        title={
+          props.type === 'edit'
+            ? 'Edit Advanced Payment Guarantees'
+            : 'Create Advanced Payment Guarantees'
+        }
         opened={isEditFormOpen}
         size='lg'
-        onClose={() => setEditFormOpen((state) => false)}
+        onClose={() => setEditFormOpen(false)}
       >
         <section>
           <Form
             method='post'
+            action={`/admin/contracts/${props.contractId}`}
+            onSubmit={handleSubmit((values) => {
+              console.log({ values });
+              submit(toFormData(values), {
+                method: 'post',
+                action: `/admin/contracts/${props.contractId}`,
+              });
+            })}
             id='apg-form'
             className='grid grid-cols-1 lg:grid-cols-2 gap-4 mb-2'
           >
@@ -89,6 +125,7 @@ function APGForm({
               type='amount'
               required
               control={control}
+              errorMessage={errors?.amount}
             />
             <ContentEditSection
               name='bankName'
@@ -97,6 +134,7 @@ function APGForm({
               type='text'
               required
               control={control}
+              errorMessage={errors?.bankName}
             />
             <ContentEditSection
               name='bankEmail'
@@ -105,25 +143,34 @@ function APGForm({
               type='text'
               required
               control={control}
+              errorMessage={errors?.bankEmail}
+            />
+            <ContentEditSection
+              name='issuedDate'
+              label='APG Issued Date'
+              description='Advanced Payment Guarantee Issued Date'
+              type='date'
+              required
+              control={control}
+              errorMessage={errors?.issuedDate}
+            />
+            <ContentEditSection
+              name='completionDate'
+              label='APG Completion Date'
+              description='Advanced Payment Guarantee Completion Date'
+              type='date'
+              required
+              control={control}
+              errorMessage={errors?.completionDate}
             />
             <section className='col-span-2'>
               <ContentEditSection
-                name='issuedDate'
-                label='APG Issued Date'
-                description='Advanced Payment Guarantee Issued Date'
-                type='date'
-                required
+                name='description'
+                label='APG Description'
+                description='APG Description'
+                type='description'
                 control={control}
-              />
-            </section>
-            <section className='col-span-2'>
-              <ContentEditSection
-                name='completionDate'
-                label='APG Completion Date'
-                description='Advanced Payment Guarantee Completion Date'
-                type='date'
-                required
-                control={control}
+                errorMessage={errors?.description}
               />
             </section>
           </Form>
@@ -132,15 +179,14 @@ function APGForm({
               type='submit'
               form='apg-form'
               name='_action'
-              value={`${type}APG`}
+              value={`${props.type}APG`}
               fullWidth
               variant='filled'
               color='indigo'
               className='mb-2 sm:mb-0'
-              onClick={() => setEditFormOpen(true)}
               leftIcon={<PlusIcon size={12} />}
             >
-              {type === 'edit' ? 'Update' : 'Create'}
+              {props.type === 'edit' ? 'Update' : 'Create'}
             </Button>
             <Button
               fullWidth

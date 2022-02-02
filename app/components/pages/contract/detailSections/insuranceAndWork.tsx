@@ -8,7 +8,6 @@ function InsuranceAndWork(
     | 'insuranceAmount'
     | 'insuranceCompanyName'
     | 'insuranceCompletionDate'
-    | 'insuranceDescription'
     | 'insuranceIssuedDate'
     | 'workScheduleBankEmail'
     | 'workScheduleBankName'
@@ -16,7 +15,9 @@ function InsuranceAndWork(
     | 'workScheduleStart'
     | 'insuranceCompanyEmail'
     | 'workFineAmount'
-  >
+  > & {
+    insuranceDescription?: string | null;
+  }
 ) {
   let {
     insuranceAmount,
@@ -70,7 +71,7 @@ function InsuranceAndWork(
             <section className='col-span-2'>
               <ContentSection
                 title='Insurance Description'
-                content={insuranceDescription}
+                content={insuranceDescription ?? ''}
                 type='text'
               />
             </section>

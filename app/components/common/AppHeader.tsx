@@ -1,5 +1,4 @@
 import { ArrowLeftIcon } from '@primer/octicons-react';
-import { useMatches, useNavigate } from 'remix';
 import { Link } from './remix';
 
 type AppHeaderProps = {
@@ -8,8 +7,6 @@ type AppHeaderProps = {
 };
 
 export function AppHeader({ title, showBack }: AppHeaderProps) {
-  let navigate = useNavigate();
-
   return (
     <section className='mb-4 font-semibold capitalize tracking-wide border-b border-gray-200 pb-2'>
       {showBack && (

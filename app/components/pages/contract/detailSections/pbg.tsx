@@ -11,10 +11,9 @@ function PBGDetails(
     | 'pbgBankEmail'
     | 'pbgBankName'
     | 'pbgCompletionDate'
-    | 'pbgDescription'
     | 'pbgIssuedDate'
     | 'pbgNo'
-  >
+  > & { pbgDescription?: string | null }
 ) {
   let {
     pbgAmount,
@@ -52,7 +51,7 @@ function PBGDetails(
         <section className='col-span-2'>
           <ContentSection
             title='PBG Description'
-            content={pbgDescription}
+            content={pbgDescription ?? ''}
             type='text'
           />
         </section>

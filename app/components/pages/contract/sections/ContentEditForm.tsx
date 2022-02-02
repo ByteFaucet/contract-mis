@@ -30,6 +30,7 @@ function ContentEditSection(props: ContentEditSectionProps) {
           render={({ field }) => (
             <DatePicker
               {...field}
+              maxDate={new Date(2033, 4, 13)}
               value={
                 new Date(field.value).toString() !== 'Invalid Date'
                   ? new Date(field.value)
