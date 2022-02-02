@@ -28,7 +28,7 @@ import { newContractSchema } from '~/schema/contract';
 import { z, ZodError } from 'zod';
 import invariant from 'tiny-invariant';
 import { useUser } from '~/hooks';
-import { db } from 'server/db';
+import { createContract } from '~/services/contracts/index.server';
 
 export const handle = {
   title: 'Create a new contract',
@@ -42,18 +42,11 @@ export let action: ActionFunction = async ({ request }) => {
 
   let form = await request.formData();
   try {
-    let { _action, ...rest } = newContractSchema.parse(form);
+    let { _action, ...createData } = newContractSchema.parse(form);
 
     invariant(_action === 'createContract', 'Invalid Action for this route.');
 
-    let { id } = await db.contract.create({
-      data: {
-        ...rest,
-      },
-      select: {
-        id: true,
-      },
-    });
+    let { id } = await createContract(createData);
 
     notification.notify({
       type: 'success',

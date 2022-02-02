@@ -50,6 +50,7 @@ import {
   findManyContracts,
   countContracts,
   toggleProjectCloseStatus,
+  deleteContract,
 } from '~/services/contracts/index.server';
 
 // third-party
@@ -103,43 +104,14 @@ export let action: ActionFunction = async ({ request }) => {
   let form = await request.formData();
   let action = form.get('_action');
 
-  let notification = await getNotifySession(request);
-
   switch (action) {
     case 'deleteContract':
       let deletContract = Object.fromEntries(form.entries()) as {
         id: string;
         officeId: string;
       };
+      return await deleteContract(request, deletContract);
 
-      try {
-        await db.contract.delete({
-          where: {
-            id_officeId: {
-              id: deletContract.id,
-              officeId: deletContract.officeId,
-            },
-          },
-        });
-        notification.notify({
-          title: 'Successfully Deleted',
-          type: 'success',
-          message: 'Contract has been deleted',
-        });
-      } catch (error) {
-        console.log('Deleting contract error: ', error);
-        notification.notify({
-          title: 'Error Deleting Contract',
-          type: 'error',
-          message: 'Contract could not be deleted',
-        });
-      } finally {
-        return redirect('/admin/contracts', {
-          headers: {
-            'Set-Cookie': await notification.commit(),
-          },
-        });
-      }
     case 'toggleProjectClosing':
       let toggleProjectClosing = Object.fromEntries(
         form.entries()
@@ -148,37 +120,11 @@ export let action: ActionFunction = async ({ request }) => {
         officeId: string;
         isClosed: 'true' | 'false';
       };
-
-      try {
-        await toggleProjectCloseStatus(
-          toggleProjectClosing.id,
-          toggleProjectClosing.officeId,
-          toggleProjectClosing.isClosed === 'true'
-        );
-        notification.notify({
-          title: `Contract is ${
-            toggleProjectClosing.isClosed === 'true' ? 'opened' : 'closed'
-          }`,
-          type: 'success',
-          message: 'Contract Status has been changed!',
-        });
-      } catch (error) {
-        console.log('Error handling project status: ', error);
-        notification.notify({
-          title: "Contract Status couldn't be changed",
-          type: 'error',
-          message: "Contract Status couldn't be changed",
-        });
-      } finally {
-        return json(
-          { ok: true },
-          {
-            headers: {
-              'Set-Cookie': await notification.commit(),
-            },
-          }
-        );
-      }
+      return await toggleProjectCloseStatus(request, {
+        id: toggleProjectClosing.id,
+        officeId: toggleProjectClosing.officeId,
+        currentStatus: toggleProjectClosing.isClosed === 'true',
+      });
   }
 
   return {};

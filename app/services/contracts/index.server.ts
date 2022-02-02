@@ -1,9 +1,12 @@
 // prisma
 import { db } from '~/utils/db.server';
+import type { Prisma } from '@prisma/client';
 
 // third-party
 import { isNumber } from 'lodash';
-import { formatDistanceToNow, isPast, sub } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
+import { getNotifySession } from '~/utils/notification.server';
+import { json, redirect } from 'remix';
 
 type FindContractProps = {
   total: number;
@@ -16,15 +19,6 @@ function clamp(value: number | undefined, min: number, max: number) {
   if (!isNumber(value)) return min;
 
   return Math.min(Math.max(value, min), max);
-}
-
-function getStatus(completionDate: Date, threshold = 45) {
-  if (isPast(completionDate)) return 'expired';
-
-  if (isPast(sub(completionDate, { days: threshold })))
-    return 'about to expire';
-
-  return 'on-going';
 }
 
 async function countContracts(
@@ -144,42 +138,101 @@ async function getContractForId(id: string, officeId: string) {
 }
 
 async function toggleProjectCloseStatus(
-  id: string,
-  officeId: string,
-  currentStatus: boolean = false
+  request: Request,
+  {
+    id,
+    officeId,
+    currentStatus,
+  }: { id: string; officeId: string; currentStatus: boolean }
 ) {
-  return await db.contract.update({
-    where: {
-      id_officeId: {
-        id,
-        officeId,
+  let notification = await getNotifySession(request);
+
+  try {
+    await db.contract.update({
+      where: {
+        id_officeId: {
+          id,
+          officeId,
+        },
       },
-    },
-    data: {
-      isContractClosed: !currentStatus,
+      data: {
+        isContractClosed: !currentStatus,
+      },
+    });
+    notification.notify({
+      title: `Contract is ${currentStatus ? 'opened' : 'closed'}`,
+      type: 'success',
+      message: 'Contract Status has been changed!',
+    });
+  } catch (error) {
+    console.log('Error handling project status: ', error);
+    notification.notify({
+      title: "Contract Status couldn't be changed",
+      type: 'error',
+      message: "Contract Status couldn't be changed",
+    });
+  } finally {
+    return json(
+      { ok: true },
+      {
+        headers: {
+          'Set-Cookie': await notification.commit(),
+        },
+      }
+    );
+  }
+}
+
+async function createContract(data: Prisma.ContractCreateInput) {
+  return await db.contract.create({
+    data,
+    select: {
+      id: true,
     },
   });
 }
 
-async function createContract() {}
-
 async function updateContract() {}
 
-async function deleteContract({
-  id,
-  officeId,
-}: {
-  id: string;
-  officeId: string;
-}) {
-  await db.contract.delete({
-    where: {
-      id_officeId: {
-        id,
-        officeId,
+async function deleteContract(
+  request: Request,
+  {
+    id,
+    officeId,
+  }: {
+    id: string;
+    officeId: string;
+  }
+): Promise<Response> {
+  let notification = await getNotifySession(request);
+  try {
+    await db.contract.delete({
+      where: {
+        id_officeId: {
+          id,
+          officeId,
+        },
       },
-    },
-  });
+    });
+    notification.notify({
+      title: 'Successfully Deleted',
+      type: 'success',
+      message: 'Contract has been deleted',
+    });
+  } catch (error) {
+    console.log('Deleting contract error: ', error);
+    notification.notify({
+      title: 'Error Deleting Contract',
+      type: 'error',
+      message: 'Contract could not be deleted',
+    });
+  } finally {
+    return redirect('/admin/contracts', {
+      headers: {
+        'Set-Cookie': await notification.commit(),
+      },
+    });
+  }
 }
 
 type ApgBase = {
@@ -209,5 +262,7 @@ export {
   countContracts,
   findManyContracts,
   getContractForId,
+  createContract,
+  deleteContract,
   toggleProjectCloseStatus,
 };
