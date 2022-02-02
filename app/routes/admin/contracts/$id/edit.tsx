@@ -87,22 +87,15 @@ export const loader: LoaderFunction = async ({ request, params }) => {
   let contract = await getContractForId(params.id as string, user.office.id);
   if (!contract) throw notFound({ id: params.id });
 
-  let etag = generateEtag(JSON.stringify(contract));
-  let notModifiedResponse = notModified(request, etag);
-
   if (contract.isContractClosed) {
     return redirect(`/admin/contracts/${params?.id}`);
   }
 
-  return (
-    notModifiedResponse ??
-    json({ contract } as LoaderData, {
-      headers: {
-        ETag: etag,
-        Vary: 'cookie',
-      },
-    })
-  );
+  return json({ contract } as LoaderData, {
+    headers: {
+      Vary: 'cookie',
+    },
+  });
 };
 
 export default function ContractDetails() {
