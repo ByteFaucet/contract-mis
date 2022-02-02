@@ -26,6 +26,17 @@ import { PencilIcon, FileDiffIcon } from '@primer/octicons-react';
 import { useForm } from 'react-hook-form';
 import { groupContractForUi } from '~/utils/form';
 import { getNotifySession } from '~/utils/notification.server';
+import { updateContract } from '~/services/contracts/index.server';
+
+import invariant from 'tiny-invariant';
+
+import {
+  editContractSchema,
+  EditContractValidationSchema,
+} from '~/schema/contract';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useUser } from '~/hooks';
+import { ZodError } from 'zod';
 
 type LoaderData = {
   contract: TContractDetails;
@@ -36,24 +47,31 @@ export const handle = {
   showBack: true,
 };
 
-export let action: ActionFunction = async ({ request, params }) => {
+export let action: ActionFunction = async ({ request }) => {
   let form = await request.formData();
 
-  let notification = await getNotifySession(request);
+  try {
+    let { _action, id, officeId, ...updateContractData } =
+      editContractSchema.parse(form);
 
-  console.log({ data: Object.fromEntries(form) });
+    invariant(_action === 'editContract', 'Must be an edit action');
 
-  notification.notify({
-    title: 'Contract Updated',
-    type: 'success',
-    message: `Contract updated successfully`,
-  });
+    return await updateContract(request, {
+      id: id as string,
+      officeId: officeId as string,
+      updatedData: updateContractData,
+    });
+  } catch (error) {
+    if (error instanceof ZodError) {
+      return {
+        error: Object.entries(error.flatten().fieldErrors).map(
+          ([key, errors]) => ({ [key]: errors?.[0] })
+        ),
+      };
+    }
 
-  return redirect(`/admin/contracts/${params?.id}`, {
-    headers: {
-      'Set-Cookie': await notification.commit(),
-    },
-  });
+    return {};
+  }
 };
 
 export const loader: LoaderFunction = async ({ request, params }) => {
@@ -80,13 +98,12 @@ export const loader: LoaderFunction = async ({ request, params }) => {
   );
 };
 
-// (todo): Add validation and action for update
-
 export default function ContractDetails() {
   const { contract } = useLoaderData<LoaderData>();
 
   let transition = useTransition();
   let submit = useSubmit();
+  let user = useUser();
 
   let dispatchingEdit =
     transition.submission?.formData.get('_action') === 'editContract' &&
@@ -99,12 +116,19 @@ export default function ContractDetails() {
     control,
     handleSubmit,
     formState: { errors: formErrors, isDirty },
-  } = useForm({
+  } = useForm<EditContractValidationSchema>({
     defaultValues: {
       ...pbg,
       ...basic,
       ...insuranceAndWorkSchedule,
+
+      id: contract.id,
+      userId: user.id,
+      officeId: user.office.id,
+
+      _action: 'editContract',
     },
+    resolver: zodResolver(editContractSchema),
   });
 
   let errors = mapErrorToMessage(formErrors);
@@ -141,6 +165,9 @@ export default function ContractDetails() {
           submit(
             toFormData({
               ...values,
+              id: contract.id,
+              userId: user.id,
+              officeId: user.office.id,
               _action: 'editContract',
             }),
             { method: 'post' }

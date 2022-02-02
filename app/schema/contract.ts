@@ -5,10 +5,7 @@ import { zfd } from 'zod-form-data';
 // utils
 import { zContract } from '~/utils/zod-contract';
 
-// types
-import type { Contract } from '@prisma/client';
-
-const newContractSchema = zfd.formData({
+const CONTRACT_SCHEMA = {
   // basic information
   contractNo: z
     .string({ required_error: 'Contract Number is required' })
@@ -93,6 +90,10 @@ const newContractSchema = zfd.formData({
     })
     .nonempty(),
   workScheduleBankEmail: zContract.email({ message: 'Must be an email' }),
+};
+
+const newContractSchema = zfd.formData({
+  ...CONTRACT_SCHEMA,
 
   // hidden inputs
   userId: z.string().optional(),
@@ -102,4 +103,19 @@ const newContractSchema = zfd.formData({
   _action: z.literal('createContract'),
 });
 
-export { newContractSchema };
+const editContractSchema = zfd.formData({
+  ...CONTRACT_SCHEMA,
+
+  // hidden inputs
+  id: z.string().optional(),
+  userId: z.string().optional(),
+  officeId: z.string().optional(),
+
+  // for the form work properly
+  _action: z.literal('editContract'),
+});
+
+export type CreateContractValidationSchema = z.infer<typeof newContractSchema>;
+export type EditContractValidationSchema = z.infer<typeof editContractSchema>;
+
+export { newContractSchema, editContractSchema };

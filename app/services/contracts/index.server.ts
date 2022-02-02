@@ -192,7 +192,56 @@ async function createContract(data: Prisma.ContractCreateInput) {
   });
 }
 
-async function updateContract() {}
+async function updateContract(
+  request: Request,
+  {
+    id,
+    officeId,
+    updatedData,
+  }: {
+    id: string;
+    officeId: string;
+    updatedData: Prisma.ContractUpdateInput;
+  }
+) {
+  let notification = await getNotifySession(request);
+
+  try {
+    let { id: updatedId } = await db.contract.update({
+      where: {
+        id_officeId: {
+          id,
+          officeId,
+        },
+      },
+      data: updatedData,
+      select: { id: true },
+    });
+
+    notification.notify({
+      title: 'Successfully Updated',
+      type: 'success',
+      message: 'Contract has been updated',
+    });
+    return redirect(`/admin/contracts/${updatedId}`, {
+      headers: {
+        'Set-Cookie': await notification.commit(),
+      },
+    });
+  } catch (error) {
+    console.log('Updating contract error: ', error);
+    notification.notify({
+      title: 'Error Updating Contract',
+      type: 'error',
+      message: 'Contract could not be updated',
+    });
+    return redirect(`/admin/contracts/${id}`, {
+      headers: {
+        'Set-Cookie': await notification.commit(),
+      },
+    });
+  }
+}
 
 async function deleteContract(
   request: Request,
@@ -263,6 +312,7 @@ export {
   findManyContracts,
   getContractForId,
   createContract,
+  updateContract,
   deleteContract,
   toggleProjectCloseStatus,
 };

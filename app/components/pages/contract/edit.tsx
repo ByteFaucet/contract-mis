@@ -250,9 +250,9 @@ export function ContractEditForm({
                 </section>
                 <section className='col-span-2'>
                   <ContentEditSection
-                    name='insuranceDescroption'
+                    name='insuranceDescription'
                     description='Contract Insurance Description'
-                    errorMessage={formErrors?.insuranceDescroption}
+                    errorMessage={formErrors?.insuranceDescription}
                     control={control}
                     label='Insurance Description'
                     type='description'
