@@ -19,9 +19,8 @@ import { officeUpdateSchema, OfficeUpdateSchemaProps } from '~/schema/settings';
 import { mapErrorToMessage, toFormData } from '~/utils/form';
 import invariant from 'tiny-invariant';
 import { useDidUpdate } from '@mantine/hooks';
-import { db } from 'server/db';
+import { db } from '~/utils/db.server';
 import { getNotifySession } from '~/utils/notification.server';
-import { useTranslation } from 'react-i18next';
 
 type SettingContentSectionProps = {
   label: string;
