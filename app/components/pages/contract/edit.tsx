@@ -347,65 +347,6 @@ export function ContractEditForm({
           </section>
         </section>
       </section>
-      <section className='my-4' id='apg-section'>
-        <section className='flex justify-between items-baseline my-2 mr-2'>
-          <h2 className='mb-4 text-lg font-bold'>
-            Advanced Payment Guarantees
-          </h2>
-          <APGForm type='create' contractId={id} officeId={officeId} />
-        </section>
-        {advancedPaymentGuarantees?.length !== 0 ? (
-          <section className='border rounded'>
-            <Accordion offsetIcon={false} iconPosition='right' initialItem={0}>
-              {advancedPaymentGuarantees.map((apg) => {
-                return (
-                  <AccordionItem
-                    label={
-                      <section className='flex items-center justify-between'>
-                        <div className='text-xs text-gray-400'>
-                          APG Number:{' '}
-                          <span className='text-md text-gray-600'>
-                            {apg.no}
-                          </span>
-                        </div>
-                      </section>
-                    }
-                  >
-                    <section className='grid gap-2'>
-                      <Group position='right'>
-                        <APGForm
-                          id={apg.id}
-                          contractId={id}
-                          officeId={officeId}
-                          type='edit'
-                          apg={apg}
-                        />
-                        <ConfirmAPGDelete
-                          size='large'
-                          action={`/admin/contracts/${id}`}
-                          id={apg.id}
-                          contractId={id}
-                        />
-                      </Group>
-                      <APGDetails key={apg.id} {...apg} />
-                    </section>
-                  </AccordionItem>
-                );
-              })}
-            </Accordion>
-          </section>
-        ) : (
-          <section className='w-full grid place-content-center h-64 bg-gray-50 rounded border'>
-            <section className='text-center text-gray-500'>
-              <TelescopeIcon size={32} />
-            </section>
-            <p className='font-bold text-gray-500'>
-              No Advanced Payment Guarantees found!
-            </p>
-            <APGForm type='create' contractId={id} officeId={officeId} />
-          </section>
-        )}
-      </section>
     </>
   );
 }

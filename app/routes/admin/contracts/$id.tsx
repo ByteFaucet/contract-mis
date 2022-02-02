@@ -67,23 +67,27 @@ export let action: ActionFunction = async ({ request, params }) => {
           ...createAPGData
         } = newAPGSchema.parse(form);
 
-        return await createApg(request, {
-          contractId: createContractId as string,
-          officeId: createOfficeId as string,
-          createAPGData: {
-            ...createAPGData,
-            office: {
-              connect: {
-                id: createOfficeId as string,
+        return await createApg(
+          request,
+          {
+            contractId: createContractId as string,
+            officeId: createOfficeId as string,
+            createAPGData: {
+              ...createAPGData,
+              office: {
+                connect: {
+                  id: createOfficeId as string,
+                },
               },
-            },
-            contract: {
-              connect: {
-                id: createContractId as string,
+              contract: {
+                connect: {
+                  id: createContractId as string,
+                },
               },
             },
           },
-        });
+          request.url
+        );
       case 'editAPG':
         let {
           _action: editAction,

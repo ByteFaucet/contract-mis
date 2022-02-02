@@ -372,7 +372,7 @@ async function updateApg(
       message: 'APG could not be updated',
     });
   } finally {
-    return redirect(redirectTo ?? `/admin/contracts/${contractId}/edit`, {
+    return redirect(`/admin/contracts/${contractId}/edit`, {
       headers: {
         'Set-Cookie': await notification.commit(),
       },
@@ -409,7 +409,7 @@ async function deleteApg(
       message: 'APG could not be deleted',
     });
   } finally {
-    return redirect(redirectTo ?? `/admin/contracts/${contractId}/edit`, {
+    return redirect(`/admin/contracts/${contractId}/edit`, {
       headers: {
         'Set-Cookie': await notification.commit(),
       },

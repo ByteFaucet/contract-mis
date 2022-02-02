@@ -1,6 +1,6 @@
 import { Button, Modal } from '@mantine/core';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PlusIcon } from '@primer/octicons-react';
 import { ContentEditSection } from './ContentEditForm';
 import { useForm } from 'react-hook-form';
@@ -13,7 +13,8 @@ import {
   EditAPGValidationSchema,
   CreateAPGValidationSchema,
 } from '~/schema/contract';
-import { Form, useSubmit } from 'remix';
+import { Form, useSubmit, useTransition } from 'remix';
+import { useDidUpdate } from '@mantine/hooks';
 
 type APGEditProps = {
   apg: {
@@ -65,16 +66,30 @@ function APGForm(props: APGFormProps) {
     resolver: zodResolver(props.type === 'edit' ? editAPGSchema : newAPGSchema),
   });
   let submit = useSubmit();
+  let formRef = useRef<HTMLFormElement | null>(null);
 
   let errors = mapErrorToMessage(formErrors);
+
+  let transition = useTransition();
+
+  let apgDispatching =
+    (transition.state === 'submitting' || transition.state === 'loading') &&
+    ['createAPG', 'editAPG'].includes(
+      (transition.submission?.formData.get('_action') as string) ?? 'not-found'
+    );
 
   // Clear errors on unmount
   useEffect(() => {
     if (isEditFormOpen) {
       clearErrors();
-      if (props.type === 'create') reset();
+      reset();
     }
-  }, [isEditFormOpen, props.type]);
+  }, [isEditFormOpen]);
+
+  // close the modal
+  useDidUpdate(() => {
+    if (!apgDispatching) setEditFormOpen(false);
+  }, [apgDispatching]);
   return (
     <>
       <Button
@@ -86,6 +101,7 @@ function APGForm(props: APGFormProps) {
         {props.type === 'edit' ? 'Edit' : 'Create Advanced Payment Guarantees'}
       </Button>
       <Modal
+        closeOnClickOutside={false}
         title={
           props.type === 'edit'
             ? 'Edit Advanced Payment Guarantees'
@@ -97,14 +113,23 @@ function APGForm(props: APGFormProps) {
       >
         <section>
           <Form
+            ref={formRef}
             method='post'
             action={`/admin/contracts/${props.contractId}`}
             onSubmit={handleSubmit((values) => {
-              console.log({ values });
-              submit(toFormData(values), {
-                method: 'post',
-                action: `/admin/contracts/${props.contractId}`,
-              });
+              submit(
+                toFormData({
+                  ...values,
+                  id: props.type === 'edit' ? props.id : undefined,
+                  officeId: props.officeId,
+                  contractId: props.contractId,
+                  _action: props.type === 'edit' ? 'editAPG' : 'createAPG',
+                }),
+                {
+                  method: 'post',
+                  action: `/admin/contracts/${props.contractId}`,
+                }
+              );
             })}
             id='apg-form'
             className='grid grid-cols-1 lg:grid-cols-2 gap-4 mb-2'
@@ -173,31 +198,33 @@ function APGForm(props: APGFormProps) {
                 errorMessage={errors?.description}
               />
             </section>
+
+            <div className='py-3 flex-col flex sm:flex-row-reverse w-full col-span-2'>
+              <Button
+                type='submit'
+                form='apg-form'
+                name='_action'
+                value={`${props.type}APG`}
+                fullWidth
+                variant='filled'
+                color='indigo'
+                className='mb-2 sm:mb-0'
+                loading={apgDispatching}
+                leftIcon={<PlusIcon size={12} />}
+              >
+                {props.type === 'edit' ? 'Update' : 'Create'}
+              </Button>
+              <Button
+                fullWidth
+                variant='outline'
+                data-autofocus
+                className='mr-0 sm:mr-2'
+                onClick={() => setEditFormOpen((state) => false)}
+              >
+                Cancel
+              </Button>
+            </div>
           </Form>
-          <div className='py-3 flex-col flex sm:flex-row-reverse'>
-            <Button
-              type='submit'
-              form='apg-form'
-              name='_action'
-              value={`${props.type}APG`}
-              fullWidth
-              variant='filled'
-              color='indigo'
-              className='mb-2 sm:mb-0'
-              leftIcon={<PlusIcon size={12} />}
-            >
-              {props.type === 'edit' ? 'Update' : 'Create'}
-            </Button>
-            <Button
-              fullWidth
-              variant='outline'
-              data-autofocus
-              className='mr-0 sm:mr-2'
-              onClick={() => setEditFormOpen((state) => false)}
-            >
-              Cancel
-            </Button>
-          </div>
         </section>
       </Modal>
     </>

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { TrashIcon } from '@primer/octicons-react';
 import { Form } from '~/components/common/remix';
 import { ActionButton } from '~/components/common';
+import { useDidUpdate } from '@mantine/hooks';
 
 type ConfirmAPGDeleteProps = {
   id: string;
@@ -31,8 +32,8 @@ export function ConfirmAPGDelete({
     transition.submission?.formData.get('_action') === 'deletAPG' &&
     transition.submission?.formData.get('id') === id;
 
-  useEffect(() => {
-    if (isDeleting) setDeleteModalOpen(false);
+  useDidUpdate(() => {
+    if (!isDeleting) setDeleteModalOpen(false);
   }, [isDeleting]);
 
   return (

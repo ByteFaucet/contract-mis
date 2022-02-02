@@ -19,10 +19,14 @@ import {
 import { notFound } from 'remix-utils';
 import { getAuthUser } from '~/services/auth/index.server';
 import { getContractForId } from '~/services/contracts/index.server';
-import { Button, Group } from '@mantine/core';
+import { Accordion, AccordionItem, Button, Group } from '@mantine/core';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/utils/etag.server';
-import { PencilIcon, FileDiffIcon } from '@primer/octicons-react';
+import {
+  PencilIcon,
+  FileDiffIcon,
+  TelescopeIcon,
+} from '@primer/octicons-react';
 import { useForm } from 'react-hook-form';
 import { groupContractForUi } from '~/utils/form';
 import { getNotifySession } from '~/utils/notification.server';
@@ -37,6 +41,9 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useUser } from '~/hooks';
 import { ZodError } from 'zod';
+import { APGForm } from '~/components/pages/contract/sections/APGEditForm';
+import { ConfirmAPGDelete } from '~/components/pages/contract/advancedPaymentGuarantee/confirmAPGDelete';
+import { APGDetails } from '~/components/pages/contract/detailSections';
 
 type LoaderData = {
   contract: TContractDetails;
@@ -180,6 +187,79 @@ export default function ContractDetails() {
           formErrors={errors}
         />
       </Form>
+      <section className='my-4' id='apg-section'>
+        <section className='flex justify-between items-baseline my-2 mr-2'>
+          <h2 className='mb-4 text-lg font-bold'>
+            Advanced Payment Guarantees
+          </h2>
+          <APGForm
+            type='create'
+            contractId={contract.id}
+            officeId={user.office.id}
+          />
+        </section>
+        {contract.advancedPaymentGuarantees?.length !== 0 ? (
+          <section className='border rounded'>
+            <Accordion
+              offsetIcon={false}
+              iconPosition='right'
+              initialItem={0}
+              key={JSON.stringify(contract.advancedPaymentGuarantees)}
+            >
+              {contract.advancedPaymentGuarantees.map((apg) => {
+                return (
+                  <AccordionItem
+                    label={
+                      <section className='flex items-center justify-between'>
+                        <div className='text-xs text-gray-400'>
+                          APG Number:{' '}
+                          <span className='text-md text-gray-600'>
+                            {apg.no}
+                          </span>
+                        </div>
+                      </section>
+                    }
+                  >
+                    <section className='grid gap-2'>
+                      <Group position='right'>
+                        <APGForm
+                          key={JSON.stringify(apg)}
+                          id={apg.id}
+                          contractId={contract.id}
+                          officeId={user.office.id}
+                          type='edit'
+                          apg={apg}
+                        />
+                        <ConfirmAPGDelete
+                          size='large'
+                          action={`/admin/contracts/${contract.id}`}
+                          id={apg.id}
+                          contractId={contract.id}
+                        />
+                      </Group>
+                      <APGDetails key={apg.id} {...apg} />
+                    </section>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
+          </section>
+        ) : (
+          <section className='w-full grid place-content-center h-64 bg-gray-50 rounded border'>
+            <section className='text-center text-gray-500'>
+              <TelescopeIcon size={32} />
+            </section>
+            <p className='font-bold text-gray-500'>
+              No Advanced Payment Guarantees found!
+            </p>
+            <APGForm
+              type='create'
+              contractId={contract.id}
+              officeId={user.office.id}
+            />
+          </section>
+        )}
+      </section>
     </section>
   );
 }
