@@ -98,8 +98,8 @@ model Contract {
   isContractClosed Boolean @default(false)
 
   // office issuing contract
-  office  Office? @relation(fields: [officeId], references: [id])
-  addedBy User?   @relation(fields: [userId], references: [id])
+  office  Office? @relation(fields: [officeId], references: [id], onDelete: Cascade)
+  addedBy User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   // contracts according to the excel sheet
   // contract consist of all the details surrounding
@@ -163,10 +163,10 @@ model AdvancedPaymentGuarantee {
   bankName       String
   bankEmail      String
 
-  contract   Contract @relation(fields: [contractId], references: [id])
+  contract   Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
   contractId String
 
-  office   Office @relation(fields: [officeId], references: [id])
+  office   Office @relation(fields: [officeId], references: [id], onDelete: Cascade)
   officeId String
 
   @@unique([id, contractId, officeId])
