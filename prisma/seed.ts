@@ -75,10 +75,21 @@ function generateContract() {
       office: {
         create: {
           id: 'demo-office',
-          name: 'Office 1',
-          district: 'District 1',
-          municipality: 'Municipality 1',
+          name: 'Office',
+          district: 'District',
+          municipality: 'Municipality',
           ward: 'Ward 1',
+          province: 'Province',
+          officeHead: 'Gaurav Raj Sharma',
+          officePaSha: '(123-34)',
+          phoneNumber: '9812121223',
+          postOfficeHead: 'something\nsomething\nsomthing',
+          keyPersonEmails: 'me@bytefaucet.com\nok@bytefaucet.com',
+          officeHeadSign:
+            'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1643819792/contract-mis/Screen_Shot_2022-02-02_at_10.21.24_PM_chkuui.png',
+          officeStamp:
+            'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1643820202/contract-mis/Screen_Shot_2022-02-02_at_10.28.11_PM_gdwbh4.png',
+
           settings: {
             create: {},
           },

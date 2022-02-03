@@ -62,6 +62,7 @@ import { getNotifySession } from '~/utils/notification.server';
 import { mapDateToStatus } from '~/utils/status';
 import { useUser } from '~/hooks';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
+import { RefreshButton } from '~/components/common/RefershButton';
 
 type Contract = {
   id: string;
@@ -205,15 +206,15 @@ export default function ContractsLayout() {
         accessor: 'contractorEmail',
       },
       {
-        Header: 'Contractor Phone',
+        Header: 'Contractor Mobile Number',
         accessor: 'contractorPhone',
       },
       {
-        Header: 'Intended Completion Date',
+        Header: 'Completion Date',
         accessor: 'humanizedCompletion',
       },
       {
-        Header: 'Status',
+        Header: 'Project Status',
         id: 'status',
         Cell: ({ row }: TableCell) => {
           const { original } = row;
@@ -327,13 +328,13 @@ export default function ContractsLayout() {
             {...getTableProps()}
             className='w-full  divide-y divide-gray-200 border rounded border-gray-200 shadow '
           >
-            <thead className='bg-gray-50 '>
+            <thead className='bg-gray-100 '>
               {headerGroups.map((headerGroup) => (
                 <tr {...headerGroup.getHeaderGroupProps()}>
                   {headerGroup.headers.map((column) => (
                     <th
                       {...column.getHeaderProps()}
-                      className='px-4 py-2 text-left text-xs font-medium text-gray-500 capitalize m-0'
+                      className='px-4 py-4 text-left text-xs font-bold text-gray-800 capitalize m-0'
                     >
                       {column.render('Header')}
                     </th>

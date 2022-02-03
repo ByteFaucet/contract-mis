@@ -33,6 +33,7 @@ import { createContract } from '~/services/contracts/index.server';
 export const handle = {
   title: 'Create a new contract',
   showBack: true,
+  showRefresh: false,
 };
 
 // (todo): Add action for creation within this ui

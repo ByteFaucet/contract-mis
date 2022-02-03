@@ -4,7 +4,7 @@ import type { Prisma } from '@prisma/client';
 
 // third-party
 import { isNumber } from 'lodash';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow, addDays } from 'date-fns';
 import { getNotifySession } from '~/utils/notification.server';
 import { json, redirect } from 'remix';
 
@@ -25,7 +25,7 @@ async function countContracts(
   officeId: string,
   props?: Partial<FindContractProps>
 ) {
-  const searchParty: any = props?.search
+  const searchParty: Prisma.ContractWhereInput = props?.search
     ? {
         OR: [
           {
@@ -58,6 +58,287 @@ async function countContracts(
   }
 }
 
+// #region (Dashboard)
+
+type ThresholdProps = {
+  contracts: number;
+  pbg: number;
+  insurance: number;
+  workSchedule: number;
+  apg: number;
+};
+
+async function createDashboardReportQueries(threshold: ThresholdProps) {
+  let contractsReportsQuery: {
+    'about to expire': Prisma.ContractWhereInput;
+    'on time': Prisma.ContractWhereInput;
+    expired: Prisma.ContractWhereInput;
+  } = {
+    'about to expire': {
+      intendedCompletionDate: {
+        lte: addDays(new Date(), threshold.contracts),
+        gt: new Date(),
+      },
+      isContractClosed: false,
+    },
+    'on time': {
+      intendedCompletionDate: {
+        gt: addDays(new Date(), threshold.contracts),
+      },
+      isContractClosed: false,
+    },
+    expired: {
+      intendedCompletionDate: {
+        lte: new Date(),
+      },
+      isContractClosed: false,
+    },
+  };
+
+  let pbgReportsQuery: {
+    'about to expire': Prisma.ContractWhereInput;
+    'on time': Prisma.ContractWhereInput;
+    expired: Prisma.ContractWhereInput;
+  } = {
+    'about to expire': {
+      pbgCompletionDate: {
+        lte: addDays(new Date(), threshold.pbg),
+        gt: new Date(),
+      },
+      isContractClosed: false,
+    },
+    'on time': {
+      pbgCompletionDate: {
+        gt: addDays(new Date(), threshold.pbg),
+      },
+      isContractClosed: false,
+    },
+    expired: {
+      pbgCompletionDate: {
+        lte: new Date(),
+      },
+      isContractClosed: false,
+    },
+  };
+
+  let insuranceQuery: {
+    'about to expire': Prisma.ContractWhereInput;
+    'on time': Prisma.ContractWhereInput;
+    expired: Prisma.ContractWhereInput;
+  } = {
+    'about to expire': {
+      insuranceCompletionDate: {
+        lte: addDays(new Date(), threshold.insurance),
+        gt: new Date(),
+      },
+      isContractClosed: false,
+    },
+    'on time': {
+      insuranceCompletionDate: {
+        gt: addDays(new Date(), threshold.insurance),
+      },
+      isContractClosed: false,
+    },
+    expired: {
+      insuranceCompletionDate: {
+        lte: new Date(),
+      },
+      isContractClosed: false,
+    },
+  };
+
+  let workScheduleQuery: {
+    'about to expire': Prisma.ContractWhereInput;
+    'on time': Prisma.ContractWhereInput;
+    expired: Prisma.ContractWhereInput;
+  } = {
+    'about to expire': {
+      workScheduleEnd: {
+        lte: addDays(new Date(), threshold.workSchedule),
+        gt: new Date(),
+      },
+      isContractClosed: false,
+    },
+    'on time': {
+      workScheduleEnd: {
+        gt: addDays(new Date(), threshold.workSchedule),
+      },
+      isContractClosed: false,
+    },
+    expired: {
+      workScheduleEnd: {
+        lte: new Date(),
+      },
+      isContractClosed: false,
+    },
+  };
+
+  let apgQuery: {
+    'about to expire': Prisma.AdvancedPaymentGuaranteeWhereInput;
+    'on time': Prisma.AdvancedPaymentGuaranteeWhereInput;
+    expired: Prisma.AdvancedPaymentGuaranteeWhereInput;
+  } = {
+    'about to expire': {
+      completionDate: {
+        lte: addDays(new Date(), threshold.apg),
+        gt: new Date(),
+      },
+      contract: {
+        isContractClosed: false,
+      },
+    },
+    'on time': {
+      completionDate: {
+        gt: addDays(new Date(), threshold.apg),
+      },
+      contract: {
+        isContractClosed: false,
+      },
+    },
+    expired: {
+      completionDate: {
+        lte: new Date(),
+      },
+      contract: {
+        isContractClosed: false,
+      },
+    },
+  };
+
+  return {
+    contractsReportsQuery,
+    pbgReportsQuery,
+    insuranceQuery,
+    workScheduleQuery,
+    apgQuery,
+  };
+}
+
+async function officeSettingsToThresholds(
+  officeId: string
+): Promise<ThresholdProps> {
+  let settings = await db.settings.findFirst({
+    where: {
+      office: {
+        id: officeId,
+      },
+    },
+  });
+
+  if (!settings)
+    return {
+      contracts: 0,
+      pbg: 0,
+      insurance: 0,
+      workSchedule: 0,
+      apg: 0,
+    };
+
+  return {
+    contracts: settings.contractorThreshold,
+    pbg: settings.contractorThreshold,
+    insurance: settings.insuranceThreshold,
+    workSchedule: settings.workScheduleThreshold,
+    apg: settings.contractorThreshold,
+  };
+}
+
+async function generateDashboardReports(officeId: string) {
+  let counter = async (filters: Prisma.ContractWhereInput) =>
+    await db.contract.count({
+      where: {
+        ...filters,
+        officeId,
+      },
+    });
+
+  let apgCounter = async (filters: Prisma.AdvancedPaymentGuaranteeWhereInput) =>
+    await db.advancedPaymentGuarantee.count({
+      where: {
+        ...filters,
+        officeId,
+      },
+    });
+
+  let threshold = await officeSettingsToThresholds(officeId);
+  let queries = await createDashboardReportQueries(threshold);
+
+  const reportGenerator = async (query: {
+    'about to expire': Prisma.ContractWhereInput;
+    'on time': Prisma.ContractWhereInput;
+    expired: Prisma.ContractWhereInput;
+  }) => {
+    let [expired, aboutTo, onTime] = await Promise.all([
+      counter(query['expired']),
+      counter(query['about to expire']),
+      counter(query['on time']),
+    ]);
+
+    return {
+      'about to expire': aboutTo,
+      'on time': onTime,
+      expired,
+    };
+  };
+
+  const apgReporter = async () => {
+    let [expired, aboutTo, onTime] = await Promise.all([
+      apgCounter(queries.apgQuery['expired']),
+      apgCounter(queries.apgQuery['about to expire']),
+      apgCounter(queries.apgQuery['on time']),
+    ]);
+
+    return {
+      'about to expire': aboutTo,
+      'on time': onTime,
+      expired,
+    };
+  };
+
+  const closedProjectReporter = async () => {
+    return {
+      closedProjects: await counter({
+        isContractClosed: true,
+      }),
+    };
+  };
+
+  let [
+    contractReports,
+    pbgReports,
+    insuranceReports,
+    workScheduleReports,
+    apgReports,
+    closedProjects,
+    openProjects,
+  ] = await Promise.all([
+    reportGenerator(queries.contractsReportsQuery),
+    reportGenerator(queries.pbgReportsQuery),
+    reportGenerator(queries.insuranceQuery),
+    reportGenerator(queries.workScheduleQuery),
+    apgReporter(),
+    closedProjectReporter(),
+    counter({
+      isContractClosed: false,
+    }),
+  ]);
+
+  return {
+    contractReports: {
+      ...contractReports,
+      ...closedProjects,
+      openProjects,
+    },
+    pbgReports,
+    insuranceReports,
+    workScheduleReports,
+    apgReports,
+  };
+}
+
+// #endregion
+
+// #region (Contracts)
 async function findManyContracts(
   officeId: string,
   props?: Partial<FindContractProps>
@@ -284,14 +565,13 @@ async function deleteContract(
   }
 }
 
+// #endregion
+
+// #region (Advanced Payment Guarantees)
 type ApgBase = {
   id: string;
   contractId: string;
   officeId: string;
-};
-
-type UpdateApgProps = ApgBase & {
-  data: Record<string, any>;
 };
 
 // (note): CURD operations for apg items
@@ -416,6 +696,7 @@ async function deleteApg(
     });
   }
 }
+// #endregion
 
 export {
   countContracts,
@@ -427,5 +708,6 @@ export {
   createApg,
   updateApg,
   deleteApg,
+  generateDashboardReports,
   toggleProjectCloseStatus,
 };

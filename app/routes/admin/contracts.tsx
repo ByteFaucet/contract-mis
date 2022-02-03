@@ -13,11 +13,14 @@ import { PlusIcon } from '@primer/octicons-react';
 export default function ContractsLayout() {
   let matches = useMatches();
 
-  let routeWithHandle: { title: string; showBack: boolean } = matches
-    .map((match) => match.handle)
-    .filter(Boolean)?.[0] ?? {
+  let routeWithHandle: {
+    title: string;
+    showBack: boolean;
+    showRefresh: boolean;
+  } = matches.map((match) => match.handle).filter(Boolean)?.[0] ?? {
     title: 'Contracts',
     showBack: false,
+    showRefresh: true,
   };
 
   return (
@@ -26,6 +29,7 @@ export default function ContractsLayout() {
         <AppHeader
           title={routeWithHandle.title}
           showBack={routeWithHandle.showBack}
+          showRefresh={routeWithHandle.showRefresh}
         />
         <Outlet />
       </section>
