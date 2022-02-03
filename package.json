@@ -24,7 +24,8 @@
     "studio": "npx prisma studio",
     "serve": "cross-env NODE_ENV=production node -r esbuild-register ./server",
     "db:staging:push": "dotenv -e .env.staging npx prisma migrate reset",
-    "start": "cross-env NODE_ENV=production electron main.electron.js"
+    "full:reset": "yarn && yarn migrate:reset && yarn build",
+    "start:app": "pm2 start --name webapp && cross-env NODE_ENV=production electron main.electron.js && pm2 delete webapp"
   },
   "dependencies": {
     "@hookform/resolvers": "^2.8.5",
