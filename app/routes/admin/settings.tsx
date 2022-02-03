@@ -191,6 +191,22 @@ export default function SettingsLayout() {
               content={office.phoneNumber}
             />
             <SettingContentSection
+              label='Office Head'
+              description='Name of office head'
+              content={office.officeHead}
+            />
+            <SettingContentSection
+              label='Office Head Public Post'
+              description='Post of office head'
+              content={
+                <section>
+                  {office.postOfficeHead.split('\n').map((post, idx) => (
+                    <p key={`${post}-${idx}`}>{post}</p>
+                  ))}
+                </section>
+              }
+            />
+            <SettingContentSection
               label='Pa. Sha '
               description='Pa. Sha'
               content={office.officePaSha}
@@ -200,11 +216,14 @@ export default function SettingsLayout() {
               description='Emails Alerts for verification are sent to this number'
               content={
                 <ol>
-                  {office.keyPersonEmails?.split('\n').map((email, index) => (
-                    <li key={email}>
-                      {index + 1}. {email}
-                    </li>
-                  ))}
+                  {office.keyPersonEmails
+                    ?.split('\n')
+                    .filter((email) => email.length !== 0)
+                    .map((email, index) => (
+                      <li key={email}>
+                        {index + 1}. {email}
+                      </li>
+                    ))}
                 </ol>
               }
             />
@@ -390,7 +409,6 @@ export default function SettingsLayout() {
             <Button
               variant='outline'
               fullWidth
-              data-autofocus
               className='mr-2'
               onClick={() => setShowOfficeEditModal(false)}
             >
