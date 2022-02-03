@@ -21,11 +21,6 @@ export const navlinks = () => [
     icon: <StackIcon />,
   },
   {
-    label: 'Users',
-    to: 'users',
-    icon: <PeopleIcon />,
-  },
-  {
     label: 'Templates',
     to: 'templates',
     icon: <DuplicateIcon />,
