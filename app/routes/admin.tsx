@@ -76,7 +76,6 @@ export default function AdminLayout() {
                   icon={link.icon}
                   key={link.to}
                   to={link.to}
-                  prefetch='intent'
                 >
                   {link.label}
                 </NavLink>

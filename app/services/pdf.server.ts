@@ -1,0 +1,55 @@
+import hbs from 'handlebars';
+import puppet from 'puppeteer';
+import fs from 'fs/promises';
+
+let browser: any;
+
+async function generatedHtmlToPdf({ html }: { html: string }): Promise<Buffer> {
+  let options = {
+    format: 'A4',
+    displayHeaderFooter: false,
+    printBackground: true,
+    margin: {
+      top: '0.4in',
+      bottom: '0.4in',
+      right: '0.4in',
+      left: '0.4in',
+    },
+  };
+
+  if (!browser) {
+    browser = await puppet.launch({
+      args: ['--no-sandbox'],
+      headless: true,
+    });
+  }
+
+  let page = await browser.newPage();
+
+  await page.goto(`data:text/html,${html}`, {
+    waitUntil: 'networkidle0',
+    timeout: 0,
+  });
+
+  return await page.pdf(options);
+}
+
+async function createPdf({ name }: { name: string }) {
+  const template = await fs.readFile(
+    `${process.cwd()}/app/templates/demo.html`,
+    'utf-8'
+  );
+
+  const complied = hbs.compile(template);
+
+  browser = await puppet.launch({
+    args: ['--no-sandbox'],
+    headless: true,
+  });
+
+  return await generatedHtmlToPdf({
+    html: complied({ name }),
+  });
+}
+
+export { createPdf };

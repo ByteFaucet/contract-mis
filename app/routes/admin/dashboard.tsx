@@ -90,8 +90,9 @@ export let loader: LoaderFunction = async ({ request }) => {
     failureRedirect: '/auth/logout',
   })) as TAuthenticationUser;
 
+  let reports = await generateDashboardReports(user.office.id);
   return json({
-    reports: await generateDashboardReports(user.office.id),
+    reports,
   } as LoaderData);
 };
 
