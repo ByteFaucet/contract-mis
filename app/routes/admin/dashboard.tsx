@@ -51,6 +51,36 @@ function QuickLink({ to, label }: { to: string; label: string }) {
   );
 }
 
+function Stat({
+  label,
+  color,
+  value,
+}: {
+  label: string;
+  color: string;
+  value: number;
+}) {
+  return (
+    <section
+      className={clsx('grid gap-1 mb-2 p-2 rounded', {
+        'bg-yellow-50': label === 'about to expire',
+        'bg-green-50': label === 'on time' || label === 'opened project',
+        'bg-red-50': label === 'expired' || label === 'closed project',
+      })}
+    >
+      <h2 className={clsx('text-xlrounded capitalize font-bold', color)}>
+        {label}
+      </h2>
+      <p className='text-2xl text-gray-700 font-noto font-semibold'>
+        {value}{' '}
+        <span className={clsx('ml-2 text-xs', color)}>
+          contract{value === 1 ? '' : 's'}
+        </span>
+      </p>
+    </section>
+  );
+}
+
 type LoaderData = {
   reports: Awaited<ReturnType<typeof generateDashboardReports>>;
 };
@@ -71,23 +101,17 @@ export default function DashboardLayout() {
   return (
     <>
       <AppHeader title='Dashboard' />
-      <section className='flex w-full justify-center gap-12 mb-4'>
-        <section className='grid gap-2'>
-          <Badge size='xl' color='green' variant='filled'>
-            opened project
-          </Badge>
-          <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-            {reports.contractReports['openProjects']}
-          </p>
-        </section>
-        <section className='grid gap-2'>
-          <Badge size='xl' color='red' variant='filled'>
-            closed project
-          </Badge>
-          <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-            {reports.contractReports['closedProjects']}
-          </p>
-        </section>
+      <section className='grid grid-cols-2 gap-4 mb-4'>
+        <Stat
+          color='text-green-700'
+          label='opened project'
+          value={reports.contractReports['openProjects']}
+        />
+        <Stat
+          color='text-red-700'
+          label='closed project'
+          value={reports.contractReports['closedProjects']}
+        />
       </section>
 
       <section className='grid gap-4'>
@@ -99,30 +123,21 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='green' variant='filled'>
-                    on time
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.contractReports['on time']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='yellow' variant='filled'>
-                    about to expire
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.contractReports['about to expire']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='red' variant='filled'>
-                    expired
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.contractReports['expired']}
-                  </p>
-                </section>
+                <Stat
+                  color='text-green-700'
+                  label='on time'
+                  value={reports.contractReports['on time']}
+                />
+                <Stat
+                  color='text-yellow-700'
+                  label='about to expire'
+                  value={reports.contractReports['about to expire']}
+                />
+                <Stat
+                  color='text-red-700'
+                  label='expired'
+                  value={reports.contractReports['expired']}
+                />
               </section>
             </section>
           </section>
@@ -132,30 +147,21 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='green' variant='filled'>
-                    on time
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.pbgReports['on time']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='yellow' variant='filled'>
-                    about to expire
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.pbgReports['about to expire']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='red' variant='filled'>
-                    expired
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.pbgReports['expired']}
-                  </p>
-                </section>
+                <Stat
+                  color='text-green-700'
+                  label='on time'
+                  value={reports.pbgReports['on time']}
+                />
+                <Stat
+                  color='text-yellow-700'
+                  label='about to expire'
+                  value={reports.pbgReports['about to expire']}
+                />
+                <Stat
+                  color='text-red-700'
+                  label='expired'
+                  value={reports.pbgReports['expired']}
+                />
               </section>
             </section>
           </section>
@@ -165,30 +171,21 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='green' variant='filled'>
-                    on time
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.apgReports['on time']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='yellow' variant='filled'>
-                    about to expire
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.apgReports['about to expire']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='red' variant='filled'>
-                    expired
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.apgReports['expired']}
-                  </p>
-                </section>
+                <Stat
+                  color='text-green-700'
+                  label='on time'
+                  value={reports.apgReports['on time']}
+                />
+                <Stat
+                  color='text-yellow-700'
+                  label='about to expire'
+                  value={reports.apgReports['about to expire']}
+                />
+                <Stat
+                  color='text-red-700'
+                  label='expired'
+                  value={reports.apgReports['expired']}
+                />
               </section>
             </section>
           </section>
@@ -198,30 +195,21 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='green' variant='filled'>
-                    on time
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.insuranceReports['on time']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='yellow' variant='filled'>
-                    about to expire
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.insuranceReports['about to expire']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='red' variant='filled'>
-                    expired
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.insuranceReports['expired']}
-                  </p>
-                </section>
+                <Stat
+                  color='text-green-700'
+                  label='on time'
+                  value={reports.insuranceReports['on time']}
+                />
+                <Stat
+                  color='text-yellow-700'
+                  label='about to expire'
+                  value={reports.insuranceReports['about to expire']}
+                />
+                <Stat
+                  color='text-red-700'
+                  label='expired'
+                  value={reports.insuranceReports['expired']}
+                />
               </section>
             </section>
           </section>
@@ -231,30 +219,21 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='green' variant='filled'>
-                    on time
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.workScheduleReports['on time']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='yellow' variant='filled'>
-                    about to expire
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.workScheduleReports['about to expire']}
-                  </p>
-                </section>
-                <section className='grid gap-2'>
-                  <Badge size='xl' color='red' variant='filled'>
-                    expired
-                  </Badge>
-                  <p className='text-lg text-gray-800 font-noto font-semibold text-center'>
-                    {reports.workScheduleReports['expired']}
-                  </p>
-                </section>
+                <Stat
+                  color='text-green-700'
+                  label='on time'
+                  value={reports.workScheduleReports['on time']}
+                />
+                <Stat
+                  color='text-yellow-700'
+                  label='about to expire'
+                  value={reports.workScheduleReports['about to expire']}
+                />
+                <Stat
+                  color='text-red-700'
+                  label='expired'
+                  value={reports.workScheduleReports['expired']}
+                />
               </section>
             </section>
           </section>

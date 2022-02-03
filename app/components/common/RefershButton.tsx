@@ -20,7 +20,7 @@ function RefreshButton({ refreshPath }: { refreshPath: string }) {
       }}
       leftIcon={<IssueReopenedIcon size={14} />}
     >
-      Refresh Page
+      {isFetching ? 'Refreshing Page' : 'Refresh Page'}
     </Button>
   );
 }

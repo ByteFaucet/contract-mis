@@ -4,19 +4,12 @@ import { useMemo, useState } from 'react';
 // remix
 import {
   json,
-  Outlet,
-  useOutlet,
   useSubmit,
-  useNavigate,
   useLoaderData,
   LoaderFunction,
   useSearchParams,
-  useMatches,
   ActionFunction,
   useTransition,
-  redirect,
-  LinksFunction,
-  PrefetchPageLinks,
 } from 'remix';
 
 // design-system
@@ -24,25 +17,17 @@ import {
   Text,
   Anchor,
   Button,
-  Drawer,
   Select,
   Pagination,
-  ScrollArea,
-  DrawerProps,
   ActionIcon,
-  ModalProps,
-  Modal,
-  Group,
   Badge,
   TextInput,
 } from '@mantine/core';
 
 // components
-import { AppHeader } from '~/components/common';
 import { Form, Link } from '~/components/common/remix';
 
 // prisma
-import { db } from '~/utils/db.server';
 
 // services
 import { getAuthUser } from '~/services/auth/index.server';
@@ -58,11 +43,10 @@ import { useTable } from 'react-table';
 import { PlusIcon, PencilIcon, SearchIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
 import { ConfirmContractDelete } from '~/components/pages/contract';
-import { getNotifySession } from '~/utils/notification.server';
+
 import { mapDateToStatus } from '~/utils/status';
 import { useUser } from '~/hooks';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
-import { RefreshButton } from '~/components/common/RefershButton';
 
 type Contract = {
   id: string;
@@ -89,16 +73,23 @@ export const loader: LoaderFunction = async ({ request }) => {
     new URL(request.url).searchParams
   );
 
-  return json({
-    contracts: await findManyContracts(user.office.id, {
-      total: parseInt(total ?? '10'),
-      page: parseInt(page ?? '1'),
-      search,
-    }),
-    count: await countContracts(user.office.id, {
-      search: search ?? undefined,
-    }),
-  });
+  return json(
+    {
+      contracts: await findManyContracts(user.office.id, {
+        total: parseInt(total ?? '10'),
+        page: parseInt(page ?? '1'),
+        search,
+      }),
+      count: await countContracts(user.office.id, {
+        search: search ?? undefined,
+      }),
+    },
+    {
+      headers: {
+        'Cache-Control': 'max-age=0, must-revalidate',
+      },
+    }
+  );
 };
 
 export let action: ActionFunction = async ({ request }) => {

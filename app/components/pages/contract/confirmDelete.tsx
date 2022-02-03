@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { TrashIcon } from '@primer/octicons-react';
 import { Form } from '~/components/common/remix';
 import { ActionButton } from '~/components/common';
+import { useDidUpdate } from '@mantine/hooks';
 
 type ConfirmDeleteProps = {
   id: string;
@@ -29,8 +30,8 @@ export function ConfirmContractDelete({
     transition.submission?.formData.get('_action') === 'deleteContract' &&
     transition.submission?.formData.get('id') === id;
 
-  useEffect(() => {
-    if (isDeleting) setDeleteModalOpen(false);
+  useDidUpdate(() => {
+    if (!isDeleting) setDeleteModalOpen(false);
   }, [isDeleting]);
 
   return (
@@ -84,6 +85,7 @@ export function ConfirmContractDelete({
                 variant='filled'
                 className='mr-2'
                 color='red'
+                loading={isDeleting}
                 leftIcon={<TrashIcon size={12} />}
                 type='submit'
                 name='_action'
