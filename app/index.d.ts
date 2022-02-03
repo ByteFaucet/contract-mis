@@ -5,9 +5,28 @@
 type TContract = import('@prisma/client').Contract;
 type TAdvancedPaymentGuarantee =
   import('@prisma/client').AdvancedPaymentGuarantee;
+type TUserRole = import('@prisma/client').UserRole;
+type TOffice = import('@prisma/client').Office;
+type TSettings = import('@prisma/client').Settings;
 // #endregion
 
 // #region (Auth)
+type TAuthenticationUser = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+  lastLoginDate: Date;
+  isBlocked: boolean;
+  isActive: boolean;
+  isFirstPasswordSet: boolean;
+  email: string;
+  name: string | null;
+  phoneNumber: string | null;
+  role: TUserRole;
+  officeId: string;
+  office: TOffice & { settings: TSettings };
+};
+
 type LoginProps = {
   email: string;
   password: string;

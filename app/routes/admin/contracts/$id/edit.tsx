@@ -52,6 +52,7 @@ type LoaderData = {
 export const handle = {
   title: 'Edit Contract',
   showBack: true,
+  showRefresh: false,
 };
 
 export let action: ActionFunction = async ({ request }) => {
