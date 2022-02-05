@@ -1,6 +1,7 @@
-import hbs from 'handlebars';
+import hbs, { compile } from 'handlebars';
 import puppet from 'puppeteer';
 import fs from 'fs/promises';
+import { output, string } from 'zod';
 
 let browser: any;
 
@@ -37,25 +38,43 @@ async function generatedHtmlToPdf({ html }: { html: string }): Promise<Buffer> {
   return await page.pdf(options);
 }
 
-type FlowType = 'abg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
+type OutputType = 'email' | 'sms';
+type FlowType = 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
+type TemplateType = 'bank' | 'contractor' | 'insurance';
 
-type CreateTemplateRendererProps = {
-  type: 'bank' | 'contractor' | 'insurance';
-  flow: FlowType;
-};
+type KeyOfContext = `${OutputType}-${FlowType}-${TemplateType}`;
 
-type CompliedFlowContent = {
-  type: FlowType;
-};
+interface EmailAbgBankContext extends Record<KeyOfContext, {}> {
+  'email-apg-insurance': {
+    name: string;
+    policyNumber: number;
+  };
+  'email-apg-contractor': {
+    name: string;
+    apgNo: string;
+    contractNo: string;
+    contractorAddress: string;
+  };
+}
 
-async function createTemplateRenderer<T>(props: CreateTemplateRendererProps) {
-  let { type, flow } = props;
+type RendererContenxt<T extends KeyOfContext> = EmailAbgBankContext[T];
+
+async function createTemplateRenderer<
+  T extends TemplateType,
+  F extends FlowType,
+  O extends OutputType
+>(props: { type: T; flow: F; output: O }) {
+  let { type, flow, output } = props;
 
   const template = await fs.readFile(
-    `${process.cwd()}/app/templates/${type}/${flow}.html`
+    `${process.cwd()}/app/templates/${output}/${type}/${flow}${
+      output === 'email' ? '.hbs' : '.txt'
+    }`
   );
 
-  return hbs.compile(template) as HandlebarsTemplateDelegate<{ name: string }>;
+  return hbs.compile(template) as HandlebarsTemplateDelegate<
+    RendererContenxt<`${O}-${F}-${T}`>
+  >;
 }
 
 async function createPdf({ name }: { name: string }) {
@@ -63,6 +82,19 @@ async function createPdf({ name }: { name: string }) {
     `${process.cwd()}/app/templates/demo.html`,
     'utf-8'
   );
+
+  let complier = await createTemplateRenderer({
+    output: 'email',
+    flow: 'apg',
+    type: 'contractor',
+  });
+
+  complier({
+    name: '',
+    apgNo: '',
+    contractNo: '',
+    contractorAddress: '',
+  });
 
   const complied = hbs.compile(template);
 
