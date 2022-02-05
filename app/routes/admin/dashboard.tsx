@@ -102,6 +102,15 @@ export default function DashboardLayout() {
   return (
     <>
       <AppHeader title='Dashboard' />
+      <section className='mb-8'>
+        <h2 className='font-bold text-gray-700 text-2xl mb-2'>Quick Links</h2>
+        <section>
+          <QuickLink to='/admin/contracts' label='All Contracts' />
+          <QuickLink to='/admin/settings' label='Office Settings' />
+          <QuickLink to='/admin/contracts/new' label='Create New Contract' />
+          <QuickLink to='/auth/logout' label='Logout from application' />
+        </section>
+      </section>
       <section className='grid grid-cols-2 gap-4 mb-4'>
         <Stat
           color='text-green-700'
@@ -238,13 +247,6 @@ export default function DashboardLayout() {
               </section>
             </section>
           </section>
-        </section>
-
-        <section>
-          <h2 className='font-bold text-gray-700 text-2xl mb-2'>Quick Links</h2>
-          <QuickLink to='/admin/contracts/new' label='Create New Contract' />
-          <QuickLink to='/admin/settings' label='Office Settings' />
-          <QuickLink to='/admin/contracts' label='All Contracts' />
         </section>
       </section>
     </>
