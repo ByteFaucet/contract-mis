@@ -9,25 +9,16 @@ import { AppHeader } from '~/components/common';
 
 // third-party
 import { PlusIcon } from '@primer/octicons-react';
-import { i18n } from '~/utils/i18n.server';
-import { useTranslation } from 'react-i18next';
-
-export let loader: LoaderFunction = async ({ request }) => {
-  return {
-    i18n: await i18n.getTranslations(request, ['common']),
-  };
-};
 
 export default function ContractsLayout() {
   let matches = useMatches();
-  let { t } = useTranslation('common');
 
   let routeWithHandle: {
     title: string;
     showBack: boolean;
     showRefresh: boolean;
   } = matches.map((match) => match.handle).filter(Boolean)?.[0] ?? {
-    title: t('contract.title'),
+    title: 'Contracts',
     showBack: false,
     showRefresh: true,
   };
