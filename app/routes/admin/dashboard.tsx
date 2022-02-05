@@ -242,10 +242,9 @@ export default function DashboardLayout() {
 
         <section>
           <h2 className='font-bold text-gray-700 text-2xl mb-2'>Quick Links</h2>
-          <QuickLink to='/admin/contracts?page=2' label='Go to page 2' />
-          <QuickLink to='/admin/contracts?page=3' label='Go to page 3' />
-          <QuickLink to='/admin/contracts?page=4' label='Go to page 4' />
-          <QuickLink to='/admin/contracts?page=5' label='Go to page 5' />
+          <QuickLink to='/admin/contracts/new' label='Create New Contract' />
+          <QuickLink to='/admin/settings' label='Office Settings' />
+          <QuickLink to='/admin/contracts' label='All Contracts' />
         </section>
       </section>
     </>
