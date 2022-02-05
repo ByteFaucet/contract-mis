@@ -1,11 +1,26 @@
 // third-party
 import { config } from 'dotenv';
+import invariant from 'tiny-invariant';
 
 // (note): This module is only accessible through server api
 // don't use it in client side, else there will be build failure
 
 // load config
 config();
+
+// check for necessary environment variables
+invariant(
+  process.env?.EMAIL_USER,
+  'EMAIL_USER must be defined for the project'
+);
+invariant(
+  process.env?.EMAIL_PASSWORD,
+  'EMAIL_PASSWORD must be defined for the project'
+);
+invariant(
+  process.env?.SPARROW_TOKEN,
+  'SPARROW_TOKEN must be defined for the project'
+);
 
 export const CONFIG = {
   NODE_ENV: process.env.NODE_ENV ?? 'development',

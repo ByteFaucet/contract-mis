@@ -17,15 +17,27 @@ enum UserRole {
   ADMIN
 }
 
+enum EventType {
+  MANUAL
+  AUTOMATIC
+}
+
 enum TemplateType {
   SMS
   EMAIL
 }
 
+enum BusinessFlow {
+  INSURANCE
+  END_OF_TIME
+  WORK_SCHEDULE
+  ADVANCED_PAYMENT_GUARANTEE
+  PERFORMANCE_BANK_GUARANTEE
+}
+
 enum EventStatus {
   PENDING
   DELIVERED
-  SCHEDULED
 }
 
 // this might be changed
@@ -204,7 +216,7 @@ model Templates {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  type    TemplateType @default(EMAIL)
+  // type    TemplateType @default(EMAIL)
   name    String
   content String
 }
@@ -214,7 +226,12 @@ model Events {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  to     String
-  type   TemplateType
-  status EventStatus  @default(PENDING)
+  to           String
+  templateType TemplateType
+
+  // just the complied html template
+  sentTemplate String
+  flow         BusinessFlow
+  type         EventType    @default(AUTOMATIC)
+  status       EventStatus  @default(PENDING)
 }

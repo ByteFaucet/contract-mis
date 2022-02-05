@@ -1,10 +1,11 @@
-// third-party
 import { RemixI18Next } from 'remix-i18next';
 import { FileSystemBackend } from 'remix-i18next';
 
-let backend = new FileSystemBackend('./public/locales');
+// You will need to provide a backend to load your translations, here we use the
+// file system one and tell it where to find the translations.
+let backend = new FileSystemBackend(`${process.cwd()}/public/locales`);
 
 export let i18n = new RemixI18Next(backend, {
-  fallbackLng: 'en',
-  supportedLanguages: ['en', 'np'],
+  fallbackLng: 'en', // here configure your default (fallback) language
+  supportedLanguages: ['en', 'es'], // here configure your supported languages
 });

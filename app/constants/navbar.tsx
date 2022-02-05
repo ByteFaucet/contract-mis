@@ -2,13 +2,13 @@
 import {
   GearIcon,
   StackIcon,
-  PeopleIcon,
   DuplicateIcon,
   CodespacesIcon,
 } from '@primer/octicons-react';
 
 // (note): We are using relative routes right now
 // if need be in the future you can make them absolute
+
 export const navlinks = () => [
   {
     label: 'Dashboard',
