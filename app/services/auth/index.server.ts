@@ -9,6 +9,7 @@ import { sessionStorage } from '../session.server';
 
 // thrid-party
 import { Authenticator, AuthorizationError } from 'remix-auth';
+import { loginSchema, RegisterSchema } from '~/schema/auth';
 
 export async function login({ email, password }: LoginProps) {
   // (todo): Handle Error Checking
@@ -39,17 +40,23 @@ export async function login({ email, password }: LoginProps) {
   return user;
 }
 
-export async function register({
-  name,
-  email,
-  password,
-  officeName,
-  phoneNumber,
-  district,
-  ward,
-  municipality,
-  province,
-}: RegisterProps) {
+export async function register(registrationData: RegisterSchema) {
+  let {
+    password,
+    email,
+    name,
+    phoneNumber,
+    officeName,
+    district,
+    ward,
+    municipality,
+    province,
+    officeHead,
+    officeHeadSign,
+    officeStamp,
+    postOfficeHead,
+    officePaSha,
+  } = registrationData;
   return await db.user.create({
     data: {
       email,
@@ -59,6 +66,12 @@ export async function register({
       phoneNumber,
       office: {
         create: {
+          phoneNumber,
+          officeHead,
+          officePaSha,
+          postOfficeHead,
+          officeHeadSign,
+          officeStamp,
           name: officeName,
           district,
           ward,
@@ -96,8 +109,7 @@ authenticator.use(
   new FormStrategy(async ({ form }) => {
     // basic validation if need be for authentication form
     // probably can do it without this too
-    const email = form.get('email') as string;
-    const password = form.get('password') as string;
+    const { email, password } = loginSchema.parse(form);
 
     return await login({ email, password });
   }),

@@ -17,6 +17,7 @@ import {
   TextInput,
   ScrollArea,
   PasswordInput,
+  Textarea,
 } from '@mantine/core';
 
 // third-party
@@ -31,43 +32,17 @@ import { authenticator, register } from '~/services/auth/index.server';
 // helpers
 import { mapErrorToMessage, toFormData } from '~/utils/form';
 import { getNotifySession } from '~/utils/notification.server';
-
-// form validation resolver:
-const schema = z
-  .object({
-    email: z
-      .string()
-      .nonempty({ message: 'Email is required' })
-      .email({ message: 'Please provide proper email' }),
-    province: z.string().optional(),
-    municipality: z.string(),
-    ward: z.string().nonempty({ message: 'Ward is required' }),
-    district: z.string().nonempty({ message: 'District is required' }),
-    lastName: z.string().nonempty({ message: 'Last name is required' }),
-    firstName: z.string().nonempty({ message: 'First name is required' }),
-    officeName: z.string().nonempty({ message: 'Office name is required' }),
-    password: z.string().nonempty({ message: 'Password is required' }).min(8),
-    confirmPassword: z
-      .string()
-      .nonempty({ message: 'Confirm Password is required' })
-      .min(8),
-  })
-  .refine((data) => data.confirmPassword === data.password, {
-    message: 'Password and confirm password do not match',
-    path: ['confirmPassword'],
-  });
+import { registerSchema, RegisterSchema } from '~/schema/auth';
 
 export let action: ActionFunction = async ({ request }) => {
   let notification = await getNotifySession(request);
 
   try {
-    const formData = await request.formData();
+    const form = await request.formData();
 
-    const { firstName, lastName, ...rest } = schema.parse(
-      Object.fromEntries(formData.entries())
-    );
+    const registerData = registerSchema.parse(form);
 
-    await register({ ...rest, name: `${firstName} ${lastName}` });
+    await register(registerData);
 
     notification.notify({
       title: 'Registration Succesful',
@@ -127,19 +102,6 @@ export let loader: LoaderFunction = async ({ request }) => {
   });
 };
 
-type RegistrationFormProps = {
-  email: string;
-  password: string;
-  firstName: string;
-  lastName: string;
-  officeName: string;
-  confirmPassword: string;
-  province?: string;
-  district: string;
-  ward: string;
-  municipality?: string;
-};
-
 export default function RegisterRoute() {
   const submit = useSubmit();
   const transition = useTransition();
@@ -149,8 +111,8 @@ export default function RegisterRoute() {
     register,
     handleSubmit,
     formState: { errors: formErrors },
-  } = useForm<RegistrationFormProps>({
-    resolver: zodResolver(schema),
+  } = useForm<RegisterSchema>({
+    resolver: zodResolver(registerSchema),
   });
 
   const isBusy = transition.state === 'submitting';
@@ -160,7 +122,7 @@ export default function RegisterRoute() {
   return (
     <Form
       method='post'
-      onSubmit={handleSubmit((values: RegistrationFormProps) => {
+      onSubmit={handleSubmit((values: RegisterSchema) => {
         submit(toFormData(values), { method: 'post' });
       })}
     >
@@ -179,19 +141,11 @@ export default function RegisterRoute() {
           <Group grow align='baseline'>
             <TextInput
               required
-              label='First name'
+              label='Name'
               type='text'
-              placeholder='Your first name'
-              error={errors?.firstName}
-              {...register('firstName')}
-            />
-            <TextInput
-              required
-              label='Last name'
-              type='text'
-              placeholder='Your last name'
-              error={errors?.lastName}
-              {...register('lastName')}
+              placeholder='Your name'
+              error={errors?.name}
+              {...register('name')}
             />
           </Group>
 
@@ -216,17 +170,29 @@ export default function RegisterRoute() {
             />
           </Group>
 
-          <TextInput
-            required
-            label='Office Name'
-            placeholder='IDO Office Lalitpur'
-            description='Please enter your office name'
-            error={errors?.officeName}
-            {...register('officeName')}
-          />
+          <Group grow align='baseline'>
+            <TextInput
+              required
+              label='Office Name'
+              placeholder='IDO Office Lalitpur'
+              description='Please enter your office name'
+              error={errors?.officeName}
+              {...register('officeName')}
+            />
+
+            <TextInput
+              required
+              label='Office Phone Number'
+              placeholder='9801234567'
+              description='Mobile Number for sms alerts'
+              error={errors?.phoneNumber}
+              {...register('phoneNumber')}
+            />
+          </Group>
 
           <Group grow align='baseline'>
             <TextInput
+              required
               label='Office Province'
               placeholder='Bagmati'
               description='Please enter your office province'
@@ -245,6 +211,7 @@ export default function RegisterRoute() {
           </Group>
           <Group grow align='baseline'>
             <TextInput
+              required
               label='Office Municipality'
               placeholder='Your office municipality'
               description='Please enter your office name'
@@ -261,6 +228,50 @@ export default function RegisterRoute() {
               {...register('ward')}
             />
           </Group>
+          <Group grow align='baseline'>
+            <TextInput
+              required
+              label='Office Head Name'
+              placeholder='Office Head Name'
+              description='Please enter your office head name'
+              error={errors?.officeHead}
+              {...register('officeHead')}
+            />
+
+            <TextInput
+              required
+              label='Office Pa Sha. number'
+              placeholder='Office Pa Sha. number'
+              description='Please enter your office Pa Sha. number'
+              error={errors?.officePaSha}
+              {...register('officePaSha')}
+            />
+          </Group>
+          <Textarea
+            minRows={4}
+            label='Post of Office Head'
+            required
+            error={errors?.postOfficeHead}
+            description='Post of Office Head'
+            {...register('postOfficeHead')}
+          />
+
+          <TextInput
+            required
+            label='Office Head Sign'
+            placeholder='https://res.cloudinary.com/'
+            description='Please add the cloudinary link for sign'
+            error={errors?.officeHeadSign}
+            {...register('officeHeadSign')}
+          />
+          <TextInput
+            required
+            label='Office Stamp'
+            placeholder='https://res.cloudinary.com/'
+            description='Please add the cloudinary link for stamp'
+            error={errors?.officeStamp}
+            {...register('officeStamp')}
+          />
 
           <Button loading={isBusy} type='submit'>
             Register

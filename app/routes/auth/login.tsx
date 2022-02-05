@@ -26,6 +26,9 @@ import { authenticator } from '~/services/auth/index.server';
 import { mapErrorToMessage, toFormData } from '~/utils/form';
 import { getNotifySession } from '~/utils/notification.server';
 
+// schema
+import { loginSchema } from '~/schema/auth';
+
 export let action: ActionFunction = async ({ request }) => {
   let notification = await getNotifySession(request);
 
@@ -80,15 +83,6 @@ export let loader: LoaderFunction = async ({ request }) => {
   return { next };
 };
 
-// form validation resolver:
-const schema = z.object({
-  email: z
-    .string()
-    .nonempty({ message: 'Email is required' })
-    .email({ message: 'Please provide proper email' }),
-  password: z.string().nonempty({ message: 'Password is required' }),
-});
-
 export default function LoginRoute() {
   const submit = useSubmit();
   const transition = useTransition();
@@ -100,7 +94,7 @@ export default function LoginRoute() {
     handleSubmit,
     formState: { errors: formErrors },
   } = useForm<{ email: string; password: string }>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(loginSchema),
   });
 
   const isBusy = transition.state === 'submitting';
