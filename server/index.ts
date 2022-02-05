@@ -55,13 +55,6 @@ if (MODE === 'production')
     createRequestHandler({ build: require(BUILD_DIR), mode: MODE })
   );
 
-app.post('*', (req, res, next) => {
-  console.log(req);
-  console.log({ body: req.body });
-
-  next();
-});
-
 app.all(
   '*',
   MODE === 'production'
