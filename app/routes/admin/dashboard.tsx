@@ -108,7 +108,6 @@ export default function DashboardLayout() {
           <QuickLink to='/admin/contracts' label='All Contracts' />
           <QuickLink to='/admin/settings' label='Office Settings' />
           <QuickLink to='/admin/contracts/new' label='Create New Contract' />
-          <QuickLink to='/auth/logout' label='Logout from application' />
         </section>
       </section>
       <section className='grid grid-cols-2 gap-4 mb-4'>
