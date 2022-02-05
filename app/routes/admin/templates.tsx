@@ -36,12 +36,14 @@ function TemplateViewer({ name, tag }: { name: string; tag: string }) {
       {isLoading ? (
         <div>Loading...</div>
       ) : (
-        <section className='container '>
-          <iframe
-            ref={printRef}
-            srcDoc={`${fetcher.data ?? ''}`}
-            className='w-full h-[720px]'
-          ></iframe>
+        <section className='flex justify-start w-full'>
+          <section className='h-[720px] border rounded p-4 w-[720px]'>
+            <iframe
+              ref={printRef}
+              srcDoc={`${fetcher.data ?? ''}`}
+              className='w-full h-full'
+            ></iframe>
+          </section>
         </section>
       )}
     </section>
@@ -53,7 +55,7 @@ export default function TemplatesLayout() {
   let [isLoading, setIsLoading] = useState(false);
   return (
     <section>
-      <section className='w-[720px] h-[720px]'>
+      <section>
         <TemplateViewer name={name} tag={tag} />
       </section>
     </section>
