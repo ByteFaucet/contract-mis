@@ -12,7 +12,7 @@ export let loader: LoaderFunction = async ({ request }) => {
 
   return {
     name,
-    tag: generateEtag(name),
+    tag: generateEtag(name + new Date().toISOString()),
   };
 };
 
@@ -36,11 +36,12 @@ function TemplateViewer({ name, tag }: { name: string; tag: string }) {
       {isLoading ? (
         <div>Loading...</div>
       ) : (
-        <section className='w-[720px] h-[720px]'>
-          <section className='flex justify-end'>
-            <button onClick={print}>Print</button>
-          </section>
-          <iframe ref={printRef} srcDoc={`${fetcher.data ?? ''}`}></iframe>
+        <section className='container '>
+          <iframe
+            ref={printRef}
+            srcDoc={`${fetcher.data ?? ''}`}
+            className='w-full h-[720px]'
+          ></iframe>
         </section>
       )}
     </section>
