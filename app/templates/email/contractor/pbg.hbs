@@ -12,6 +12,8 @@
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com"></script>
+
+
   </head>
   <body class="container p-4 mx-auto min-h-screen">
     <section class="flex items-center justify-between">
@@ -19,7 +21,7 @@
       <img class="h-full w-32" src="{{ emblem }}" />
       <section class="text-center relative">
         <img
-          class="h-64 w-64 absolute top-0 right-0 -mt-12 -mr-32"
+          class="h-64 w-64 absolute top-0 right-0 -mt-12 -mr-32 print:hidden"
           src="{{ officeStamp }}"
         />
         <p class="text-xs text-[red] font-bold mb-2">प्रदेश सरकार</p>
@@ -28,7 +30,7 @@
         <p class="text-2xl text-[red] font-bold mb-2">
           पूर्वाधार विकास कार्यालय
         </p>
-        <p class="text-sm text-[red]">वागमती प्रदेश, ललितपुर</p>
+        <p class="text-sm text-[red]">{{ province }}, {{ district }}</p>
       </section>
 
       <section>
@@ -39,7 +41,7 @@
     <!-- pasa chana -->
     <section class="flex justify-between mt-12">
       <div>
-        <p class="text-[red]">प.सं. २०७८/०७९</p>
+        <p class="text-[red]">प.सं. {{ officePaSha }}</p>
         <p class="text-[red]">च.नं.</p>
       </div>
       <div class="flex">
@@ -69,13 +71,13 @@
     </section>
 
     <section class="leading-loose mt-16 grid justify-end text-center">
-      <div class="flex justify-end">
+      <div class="flex justify-end print:hidden">
         <img class="h-48 w-48 object-scale-down" src="{{ officeSign }}" />
       </div>
       <p>........................</p>
-      <p>(पुस्कर प्रसाद पोख्रेल )</p>
-      <p>सि.डि. ई.</p>
-      <p>अधिकृतस्तर दशौँ</p>
+      {{#each officeHeadPost}}
+        <p>{{this}}</p>
+      {{/each}}
     </section>
   </body>
 </html>

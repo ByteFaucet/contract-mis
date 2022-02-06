@@ -55,12 +55,16 @@ async function getEmailTemplates(office: Office & { settings: Settings }) {
         if (output === 'email')
           template = hbs.compile(template)({
             todayInNepali: new NepaliDate(new Date()).format(
-              'DD/MM/YYYY',
+              'YYYY/MM/DD',
               'np'
             ),
             emblem,
+            province: office.province,
+            district: office.district,
+            officePaSha: office.officePaSha,
             officeSign: office.officeHeadSign,
             officeStamp: office.officeStamp,
+            officeHeadPost: office.postOfficeHead.split('\n'),
             contractorName: '...........................',
             projectName: '...........................',
             remainingDays: '...........................',
@@ -70,6 +74,7 @@ async function getEmailTemplates(office: Office & { settings: Settings }) {
             no: '...........................',
             insuranceCompanyName: '...........................',
             workScheduleBankName: '...........................',
+            bankAccountNumber: '...........................',
           });
 
         return {
