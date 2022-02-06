@@ -2,6 +2,9 @@ import hbs, { compile } from 'handlebars';
 import puppet from 'puppeteer';
 import fs from 'fs/promises';
 import { output, string } from 'zod';
+import NepaliDate from 'nepali-date-converter';
+
+import emblem from '../../public/assets/Emblem-Nepal.png';
 
 let browser: any;
 
@@ -44,66 +47,83 @@ type TemplateType = 'bank' | 'contractor' | 'insurance';
 
 type KeyOfContext = `${OutputType}-${FlowType}-${TemplateType}`;
 
-interface EmailAbgBankContext extends Record<KeyOfContext, {}> {
+interface EmailAbgBankContext
+  extends Record<KeyOfContext, Record<string, string>> {
   'email-apg-insurance': {
     name: string;
-    policyNumber: number;
+    policyNumber: string;
   };
   'email-apg-contractor': {
-    name: string;
-    apgNo: string;
+    contractorName: string;
     contractNo: string;
-    contractorAddress: string;
   };
 }
 
-type RendererContenxt<T extends KeyOfContext> = EmailAbgBankContext[T];
+type GlobalConstants = {
+  officeStamp: string;
+  emblem: string;
+  officeSign: string;
+};
 
-async function createTemplateRenderer<
+type RendererContenxt<T extends KeyOfContext> = EmailAbgBankContext[T] & {
+  officeStamp: string;
+  emblem: string;
+  officeSign: string;
+  todayInNepali: string;
+};
+
+async function renderTemplate<
   T extends TemplateType,
   F extends FlowType,
   O extends OutputType
->(props: { type: T; flow: F; output: O }) {
+>(props: {
+  type: T;
+  flow: F;
+  output: O;
+  context: RendererContenxt<`${O}-${F}-${T}`>;
+}) {
   let { type, flow, output } = props;
 
   const template = await fs.readFile(
     `${process.cwd()}/app/templates/${output}/${type}/${flow}${
       output === 'email' ? '.hbs' : '.txt'
-    }`
+    }`,
+    'utf-8'
   );
+  console.log({ template });
 
-  return hbs.compile(template) as HandlebarsTemplateDelegate<
+  let complier = hbs.compile(template) as HandlebarsTemplateDelegate<
     RendererContenxt<`${O}-${F}-${T}`>
   >;
+
+  return complier(props.context);
 }
 
 async function createPdf({ name }: { name: string }) {
-  const template = await fs.readFile(
-    `${process.cwd()}/app/templates/demo.html`,
-    'utf-8'
-  );
-
-  let complier = await createTemplateRenderer({
+  return await renderTemplate({
     output: 'email',
     flow: 'apg',
     type: 'contractor',
+    context: {
+      contractorName: name,
+      contractNo: 'NVO-(1234) IDO',
+      todayInNepali: new NepaliDate(new Date()).format('DD/MM/YYYY', 'np'),
+      emblem,
+      officeSign:
+        'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1643819792/contract-mis/Screen_Shot_2022-02-02_at_10.21.24_PM_chkuui.png',
+      officeStamp:
+        'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644064737/contract-mis/StampLalitpur_vd2cku.png',
+    },
   });
 
-  complier({
-    name: '',
-    apgNo: '',
-    contractNo: '',
-    contractorAddress: '',
-  });
-
-  const complied = hbs.compile(template);
+  // const complied = hbs.compile(template);
 
   // let compliedx = await createTemplateRenderer({
   //   type: 'bank',
   //   flow: 'insurance',
   // });
 
-  return complied({ name });
+  // return complied({ name });
 
   // browser = await puppet.launch({
   //   args: ['--no-sandbox'],
