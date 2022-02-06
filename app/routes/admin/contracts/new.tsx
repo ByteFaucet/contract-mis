@@ -1,6 +1,3 @@
-// components
-import ContractForm from '~/components/pages/contract/contract';
-
 // services
 import { getUserFromRequest } from '~/services/user/index.server';
 

@@ -247,6 +247,13 @@ export default function RegisterRoute() {
               {...register('officePaSha')}
             />
           </Group>
+          <TextInput
+            required
+            label='Offical Bank Account Number'
+            description='Please add office bank account number'
+            error={errors?.bankAccountNumber}
+            {...register('bankAccountNumber')}
+          />
           <Textarea
             minRows={4}
             label='Post of Office Head'

@@ -15,6 +15,7 @@ function InsuranceAndWork(
     | 'workScheduleStart'
     | 'insuranceCompanyEmail'
     | 'workFineAmount'
+    | 'insuranceNo'
   > & {
     insuranceDescription?: string | null;
   }
@@ -31,6 +32,7 @@ function InsuranceAndWork(
     workScheduleStart,
     workFineAmount,
     insuranceCompanyEmail,
+    insuranceNo,
   } = insuranceAndWorkProps;
 
   return (
@@ -60,14 +62,16 @@ function InsuranceAndWork(
               content={insuranceAmount}
               type='amount'
             />
-
-            <section className='col-span-2'>
-              <ContentSection
-                title='Insurance Company Email'
-                content={insuranceCompanyEmail}
-                type='text'
-              />
-            </section>
+            <ContentSection
+              title='Insurance Number'
+              content={insuranceNo}
+              type='text'
+            />
+            <ContentSection
+              title='Insurance Company Email'
+              content={insuranceCompanyEmail}
+              type='text'
+            />
             <section className='col-span-2'>
               <ContentSection
                 title='Insurance Description'
@@ -75,7 +79,6 @@ function InsuranceAndWork(
                 type='text'
               />
             </section>
-
             <ContentSection
               title='Insurance Issued Date'
               content={insuranceIssuedDate}

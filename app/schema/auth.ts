@@ -37,6 +37,9 @@ const registerSchema = zfd
       .string()
       .nonempty({ message: 'Please add the cloudinary url ' })
       .url(),
+    bankAccountNumber: z
+      .string()
+      .nonempty({ message: 'Please provide bank account number for office' }),
     officeStamp: z
       .string()
       .nonempty({ message: 'Please add the cloudinary url ' })

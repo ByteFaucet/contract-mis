@@ -60,6 +60,7 @@ function groupContractForUi({
     workScheduleEnd,
     workScheduleStart,
     workFineAmount,
+    insuranceNo,
   },
 }: {
   contract: TContractDetails;
@@ -98,6 +99,7 @@ function groupContractForUi({
       workScheduleStart,
       workFineAmount,
       insuranceCompanyEmail,
+      insuranceNo,
     },
     advancedPaymentGuarantees,
   };

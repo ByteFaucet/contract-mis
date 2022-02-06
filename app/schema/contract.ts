@@ -61,6 +61,7 @@ const CONTRACT_SCHEMA = {
   pbgBankEmail: zContract.email({ message: 'Must be an email' }),
 
   // insurance Information
+  insuranceNo: z.string({}).nonempty({ message: 'Insurance No is required' }),
   insuranceCompanyName: z
     .string({
       required_error: 'Insurance Company Name is required',
