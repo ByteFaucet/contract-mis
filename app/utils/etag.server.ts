@@ -74,7 +74,7 @@ async function getEmailTemplates(office: Office & { settings: Settings }) {
             no: '...........................',
             insuranceCompanyName: '...........................',
             workScheduleBankName: '...........................',
-            bankAccountNumber: '...........................',
+            bankAccountNumber: office.bankAccountNumber,
           });
 
         return {

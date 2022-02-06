@@ -62,18 +62,16 @@ function InsuranceAndWork(
               content={insuranceAmount}
               type='amount'
             />
-
-            <ContentSection
-              title='Insurance Company Email'
-              content={insuranceCompanyEmail}
-              type='text'
-            />
             <ContentSection
               title='Insurance Number'
               content={insuranceNo}
               type='text'
             />
-
+            <ContentSection
+              title='Insurance Company Email'
+              content={insuranceCompanyEmail}
+              type='text'
+            />
             <section className='col-span-2'>
               <ContentSection
                 title='Insurance Description'
@@ -81,7 +79,6 @@ function InsuranceAndWork(
                 type='text'
               />
             </section>
-
             <ContentSection
               title='Insurance Issued Date'
               content={insuranceIssuedDate}

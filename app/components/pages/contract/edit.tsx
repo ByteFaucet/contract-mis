@@ -245,10 +245,10 @@ export function ContractEditForm({
 
                 <ContentEditSection
                   name='insuranceNo'
-                  description='Contract Insurance No'
+                  description='Contract Insurance Number'
                   errorMessage={formErrors?.insuranceNo}
                   control={control}
-                  label='Insurance Company Number'
+                  label='Insurance Number'
                   type='text'
                   required
                 />
