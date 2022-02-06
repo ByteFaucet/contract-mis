@@ -2,7 +2,7 @@ export type OutputType = 'email' | 'sms';
 export type FlowType = 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
 export type TemplateType = 'bank' | 'contractor' | 'insurance';
 
-export type KeyOfContext = `${OutputType}-${FlowType}-${TemplateType}`;
+export type KeyOfContext = `${OutputType}-${TemplateType}-${FlowType}`;
 
 export interface EmailAbgBankContext extends Record<KeyOfContext, {}> {
   // (note): this is just the demo
@@ -55,6 +55,30 @@ export interface EmailAbgBankContext extends Record<KeyOfContext, {}> {
 
   'email-insurance-insurance': {
     insuranceCompanyName: string;
+  };
+  'sms-contractor-apg': {
+    projectName: string;
+    no: string;
+    remainingDays: string;
+  };
+  'sms-contractor-eot': {
+    projectName: string;
+    contractNo: string;
+    remainingDays: string;
+  };
+  'sms-contractor-insurance': {
+    projectName: string;
+    insuranceNo: string;
+    remainingDays: string;
+  };
+  'sms-contractor-pbg': {
+    projectName: string;
+    pbgNo: string;
+    remainingDays: string;
+  };
+  'sms-contractor-workSchedule': {
+    projectName: string;
+    remainingDays: string;
   };
 }
 
