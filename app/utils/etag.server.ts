@@ -58,10 +58,18 @@ async function getEmailTemplates(office: Office & { settings: Settings }) {
               'DD/MM/YYYY',
               'np'
             ),
-            contractorName: '...........................',
             emblem,
             officeSign: office.officeHeadSign,
             officeStamp: office.officeStamp,
+            contractorName: '...........................',
+            projectName: '...........................',
+            remainingDays: '...........................',
+            pbgNo: '...........................',
+            insuranceNo: '...........................',
+            contractNo: '...........................',
+            no: '...........................',
+            insuranceCompanyName: '...........................',
+            workScheduleBankName: '...........................',
           });
 
         return {

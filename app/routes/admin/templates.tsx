@@ -106,13 +106,13 @@ function SMSTemplateViewer({
   };
 }) {
   return (
-    <section>
+    <section className='bg-gray-50 p-2 rounded'>
       <h1 className='font-bold text-lg'>
         <span className='capitalize'>{output}</span> /{' '}
         <span className='capitalize'>{to}</span> /{' '}
         <span className='capitalize'>{flow}</span>
       </h1>
-      <section>{sms}</section>
+      <section className=' text-gray-800 font-light'>{sms}</section>
     </section>
   );
 }
