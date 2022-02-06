@@ -40,15 +40,22 @@ async function getEmailTemplates(office: Office & { settings: Settings }) {
     everything
       .map((p) => p.replace(process.cwd(), ''))
       .filter((p) => p.endsWith('.hbs') || p.endsWith('.txt'))
-      .map((p) => p.replace('/app/templates/', ''))
+      .map((p) => p.replace('/app/templates/', '')) // for linux and mac users
+      .map((p) => p.replace('\\app\\templates\\', '')) // for windows users
       .map((p) => p.replace('.hbs', ''))
       .map((p) => p.replace('.txt', ''))
       .map(async (p) => {
         let [output, to, flow] = p.split('/');
+
         let template = await fs.readFile(
-          `${process.cwd()}/app/templates/${output}/${to}/${flow}${
-            output === 'email' ? '.hbs' : '.txt'
-          }`,
+          path.join(
+            process.cwd(),
+            'app',
+            'templates',
+            output,
+            to,
+            `${flow}${output === 'email' ? '.hbs' : '.txt'}`
+          ),
           'utf-8'
         );
 
