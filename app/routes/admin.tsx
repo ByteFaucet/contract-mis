@@ -39,7 +39,6 @@ export const loader: LoaderFunction = async ({ request }) => {
         headers: {
           ETag: etag,
           Vary: 'cookie',
-          'x-user': jwt.sign({ user }),
         },
       }
     )

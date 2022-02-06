@@ -1,6 +1,3 @@
-// services
-import { getUserFromRequest } from '~/services/user/index.server';
-
 // utils
 import { getNotifySession } from '~/utils/notification.server';
 

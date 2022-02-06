@@ -24,7 +24,11 @@ export async function login({ email, password }: LoginProps) {
       isBlocked: false,
     },
     include: {
-      office: true,
+      office: {
+        select: {
+          id: true,
+        },
+      },
     },
 
     rejectOnNotFound: () => {
