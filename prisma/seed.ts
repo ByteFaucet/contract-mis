@@ -22,6 +22,7 @@ function generateContract() {
     contractorPhone: faker.phone.phoneNumber('98########'),
     contractorEmail: faker.internet.email(),
 
+    insuranceNo: faker.phone.phoneNumber('98########'),
     insuranceAmount: parseFloat(faker.commerce.price(5_00_000, 10_00_000)),
     insuranceCompanyName: faker.name.findName(),
     insuranceCompletionDate: faker.date.between(
@@ -83,6 +84,7 @@ function generateContract() {
           officeHead: 'Gaurav Raj Sharma',
           officePaSha: '(123-34)',
           phoneNumber: '9812121223',
+          bankAccountNumber: '378475346834939403',
           postOfficeHead: 'something\nsomething\nsomthing',
           keyPersonEmails: 'me@bytefaucet.com\nok@bytefaucet.com',
           officeHeadSign:

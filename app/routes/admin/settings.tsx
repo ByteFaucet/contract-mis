@@ -227,6 +227,11 @@ export default function SettingsLayout() {
                 </ol>
               }
             />
+            <SettingContentSection
+              label='Bank Account Number'
+              description='Bank Account Number'
+              content={office.bankAccountNumber}
+            />
           </section>
         </section>
 

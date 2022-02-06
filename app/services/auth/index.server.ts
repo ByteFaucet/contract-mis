@@ -56,6 +56,7 @@ export async function register(registrationData: RegisterSchema) {
     officeStamp,
     postOfficeHead,
     officePaSha,
+    bankAccountNumber,
   } = registrationData;
   return await db.user.create({
     data: {
@@ -77,6 +78,7 @@ export async function register(registrationData: RegisterSchema) {
           ward,
           municipality,
           province,
+          bankAccountNumber,
           settings: {
             create: {},
           },

@@ -242,17 +242,26 @@ export function ContractEditForm({
                   label='Insurance Amount'
                   type='amount'
                 />
-                <section className='col-span-2'>
-                  <ContentEditSection
-                    name='insuranceCompanyEmail'
-                    description='Contract Insurance Company Email'
-                    errorMessage={formErrors?.insuranceCompanyEmail}
-                    control={control}
-                    label='Insurance Company Email'
-                    type='text'
-                    required
-                  />
-                </section>
+
+                <ContentEditSection
+                  name='insuranceNo'
+                  description='Contract Insurance No'
+                  errorMessage={formErrors?.insuranceNo}
+                  control={control}
+                  label='Insurance Company Number'
+                  type='text'
+                  required
+                />
+                <ContentEditSection
+                  name='insuranceCompanyEmail'
+                  description='Contract Insurance Company Email'
+                  errorMessage={formErrors?.insuranceCompanyEmail}
+                  control={control}
+                  label='Insurance Company Email'
+                  type='text'
+                  required
+                />
+
                 <section className='col-span-2'>
                   <ContentEditSection
                     name='insuranceDescription'

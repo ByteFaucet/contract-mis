@@ -55,12 +55,13 @@ model Office {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  name            String
-  phoneNumber     String
-  officePaSha     String
-  keyPersonEmails String?
-  officeHead      String
-  postOfficeHead  String
+  name              String
+  phoneNumber       String
+  officePaSha       String
+  keyPersonEmails   String?
+  officeHead        String
+  postOfficeHead    String
+  bankAccountNumber String
 
   // images
   officeHeadSign String?
@@ -150,6 +151,7 @@ model Contract {
   pbgBankEmail      String
 
   // insurance details
+  insuranceNo             String
   insuranceCompanyName    String
   insuranceCompanyEmail   String
   insuranceAmount         Float
