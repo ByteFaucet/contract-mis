@@ -1,55 +1,118 @@
 // components
 import { useUuid } from '@mantine/hooks';
-import { useEffect, useRef, useState } from 'react';
-import { LoaderFunction, useFetcher, useLoaderData } from 'remix';
-import { UnderContruction } from '~/components/common';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  json,
+  LoaderFunction,
+  useFetcher,
+  useLoaderData,
+  useSearchParams,
+  useSubmit,
+} from 'remix';
+import { AppHeader, UnderContruction } from '~/components/common';
+import { authenticator } from '~/services/auth/index.server';
 import { createPdf } from '~/services/pdf.server';
-import { generateEtag, getEmailTemplates } from '~/utils/etag.server';
+import { getUser } from '~/services/user/index.server';
+import invariant from 'tiny-invariant';
+import {
+  generateEtag,
+  getEmailTemplates,
+  notModified,
+} from '~/utils/etag.server';
+import { Button, SegmentedControl } from '@mantine/core';
+import clsx from 'clsx';
 
 export let loader: LoaderFunction = async ({ request }) => {
   let url = new URL(request.url);
+  let { id } = (await authenticator.isAuthenticated(
+    request
+  )) as TAuthenticationUser;
 
-  let name = url.searchParams.get('name') ?? 'Gaurav';
-  let html = await createPdf({ name });
+  let user = await getUser(id);
+  let currentTab = url.searchParams.get('currentTab') ?? 'email';
 
-  return {
-    name,
-    html,
-    tag: generateEtag(name + new Date().toISOString()),
-    dir: await getEmailTemplates(),
-  };
+  invariant(user, 'Must be authenicated user to access this page');
+
+  let etag = generateEtag(`${JSON.stringify(user.office, null, 2)}`);
+  let notModifiedResponse = notModified(request, etag);
+
+  if (notModifiedResponse) return notModifiedResponse;
+
+  return json(
+    {
+      dir: await getEmailTemplates(user.office),
+    },
+    {
+      headers: {
+        ETag: etag,
+        Vary: 'cookie',
+      },
+    }
+  );
 };
 
-function TemplateViewer({ name, tag }: { name: string; tag: string }) {
-  let fetcher = useFetcher();
-  let printRef = useRef<HTMLIFrameElement | null>(null);
+function EmailTemplateViewer({
+  html,
+  core: { output, to, flow },
+}: {
+  html: string;
+  core: {
+    output: string;
+    to: string;
+    flow: string;
+  };
+}) {
+  let iframeRef = useRef<HTMLIFrameElement | null>(null);
 
-  let isLoading = fetcher.state === 'loading';
-
-  useEffect(() => {
-    fetcher.load(`/admin/${name}?hash=${tag}`);
-  }, [name]);
-
-  function print() {
-    if (!printRef.current) return;
-    printRef.current.contentWindow?.print();
-  }
+  let printTemplate = () => {
+    if (!iframeRef.current) return;
+    iframeRef.current.contentWindow?.print();
+  };
 
   return (
-    <section>
-      {isLoading ? (
-        <div>Loading...</div>
-      ) : (
-        <section className='flex justify-start w-full'>
-          <section className='h-[720px] border rounded p-4 w-[720px]'>
-            <iframe
-              ref={printRef}
-              srcDoc={`${fetcher.data ?? ''}`}
-              className='w-full h-full'
-            ></iframe>
-          </section>
+    <>
+      <section>
+        <section className='flex justify-between items-baseline mr-4'>
+          <h1 className='font-bold text-lg'>
+            <span className='capitalize'>{output}</span> /{' '}
+            <span className='capitalize'>{to}</span> /{' '}
+            <span className='capitalize'>{flow}</span>
+          </h1>
+          <Button className='mb-4 ' color='indigo' onClick={printTemplate}>
+            Print
+          </Button>
         </section>
-      )}
+
+        <section className='h-[720px] border rounded p-4 w-full'>
+          <iframe
+            ref={iframeRef}
+            srcDoc={html}
+            className='w-full h-full'
+          ></iframe>
+        </section>
+      </section>
+    </>
+  );
+}
+function SMSTemplateViewer({
+  sms,
+  core: { output, to, flow },
+}: {
+  sms: string;
+  core: {
+    output: string;
+    to: string;
+    flow: string;
+  };
+}) {
+  return (
+    <section>
+      <h1 className='font-bold text-lg'>
+        <span className='capitalize'>{output}</span> /{' '}
+        <span className='capitalize'>{to}</span> /{' '}
+        <span className='capitalize'>{flow}</span>
+      </h1>
+      <section>{sms}</section>
     </section>
   );
 }
@@ -57,43 +120,99 @@ function TemplateViewer({ name, tag }: { name: string; tag: string }) {
 export default function TemplatesLayout() {
   let { dir } = useLoaderData();
 
+  let [currentTab, setCurrentTab] = useState<'email' | 'sms'>('email');
+
+  let [params] = useSearchParams({
+    currentTab: 'email',
+  });
+
+  let submit = useSubmit();
+
+  let smsTemplates = dir.filter(
+    (d: { output: 'sms' | 'email' }) => d.output === 'sms'
+  );
+  let emailTemplates = dir.filter(
+    (d: { output: 'sms' | 'email' }) => d.output === 'email'
+  );
+
   return (
-    <section>
-      {dir.map(
-        ({
-          output,
-          to,
-          flow,
-          template,
-        }: {
-          output: string;
-          to: string;
-          flow: string;
-          template: string;
-        }) => {
-          return (
-            <section>
-              <h1>
-                {output}: {to}: {flow}
-              </h1>
-              <section>
-                {output === 'email' ? (
-                  <section className='flex justify-start w-full'>
-                    <section className='h-[720px] border rounded p-4 w-[720px]'>
-                      <iframe
-                        srcDoc={template}
-                        className='w-full h-full'
-                      ></iframe>
-                    </section>
-                  </section>
-                ) : (
-                  <p>{template}</p>
-                )}
-              </section>
-            </section>
-          );
-        }
-      )}
-    </section>
+    <>
+      <AppHeader title='Templates' showBack={false} showRefresh={true} />
+
+      <section className='grid gap-4'>
+        <section>
+          <SegmentedControl
+            onChange={(value: 'email' | 'sms') => {
+              setCurrentTab(value);
+            }}
+            value={currentTab}
+            size='lg'
+            data={[
+              {
+                label: 'Email',
+                value: 'email',
+              },
+              { label: 'SMS', value: 'sms' },
+            ]}
+          />
+        </section>
+        <section
+          className={clsx('grid grid-cols-2 gap-4', {
+            hidden: currentTab !== 'email',
+          })}
+        >
+          {emailTemplates.map(
+            ({
+              output,
+              to,
+              flow,
+              template,
+            }: {
+              output: string;
+              to: string;
+              flow: string;
+              template: string;
+            }) => {
+              return (
+                <section key={`${output}-${to}-${flow}`} className='mt-4'>
+                  <EmailTemplateViewer
+                    html={template}
+                    core={{ output, to, flow }}
+                  />
+                </section>
+              );
+            }
+          )}
+        </section>
+        <section
+          className={clsx('grid grid-cols-2 gap-1', {
+            hidden: currentTab !== 'sms',
+          })}
+        >
+          {smsTemplates.map(
+            ({
+              output,
+              to,
+              flow,
+              template,
+            }: {
+              output: string;
+              to: string;
+              flow: string;
+              template: string;
+            }) => {
+              return (
+                <section key={`${output}-${to}-${flow}`} className='mt-4'>
+                  <SMSTemplateViewer
+                    sms={template}
+                    core={{ output, to, flow }}
+                  />
+                </section>
+              );
+            }
+          )}
+        </section>
+      </section>
+    </>
   );
 }

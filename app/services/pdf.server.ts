@@ -99,13 +99,13 @@ async function renderTemplate<
   return complier(props.context);
 }
 
-async function createPdf({ name }: { name: string }) {
+async function createPdf() {
   return await renderTemplate({
     output: 'email',
     flow: 'apg',
     type: 'contractor',
     context: {
-      contractorName: name,
+      contractorName: '..................',
       contractNo: 'NVO-(1234) IDO',
       todayInNepali: new NepaliDate(new Date()).format('DD/MM/YYYY', 'np'),
       emblem,

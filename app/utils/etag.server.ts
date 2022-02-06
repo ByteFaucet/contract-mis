@@ -4,6 +4,7 @@ import path from 'path';
 import emblem from '../../public/assets/Emblem-Nepal.png';
 import hbs from 'handlebars';
 import NepaliDate from 'nepali-date-converter';
+import { Office, Settings } from '@prisma/client';
 
 function generateEtag(tag: string) {
   return createHash('md5').update(tag).digest('hex');
@@ -30,7 +31,7 @@ async function* walk(dir: string): any {
   }
 }
 
-async function getEmailTemplates() {
+async function getEmailTemplates(office: Office & { settings: Settings }) {
   let everything: string[] = [];
   for await (const p of walk(`${process.cwd()}/app/templates`))
     everything.push(p);
@@ -57,11 +58,10 @@ async function getEmailTemplates() {
               'DD/MM/YYYY',
               'np'
             ),
+            contractorName: '...........................',
             emblem,
-            officeSign:
-              'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1643819792/contract-mis/Screen_Shot_2022-02-02_at_10.21.24_PM_chkuui.png',
-            officeStamp:
-              'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644064737/contract-mis/StampLalitpur_vd2cku.png',
+            officeSign: office.officeHeadSign,
+            officeStamp: office.officeStamp,
           });
 
         return {

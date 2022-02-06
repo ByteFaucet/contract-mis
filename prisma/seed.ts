@@ -88,7 +88,7 @@ function generateContract() {
           officeHeadSign:
             'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1643819792/contract-mis/Screen_Shot_2022-02-02_at_10.21.24_PM_chkuui.png',
           officeStamp:
-            'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1643820202/contract-mis/Screen_Shot_2022-02-02_at_10.28.11_PM_gdwbh4.png',
+            'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644064737/contract-mis/StampLalitpur_vd2cku.png',
 
           settings: {
             create: {},
