@@ -9,15 +9,18 @@ export interface EmailAbgBankContext extends Record<KeyOfContext, {}> {
   'email-bank-apg': {
     bankName: string;
     no: string;
+    bankAccountNumber: string;
   };
   'email-bank-pbg': {
     pbgBankName: string;
     pbgNo: string;
+    bankAccountNumber: string;
   };
 
   'email-bank-workSchedule': {
     workScheduleBankName: string;
     contractNo: string;
+    bankAccountNumber: string;
     projectName: string;
   };
 
