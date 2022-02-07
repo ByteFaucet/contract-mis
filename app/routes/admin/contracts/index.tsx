@@ -177,6 +177,56 @@ function ContractRow({ row }: any) {
   );
 }
 
+function ActiveFilters() {
+  const [searchParams] = useSearchParams();
+
+  let { global, flow, status, search } = Object.fromEntries(searchParams);
+
+  let filters = [global, flow, status, search].filter(Boolean);
+
+  if (filters.length === 0) return null;
+
+  return (
+    <section className='bg-gray-100 text-gray-500 p-2 rounded my-4 '>
+      <h2>Active Filters</h2>
+      {search && (
+        <p>
+          Search:{' '}
+          <strong className='text-gray-800 font-semibold uppercase'>
+            {search}
+          </strong>
+        </p>
+      )}
+      {global && (
+        <p>
+          Project Status:{' '}
+          <strong className='text-gray-800 font-semibold uppercase'>
+            {global}
+          </strong>
+        </p>
+      )}
+
+      {flow && (
+        <p>
+          Contract Flow:{' '}
+          <strong className='text-gray-800 font-semibold uppercase'>
+            {flow}
+          </strong>
+        </p>
+      )}
+
+      {status && (
+        <p>
+          Status:{' '}
+          <strong className='text-gray-800 font-semibold uppercase'>
+            {status}
+          </strong>
+        </p>
+      )}
+    </section>
+  );
+}
+
 export default function ContractsLayout() {
   const { contracts, count, totalCount } = useLoaderData<LoaderData>();
 
@@ -331,7 +381,7 @@ export default function ContractsLayout() {
           Showing: <strong>{contracts?.length ?? 0}</strong> of{' '}
           <strong>{totalCount}</strong>
         </Text>
-
+        <ActiveFilters />
         <section className='flex justify-between items-center'>
           <Anchor component={Link} prefetch='render' to='new' preserveParams>
             <Button
