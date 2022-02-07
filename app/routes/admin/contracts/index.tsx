@@ -452,11 +452,13 @@ function totalForPage(
   total: number,
   showing?: number
 ) {
-  if (!showing) return 0;
+  if (!showing || showing === 0) return 0;
 
   let remainingToShow = total - perPage * currentPage;
 
-  return Math.ceil(total / showing - (remainingToShow > 0 ? 0 : 1));
+  return remainingToShow > 0
+    ? Math.ceil(total / showing)
+    : Math.floor(total / showing);
 }
 
 export const ErrorBoundary = (...props: any[]) => {

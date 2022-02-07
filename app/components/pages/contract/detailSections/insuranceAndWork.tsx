@@ -1,6 +1,8 @@
 import { Group, Badge } from '@mantine/core';
 import type { Contract } from '@prisma/client';
 import { ContentSection } from '../sections/ContentSection';
+import { mapDateToStatus } from '~/utils/status';
+import { useUser } from '~/hooks';
 
 function InsuranceAndWork(
   insuranceAndWorkProps: Pick<
@@ -20,6 +22,9 @@ function InsuranceAndWork(
     insuranceDescription?: string | null;
   }
 ) {
+  let user = useUser();
+  let settings = user.office.settings;
+
   let {
     insuranceAmount,
     insuranceCompanyName,
@@ -35,6 +40,16 @@ function InsuranceAndWork(
     insuranceNo,
   } = insuranceAndWorkProps;
 
+  let insuranceCompletion = mapDateToStatus(
+    insuranceCompletionDate,
+    settings.insuranceThreshold
+  );
+
+  let workScheduleCompletion = mapDateToStatus(
+    workScheduleEnd,
+    settings.workScheduleThreshold
+  );
+
   return (
     <section className='w-full border rounded p-4'>
       <Group position='apart' style={{ marginBottom: 5 }}>
@@ -47,8 +62,8 @@ function InsuranceAndWork(
         <section>
           <Group position='apart' style={{ marginBottom: 5 }}>
             <h2 className='my-4 text-sm font-bold'>Insurance Information</h2>
-            <Badge size='lg' color='green' variant='filled'>
-              on time
+            <Badge size='lg' color={insuranceCompletion.color} variant='filled'>
+              {insuranceCompletion.label}
             </Badge>
           </Group>
           <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-between border rounded px-4'>
@@ -99,8 +114,12 @@ function InsuranceAndWork(
             <h2 className='my-4 text-sm font-bold'>
               Work Schedule Information
             </h2>
-            <Badge size='lg' color='green' variant='filled'>
-              on time
+            <Badge
+              size='lg'
+              color={workScheduleCompletion.color}
+              variant='filled'
+            >
+              {workScheduleCompletion.label}
             </Badge>
           </Group>
           <section className='grid  grid-cols-1 lg:grid-cols-2 w-full justify-between border rounded px-4'>

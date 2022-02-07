@@ -13,7 +13,7 @@ type FindContractProps = {
   page: number;
   search: string;
   global?: 'project closed' | 'project opened';
-  flow?: 'apg' | 'pbg' | 'insurace' | 'workSchedule';
+  flow?: 'apg' | 'pbg' | 'insurance' | 'workSchedule';
   status?: 'on time' | 'about to expire' | 'expired';
 };
 
@@ -367,7 +367,7 @@ async function countContracts(
   const FLOW_TO_QUERY_MAP = {
     apg: queries.apgQuery,
     pbg: queries.pbgReportsQuery,
-    insurace: queries.insuranceQuery,
+    insurance: queries.insuranceQuery,
     workSchedule: queries.workScheduleQuery,
     contracts: queries.contractsReportsQuery,
   };
@@ -448,7 +448,7 @@ async function findManyContracts(
   const FLOW_TO_QUERY_MAP = {
     apg: queries.apgQuery,
     pbg: queries.pbgReportsQuery,
-    insurace: queries.insuranceQuery,
+    insurance: queries.insuranceQuery,
     workSchedule: queries.workScheduleQuery,
     contracts: queries.contractsReportsQuery,
   };
