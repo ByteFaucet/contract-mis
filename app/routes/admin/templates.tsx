@@ -1,27 +1,18 @@
 // components
-import { useUuid } from '@mantine/hooks';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  json,
-  LoaderFunction,
-  useFetcher,
-  useLoaderData,
-  useSearchParams,
-  useSubmit,
-} from 'remix';
-import { AppHeader, UnderContruction } from '~/components/common';
-import { authenticator } from '~/services/auth/index.server';
-import { createPdf } from '~/services/pdf.server';
-import { getUser } from '~/services/user/index.server';
+import { Button, Modal, SegmentedControl } from '@mantine/core';
+import { DuplicateIcon, EyeIcon } from '@primer/octicons-react';
+import clsx from 'clsx';
+import { useRef, useState } from 'react';
+import { json, LoaderFunction, useLoaderData } from 'remix';
 import invariant from 'tiny-invariant';
+import { AppHeader } from '~/components/common';
+import { authenticator } from '~/services/auth/index.server';
+import { getUser } from '~/services/user/index.server';
 import {
   generateEtag,
   getEmailTemplates,
   notModified,
 } from '~/utils/etag.server';
-import { Button, Modal, SegmentedControl } from '@mantine/core';
-import clsx from 'clsx';
-import { EyeIcon } from '@primer/octicons-react';
 
 export let loader: LoaderFunction = async ({ request }) => {
   let url = new URL(request.url);
@@ -30,7 +21,6 @@ export let loader: LoaderFunction = async ({ request }) => {
   )) as TAuthenticationUser;
 
   let user = await getUser(id);
-  let currentTab = url.searchParams.get('currentTab') ?? 'email';
 
   invariant(user, 'Must be authenicated user to access this page');
 
@@ -74,14 +64,19 @@ function EmailTemplateViewer({
   return (
     <>
       <section>
-        <section className='flex justify-between items-baseline mr-4'>
+        <section className='flex justify-between items-baseline'>
           <h1 className='font-bold text-lg text-gray-700'>
             <span className='capitalize'>{output}</span> /{' '}
             <span className='capitalize'>{to}</span> /{' '}
             <span className='capitalize'>{flow}</span>
           </h1>
-          <Button className='mb-4' color='indigo' onClick={printTemplate}>
-            Print
+          <Button
+            leftIcon={<DuplicateIcon size={14} />}
+            className='mb-4'
+            color='indigo'
+            onClick={printTemplate}
+          >
+            Print Template
           </Button>
         </section>
 
@@ -195,7 +190,10 @@ export default function TemplatesLayout() {
               template: string;
             }) => {
               return (
-                <section key={`${output}-${to}-${flow}`} className='mt-4'>
+                <section
+                  key={`${output}-${to}-${flow}`}
+                  className='mt-4 even:mr-4'
+                >
                   <EmailTemplateViewer
                     html={template}
                     core={{ output, to, flow }}

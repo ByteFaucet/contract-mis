@@ -97,6 +97,7 @@ export default function SettingsLayout() {
     phoneNumber,
     keyPersonEmails,
     officeHead,
+    bankAccountNumber,
   } = office;
   let submit = useSubmit();
 
@@ -117,6 +118,7 @@ export default function SettingsLayout() {
       keyPersonEmails,
       officeHead,
       id: office.id,
+      bankAccountNumber,
       _action: 'updateOfficeInformation',
     },
     resolver: zodResolver(officeUpdateSchema),
@@ -363,6 +365,15 @@ export default function SettingsLayout() {
               label='Pa Sha.'
               description='Pa Sha. Number'
               name='officePaSha'
+              type='text'
+              required
+            />
+            <ContentEditSection
+              control={control}
+              errorMessage={errors?.bankAccountNumber}
+              label='Offical Bank Account Number'
+              description='Please add office bank account number'
+              name='bankAccountNumber'
               type='text'
               required
             />

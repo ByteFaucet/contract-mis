@@ -2,7 +2,7 @@
 import {
   GearIcon,
   StackIcon,
-  DuplicateIcon,
+  VersionsIcon,
   CodespacesIcon,
 } from '@primer/octicons-react';
 
@@ -23,7 +23,7 @@ export const navlinks = () => [
   {
     label: 'Templates',
     to: 'templates',
-    icon: <DuplicateIcon />,
+    icon: <VersionsIcon />,
   },
   {
     label: 'Settings',

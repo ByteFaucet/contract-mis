@@ -12,6 +12,9 @@ const officeUpdateSchema = zfd.formData({
   officePaSha: z.string({ required_error: 'Required' }).nonempty(),
   postOfficeHead: z.string({ required_error: 'Required' }).nonempty(),
   phoneNumber: zContract.mobile({ message: 'Must be valid nepali mobile' }),
+  bankAccountNumber: z
+    .string()
+    .nonempty({ message: 'Please provide bank account number for office' }),
   keyPersonEmails: z.custom(
     (data) => {
       console.log({ data });

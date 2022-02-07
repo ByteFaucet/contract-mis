@@ -1,10 +1,10 @@
+import { Office, Settings } from '@prisma/client';
 import { createHash } from 'crypto';
 import fs from 'fs/promises';
-import path from 'path';
-import emblem from '../../public/assets/Emblem-Nepal.png';
 import hbs from 'handlebars';
 import NepaliDate from 'nepali-date-converter';
-import { Office, Settings } from '@prisma/client';
+import path from 'path';
+import emblem from '../../public/assets/Emblem-Nepal.png';
 
 function generateEtag(tag: string) {
   return createHash('md5').update(tag).digest('hex');
@@ -32,66 +32,63 @@ async function* walk(dir: string): any {
 }
 
 async function getEmailTemplates(office: Office & { settings: Settings }) {
-  let everything: string[] = [];
-  for await (const p of walk(`${process.cwd()}/app/templates`))
-    everything.push(p);
+  let templates: {
+    output: string;
+    to: string;
+    flow: string;
+    template: string;
+  }[] = [];
 
-  return await Promise.all(
-    everything
-      .map((p) => p.replace(process.cwd(), ''))
-      .filter((p) => p.endsWith('.hbs') || p.endsWith('.txt'))
-      .map((p) => p.replace('/app/templates/', '')) // for linux and mac users
-      .map((p) => p.replace('\\app\\templates\\', '')) // for windows users
-      .map((p) => p.replace('.hbs', ''))
-      .map((p) => p.replace('.txt', ''))
-      .map(async (p) => {
-        let [output, to, flow] = p.split('/');
+  let templatePath: string;
+  for await (templatePath of walk(
+    path.join(process.cwd(), 'app', 'templates')
+  )) {
+    // we only require .hbs (email templates) and .txt (sms templates)
+    if (!templatePath.endsWith('.hbs') && !templatePath.endsWith('.txt'))
+      continue;
 
-        let template = await fs.readFile(
-          path.join(
-            process.cwd(),
-            'app',
-            'templates',
-            output,
-            to,
-            `${flow}${output === 'email' ? '.hbs' : '.txt'}`
-          ),
-          'utf-8'
-        );
+    // read the content  and complie the template
+    let contents = await fs.readFile(templatePath, 'utf-8');
 
-        if (output === 'email')
-          template = hbs.compile(template)({
-            todayInNepali: new NepaliDate(new Date()).format(
-              'YYYY/MM/DD',
-              'np'
-            ),
-            emblem,
-            province: office.province,
-            district: office.district,
-            officePaSha: office.officePaSha,
-            officeSign: office.officeHeadSign,
-            officeStamp: office.officeStamp,
-            officeHeadPost: office.postOfficeHead.split('\n'),
-            contractorName: '...........................',
-            projectName: '...........................',
-            remainingDays: '...........................',
-            pbgNo: '...........................',
-            insuranceNo: '...........................',
-            contractNo: '...........................',
-            no: '...........................',
-            insuranceCompanyName: '...........................',
-            workScheduleBankName: '...........................',
-            bankAccountNumber: office.bankAccountNumber,
-          });
+    // parse into { output, to, flow }
+    let [output, to, flow] = templatePath
+      .replace(path.join(process.cwd(), 'app', 'templates', path.sep), '')
+      .replace('.hbs', '')
+      .replace('.txt', '')
+      .split(path.sep);
 
-        return {
-          output,
-          to,
-          flow,
-          template,
-        };
-      })
-  );
+    if (output === 'email') {
+      contents = hbs.compile(contents)({
+        todayInNepali: new NepaliDate(new Date()).format('YYYY/MM/DD', 'np'),
+        emblem,
+        province: office.province,
+        district: office.district,
+        officePaSha: office.officePaSha,
+        officeSign: office.officeHeadSign,
+        officeStamp: office.officeStamp,
+        officeHeadPost: office.postOfficeHead.split('\n'),
+        contractorName: '...........................',
+        projectName: '...........................',
+        remainingDays: '...........................',
+        pbgNo: '...........................',
+        insuranceNo: '...........................',
+        contractNo: '...........................',
+        no: '...........................',
+        insuranceCompanyName: '...........................',
+        workScheduleBankName: '...........................',
+        bankAccountNumber: office.bankAccountNumber,
+      });
+    }
+
+    templates.push({
+      output,
+      to,
+      flow,
+      template: contents,
+    });
+  }
+
+  return templates;
 }
 
 export { generateEtag, notModified, getEmailTemplates };
