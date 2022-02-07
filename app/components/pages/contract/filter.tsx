@@ -56,6 +56,7 @@ const Item = forwardRef<HTMLDivElement, ItemProps>((props, ref) => {
 type FlowStatus = 'on time' | 'about to expire' | 'expired';
 type GlobalStatus = 'project opened' | 'project closed';
 type Flow = 'contracts' | 'apg' | 'pbg' | 'insurance' | 'workSchedule';
+
 type Order = 'asc' | 'desc';
 
 type FilterStateProps = {
@@ -196,6 +197,10 @@ export default function ContractFilterButton() {
                 }}
                 placeholder='Choose Flow to filter'
                 data={[
+                  {
+                    value: 'contracts',
+                    label: 'Contract Completion',
+                  },
                   {
                     value: 'apg',
                     label: 'Advanced Payment Guarantee',

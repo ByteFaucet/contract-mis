@@ -111,16 +111,28 @@ export default function DashboardLayout() {
         </section>
       </section>
       <section className='grid grid-cols-2 gap-4 mb-4'>
-        <Stat
-          color='text-green-700'
-          label='opened project'
-          value={reports.contractReports['openProjects']}
-        />
-        <Stat
-          color='text-red-700'
-          label='closed project'
-          value={reports.contractReports['closedProjects']}
-        />
+        <Link
+          to={`/admin/contracts?${new URLSearchParams({
+            global: 'project opened',
+          })}`}
+        >
+          <Stat
+            color='text-green-700'
+            label='opened project'
+            value={reports.contractReports['openProjects']}
+          />
+        </Link>
+        <Link
+          to={`/admin/contracts?${new URLSearchParams({
+            global: 'project closed',
+          })}`}
+        >
+          <Stat
+            color='text-red-700'
+            label='closed project'
+            value={reports.contractReports['closedProjects']}
+          />
+        </Link>
       </section>
 
       <section className='grid gap-4'>
@@ -132,21 +144,47 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Stat
-                  color='text-green-700'
-                  label='on time'
-                  value={reports.contractReports['on time']}
-                />
-                <Stat
-                  color='text-yellow-700'
-                  label='about to expire'
-                  value={reports.contractReports['about to expire']}
-                />
-                <Stat
-                  color='text-red-700'
-                  label='expired'
-                  value={reports.contractReports['expired']}
-                />
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'contracts',
+                    status: 'on time',
+                  })}`}
+                >
+                  <Stat
+                    color='text-green-700'
+                    label='on time'
+                    value={reports.contractReports['on time']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'contracts',
+                    status: 'about to expire',
+                  })}`}
+                >
+                  <Stat
+                    color='text-yellow-700'
+                    label='about to expire'
+                    value={reports.contractReports['about to expire']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'contracts',
+                    status: 'expired',
+                  })}`}
+                >
+                  <Stat
+                    color='text-red-700'
+                    label='expired'
+                    value={reports.contractReports['expired']}
+                  />
+                </Link>
               </section>
             </section>
           </section>
@@ -156,21 +194,47 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Stat
-                  color='text-green-700'
-                  label='on time'
-                  value={reports.pbgReports['on time']}
-                />
-                <Stat
-                  color='text-yellow-700'
-                  label='about to expire'
-                  value={reports.pbgReports['about to expire']}
-                />
-                <Stat
-                  color='text-red-700'
-                  label='expired'
-                  value={reports.pbgReports['expired']}
-                />
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'pbg',
+                    status: 'on time',
+                  })}`}
+                >
+                  <Stat
+                    color='text-green-700'
+                    label='on time'
+                    value={reports.pbgReports['on time']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'pbg',
+                    status: 'about to expire',
+                  })}`}
+                >
+                  <Stat
+                    color='text-yellow-700'
+                    label='about to expire'
+                    value={reports.pbgReports['about to expire']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'pbg',
+                    status: 'expired',
+                  })}`}
+                >
+                  <Stat
+                    color='text-red-700'
+                    label='expired'
+                    value={reports.pbgReports['expired']}
+                  />
+                </Link>
               </section>
             </section>
           </section>
@@ -180,21 +244,47 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Stat
-                  color='text-green-700'
-                  label='on time'
-                  value={reports.apgReports['on time']}
-                />
-                <Stat
-                  color='text-yellow-700'
-                  label='about to expire'
-                  value={reports.apgReports['about to expire']}
-                />
-                <Stat
-                  color='text-red-700'
-                  label='expired'
-                  value={reports.apgReports['expired']}
-                />
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'apg',
+                    status: 'on time',
+                  })}`}
+                >
+                  <Stat
+                    color='text-green-700'
+                    label='on time'
+                    value={reports.apgReports['on time']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'apg',
+                    status: 'about to expire',
+                  })}`}
+                >
+                  <Stat
+                    color='text-yellow-700'
+                    label='about to expire'
+                    value={reports.apgReports['about to expire']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'apg',
+                    status: 'expired',
+                  })}`}
+                >
+                  <Stat
+                    color='text-red-700'
+                    label='expired'
+                    value={reports.apgReports['expired']}
+                  />
+                </Link>
               </section>
             </section>
           </section>
@@ -204,21 +294,47 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Stat
-                  color='text-green-700'
-                  label='on time'
-                  value={reports.insuranceReports['on time']}
-                />
-                <Stat
-                  color='text-yellow-700'
-                  label='about to expire'
-                  value={reports.insuranceReports['about to expire']}
-                />
-                <Stat
-                  color='text-red-700'
-                  label='expired'
-                  value={reports.insuranceReports['expired']}
-                />
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'insurance',
+                    status: 'on time',
+                  })}`}
+                >
+                  <Stat
+                    color='text-green-700'
+                    label='on time'
+                    value={reports.insuranceReports['on time']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'insurance',
+                    status: 'about to expire',
+                  })}`}
+                >
+                  <Stat
+                    color='text-yellow-700'
+                    label='about to expire'
+                    value={reports.insuranceReports['about to expire']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'insurance',
+                    status: 'expired',
+                  })}`}
+                >
+                  <Stat
+                    color='text-red-700'
+                    label='expired'
+                    value={reports.insuranceReports['expired']}
+                  />
+                </Link>
               </section>
             </section>
           </section>
@@ -228,21 +344,47 @@ export default function DashboardLayout() {
             </h2>
             <section>
               <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Stat
-                  color='text-green-700'
-                  label='on time'
-                  value={reports.workScheduleReports['on time']}
-                />
-                <Stat
-                  color='text-yellow-700'
-                  label='about to expire'
-                  value={reports.workScheduleReports['about to expire']}
-                />
-                <Stat
-                  color='text-red-700'
-                  label='expired'
-                  value={reports.workScheduleReports['expired']}
-                />
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'workSchedule',
+                    status: 'on time',
+                  })}`}
+                >
+                  <Stat
+                    color='text-green-700'
+                    label='on time'
+                    value={reports.workScheduleReports['on time']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'workSchedule',
+                    status: 'about to expire',
+                  })}`}
+                >
+                  <Stat
+                    color='text-yellow-700'
+                    label='about to expire'
+                    value={reports.workScheduleReports['about to expire']}
+                  />
+                </Link>
+
+                <Link
+                  to={`/admin/contracts?${new URLSearchParams({
+                    global: 'project opened',
+                    flow: 'workSchedule',
+                    status: 'expired',
+                  })}`}
+                >
+                  <Stat
+                    color='text-red-700'
+                    label='expired'
+                    value={reports.workScheduleReports['expired']}
+                  />
+                </Link>
               </section>
             </section>
           </section>

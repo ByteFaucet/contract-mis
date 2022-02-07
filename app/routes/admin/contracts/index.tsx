@@ -64,6 +64,7 @@ type Contract = {
 type LoaderData = {
   contracts: Contract[];
   count: number;
+  totalCount: number;
 };
 
 type TableCell = { row: { original: Contract } };
@@ -87,20 +88,28 @@ export const loader: LoaderFunction = async ({ request }) => {
     status,
   });
   let count = await countContracts(user.office.id, {
-    search: search ?? undefined,
+    search,
+    // @ts-ignore
+    flow,
+    // @ts-ignore
+    global,
+    // @ts-ignore
+    status,
   });
 
   let etag = generateEtag(
     `%contracts%-${JSON.stringify(contracts)}-%count%=${count}`
   );
-  let notModifiedResponse = notModified(request, etag);
+  // let notModifiedResponse = notModified(request, etag);
+
+  let notModifiedResponse;
 
   return (
     notModifiedResponse ??
     json(
       {
         contracts,
-        count,
+        totalCount: count,
       },
       {
         headers: {
@@ -169,7 +178,7 @@ function ContractRow({ row }: any) {
 }
 
 export default function ContractsLayout() {
-  const { contracts, count } = useLoaderData<LoaderData>();
+  const { contracts, count, totalCount } = useLoaderData<LoaderData>();
 
   const submit = useSubmit();
 
@@ -318,8 +327,9 @@ export default function ContractsLayout() {
             Search
           </Button>
         </Form>
-        <Text size='xl' className='font-bold my-2 text-gray-800'>
-          Total: {count}
+        <Text size='xl' className='my-2 text-gray-800'>
+          Showing: <strong>{contracts?.length ?? 0}</strong> of{' '}
+          <strong>{totalCount}</strong>
         </Text>
 
         <section className='flex justify-between items-center'>
@@ -426,7 +436,7 @@ export default function ContractsLayout() {
                 });
               }}
               total={
-                contracts.length ? Math.floor(count / contracts.length) : 0
+                contracts.length ? Math.floor(totalCount / contracts.length) : 0
               }
             />
           </section>

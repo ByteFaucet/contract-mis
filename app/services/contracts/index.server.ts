@@ -24,43 +24,6 @@ function clamp(value: number | undefined, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
 
-async function countContracts(
-  officeId: string,
-  props?: Partial<FindContractProps>
-) {
-  const searchParty: Prisma.ContractWhereInput = props?.search
-    ? {
-        OR: [
-          {
-            contractNo: {
-              contains: props?.search,
-              mode: 'insensitive',
-            },
-          },
-          {
-            contractorEmail: {
-              contains: props?.search,
-              mode: 'insensitive',
-            },
-          },
-        ],
-      }
-    : {};
-  try {
-    return await db.contract.count({
-      where: {
-        officeId,
-        ...searchParty,
-      },
-      orderBy: {
-        updatedAt: 'desc',
-      },
-    });
-  } catch (error) {
-    return 0;
-  }
-}
-
 // #region (Dashboard)
 
 type ThresholdProps = {
@@ -372,6 +335,84 @@ function parseOrderByAndFlow(
       return defaultValues;
   }
 }
+async function countContracts(
+  officeId: string,
+  props?: Partial<FindContractProps>
+) {
+  const searchParty: Prisma.ContractWhereInput = props?.search
+    ? {
+        OR: [
+          {
+            contractNo: {
+              contains: props?.search,
+              mode: 'insensitive',
+            },
+          },
+          {
+            contractorEmail: {
+              contains: props?.search,
+              mode: 'insensitive',
+            },
+          },
+        ],
+      }
+    : {};
+
+  const thresholds = await officeSettingsToThresholds(officeId);
+  const queries = await createDashboardReportQueries(
+    thresholds,
+    props?.global === 'project closed'
+  );
+
+  const FLOW_TO_QUERY_MAP = {
+    apg: queries.apgQuery,
+    pbg: queries.pbgReportsQuery,
+    insurace: queries.insuranceQuery,
+    workSchedule: queries.workScheduleQuery,
+    contracts: queries.contractsReportsQuery,
+  };
+
+  const flow = props?.flow
+    ? FLOW_TO_QUERY_MAP?.[props?.flow] ?? undefined
+    : undefined;
+  const query = flow && props?.status ? flow?.[props?.status] ?? {} : {};
+
+  let whereInput: Prisma.ContractWhereInput =
+    props?.flow !== 'apg'
+      ? (query as Prisma.ContractWhereInput)
+      : {
+          advancedPaymentGuarantees: {
+            some: {
+              ...(query as Prisma.AdvancedPaymentGuaranteeWhereInput),
+            },
+          },
+        };
+
+  if (props?.global === 'project closed')
+    whereInput = {
+      isContractClosed: true,
+    };
+
+  try {
+    return await db.contract.count({
+      where: {
+        officeId,
+        ...(props?.global
+          ? {
+              isContractClosed: props.global === 'project closed',
+            }
+          : {}),
+        ...whereInput,
+        ...searchParty,
+      },
+      orderBy: {
+        updatedAt: 'desc',
+      },
+    });
+  } catch (error) {
+    return 0;
+  }
+}
 
 async function findManyContracts(
   officeId: string,
@@ -409,6 +450,7 @@ async function findManyContracts(
     pbg: queries.pbgReportsQuery,
     insurace: queries.insuranceQuery,
     workSchedule: queries.workScheduleQuery,
+    contracts: queries.contractsReportsQuery,
   };
 
   const flow = props?.flow
