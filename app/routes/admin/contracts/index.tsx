@@ -48,6 +48,7 @@ import { mapDateToStatus } from '~/utils/status';
 import { useUser } from '~/hooks';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/utils/etag.server';
+import ContractFilterButton from '~/components/pages/contract/filter';
 
 type Contract = {
   id: string;
@@ -98,7 +99,6 @@ export const loader: LoaderFunction = async ({ request }) => {
       {
         headers: {
           ETag: etag,
-          'Cache-Control': 'private, max-age=10, must-revalidate',
           Vary: 'Cookie',
         },
       }
@@ -312,6 +312,9 @@ export default function ContractsLayout() {
             Search
           </Button>
         </Form>
+        <Text size='xl' className='font-bold my-2 text-gray-800'>
+          Total: {count}
+        </Text>
 
         <section className='flex justify-between items-center'>
           <Anchor component={Link} prefetch='render' to='new' preserveParams>
@@ -323,9 +326,7 @@ export default function ContractsLayout() {
               Create New Entry
             </Button>
           </Anchor>
-          <Text size='xl' className='font-bold ml-4 text-gray-500'>
-            Total: {count}
-          </Text>
+          <ContractFilterButton />
         </section>
 
         <section className='grid gap-y-4 mt-8 min-w-full'>
