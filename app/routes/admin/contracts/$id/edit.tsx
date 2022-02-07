@@ -95,6 +95,7 @@ export const loader: LoaderFunction = async ({ request, params }) => {
   return json({ contract } as LoaderData, {
     headers: {
       Vary: 'cookie',
+      'Cache-Control': 'private, max-age=0, must-revalidate',
     },
   });
 };

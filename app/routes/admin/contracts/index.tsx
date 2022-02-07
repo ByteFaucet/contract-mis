@@ -1,5 +1,5 @@
 // react
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 // remix
 import {
@@ -47,6 +47,7 @@ import { ConfirmContractDelete } from '~/components/pages/contract';
 import { mapDateToStatus } from '~/utils/status';
 import { useUser } from '~/hooks';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
+import { generateEtag, notModified } from '~/utils/etag.server';
 
 type Contract = {
   id: string;
@@ -73,22 +74,35 @@ export const loader: LoaderFunction = async ({ request }) => {
     new URL(request.url).searchParams
   );
 
-  return json(
-    {
-      contracts: await findManyContracts(user.office.id, {
-        total: parseInt(total ?? '10'),
-        page: parseInt(page ?? '1'),
-        search,
-      }),
-      count: await countContracts(user.office.id, {
-        search: search ?? undefined,
-      }),
-    },
-    {
-      headers: {
-        'Cache-Control': 'max-age=0, must-revalidate',
+  let contracts = await findManyContracts(user.office.id, {
+    total: parseInt(total ?? '10'),
+    page: parseInt(page ?? '1'),
+    search,
+  });
+  let count = await countContracts(user.office.id, {
+    search: search ?? undefined,
+  });
+
+  let etag = generateEtag(
+    `%contracts%-${JSON.stringify(contracts)}-%count%=${count}`
+  );
+  let notModifiedResponse = notModified(request, etag);
+
+  return (
+    notModifiedResponse ??
+    json(
+      {
+        contracts,
+        count,
       },
-    }
+      {
+        headers: {
+          ETag: etag,
+          'Cache-Control': 'private, max-age=10, must-revalidate',
+          Vary: 'Cookie',
+        },
+      }
+    )
   );
 };
 

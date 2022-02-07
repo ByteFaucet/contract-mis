@@ -9,6 +9,7 @@ import { AppHeader } from '~/components/common';
 
 // third-party
 import { PlusIcon } from '@primer/octicons-react';
+import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
 
 export default function ContractsLayout() {
   let matches = useMatches();
@@ -37,14 +38,4 @@ export default function ContractsLayout() {
   );
 }
 
-export const ErrorBoundary = (...props: any[]) => {
-  return (
-    <div>
-      <a href='/admin/contracts'>
-        <Button variant='outline' leftIcon={<PlusIcon size={12} />}>
-          <span>Back</span>
-        </Button>
-      </a>
-    </div>
-  );
-};
+export const ErrorBoundary = DefaultErrorBoundary;
