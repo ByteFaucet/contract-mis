@@ -71,7 +71,7 @@ type TableCell = { row: { original: Contract } };
 export const loader: LoaderFunction = async ({ request }) => {
   const user = await getAuthUser(request);
 
-  let { total, page, search } = Object.fromEntries(
+  let { total, page, search, flow, global, status } = Object.fromEntries(
     new URL(request.url).searchParams
   );
 
@@ -79,6 +79,12 @@ export const loader: LoaderFunction = async ({ request }) => {
     total: parseInt(total ?? '10'),
     page: parseInt(page ?? '1'),
     search,
+    // @ts-ignore
+    flow,
+    // @ts-ignore
+    global,
+    // @ts-ignore
+    status,
   });
   let count = await countContracts(user.office.id, {
     search: search ?? undefined,

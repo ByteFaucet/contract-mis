@@ -59,7 +59,7 @@ type Flow = 'contracts' | 'apg' | 'pbg' | 'insurance' | 'workSchedule';
 type Order = 'asc' | 'desc';
 
 type FilterStateProps = {
-  global: GlobalStatus;
+  global?: GlobalStatus;
   flow?: Flow;
   status?: FlowStatus;
   order?: Order;
@@ -98,7 +98,13 @@ function parseParamsIntoDefaults(params: URLSearchParams): FilterStateProps {
   } as FilterStateProps;
 }
 
-function cleanForParams(filterState: FilterStateProps) {
+function cleanForParams(
+  filterState: FilterStateProps & {
+    total?: string;
+    page?: string;
+    search?: string;
+  }
+) {
   return Object.fromEntries(
     Object.entries(filterState).filter(([key, value]) => Boolean(value))
   );
@@ -115,21 +121,25 @@ export default function ContractFilterButton() {
   let submit = useSubmit();
 
   let resetFilter = useCallback(() => {
-    setFilterState({
-      global: 'project opened',
-      order: 'asc',
-    });
+    // for pagination and search
+    let { total, search, page } = Object.fromEntries(params);
+
+    setFilterState({});
     params = new URLSearchParams(
       cleanForParams({
-        global: 'project opened',
-        order: 'asc',
+        total,
+        search,
+        page,
       })
     );
     submit(null, { method: 'get', action: `/admin/contracts?${params}` });
   }, []);
 
   let submitFilter = useCallback(() => {
-    params = new URLSearchParams(cleanForParams(filterState));
+    let { total, search, page } = Object.fromEntries(params);
+    params = new URLSearchParams(
+      cleanForParams({ ...filterState, total, search, page })
+    );
     submit(null, { method: 'get', action: `/admin/contracts?${params}` });
     setIsModalOpen(false);
   }, [filterState]);
@@ -172,14 +182,16 @@ export default function ContractFilterButton() {
             label='Project Status'
             description='Select a status to filter by'
           />
-          {filterState.global === 'project opened' ? (
-            <section className='grid grid-cols-3 items-end gap-2'>
+          {filterState.global === 'project opened' ||
+          filterState.global === undefined ? (
+            <section className='grid grid-cols-2 items-end gap-2'>
               <Select
-                value={filterState.flow}
+                value={filterState.flow ?? 'project opened'}
                 onChange={(value) => {
                   setFilterState({
                     ...filterState,
                     flow: value as Flow,
+                    global: 'project opened',
                   });
                 }}
                 placeholder='Choose Flow to filter'
@@ -212,6 +224,7 @@ export default function ContractFilterButton() {
                   setFilterState({
                     ...filterState,
                     status: value as FlowStatus,
+                    global: 'project opened',
                   });
                 }}
                 data={[
@@ -230,27 +243,6 @@ export default function ContractFilterButton() {
                 ]}
                 label='Status'
                 description='Select a status to filter by'
-              />
-              <Select
-                value={filterState.order}
-                onChange={(value) => {
-                  setFilterState({
-                    ...filterState,
-                    order: value as Order,
-                  });
-                }}
-                data={[
-                  {
-                    value: 'asc',
-                    label: 'Ascending Order',
-                  },
-                  {
-                    value: 'desc',
-                    label: 'Descending Order',
-                  },
-                ]}
-                label='Sort By'
-                description='Sort by completion date'
               />
             </section>
           ) : (

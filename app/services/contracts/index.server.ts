@@ -12,6 +12,9 @@ type FindContractProps = {
   total: number;
   page: number;
   search: string;
+  global?: 'project closed' | 'project opened';
+  flow?: 'apg' | 'pbg' | 'insurace' | 'workSchedule';
+  status?: 'on time' | 'about to expire' | 'expired';
 };
 
 function clamp(value: number | undefined, min: number, max: number) {
@@ -68,7 +71,10 @@ type ThresholdProps = {
   apg: number;
 };
 
-async function createDashboardReportQueries(threshold: ThresholdProps) {
+async function createDashboardReportQueries(
+  threshold: ThresholdProps,
+  isContractClosed = false
+) {
   let contractsReportsQuery: {
     'about to expire': Prisma.ContractWhereInput;
     'on time': Prisma.ContractWhereInput;
@@ -91,7 +97,7 @@ async function createDashboardReportQueries(threshold: ThresholdProps) {
       intendedCompletionDate: {
         lte: new Date(),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
   };
 
@@ -105,19 +111,19 @@ async function createDashboardReportQueries(threshold: ThresholdProps) {
         lte: addDays(new Date(), threshold.pbg),
         gt: new Date(),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
     'on time': {
       pbgCompletionDate: {
         gt: addDays(new Date(), threshold.pbg),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
     expired: {
       pbgCompletionDate: {
         lte: new Date(),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
   };
 
@@ -131,19 +137,19 @@ async function createDashboardReportQueries(threshold: ThresholdProps) {
         lte: addDays(new Date(), threshold.insurance),
         gt: new Date(),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
     'on time': {
       insuranceCompletionDate: {
         gt: addDays(new Date(), threshold.insurance),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
     expired: {
       insuranceCompletionDate: {
         lte: new Date(),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
   };
 
@@ -157,19 +163,19 @@ async function createDashboardReportQueries(threshold: ThresholdProps) {
         lte: addDays(new Date(), threshold.workSchedule),
         gt: new Date(),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
     'on time': {
       workScheduleEnd: {
         gt: addDays(new Date(), threshold.workSchedule),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
     expired: {
       workScheduleEnd: {
         lte: new Date(),
       },
-      isContractClosed: false,
+      isContractClosed,
     },
   };
 
@@ -184,7 +190,7 @@ async function createDashboardReportQueries(threshold: ThresholdProps) {
         gt: new Date(),
       },
       contract: {
-        isContractClosed: false,
+        isContractClosed,
       },
     },
     'on time': {
@@ -192,7 +198,7 @@ async function createDashboardReportQueries(threshold: ThresholdProps) {
         gt: addDays(new Date(), threshold.apg),
       },
       contract: {
-        isContractClosed: false,
+        isContractClosed,
       },
     },
     expired: {
@@ -200,7 +206,7 @@ async function createDashboardReportQueries(threshold: ThresholdProps) {
         lte: new Date(),
       },
       contract: {
-        isContractClosed: false,
+        isContractClosed,
       },
     },
   };
@@ -339,6 +345,34 @@ async function generateDashboardReports(officeId: string) {
 // #endregion
 
 // #region (Contracts)
+
+function parseOrderByAndFlow(
+  flow?: 'pbg' | 'apg' | 'insurance' | 'workSchedule',
+  order?: 'asc' | 'desc',
+  defaultValues: any = {}
+) {
+  switch (flow) {
+    case 'pbg':
+      return {
+        pbgCompletionDate: order ?? 'asc',
+      };
+    case 'apg':
+      return {
+        pbgCompletionDate: order ?? 'asc',
+      };
+    case 'insurance':
+      return {
+        insuranceCompletionDate: order ?? 'asc',
+      };
+    case 'workSchedule':
+      return {
+        workScheduleEnd: order ?? 'asc',
+      };
+    default:
+      return defaultValues;
+  }
+}
+
 async function findManyContracts(
   officeId: string,
   props?: Partial<FindContractProps>
@@ -364,6 +398,39 @@ async function findManyContracts(
         ],
       }
     : {};
+  const thresholds = await officeSettingsToThresholds(officeId);
+  const queries = await createDashboardReportQueries(
+    thresholds,
+    props?.global === 'project closed'
+  );
+
+  const FLOW_TO_QUERY_MAP = {
+    apg: queries.apgQuery,
+    pbg: queries.pbgReportsQuery,
+    insurace: queries.insuranceQuery,
+    workSchedule: queries.workScheduleQuery,
+  };
+
+  const flow = props?.flow
+    ? FLOW_TO_QUERY_MAP?.[props?.flow] ?? undefined
+    : undefined;
+  const query = flow && props?.status ? flow?.[props?.status] ?? {} : {};
+
+  let whereInput: Prisma.ContractWhereInput =
+    props?.flow !== 'apg'
+      ? (query as Prisma.ContractWhereInput)
+      : {
+          advancedPaymentGuarantees: {
+            some: {
+              ...(query as Prisma.AdvancedPaymentGuaranteeWhereInput),
+            },
+          },
+        };
+
+  if (props?.global === 'project closed')
+    whereInput = {
+      isContractClosed: true,
+    };
 
   try {
     const contracts = await db.contract.findMany({
@@ -371,8 +438,15 @@ async function findManyContracts(
       skip,
       where: {
         officeId,
+        ...(props?.global
+          ? {
+              isContractClosed: props.global === 'project closed',
+            }
+          : {}),
+        ...whereInput,
         ...searchParty,
       },
+
       orderBy: {
         updatedAt: 'desc',
       },
