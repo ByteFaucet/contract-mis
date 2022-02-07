@@ -1,6 +1,7 @@
 import hbs, { compile } from 'handlebars';
 import puppet from 'puppeteer';
 import fs from 'fs/promises';
+import path from 'path';
 import { output, string } from 'zod';
 import NepaliDate from 'nepali-date-converter';
 
@@ -85,9 +86,15 @@ async function renderTemplate<
   let { type, flow, output } = props;
 
   const template = await fs.readFile(
-    `${process.cwd()}/app/templates/${output}/${type}/${flow}${
-      output === 'email' ? '.hbs' : '.txt'
-    }`,
+    path.join(
+      process.cwd(),
+      'app',
+      'templates',
+      output,
+      type,
+      `${flow}${output === 'email' ? '.hbs' : '.txt'}`
+    ),
+
     'utf-8'
   );
   console.log({ template });

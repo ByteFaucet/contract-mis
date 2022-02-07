@@ -1,5 +1,6 @@
 import hbs from 'handlebars';
 import puppet from 'puppeteer';
+import path from 'path';
 
 let browser;
 
@@ -48,7 +49,7 @@ async function generatePdf({ complied, name, contractNo, contractorName }) {
 (async function main() {
   console.time('total');
   const template = await fs.readFile(
-    `${process.cwd()}/templates/abg.html`,
+    path.join(process.cwd(), 'templates', 'abg.html'),
     'utf-8'
   );
   const complied = hbs.compile(template);
