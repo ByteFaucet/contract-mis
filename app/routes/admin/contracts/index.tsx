@@ -49,6 +49,7 @@ import { useUser } from '~/hooks';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/utils/etag.server';
 import ContractFilterButton from '~/components/pages/contract/filter';
+import { hasIn } from 'lodash';
 
 type Contract = {
   id: string;
@@ -239,13 +240,23 @@ export default function ContractsLayout() {
     page: '1',
   });
 
+  let { global, flow, status, search } = Object.fromEntries(searchParams);
+
+  let hasFilters = [global, flow, status, search].filter(Boolean).length !== 0;
+
   const { total, page } = Object.fromEntries(searchParams.entries()) as {
     total: string;
     page: string;
   };
 
   const columns = useMemo(() => {
-    return [
+    let shouldShowStatus =
+      global === 'project closed' || flow === 'contracts' || !hasFilters;
+
+    if (global === 'project opened' && !flow && !status)
+      shouldShowStatus = true;
+
+    let cols = [
       {
         Header: 'Contract No.',
         id: 'contract-no',
@@ -282,28 +293,37 @@ export default function ContractsLayout() {
         Header: 'Completion Date',
         accessor: 'humanizedCompletion',
       },
-      {
-        Header: 'Project Status',
-        id: 'status',
-        Cell: ({ row }: TableCell) => {
-          const { original } = row;
+    ];
 
-          let status = original.isContractClosed
-            ? { label: 'project closed', color: 'red' }
-            : mapDateToStatus(
-                original.intendedCompletionDate,
-                settings.contractorThreshold
-              );
+    if (shouldShowStatus)
+      cols = [
+        ...cols,
+        {
+          Header: 'Project Status',
+          id: 'status',
+          Cell: ({ row }: TableCell) => {
+            const { original } = row;
 
-          return (
-            <div className='grid place-content-center'>
-              <Badge color={status.color} variant='filled'>
-                {status.label}
-              </Badge>
-            </div>
-          );
+            let status = original.isContractClosed
+              ? { label: 'project closed', color: 'red' }
+              : mapDateToStatus(
+                  original.intendedCompletionDate,
+                  settings.contractorThreshold
+                );
+
+            return (
+              <div className='grid place-content-center'>
+                <Badge color={status.color} variant='filled'>
+                  {status.label}
+                </Badge>
+              </div>
+            );
+          },
         },
-      },
+      ];
+
+    return [
+      ...cols,
       {
         Header: '',
         id: 'actions',
@@ -347,7 +367,7 @@ export default function ContractsLayout() {
         },
       },
     ];
-  }, [settings]);
+  }, [settings, hasFilters]);
 
   const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
     // @ts-ignore
