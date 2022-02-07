@@ -485,7 +485,7 @@ export default function ContractsLayout() {
                   method: 'get',
                 });
               }}
-              total={totalForPage(+page, +total, totalCount, contracts.length)}
+              total={totalForPage(+total, totalCount, contracts.length)}
             />
           </section>
         </section>
@@ -495,19 +495,8 @@ export default function ContractsLayout() {
   );
 }
 
-function totalForPage(
-  currentPage: number,
-  perPage: number,
-  total: number,
-  showing?: number
-) {
-  if (!showing || showing === 0) return 0;
-
-  let remainingToShow = total - perPage * currentPage;
-
-  return remainingToShow > 0
-    ? Math.ceil(total / showing)
-    : Math.floor(total / showing);
+function totalForPage(perPage: number, total: number, showing?: number) {
+  return showing ? Math.ceil(total / perPage) : 0;
 }
 
 export const ErrorBoundary = (...props: any[]) => {
