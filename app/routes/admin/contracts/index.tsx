@@ -70,6 +70,29 @@ type LoaderData = {
 
 type TableCell = { row: { original: Contract } };
 
+const STATUS_COLOR_MAP = {
+  expired: {
+    label: 'Expired',
+    color: 'red',
+  },
+  'about to expire': {
+    label: 'About to Expire',
+    color: 'yellow',
+  },
+  'on time': {
+    label: 'On Time',
+    color: 'green',
+  },
+  'project closed': {
+    label: 'Closed Projects',
+    color: 'red',
+  },
+  'project opened': {
+    label: 'Open Projects',
+    color: 'green',
+  },
+};
+
 export const loader: LoaderFunction = async ({ request }) => {
   const user = await getAuthUser(request);
 
@@ -181,14 +204,19 @@ function ContractRow({ row }: any) {
 function ActiveFilters() {
   const [searchParams] = useSearchParams();
 
-  let { global, flow, status, search } = Object.fromEntries(searchParams);
+  let { global, flow, status, search } = Object.fromEntries(searchParams) as {
+    global?: 'project opened' | 'project closed';
+    flow?: 'apg' | 'pbg' | 'contracts' | 'insurance' | 'workSchedule';
+    status?: 'on time' | 'expired' | 'about to expire';
+    search?: string;
+  };
 
   let filters = [global, flow, status, search].filter(Boolean);
 
   if (filters.length === 0) return null;
 
   return (
-    <section className='bg-gray-100 text-gray-500 p-2 rounded my-4 '>
+    <section className='bg-gray-100 text-gray-500 p-2 rounded my-4'>
       <h2 className='text-lg font-semibold text-gray-800'>Active Filters</h2>
       {search && (
         <p>
@@ -201,27 +229,35 @@ function ActiveFilters() {
       {global && (
         <p>
           Project Status:{' '}
-          <strong className='text-gray-800 font-semibold uppercase'>
-            {global}
-          </strong>
+          <Badge
+            size='lg'
+            className='inline'
+            color={STATUS_COLOR_MAP[global].color}
+            variant='filled'
+          >
+            {STATUS_COLOR_MAP[global].label}
+          </Badge>
         </p>
       )}
 
       {flow && (
         <p>
           Contract Flow:{' '}
-          <strong className='text-gray-800 font-semibold uppercase'>
-            {flow}
-          </strong>
+          <strong className='text-gray-800  uppercase'>{flow}</strong>
         </p>
       )}
 
       {status && (
         <p>
           Status:{' '}
-          <strong className='text-gray-800 font-semibold uppercase'>
-            {status}
-          </strong>
+          <Badge
+            size='lg'
+            className='inline'
+            color={STATUS_COLOR_MAP[status].color}
+            variant='filled'
+          >
+            {STATUS_COLOR_MAP[status].label}
+          </Badge>
         </p>
       )}
     </section>
