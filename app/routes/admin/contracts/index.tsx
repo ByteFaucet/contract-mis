@@ -427,6 +427,7 @@ export default function ContractsLayout() {
               />
             </div>
             <Pagination
+              key={`${+page} ${+total} ${totalCount} ${contracts.length}`}
               page={contracts.length ? +page ?? 1 : 0}
               onChange={(page) => {
                 searchParams.set('page', String(page));
@@ -435,9 +436,7 @@ export default function ContractsLayout() {
                   method: 'get',
                 });
               }}
-              total={
-                contracts.length ? Math.floor(totalCount / contracts.length) : 0
-              }
+              total={totalForPage(+page, +total, totalCount, contracts.length)}
             />
           </section>
         </section>
@@ -445,6 +444,19 @@ export default function ContractsLayout() {
       </section>
     </>
   );
+}
+
+function totalForPage(
+  currentPage: number,
+  perPage: number,
+  total: number,
+  showing?: number
+) {
+  if (!showing) return 0;
+
+  let remainingToShow = total - perPage * currentPage;
+
+  return Math.ceil(total / showing - (remainingToShow > 0 ? 0 : 1));
 }
 
 export const ErrorBoundary = (...props: any[]) => {
