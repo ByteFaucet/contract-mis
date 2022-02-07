@@ -188,7 +188,7 @@ function ActiveFilters() {
 
   return (
     <section className='bg-gray-100 text-gray-500 p-2 rounded my-4 '>
-      <h2>Active Filters</h2>
+      <h2 className='text-lg font-semibold text-gray-800'>Active Filters</h2>
       {search && (
         <p>
           Search:{' '}
@@ -237,7 +237,6 @@ export default function ContractsLayout() {
   const [searchParams] = useSearchParams({
     total: '10',
     page: '1',
-    search: '',
   });
 
   const { total, page } = Object.fromEntries(searchParams.entries()) as {
@@ -363,7 +362,7 @@ export default function ContractsLayout() {
             className='w-full'
             icon={<SearchIcon />}
             label={<span className='text-lg'>Search</span>}
-            defaultValue={searchParams.get('search') as string}
+            defaultValue={(searchParams.get('search') as string) ?? ''}
             description='Search by Contract No. or Contractor Email'
           />
 
