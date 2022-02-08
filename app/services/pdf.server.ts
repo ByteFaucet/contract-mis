@@ -97,7 +97,6 @@ async function renderTemplate<
 
     'utf-8'
   );
-  console.log({ template });
 
   let complier = hbs.compile(template) as HandlebarsTemplateDelegate<
     RendererContenxt<`${O}-${F}-${T}`>
