@@ -172,7 +172,7 @@ export function DownloadReportsButton() {
           data-autofocus
           onClick={() => setModalOpen(false)}
           fullWidth
-          className='my-2'
+          className='my-4'
           variant='outline'
           color='indigo'
         >
