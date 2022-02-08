@@ -13,6 +13,33 @@ import { getUser, getUserFromRequest } from '~/services/user/index.server';
 import { Contract } from '@prisma/client';
 import { toNepaliNumberString } from '~/utils/form';
 
+const DEFAULT_SELECTIONS = {
+  contractNo: true,
+  intendedCompletionDate: true,
+  amount: true,
+  projectName: true,
+  projectLocation: true,
+  contractorName: true,
+  contractorAddress: true,
+  contractorPhone: true,
+  contractorEmail: true,
+  pbgNo: true,
+  pbgAmount: true,
+  pbgCompletionDate: true,
+  pbgIssuedDate: true,
+  pbgBankName: true,
+  insuranceNo: true,
+  insuranceCompanyName: true,
+  insuranceAmount: true,
+  insuranceIssuedDate: true,
+  insuranceCompletionDate: true,
+  workScheduleStart: true,
+  workScheduleEnd: true,
+  workFineAmount: true,
+  workScheduleBankName: true,
+  isContractClosed: true,
+};
+
 function parseContractToExcel(
   contract: Partial<Contract>,
   index: number
@@ -55,42 +82,35 @@ function parseContractToExcel(
   );
 }
 
+function parseSelections(selections?: string) {
+  if (!selections) return DEFAULT_SELECTIONS;
+
+  // clean up
+  let selectedFilters = selections.split('::');
+
+  let parsedSelections = selectedFilters
+    .filter((select) => {
+      return Object.keys(DEFAULT_SELECTIONS).includes(select);
+    })
+    .map((select) => [select, true]);
+
+  return parsedSelections.length === 0
+    ? DEFAULT_SELECTIONS
+    : Object.fromEntries(parsedSelections);
+}
+
 export let loader: LoaderFunction = async ({ request }) => {
   let { id } = await getUserFromRequest(request);
 
   let user = await getUser(id);
 
+  let url = new URL(request.url);
+
   let contracts = await db.contract.findMany({
     where: {
       officeId: user?.office.id,
     },
-
-    select: {
-      contractNo: true,
-      intendedCompletionDate: true,
-      amount: true,
-      projectName: true,
-      projectLocation: true,
-      contractorName: true,
-      contractorAddress: true,
-      contractorPhone: true,
-      contractorEmail: true,
-      pbgNo: true,
-      pbgAmount: true,
-      pbgCompletionDate: true,
-      pbgIssuedDate: true,
-      pbgBankName: true,
-      insuranceNo: true,
-      insuranceCompanyName: true,
-      insuranceAmount: true,
-      insuranceIssuedDate: true,
-      insuranceCompletionDate: true,
-      workScheduleStart: true,
-      workScheduleEnd: true,
-      workFineAmount: true,
-      workScheduleBankName: true,
-      isContractClosed: true,
-    },
+    select: parseSelections(url.searchParams.get('selections') ?? undefined),
   });
 
   let book = XLSX.utils.book_new();

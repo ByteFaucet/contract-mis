@@ -20,11 +20,13 @@ import {
   Link,
   LoaderFunction,
   useLoaderData,
+  useLocation,
   useNavigate,
   useTransition,
 } from 'remix';
 import { AppHeader } from '~/components/common';
 import { RefreshButton } from '~/components/common/RefershButton';
+import { DownloadReportsButton } from '~/components/pages/dashboard/downloadReport';
 import { authenticator } from '~/services/auth/index.server';
 import { generateDashboardReports } from '~/services/contracts/index.server';
 
@@ -104,31 +106,17 @@ export let loader: LoaderFunction = async ({ request }) => {
 export default function DashboardLayout() {
   let { reports } = useLoaderData<LoaderData>();
 
-  let transition = useTransition();
-
-  console.log({ transition });
+  let location = useLocation();
 
   return (
     <>
       <AppHeader title='Dashboard' />
-
-      <section className='grid w-full place-content-end'>
-        <Form reloadDocument method='get' action='/admin/reports.xlsx'>
-          <Button
-            type='submit'
-            leftIcon={<DownloadIcon />}
-            className='my-2 mr-2'
-            variant='filled'
-            color='indigo'
-          >
-            Download Contract Report
-          </Button>
-        </Form>
+      <section className='grid place-content-end'>
+        <DownloadReportsButton key={location.key} />
       </section>
-
       <section className='mb-8'>
         <h2 className='font-bold text-gray-700 text-2xl mb-2'>Quick Links</h2>
-        <section>
+        <section className='max-w-xs'>
           <QuickLink to='/admin/contracts' label='All Contracts' />
           <QuickLink to='/admin/settings' label='Office Settings' />
           <QuickLink to='/admin/contracts/new' label='Create New Contract' />
