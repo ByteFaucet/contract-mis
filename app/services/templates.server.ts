@@ -60,6 +60,7 @@ async function getEmailTemplatesForContract(
         officePaSha: office.officePaSha,
         officeSign: office.officeHeadSign,
         officeStamp: office.officeStamp,
+        pbgBankName: contract.pbgBankName,
         officeHeadPost: office.postOfficeHead.split('\n'),
         contractorName: contract.contractorName,
         projectName: contract.projectName,
