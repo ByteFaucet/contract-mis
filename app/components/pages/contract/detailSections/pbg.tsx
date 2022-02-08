@@ -92,7 +92,7 @@ function PBGDetails(
           {contractorPbgTemplate && (
             <PrintTemplateWithDataButton
               template={contractorPbgTemplate}
-              label='Print Contract PBG Email'
+              label='Print Contractor PBG Email'
             />
           )}
           {bankPbgTemplate && (

@@ -42,7 +42,7 @@ function BasicDetails(
     : mapDateToStatus(intendedCompletionDate, settings.contractorThreshold);
 
   return (
-    <section className='w-full border rounded p-4'>
+    <section className='w-full border rounded p-4 relative'>
       <Group position='apart' style={{ marginBottom: 5 }}>
         <p className='font-bold text-lg'>Basic Information</p>
         <Badge size='lg' color={completionStatus.color} variant='filled'>
@@ -116,7 +116,7 @@ function BasicDetails(
           <section className='grid grid-cols-2 gap-2 py-2'>
             <PrintTemplateWithDataButton
               template={contractorEotTemplate}
-              label='Print Contract Eot Email'
+              label='Print Contractor Eot Email'
             />
           </section>
         )}

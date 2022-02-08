@@ -91,7 +91,7 @@ function APGDetails(
           {contractorAPGEmailTemplate && (
             <PrintTemplateWithDataButton
               template={contractorAPGEmailTemplate}
-              label='Print Contract APG Email'
+              label='Print Contractor APG Email'
             />
           )}
           {bankAPGEmailTemplate && (
