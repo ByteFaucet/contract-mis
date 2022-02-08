@@ -123,26 +123,12 @@ export let action: ActionFunction = async ({ request, params }) => {
   return redirect(`/admin/contracts/${params.id}`);
 };
 
-export const loader: LoaderFunction = async ({ request, params }) => {
-  const user = await getAuthUser(request);
-
-  // (todo): we can fetch the contract leter no
-  // no need to fetch for unnecessary routes
-  let contract = await getContractForId(params.id as string, user.office.id);
-
-  if (!contract) throw notFound({ id: params.id });
-
-  return json({ contract } as LoaderData);
-};
-
 export default function ContractDetails() {
-  const { contract } = useLoaderData<LoaderData>();
-
   return (
     <section className='mb-12 overflow-x-hidden'>
       <section className='mb-12 overflow-x-hidden'>
         <section>
-          <Outlet context={{ contract }} />
+          <Outlet />
         </section>
       </section>
     </section>

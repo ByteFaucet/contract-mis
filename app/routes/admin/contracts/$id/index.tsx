@@ -16,9 +16,16 @@ import { getContractForId } from '~/services/contracts/index.server';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/utils/etag.server';
 import { useEffect } from 'react';
+import { getEmailTemplatesForContract } from '~/services/templates.server';
 
 type LoaderData = {
   contract: TContractDetails;
+  templates: {
+    output: 'email';
+    flow: 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
+    to: 'bank' | 'contractor' | 'insurance';
+    template: string;
+  }[];
 };
 
 export let handle = {
@@ -34,12 +41,16 @@ export const loader: LoaderFunction = async ({ request, params }) => {
   let contract = await getContractForId(params.id as string, user.office.id);
   if (!contract) throw notFound({ id: params.id });
 
-  let etag = generateEtag(JSON.stringify(contract));
+  // email templates for the
+  // @ts-ignore
+  let templates = await getEmailTemplatesForContract(user.office, contract);
+
+  let etag = generateEtag(JSON.stringify({ contract, templates }));
   let notModifiedResponse = notModified(request, etag);
 
   return (
     notModifiedResponse ??
-    json({ contract } as LoaderData, {
+    json({ contract, templates } as LoaderData, {
       headers: {
         ETag: etag,
         Vary: 'cookie',
@@ -49,7 +60,7 @@ export const loader: LoaderFunction = async ({ request, params }) => {
 };
 
 export default function ContractDetailsRoute() {
-  const { contract } = useLoaderData<LoaderData>();
+  const { contract, templates } = useLoaderData<LoaderData>();
 
   useEffect(() => {
     window.scroll({
@@ -57,6 +68,8 @@ export default function ContractDetailsRoute() {
       behavior: 'smooth',
     });
   }, []);
+
+  console.log({ templates });
 
   return (
     <section>
@@ -104,7 +117,7 @@ export default function ContractDetailsRoute() {
           />
         </section>
       </Group>
-      <ContractDetails contract={contract} />
+      <ContractDetails contract={contract} templates={templates} />
     </section>
   );
 }

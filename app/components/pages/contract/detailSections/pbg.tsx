@@ -1,5 +1,6 @@
 import { Group, Badge } from '@mantine/core';
 import { Contract } from '@prisma/client';
+import { PrintTemplateWithDataButton } from '~/components/common';
 import { useUser } from '~/hooks';
 import { mapDateToStatus } from '~/utils/status';
 import { ContentSection } from '../sections/ContentSection';
@@ -13,7 +14,10 @@ function PBGDetails(
     | 'pbgCompletionDate'
     | 'pbgIssuedDate'
     | 'pbgNo'
-  > & { pbgDescription?: string | null }
+  > & { pbgDescription?: string | null } & {
+    contractorPbgTemplate?: string;
+    bankPbgTemplate?: string;
+  }
 ) {
   let {
     pbgAmount,
@@ -23,6 +27,8 @@ function PBGDetails(
     pbgDescription,
     pbgIssuedDate,
     pbgNo,
+    contractorPbgTemplate,
+    bankPbgTemplate,
   } = pbg;
 
   let user = useUser();
@@ -79,6 +85,23 @@ function PBGDetails(
           content={pbgCompletionDate}
           type='date'
         />
+      </section>
+      <section className='my-4'>
+        <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
+        <section className='grid grid-cols-2 gap-2 py-2'>
+          {contractorPbgTemplate && (
+            <PrintTemplateWithDataButton
+              template={contractorPbgTemplate}
+              label='Print Contract PBG Email'
+            />
+          )}
+          {bankPbgTemplate && (
+            <PrintTemplateWithDataButton
+              template={bankPbgTemplate}
+              label='Print Bank PBG Email'
+            />
+          )}
+        </section>
       </section>
     </section>
   );

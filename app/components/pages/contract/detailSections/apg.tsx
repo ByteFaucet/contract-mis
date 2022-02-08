@@ -4,7 +4,15 @@ import { useUser } from '~/hooks';
 import { mapDateToStatus } from '~/utils/status';
 import { ContentSection } from '../sections/ContentSection';
 
-function APGDetails(apg: AdvancedPaymentGuarantee) {
+import hbs from 'handlebars';
+import { PrintTemplateWithDataButton } from '~/components/common';
+
+function APGDetails(
+  apg: AdvancedPaymentGuarantee & {
+    contractorApgEmailTemplate?: string;
+    bankApgEmailTemplate?: string;
+  }
+) {
   let {
     no,
     bankEmail,
@@ -13,6 +21,8 @@ function APGDetails(apg: AdvancedPaymentGuarantee) {
     description,
     issuedDate,
     amount,
+    bankApgEmailTemplate,
+    contractorApgEmailTemplate,
   } = apg;
 
   let user = useUser();
@@ -22,6 +32,15 @@ function APGDetails(apg: AdvancedPaymentGuarantee) {
     completionDate,
     settings.contractorThreshold
   );
+
+  // templates need to compile with apg data
+  let contractorAPGEmailTemplate = contractorApgEmailTemplate
+    ? hbs.compile(contractorApgEmailTemplate)({ no, bankName })
+    : undefined;
+
+  let bankAPGEmailTemplate = bankApgEmailTemplate
+    ? hbs.compile(bankApgEmailTemplate)({ no, bankName })
+    : undefined;
 
   return (
     <section className='w-full border rounded p-4'>
@@ -65,6 +84,23 @@ function APGDetails(apg: AdvancedPaymentGuarantee) {
           content={completionDate}
           type='date'
         />
+      </section>
+      <section className='my-4'>
+        <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
+        <section className='grid grid-cols-2 gap-2 py-2'>
+          {contractorAPGEmailTemplate && (
+            <PrintTemplateWithDataButton
+              template={contractorAPGEmailTemplate}
+              label='Print Contract APG Email'
+            />
+          )}
+          {bankAPGEmailTemplate && (
+            <PrintTemplateWithDataButton
+              template={bankAPGEmailTemplate}
+              label='Print Bank APG Email'
+            />
+          )}
+        </section>
       </section>
     </section>
   );

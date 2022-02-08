@@ -1,9 +1,9 @@
-import { ContentSection } from '../sections/ContentSection';
-
+import { Badge, Group } from '@mantine/core';
 import type { Contract } from '@prisma/client';
-import { Group, Badge } from '@mantine/core';
+import { PrintTemplateWithDataButton } from '~/components/common';
 import { useUser } from '~/hooks';
 import { mapDateToStatus } from '~/utils/status';
+import { ContentSection } from '../sections/ContentSection';
 
 function BasicDetails(
   basic: Pick<
@@ -18,7 +18,7 @@ function BasicDetails(
     | 'isContractClosed'
     | 'projectName'
     | 'projectLocation'
-  >
+  > & { contractorEotTemplate?: string }
 ) {
   let {
     amount,
@@ -31,6 +31,7 @@ function BasicDetails(
     isContractClosed,
     projectLocation,
     projectName,
+    contractorEotTemplate,
   } = basic;
 
   let user = useUser();
@@ -107,6 +108,18 @@ function BasicDetails(
             />
           </section>
         </section>
+      </section>
+
+      <section className='my-4'>
+        <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
+        {contractorEotTemplate && (
+          <section className='grid grid-cols-2 gap-2 py-2'>
+            <PrintTemplateWithDataButton
+              template={contractorEotTemplate}
+              label='Print Contract Eot Email'
+            />
+          </section>
+        )}
       </section>
     </section>
   );

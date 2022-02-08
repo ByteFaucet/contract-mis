@@ -3,6 +3,7 @@ import type { Contract } from '@prisma/client';
 import { ContentSection } from '../sections/ContentSection';
 import { mapDateToStatus } from '~/utils/status';
 import { useUser } from '~/hooks';
+import { PrintTemplateWithDataButton } from '~/components/common';
 
 function InsuranceAndWork(
   insuranceAndWorkProps: Pick<
@@ -20,6 +21,10 @@ function InsuranceAndWork(
     | 'insuranceNo'
   > & {
     insuranceDescription?: string | null;
+  } & {
+    insuranceTemplate?: string;
+    contractorWorkScheduleTemplate?: string;
+    bankWorkScheduleTemplate?: string;
   }
 ) {
   let user = useUser();
@@ -38,6 +43,9 @@ function InsuranceAndWork(
     workFineAmount,
     insuranceCompanyEmail,
     insuranceNo,
+    bankWorkScheduleTemplate,
+    contractorWorkScheduleTemplate,
+    insuranceTemplate,
   } = insuranceAndWorkProps;
 
   let insuranceCompletion = mapDateToStatus(
@@ -106,6 +114,17 @@ function InsuranceAndWork(
               type='date'
             />
           </section>
+          <section className='my-4'>
+            <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
+            <section className='grid grid-cols-2 gap-2 py-2'>
+              {insuranceTemplate && (
+                <PrintTemplateWithDataButton
+                  template={insuranceTemplate}
+                  label='Print Insurance Email Template'
+                />
+              )}
+            </section>
+          </section>
         </section>
 
         {/* Work Schedule Information */}
@@ -151,6 +170,24 @@ function InsuranceAndWork(
               content={workFineAmount}
               type='amount'
             />
+          </section>
+
+          <section className='my-4'>
+            <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
+            <section className='grid grid-cols-2 gap-2 py-2'>
+              {contractorWorkScheduleTemplate && (
+                <PrintTemplateWithDataButton
+                  template={contractorWorkScheduleTemplate}
+                  label='Print Contractor WorkSchedule Email'
+                />
+              )}
+              {bankWorkScheduleTemplate && (
+                <PrintTemplateWithDataButton
+                  template={bankWorkScheduleTemplate}
+                  label='Print Bank WorkSchedule Email'
+                />
+              )}
+            </section>
           </section>
         </section>
       </section>

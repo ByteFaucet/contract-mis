@@ -1,0 +1,89 @@
+import { Contract, Office } from '@prisma/client';
+import { Settings } from 'electron';
+import NepaliDate from 'nepali-date-converter';
+
+import fs from 'fs/promises';
+import path from 'path';
+import hbs from 'handlebars';
+
+import emblem from '../../public/assets/Emblem-Nepal.png';
+
+async function* walk(dir: string): any {
+  for await (const d of await fs.opendir(dir)) {
+    const entry = path.join(dir, d.name);
+    if (d.isDirectory()) yield* walk(entry);
+    else if (d.isFile()) yield entry;
+  }
+}
+
+type Templates = {
+  output: 'email';
+  flow: 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
+  to: 'bank' | 'contractor' | 'insurance';
+  template: string;
+}[];
+
+async function getEmailTemplatesForContract(
+  office: Office & { settings: Settings },
+  contract: Contract
+) {
+  let templates: {
+    output: string;
+    to: string;
+    flow: string;
+    template: string;
+  }[] = [];
+
+  let templatePath: string;
+  for await (templatePath of walk(
+    path.join(process.cwd(), 'app', 'templates')
+  )) {
+    // we only require .hbs (email templates) and .txt (sms templates)
+    if (!templatePath.endsWith('.hbs')) continue;
+
+    // read the content  and complie the template
+    let contents = await fs.readFile(templatePath, 'utf-8');
+
+    // parse into { output, to, flow }
+    let [output, to, flow] = templatePath
+      .replace(path.join(process.cwd(), 'app', 'templates', path.sep), '')
+      .replace('.hbs', '')
+      .replace('.txt', '')
+      .split(path.sep);
+
+    if (output === 'email') {
+      contents = hbs.compile(contents)({
+        todayInNepali: new NepaliDate(new Date()).format('YYYY/MM/DD', 'np'),
+        emblem,
+        province: office.province,
+        district: office.district,
+        officePaSha: office.officePaSha,
+        officeSign: office.officeHeadSign,
+        officeStamp: office.officeStamp,
+        officeHeadPost: office.postOfficeHead.split('\n'),
+        contractorName: contract.contractorName,
+        projectName: contract.projectName,
+        remainingDays: contract.contractorName,
+        pbgNo: contract.pbgNo,
+        insuranceNo: contract.insuranceNo,
+        contractNo: contract.contractNo,
+        no: '{{ no }}',
+        bankName: '{{ bankName }}',
+        insuranceCompanyName: contract.insuranceCompanyName,
+        workScheduleBankName: contract.workScheduleBankName,
+        bankAccountNumber: office.bankAccountNumber,
+      });
+    }
+
+    templates.push({
+      output,
+      to,
+      flow,
+      template: contents,
+    });
+  }
+
+  return templates as unknown as Templates;
+}
+
+export { getEmailTemplatesForContract };

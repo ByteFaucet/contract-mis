@@ -19,11 +19,19 @@ import { mapDateToStatus } from '~/utils/status';
 import { groupContractForUi } from '~/utils/form';
 import { APGForm } from './sections/APGEditForm';
 
-type ContractDetailsProps = {
-  contract: TContractDetails;
+type TemplateProps = {
+  output: 'email';
+  flow: 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
+  to: 'bank' | 'contractor' | 'insurance';
+  template: string;
 };
 
-export function ContractDetails({ contract }: ContractDetailsProps) {
+type ContractDetailsProps = {
+  contract: TContractDetails;
+  templates: TemplateProps[];
+};
+
+export function ContractDetails({ contract, templates }: ContractDetailsProps) {
   let {
     office: { id: officeId, settings },
   } = useUser();
@@ -31,14 +39,63 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
   let { pbg, basic, advancedPaymentGuarantees, insuranceAndWorkSchedule } =
     groupContractForUi({ contract });
 
+  // parse them templates and pass it through
+  let contractorEotTemplate = templates.find(
+    (template) => template.to === 'contractor' && template.flow === 'eot'
+  );
+
+  // pbg templates
+  let contractorPbgTemplate = templates.find(
+    (template) => template.to === 'contractor' && template.flow === 'pbg'
+  );
+  let bankPbgTemplate = templates.find(
+    (template) => template.to === 'bank' && template.flow === 'pbg'
+  );
+
+  // insurance
+  let insuranceTemplate = templates.find(
+    (template) => template.to === 'insurance' && template.flow === 'insurance'
+  );
+
+  // work schedule
+  let contractorWorkScheduleTemplate = templates.find(
+    (template) =>
+      template.to === 'contractor' && template.flow === 'workSchedule'
+  );
+  let bankWorkScheduleTemplate = templates.find(
+    (template) => template.to === 'bank' && template.flow === 'workSchedule'
+  );
+
+  // apg templates
+  let apgContractorTemplate = templates.find(
+    (template) => template.to === 'contractor' && template.flow === 'apg'
+  );
+  let apgBankTemplate = templates.find(
+    (template) => template.to === 'bank' && template.flow === 'apg'
+  );
+
   return (
     <>
       <section className='grid grid-cols-1  lg:grid-cols-2 gap-6 justify-between'>
-        <BasicDetails {...basic} />
-        <PBGDetails {...pbg} />
+        <BasicDetails
+          {...basic}
+          contractorEotTemplate={contractorEotTemplate?.template}
+        />
+        <PBGDetails
+          {...pbg}
+          contractorPbgTemplate={contractorPbgTemplate?.template}
+          bankPbgTemplate={bankPbgTemplate?.template}
+        />
       </section>
       <section className='my-4'>
-        <InsuranceAndWork {...insuranceAndWorkSchedule} />
+        <InsuranceAndWork
+          {...insuranceAndWorkSchedule}
+          bankWorkScheduleTemplate={bankWorkScheduleTemplate?.template}
+          contractorWorkScheduleTemplate={
+            contractorWorkScheduleTemplate?.template
+          }
+          insuranceTemplate={insuranceTemplate?.template}
+        />
       </section>
       <section className='my-4'>
         <h2 className='mb-4 text-lg font-bold'>Advanced Payment Guarantees</h2>
@@ -52,6 +109,7 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
                 );
                 return (
                   <AccordionItem
+                    key={apg.id}
                     label={
                       <section className='flex items-center justify-between'>
                         <div className='text-xs text-gray-400'>
@@ -66,7 +124,14 @@ export function ContractDetails({ contract }: ContractDetailsProps) {
                       </section>
                     }
                   >
-                    <APGDetails key={apg.id} {...apg} />
+                    <APGDetails
+                      key={apg.id}
+                      {...apg}
+                      bankApgEmailTemplate={apgBankTemplate?.template}
+                      contractorApgEmailTemplate={
+                        apgContractorTemplate?.template
+                      }
+                    />
                   </AccordionItem>
                 );
               })}

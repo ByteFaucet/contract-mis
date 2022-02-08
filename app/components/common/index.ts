@@ -5,3 +5,4 @@ export * from './UnderContruction';
 export * from './FlashNotification';
 export * from './HiddenInputFieldset';
 export * from './ActionButton';
+export * from './printTemplate';
