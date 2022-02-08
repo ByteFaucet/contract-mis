@@ -128,21 +128,10 @@ export function DownloadReportsButton() {
       <Modal
         title='Select Content for the modal'
         opened={isModalOpen}
+        closeOnClickOutside={false}
         onClose={() => setModalOpen(false)}
       >
-        <MultiSelect
-          data={CONTRACT_CONTENTS}
-          onChange={(values) => {
-            setSelections(values);
-          }}
-          variant={selections.length === 0 ? 'filled' : 'default'}
-          value={selections}
-          label='Content Included in the report'
-          placeholder='Please select content to included in the report.'
-          description='Select content to be included in the report. By default all fields are generated with the report'
-        />
-
-        <section className='flex flex-col  mt-4'>
+        <section className='flex flex-col'>
           <a
             href={`/admin/reports.xlsx?${params}`}
             download
@@ -166,18 +155,29 @@ export function DownloadReportsButton() {
               {selections.length === 0 ? '(All Columns)' : '(Selected Columns)'}
             </Button>
           </a>
-
-          <Button
-            data-autofocus
-            onClick={() => setModalOpen(false)}
-            fullWidth
-            className='my-2'
-            variant='outline'
-            color='indigo'
-          >
-            Cancel
-          </Button>
         </section>
+        <MultiSelect
+          disabled={isDownloadStart}
+          data={CONTRACT_CONTENTS}
+          onChange={(values) => {
+            setSelections(values);
+          }}
+          variant={selections.length === 0 ? 'filled' : 'default'}
+          value={selections}
+          label='Content Included in the report'
+          placeholder='Please select content to included in the report.'
+          description='Select content to be included in the report. By default all fields are generated with the report'
+        />
+        <Button
+          data-autofocus
+          onClick={() => setModalOpen(false)}
+          fullWidth
+          className='my-2'
+          variant='outline'
+          color='indigo'
+        >
+          Cancel
+        </Button>
       </Modal>
     </>
   );
