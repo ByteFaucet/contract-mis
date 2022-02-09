@@ -43,6 +43,7 @@ import {
 import { editAPGSchema, newAPGSchema } from '~/schema/contract';
 
 import invariant from 'tiny-invariant';
+import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
 
 type LoaderData = {
   contract: TContractDetails;
@@ -135,33 +136,6 @@ export default function ContractDetails() {
   );
 }
 
-// error-boundary
-export const ErrorBoundary: ErrorBoundaryComponent = ({ children, error }) => {
-  console.error('Handling $id error;', error);
-
-  return (
-    <section className='w-full grid place-content-center h-64 bg-gray-50 rounded border'>
-      <section className='text-center text-gray-500'>
-        <TelescopeIcon size={32} />
-      </section>
-      <p className='font-bold text-gray-500'>
-        Error retriving contract. Please try again
-      </p>
-
-      <section className='grid place-content-center my-4 w-full'>
-        <Link
-          to='/admin/contracts'
-          className='flex items-center text-blue-600 mr-2 flex-shrink-0 mb-2'
-          preserveParams
-        >
-          <ArrowLeftIcon />
-          <span className='ml-2 text-sm flex-shrink-0'>Go back</span>
-        </Link>
-      </section>
-    </section>
-  );
-};
-
 // catch-boundary
 export const CatchBoundary: CatchBoundaryComponent = () => {
   const caught = useCatch();
@@ -181,8 +155,6 @@ export const CatchBoundary: CatchBoundaryComponent = () => {
       });
     }
   }, [caught.status]);
-
-  console.log({ caught });
 
   switch (caught.status) {
     case 404:
@@ -231,3 +203,5 @@ export const CatchBoundary: CatchBoundaryComponent = () => {
       );
   }
 };
+
+export let ErrorBoundary = DefaultErrorBoundary;
