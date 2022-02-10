@@ -33,6 +33,7 @@ import TypicalNepali from '../public/assets/nepali-back.png';
 // session
 import { notificationSession } from '~/services/session.server';
 import { Emblem } from './components/common';
+import { DefaultErrorBoundary } from './components/common/DefaultErrorBoundary';
 
 export const links: LinksFunction = () => {
   return [
@@ -159,3 +160,5 @@ export function CatchBoundary() {
     </html>
   );
 }
+
+export let ErrorBoundary = DefaultErrorBoundary;
