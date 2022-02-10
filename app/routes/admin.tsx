@@ -19,7 +19,6 @@ import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
 import { requireUser } from '~/utils/requireUser.server';
 
 export const loader: LoaderFunction = async ({ request, context }) => {
-  console.log({ context });
   return requireUser(request, async ({ user }) => {
     let etag = generateEtag(JSON.stringify(user));
     let notModifiedResponse = notModified(request, etag);

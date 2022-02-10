@@ -11,12 +11,12 @@ import {
   ContractDetails,
 } from '~/components/pages/contract';
 import { notFound } from 'remix-utils';
-import { getAuthUser } from '~/services/auth/index.server';
 import { getContractForId } from '~/services/contracts/index.server';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/utils/etag.server';
 import { useEffect } from 'react';
 import { getEmailTemplatesForContract } from '~/services/templates.server';
+import { requireUser } from '~/utils/requireUser.server';
 
 type LoaderData = {
   contract: TContractDetails;
@@ -68,8 +68,6 @@ export default function ContractDetailsRoute() {
       behavior: 'smooth',
     });
   }, []);
-
-  console.log({ templates });
 
   return (
     <section>

@@ -51,6 +51,7 @@ import { generateEtag, notModified } from '~/utils/etag.server';
 import ContractFilterButton from '~/components/pages/contract/filter';
 import { hasIn } from 'lodash';
 import { requireUser } from '~/utils/requireUser.server';
+import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
 
 type Contract = {
   id: string;
@@ -556,15 +557,4 @@ function totalForPage(perPage: number, total: number, showing?: number) {
   return showing ? Math.ceil(total / perPage) : 0;
 }
 
-export const ErrorBoundary = (...props: any[]) => {
-  console.log({ props });
-  return (
-    <div>
-      <a href='/admin/contracts'>
-        <Button variant='outline' leftIcon={<PlusIcon size={12} />}>
-          <span>Back</span>
-        </Button>
-      </a>
-    </div>
-  );
-};
+export const ErrorBoundary = DefaultErrorBoundary;

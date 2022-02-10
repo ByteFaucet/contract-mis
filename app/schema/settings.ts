@@ -17,7 +17,6 @@ const officeUpdateSchema = zfd.formData({
     .nonempty({ message: 'Please provide bank account number for office' }),
   keyPersonEmails: z.custom(
     (data) => {
-      console.log({ data });
       if (typeof data === 'string') {
         try {
           let parsed = data.split('\n').filter((email) => email.length !== 0);
