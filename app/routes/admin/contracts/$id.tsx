@@ -49,7 +49,10 @@ import { requireUser } from '~/utils/requireUser.server';
 export let action: ActionFunction = async ({ request, params }) => {
   return requireUser(request, async ({ user }) => {
     let form = await request.formData();
-    let _action = form.get('_action') as 'editAPG' | 'createAPG' | 'deleteAPG';
+    let _action = form.get('_action') as Extract<
+      TActions,
+      'editAPG' | 'createAPG' | 'deleteAPG'
+    >;
 
     invariant(
       ['editAPG', 'createAPG', 'deleteAPG'].includes(_action),
@@ -116,10 +119,10 @@ export let action: ActionFunction = async ({ request, params }) => {
           });
       }
     } catch (error) {
-      // (todo): handle error for apg create and edit
+      console.log(`Handling ${_action} error: `, { error });
+    } finally {
+      return redirect(`/admin/contracts/${params.id}`);
     }
-
-    return redirect(`/admin/contracts/${params.id}`);
   });
 };
 

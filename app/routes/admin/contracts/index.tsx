@@ -30,7 +30,6 @@ import { Form, Link } from '~/components/common/remix';
 // prisma
 
 // services
-import { getAuthUser } from '~/services/auth/index.server';
 import {
   findManyContracts,
   countContracts,
@@ -47,11 +46,11 @@ import { ConfirmContractDelete } from '~/components/pages/contract';
 import { mapDateToStatus } from '~/utils/status';
 import { useUser } from '~/hooks';
 import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClosed';
-import { generateEtag, notModified } from '~/utils/etag.server';
+import { generateEtag } from '~/utils/etag.server';
 import ContractFilterButton from '~/components/pages/contract/filter';
-import { hasIn } from 'lodash';
 import { requireUser } from '~/utils/requireUser.server';
 import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
+import invariant from 'tiny-invariant';
 
 type Contract = {
   id: string;
@@ -99,26 +98,27 @@ export const loader: LoaderFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
     let { total, page, search, flow, global, status } = Object.fromEntries(
       new URL(request.url).searchParams
-    );
+    ) as {
+      total?: string;
+      page?: string;
+      search?: string;
+      flow?: Exclude<TFlow, 'eot'>;
+      global?: TContractStatus;
+      status?: TFlowStatus;
+    };
 
     let contracts = await findManyContracts(user.office.id, {
       total: parseInt(total ?? '10'),
       page: parseInt(page ?? '1'),
       search,
-      // @ts-ignore
       flow,
-      // @ts-ignore
       global,
-      // @ts-ignore
       status,
     });
     let count = await countContracts(user.office.id, {
       search,
-      // @ts-ignore
       flow,
-      // @ts-ignore
       global,
-      // @ts-ignore
       status,
     });
 
@@ -148,33 +148,44 @@ export const loader: LoaderFunction = async ({ request }) => {
 };
 
 export let action: ActionFunction = async ({ request }) => {
-  let form = await request.formData();
-  let action = form.get('_action');
+  return requireUser(request, async ({ user }) => {
+    let form = await request.formData();
+    let action = form.get('_action') as Extract<
+      TActions,
+      'deleteContract' | 'toggleProjectClosing'
+    >;
 
-  switch (action) {
-    case 'deleteContract':
-      let deletContract = Object.fromEntries(form.entries()) as {
-        id: string;
-        officeId: string;
-      };
-      return await deleteContract(request, deletContract);
+    invariant(
+      ['deleteContract', 'toggleProjectClosing'].includes(action),
+      'Invalid Dispatch for action'
+    );
 
-    case 'toggleProjectClosing':
-      let toggleProjectClosing = Object.fromEntries(
-        form.entries()
-      ) as unknown as {
-        id: string;
-        officeId: string;
-        isClosed: 'true' | 'false';
-      };
-      return await toggleProjectCloseStatus(request, {
-        id: toggleProjectClosing.id,
-        officeId: toggleProjectClosing.officeId,
-        currentStatus: toggleProjectClosing.isClosed === 'true',
-      });
-  }
+    switch (action) {
+      case 'deleteContract':
+        let deletContract = Object.fromEntries(form.entries()) as {
+          id: string;
+          officeId: string;
+        };
+        return await deleteContract(request, {
+          id: deletContract.id,
+          officeId: user.office.id,
+        });
 
-  return {};
+      case 'toggleProjectClosing':
+        let toggleProjectClosing = Object.fromEntries(
+          form.entries()
+        ) as unknown as {
+          id: string;
+          officeId: string;
+          isClosed: 'true' | 'false';
+        };
+        return await toggleProjectCloseStatus(request, {
+          id: toggleProjectClosing.id,
+          officeId: user.office.id,
+          currentStatus: toggleProjectClosing.isClosed === 'true',
+        });
+    }
+  });
 };
 
 function ContractRow({ row }: any) {

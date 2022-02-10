@@ -12,9 +12,9 @@ type FindContractProps = {
   total: number;
   page: number;
   search: string;
-  global?: 'project closed' | 'project opened';
-  flow?: 'apg' | 'pbg' | 'insurance' | 'workSchedule';
-  status?: 'on time' | 'about to expire' | 'expired';
+  global?: TContractStatus;
+  flow?: Exclude<TFlow, 'eot'>;
+  status?: TFlowStatus;
 };
 
 function clamp(value: number | undefined, min: number, max: number) {
@@ -364,7 +364,7 @@ async function countContracts(
     props?.global === 'project closed'
   );
 
-  const FLOW_TO_QUERY_MAP = {
+  const FLOW_TO_QUERY_MAP: Record<string, any> = {
     apg: queries.apgQuery,
     pbg: queries.pbgReportsQuery,
     insurance: queries.insuranceQuery,

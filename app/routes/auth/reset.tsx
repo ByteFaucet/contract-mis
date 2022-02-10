@@ -28,20 +28,22 @@ import { getNotifySession } from '~/utils/notification.server';
 export const action: ActionFunction = async ({ request }) => {
   // (todo): handle ?next query for redirect
   // (todo): handle stupid auth api from remix-auth
-  let notification = await getNotifySession(request);
   const formData = await request.formData();
 
-  const __type = formData.get('__type');
+  const action = formData.get('_action') as Extract<
+    TActions,
+    'initiateResetPassword' | 'resetPassword'
+  >;
 
-  switch (__type) {
+  switch (action) {
     // (todo): Do after connecting mail service with the application
-    case 'INITIATE':
+    case 'resetPassword':
       return redirect('/auth/login');
-    case 'RESET':
+    case 'initiateResetPassword':
       return redirect('/auth/login');
 
     default:
-      throw new Error(`[Unhandled __type]: ${__type}`);
+      throw new Error(`[Unhandled action]: ${action}`);
   }
 };
 

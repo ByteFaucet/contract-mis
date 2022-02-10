@@ -46,7 +46,10 @@ function SettingContentSection(props: SettingContentSectionProps) {
 export let action: ActionFunction = async ({ request }) => {
   return requireUser(request, async () => {
     let form = await request.formData();
-    let _action = form.get('_action');
+    let _action = form.get('_action') as Extract<
+      TActions,
+      'updateOfficeInformation'
+    >;
     let notification = await getNotifySession(request);
 
     invariant(_action === 'updateOfficeInformation', 'Invalid Action Provided');
@@ -70,16 +73,16 @@ export let action: ActionFunction = async ({ request }) => {
         type: 'error',
         title: 'Office Information Update Failed',
       });
+    } finally {
+      return json(
+        {},
+        {
+          headers: {
+            'Set-Cookie': await notification.commit(),
+          },
+        }
+      );
     }
-
-    return json(
-      {},
-      {
-        headers: {
-          'Set-Cookie': await notification.commit(),
-        },
-      }
-    );
   });
 };
 

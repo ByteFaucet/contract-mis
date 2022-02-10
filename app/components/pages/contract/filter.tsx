@@ -1,11 +1,6 @@
 import { Badge, Button, Modal, Select } from '@mantine/core';
 import { forwardRef, useCallback, useState } from 'react';
-import {
-  LoaderFunction,
-  useSearchParams,
-  useSubmit,
-  useTransition,
-} from 'remix';
+import { LoaderFunction, useSearchParams, useSubmit } from 'remix';
 
 const STATUS_COLOR_MAP = {
   expired: {
@@ -32,12 +27,7 @@ const STATUS_COLOR_MAP = {
 
 type ItemProps = {
   label: string;
-  value:
-    | 'on time'
-    | 'about to expire'
-    | 'expired'
-    | 'project closed'
-    | 'project opened';
+  value: TFlowStatus | TContractStatus;
 };
 
 const Item = forwardRef<HTMLDivElement, ItemProps>((props, ref) => {
@@ -53,17 +43,11 @@ const Item = forwardRef<HTMLDivElement, ItemProps>((props, ref) => {
   );
 });
 
-type FlowStatus = 'on time' | 'about to expire' | 'expired';
-type GlobalStatus = 'project opened' | 'project closed';
-type Flow = 'contracts' | 'apg' | 'pbg' | 'insurance' | 'workSchedule';
-
-type Order = 'asc' | 'desc';
-
 type FilterStateProps = {
-  global?: GlobalStatus;
-  flow?: Flow;
-  status?: FlowStatus;
-  order?: Order;
+  global?: TContractStatus;
+  flow?: TFlow;
+  status?: TFlowStatus;
+  order?: TOrder;
 };
 
 export let loader: LoaderFunction = async ({ request }) => {
@@ -164,7 +148,7 @@ export default function ContractFilterButton() {
           <Select
             value={filterState.global}
             itemComponent={Item}
-            onChange={(value: GlobalStatus) => {
+            onChange={(value: TContractStatus) => {
               setFilterState({
                 global: value,
                 order: value === 'project opened' ? 'asc' : undefined,
@@ -191,7 +175,7 @@ export default function ContractFilterButton() {
                 onChange={(value) => {
                   setFilterState({
                     ...filterState,
-                    flow: value as Flow,
+                    flow: value as TFlow,
                     global: 'project opened',
                   });
                 }}
@@ -228,7 +212,7 @@ export default function ContractFilterButton() {
                 onChange={(value) => {
                   setFilterState({
                     ...filterState,
-                    status: value as FlowStatus,
+                    status: value as TFlowStatus,
                     global: 'project opened',
                   });
                 }}

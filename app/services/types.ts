@@ -1,8 +1,4 @@
-export type OutputType = 'email' | 'sms';
-export type FlowType = 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
-export type TemplateType = 'bank' | 'contractor' | 'insurance';
-
-export type KeyOfContext = `${OutputType}-${TemplateType}-${FlowType}`;
+export type KeyOfContext = `${TOutput}-${TTemplateType}-${TFlow}`;
 
 export interface EmailAbgBankContext extends Record<KeyOfContext, {}> {
   // (note): this is just the demo

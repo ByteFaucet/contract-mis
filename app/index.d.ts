@@ -59,3 +59,22 @@ type TContractDetails = TContract & {
   advancedPaymentGuarantees: TAdvancedPaymentGuarantee[];
 };
 // #endregion
+
+type TFlow = 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
+type TOutput = 'email' | 'sms';
+type TFlowStatus = 'on time' | 'about to expire' | 'expired';
+type TContractStatus = 'project closed' | 'project opened';
+type TTemplateType = 'bank' | 'contractor' | 'insurance';
+type TOrder = 'asc' | 'desc';
+
+type TActions =
+  | 'deleteContract'
+  | 'toggleProjectClosing'
+  | 'updateOfficeInformation'
+  | 'editAPG'
+  | 'createAPG'
+  | 'deleteAPG'
+  | 'createContract'
+  | 'editContract'
+  | 'resetPassword'
+  | 'initiateResetPassword';
