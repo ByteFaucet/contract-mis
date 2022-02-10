@@ -316,7 +316,7 @@ export default function ContractsLayout() {
       status,
     });
 
-    let shouldShowStatus = parsed.success;
+    let shouldShowStatus = !parsed.success;
 
     if (parsed.success) {
       let { data } = parsed;
