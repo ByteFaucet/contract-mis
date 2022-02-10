@@ -69,7 +69,7 @@ function parseParamsIntoDefaults(params: URLSearchParams): FilterStateProps {
 
   if (!isValid(order, ['asc', 'desc'])) order = 'asc';
 
-  if (!isValid(flow, ['contracts', 'apg', 'pbg', 'insurance', 'workSchedule']))
+  if (!isValid(flow, ['eot', 'apg', 'pbg', 'insurance', 'workSchedule']))
     flow = undefined;
 
   if (!isValid(status, ['on time', 'about to expire', 'expired']))
@@ -177,12 +177,13 @@ export default function ContractFilterButton() {
                     ...filterState,
                     flow: value as TFlow,
                     global: 'project opened',
+                    status: filterState?.status ?? 'on time',
                   });
                 }}
                 placeholder='Choose Flow to filter'
                 data={[
                   {
-                    value: 'contracts',
+                    value: 'eot',
                     label: 'Contract Completion',
                   },
                   {
@@ -209,6 +210,7 @@ export default function ContractFilterButton() {
                 value={filterState.status}
                 itemComponent={Item}
                 placeholder='Choose Status to filter'
+                disabled={!filterState.flow}
                 onChange={(value) => {
                   setFilterState({
                     ...filterState,

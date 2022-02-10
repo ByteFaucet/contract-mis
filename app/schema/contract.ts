@@ -153,10 +153,23 @@ const editAPGSchema = zfd.formData({
   _action: z.literal('editAPG'),
 });
 
+const filterSchema = z.object({
+  global: z.enum(['project closed', 'project opened']).optional(),
+  flow: z.enum(['apg', 'pbg', 'eot', 'insurance', 'workSchedule']).optional(),
+  status: z.enum(['on time', 'about to expire', 'expired']).optional(),
+});
+
 // types
+export type ContractFilterSchema = z.infer<typeof filterSchema>;
 export type CreateAPGValidationSchema = z.infer<typeof newAPGSchema>;
 export type EditAPGValidationSchema = z.infer<typeof editAPGSchema>;
 export type CreateContractValidationSchema = z.infer<typeof newContractSchema>;
 export type EditContractValidationSchema = z.infer<typeof editContractSchema>;
 
-export { newContractSchema, editContractSchema, newAPGSchema, editAPGSchema };
+export {
+  newContractSchema,
+  editContractSchema,
+  newAPGSchema,
+  editAPGSchema,
+  filterSchema,
+};

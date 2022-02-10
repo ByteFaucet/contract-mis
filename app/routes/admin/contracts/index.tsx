@@ -51,6 +51,7 @@ import ContractFilterButton from '~/components/pages/contract/filter';
 import { requireUser } from '~/utils/requireUser.server';
 import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
 import invariant from 'tiny-invariant';
+import { filterSchema } from '~/schema/contract';
 
 type Contract = {
   id: string;
@@ -218,15 +219,23 @@ function ActiveFilters() {
   const [searchParams] = useSearchParams();
 
   let { global, flow, status, search } = Object.fromEntries(searchParams) as {
-    global?: 'project opened' | 'project closed';
-    flow?: 'apg' | 'pbg' | 'contracts' | 'insurance' | 'workSchedule';
-    status?: 'on time' | 'expired' | 'about to expire';
+    global?: TContractStatus;
+    flow?: TFlow;
+    status?: TFlowStatus;
     search?: string;
   };
 
   let filters = [global, flow, status, search].filter(Boolean);
 
   if (filters.length === 0) return null;
+
+  let parsed = filterSchema.safeParse({
+    global,
+    flow,
+    status,
+  });
+
+  if (!parsed.success) return null;
 
   return (
     <section className='bg-gray-100 text-gray-500 p-2 rounded my-4'>
@@ -256,11 +265,13 @@ function ActiveFilters() {
       {flow && (
         <p>
           Contract Flow:{' '}
-          <strong className='text-gray-800  uppercase'>{flow}</strong>
+          <strong className='text-gray-800  uppercase'>
+            {flow === 'eot' ? 'Contract Completion' : flow}
+          </strong>
         </p>
       )}
 
-      {status && (
+      {flow && status && (
         <p>
           Status:{' '}
           <Badge
@@ -300,10 +311,9 @@ export default function ContractsLayout() {
 
   const columns = useMemo(() => {
     let shouldShowStatus =
-      global === 'project closed' || flow === 'contracts' || !hasFilters;
+      global === 'project closed' || flow === 'eot' || !hasFilters;
 
-    if (global === 'project opened' && !flow && !status)
-      shouldShowStatus = true;
+    if (global === 'project opened' && !flow) shouldShowStatus = true;
 
     let cols = [
       {

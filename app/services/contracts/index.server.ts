@@ -13,7 +13,7 @@ type FindContractProps = {
   page: number;
   search: string;
   global?: TContractStatus;
-  flow?: Exclude<TFlow, 'eot'>;
+  flow?: TFlow;
   status?: TFlowStatus;
 };
 
@@ -364,12 +364,12 @@ async function countContracts(
     props?.global === 'project closed'
   );
 
-  const FLOW_TO_QUERY_MAP: Record<string, any> = {
+  const FLOW_TO_QUERY_MAP = {
     apg: queries.apgQuery,
     pbg: queries.pbgReportsQuery,
     insurance: queries.insuranceQuery,
     workSchedule: queries.workScheduleQuery,
-    contracts: queries.contractsReportsQuery,
+    eot: queries.contractsReportsQuery,
   };
 
   const flow = props?.flow
@@ -450,7 +450,7 @@ async function findManyContracts(
     pbg: queries.pbgReportsQuery,
     insurance: queries.insuranceQuery,
     workSchedule: queries.workScheduleQuery,
-    contracts: queries.contractsReportsQuery,
+    eot: queries.contractsReportsQuery,
   };
 
   const flow = props?.flow
