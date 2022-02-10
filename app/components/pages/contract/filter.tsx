@@ -1,6 +1,7 @@
 import { Badge, Button, Modal, Select } from '@mantine/core';
-import { forwardRef, useCallback, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { LoaderFunction, useSearchParams, useSubmit } from 'remix';
+import { filterSchema } from '~/schema/contract';
 
 const STATUS_COLOR_MAP = {
   expired: {
@@ -130,6 +131,14 @@ export default function ContractFilterButton() {
     submit(null, { method: 'get', action: `/admin/contracts?${params}` });
     setIsModalOpen(false);
   }, [filterState]);
+
+  // handling jpt filters that user might have added to the
+  // query string
+  useEffect(() => {
+    let { global, flow, status } = Object.fromEntries(params);
+    let parsed = filterSchema.safeParse({ global, flow, status });
+    if (!parsed.success) resetFilter();
+  }, [params]);
 
   return (
     <section className='flex flex-row-reverse justify-start gap-4'>
