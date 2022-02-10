@@ -15,20 +15,17 @@ import {
 } from '@primer/octicons-react';
 import clsx from 'clsx';
 import {
-  Form,
   json,
   Link,
   LoaderFunction,
   useLoaderData,
   useLocation,
-  useNavigate,
   useTransition,
 } from 'remix';
 import { AppHeader } from '~/components/common';
-import { RefreshButton } from '~/components/common/RefershButton';
 import { DownloadReportsButton } from '~/components/pages/dashboard/downloadReport';
-import { authenticator } from '~/services/auth/index.server';
 import { generateDashboardReports } from '~/services/contracts/index.server';
+import { requireUser } from '~/utils/requireUser.server';
 
 function QuickLink({ to, label }: { to: string; label: string }) {
   let transition = useTransition();
@@ -93,14 +90,12 @@ type LoaderData = {
 };
 
 export let loader: LoaderFunction = async ({ request }) => {
-  let user = (await authenticator.isAuthenticated(request, {
-    failureRedirect: '/auth/logout',
-  })) as TAuthenticationUser;
-
-  let reports = await generateDashboardReports(user.office.id);
-  return json({
-    reports,
-  } as LoaderData);
+  return requireUser(request, async ({ user }) => {
+    let reports = await generateDashboardReports(user.office.id);
+    return json({
+      reports,
+    } as LoaderData);
+  });
 };
 
 export default function DashboardLayout() {

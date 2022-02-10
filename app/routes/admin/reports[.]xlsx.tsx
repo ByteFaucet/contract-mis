@@ -9,7 +9,7 @@ import { LoaderFunction } from 'remix';
 import { db } from '~/utils/db.server';
 import { Contract } from '@prisma/client';
 import { toNepaliNumberString } from '~/utils/form';
-import { requireUser } from '~/utils/loader.server';
+import { requireUser } from '~/utils/requireUser.server';
 
 const DEFAULT_SELECTIONS = {
   contractNo: true,

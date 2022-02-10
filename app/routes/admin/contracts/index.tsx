@@ -50,6 +50,7 @@ import { ToggleProjectActionButton } from '~/components/pages/contract/toggleClo
 import { generateEtag, notModified } from '~/utils/etag.server';
 import ContractFilterButton from '~/components/pages/contract/filter';
 import { hasIn } from 'lodash';
+import { requireUser } from '~/utils/requireUser.server';
 
 type Contract = {
   id: string;
@@ -94,55 +95,55 @@ const STATUS_COLOR_MAP = {
 };
 
 export const loader: LoaderFunction = async ({ request }) => {
-  const user = await getAuthUser(request);
+  return requireUser(request, async ({ user }) => {
+    let { total, page, search, flow, global, status } = Object.fromEntries(
+      new URL(request.url).searchParams
+    );
 
-  let { total, page, search, flow, global, status } = Object.fromEntries(
-    new URL(request.url).searchParams
-  );
+    let contracts = await findManyContracts(user.office.id, {
+      total: parseInt(total ?? '10'),
+      page: parseInt(page ?? '1'),
+      search,
+      // @ts-ignore
+      flow,
+      // @ts-ignore
+      global,
+      // @ts-ignore
+      status,
+    });
+    let count = await countContracts(user.office.id, {
+      search,
+      // @ts-ignore
+      flow,
+      // @ts-ignore
+      global,
+      // @ts-ignore
+      status,
+    });
 
-  let contracts = await findManyContracts(user.office.id, {
-    total: parseInt(total ?? '10'),
-    page: parseInt(page ?? '1'),
-    search,
-    // @ts-ignore
-    flow,
-    // @ts-ignore
-    global,
-    // @ts-ignore
-    status,
-  });
-  let count = await countContracts(user.office.id, {
-    search,
-    // @ts-ignore
-    flow,
-    // @ts-ignore
-    global,
-    // @ts-ignore
-    status,
-  });
+    let etag = generateEtag(
+      `%contracts%-${JSON.stringify(contracts)}-%count%=${count}`
+    );
+    // let notModifiedResponse = notModified(request, etag);
 
-  let etag = generateEtag(
-    `%contracts%-${JSON.stringify(contracts)}-%count%=${count}`
-  );
-  // let notModifiedResponse = notModified(request, etag);
+    let notModifiedResponse;
 
-  let notModifiedResponse;
-
-  return (
-    notModifiedResponse ??
-    json(
-      {
-        contracts,
-        totalCount: count,
-      },
-      {
-        headers: {
-          ETag: etag,
-          Vary: 'Cookie',
+    return (
+      notModifiedResponse ??
+      json(
+        {
+          contracts,
+          totalCount: count,
         },
-      }
-    )
-  );
+        {
+          headers: {
+            ETag: etag,
+            Vary: 'Cookie',
+          },
+        }
+      )
+    );
+  });
 };
 
 export let action: ActionFunction = async ({ request }) => {

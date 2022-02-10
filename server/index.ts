@@ -15,6 +15,7 @@ const PUBLIC_DIR = path.join(process.cwd(), 'public');
 const BUILD_DIR = path.join(process.cwd(), 'dist', 'build');
 const MODE = process.env.NODE_ENV || 'development';
 const PORT = process.env.PORT || 3000;
+const PROTECTED_ROUTES = [/^\/admin.*$/gm];
 
 const app = express();
 app.use(compression());
@@ -78,7 +79,10 @@ app.all(
     : (req, res, next) => {
         purgeRequireCache();
         const build = require(BUILD_DIR);
-        return createRequestHandler({ build, mode: MODE })(req, res, next);
+        return createRequestHandler({
+          build,
+          mode: MODE,
+        })(req, res, next);
       }
 );
 

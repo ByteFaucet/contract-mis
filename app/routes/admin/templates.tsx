@@ -13,33 +13,27 @@ import {
   getEmailTemplates,
   notModified,
 } from '~/utils/etag.server';
+import { requireUser } from '~/utils/requireUser.server';
 
 export let loader: LoaderFunction = async ({ request }) => {
-  let url = new URL(request.url);
-  let { id } = (await authenticator.isAuthenticated(
-    request
-  )) as TAuthenticationUser;
+  return requireUser(request, async ({ user }) => {
+    let etag = generateEtag(`${JSON.stringify(user.office, null, 2)}`);
+    let notModifiedResponse = notModified(request, etag);
 
-  let user = await getUser(id);
+    if (notModifiedResponse) return notModifiedResponse;
 
-  invariant(user, 'Must be authenicated user to access this page');
-
-  let etag = generateEtag(`${JSON.stringify(user.office, null, 2)}`);
-  let notModifiedResponse = notModified(request, etag);
-
-  if (notModifiedResponse) return notModifiedResponse;
-
-  return json(
-    {
-      dir: await getEmailTemplates(user.office),
-    },
-    {
-      headers: {
-        ETag: etag,
-        Vary: 'cookie',
+    return json(
+      {
+        dir: await getEmailTemplates(user.office),
       },
-    }
-  );
+      {
+        headers: {
+          ETag: etag,
+          Vary: 'cookie',
+        },
+      }
+    );
+  });
 };
 
 function EmailTemplateViewer({

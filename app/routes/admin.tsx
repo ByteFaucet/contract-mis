@@ -16,10 +16,11 @@ import { NAVLINKS } from '~/constants/navbar';
 import { generateEtag, notModified } from '~/utils/etag.server';
 
 import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
-import { requireUser } from '~/utils/loader.server';
+import { requireUser } from '~/utils/requireUser.server';
 
-export const loader: LoaderFunction = async ({ request }) => {
-  return requireUser(request, ({ user }) => {
+export const loader: LoaderFunction = async ({ request, context }) => {
+  console.log({ context });
+  return requireUser(request, async ({ user }) => {
     let etag = generateEtag(JSON.stringify(user));
     let notModifiedResponse = notModified(request, etag);
     return (

@@ -36,27 +36,27 @@ export let handle = {
 // (todo): add the loader her to fetch the contract here
 // rather than fetching data in the layout route.
 export const loader: LoaderFunction = async ({ request, params }) => {
-  const user = await getAuthUser(request);
+  return requireUser(request, async ({ user }) => {
+    let contract = await getContractForId(params.id as string, user.office.id);
+    if (!contract) throw notFound({ id: params.id });
 
-  let contract = await getContractForId(params.id as string, user.office.id);
-  if (!contract) throw notFound({ id: params.id });
+    // email templates for the
+    // @ts-ignore
+    let templates = await getEmailTemplatesForContract(user.office, contract);
 
-  // email templates for the
-  // @ts-ignore
-  let templates = await getEmailTemplatesForContract(user.office, contract);
+    let etag = generateEtag(JSON.stringify({ contract, templates }));
+    let notModifiedResponse = notModified(request, etag);
 
-  let etag = generateEtag(JSON.stringify({ contract, templates }));
-  let notModifiedResponse = notModified(request, etag);
-
-  return (
-    notModifiedResponse ??
-    json({ contract, templates } as LoaderData, {
-      headers: {
-        ETag: etag,
-        Vary: 'cookie',
-      },
-    })
-  );
+    return (
+      notModifiedResponse ??
+      json({ contract, templates } as LoaderData, {
+        headers: {
+          ETag: etag,
+          Vary: 'cookie',
+        },
+      })
+    );
+  });
 };
 
 export default function ContractDetailsRoute() {

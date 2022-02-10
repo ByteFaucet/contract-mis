@@ -44,84 +44,83 @@ import { editAPGSchema, newAPGSchema } from '~/schema/contract';
 
 import invariant from 'tiny-invariant';
 import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
-
-type LoaderData = {
-  contract: TContractDetails;
-};
+import { requireUser } from '~/utils/requireUser.server';
 
 export let action: ActionFunction = async ({ request, params }) => {
-  let form = await request.formData();
-  let _action = form.get('_action') as 'editAPG' | 'createAPG' | 'deleteAPG';
+  return requireUser(request, async ({ user }) => {
+    let form = await request.formData();
+    let _action = form.get('_action') as 'editAPG' | 'createAPG' | 'deleteAPG';
 
-  invariant(
-    ['editAPG', 'createAPG', 'deleteAPG'].includes(_action),
-    'Invalid APG Action'
-  );
+    invariant(
+      ['editAPG', 'createAPG', 'deleteAPG'].includes(_action),
+      'Invalid APG Action'
+    );
 
-  try {
-    switch (_action) {
-      case 'createAPG':
-        let {
-          _action: newAction,
-          contractId: createContractId,
-          officeId: createOfficeId,
-          ...createAPGData
-        } = newAPGSchema.parse(form);
+    try {
+      switch (_action) {
+        case 'createAPG':
+          let {
+            _action: newAction,
+            contractId: createContractId,
 
-        return await createApg(
-          request,
-          {
-            contractId: createContractId as string,
-            officeId: createOfficeId as string,
-            createAPGData: {
-              ...createAPGData,
-              office: {
-                connect: {
-                  id: createOfficeId as string,
+            ...createAPGData
+          } = newAPGSchema.parse(form);
+
+          return await createApg(
+            request,
+            {
+              contractId: createContractId as string,
+              officeId: user.office.id,
+              createAPGData: {
+                ...createAPGData,
+                office: {
+                  connect: {
+                    id: user.office.id,
+                  },
                 },
-              },
-              contract: {
-                connect: {
-                  id: createContractId as string,
+                contract: {
+                  connect: {
+                    id: createContractId as string,
+                  },
                 },
               },
             },
-          },
-          request.url
-        );
-      case 'editAPG':
-        let {
-          _action: editAction,
-          id,
-          contractId: updateContractId,
-          officeId: updateOfficeId,
-          ...updateAPGData
-        } = editAPGSchema.parse(form);
+            request.url
+          );
+        case 'editAPG':
+          let {
+            _action: editAction,
+            id,
+            contractId: updateContractId,
 
-        return await updateApg(request, {
-          id: id!,
-          contractId: updateContractId!,
-          officeId: updateOfficeId!,
-          updateAPGData,
-        });
-      case 'deleteAPG':
-        let {
-          _action: deleteAction,
-          id: deleteAPGId,
-          contractId: deleteAPGContractId,
-          officeId: deleteAPGOfficeId,
-        } = Object.fromEntries(form);
-        return await deleteApg(request, {
-          id: deleteAPGId as string,
-          contractId: deleteAPGContractId as string,
-          officeId: deleteAPGOfficeId as string,
-        });
+            ...updateAPGData
+          } = editAPGSchema.parse(form);
+
+          return await updateApg(request, {
+            id: id!,
+            contractId: updateContractId!,
+            officeId: user.office.id,
+            updateAPGData,
+          });
+        case 'deleteAPG':
+          let {
+            _action: deleteAction,
+            id: deleteAPGId,
+            contractId: deleteAPGContractId,
+            officeId: deleteAPGOfficeId,
+          } = Object.fromEntries(form);
+          return await deleteApg(request, {
+            id: deleteAPGId as string,
+            contractId: deleteAPGContractId as string,
+            officeId: user.office.id,
+          });
+      }
+    } catch (error) {
+      // (todo): handle error for apg create and edit
     }
-  } catch (error) {
-    // (todo): handle error for apg create and edit
-  }
 
-  return redirect(`/admin/contracts/${params.id}`);
+    return redirect(`/admin/contracts/${params.id}`);
+  });
 };
 
 export default function ContractDetails() {

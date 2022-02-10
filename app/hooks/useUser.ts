@@ -4,6 +4,8 @@ import { useMatches } from 'remix';
 // types
 import type { Office, UserRole, Settings } from '@prisma/client';
 
+import invariant from 'tiny-invariant';
+
 type AuthenticationUser = {
   id: string;
   createdAt: Date;
@@ -30,7 +32,7 @@ export function useUser() {
   let user = matches.find(({ pathname }) => pathname === '/admin')?.data
     ?.user as AuthenticationUser;
 
-  if (!user) throw new Error('Using user without authentication');
+  invariant(user, 'Protected Hook, requires user to access it');
 
   return user;
 }

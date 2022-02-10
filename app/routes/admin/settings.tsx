@@ -21,6 +21,7 @@ import invariant from 'tiny-invariant';
 import { useDidUpdate } from '@mantine/hooks';
 import { db } from '~/utils/db.server';
 import { getNotifySession } from '~/utils/notification.server';
+import { requireUser } from '~/utils/requireUser.server';
 
 type SettingContentSectionProps = {
   label: string;
@@ -43,46 +44,47 @@ function SettingContentSection(props: SettingContentSectionProps) {
 }
 
 export let action: ActionFunction = async ({ request }) => {
-  let form = await request.formData();
-  let _action = form.get('_action');
-  let notification = await getNotifySession(request);
+  return requireUser(request, async () => {
+    let form = await request.formData();
+    let _action = form.get('_action');
+    let notification = await getNotifySession(request);
 
-  invariant(_action === 'updateOfficeInformation', 'Invalid Action Provided');
+    invariant(_action === 'updateOfficeInformation', 'Invalid Action Provided');
 
-  try {
-    let { _action, id, ...updateData } = officeUpdateSchema.parse(form);
+    try {
+      let { _action, id, ...updateData } = officeUpdateSchema.parse(form);
 
-    await db.office.update({
-      where: {
-        id,
-      },
-      data: { ...updateData },
-    });
-    notification.notify({
-      type: 'success',
-      title: 'Office Information Updated',
-    });
-  } catch (error) {
-    console.log('Office Information Update Failed: ', error);
-    notification.notify({
-      type: 'error',
-      title: 'Office Information Update Failed',
-    });
-  }
-
-  return json(
-    {},
-    {
-      headers: {
-        'Set-Cookie': await notification.commit(),
-      },
+      await db.office.update({
+        where: {
+          id,
+        },
+        data: { ...updateData },
+      });
+      notification.notify({
+        type: 'success',
+        title: 'Office Information Updated',
+      });
+    } catch (error) {
+      console.log('Office Information Update Failed: ', error);
+      notification.notify({
+        type: 'error',
+        title: 'Office Information Update Failed',
+      });
     }
-  );
+
+    return json(
+      {},
+      {
+        headers: {
+          'Set-Cookie': await notification.commit(),
+        },
+      }
+    );
+  });
 };
 
 export default function SettingsLayout() {
   let office = useUser().office;
-  let actionData = useActionData();
 
   let [isShowOfficeEditModal, setShowOfficeEditModal] = useState(false);
 

@@ -44,6 +44,7 @@ import { ZodError } from 'zod';
 import { APGForm } from '~/components/pages/contract/sections/APGEditForm';
 import { ConfirmAPGDelete } from '~/components/pages/contract/advancedPaymentGuarantee/confirmAPGDelete';
 import { APGDetails } from '~/components/pages/contract/detailSections';
+import { requireUser } from '~/utils/requireUser.server';
 
 type LoaderData = {
   contract: TContractDetails;
@@ -56,47 +57,49 @@ export const handle = {
 };
 
 export let action: ActionFunction = async ({ request }) => {
-  let form = await request.formData();
+  return requireUser(request, async () => {
+    let form = await request.formData();
 
-  try {
-    let { _action, id, officeId, ...updateContractData } =
-      editContractSchema.parse(form);
+    try {
+      let { _action, id, officeId, ...updateContractData } =
+        editContractSchema.parse(form);
 
-    invariant(_action === 'editContract', 'Must be an edit action');
+      invariant(_action === 'editContract', 'Must be an edit action');
 
-    return await updateContract(request, {
-      id: id as string,
-      officeId: officeId as string,
-      updatedData: updateContractData,
-    });
-  } catch (error) {
-    if (error instanceof ZodError) {
-      return {
-        error: Object.entries(error.flatten().fieldErrors).map(
-          ([key, errors]) => ({ [key]: errors?.[0] })
-        ),
-      };
+      return await updateContract(request, {
+        id: id as string,
+        officeId: officeId as string,
+        updatedData: updateContractData,
+      });
+    } catch (error) {
+      if (error instanceof ZodError) {
+        return {
+          error: Object.entries(error.flatten().fieldErrors).map(
+            ([key, errors]) => ({ [key]: errors?.[0] })
+          ),
+        };
+      }
+
+      return {};
     }
-
-    return {};
-  }
+  });
 };
 
 export const loader: LoaderFunction = async ({ request, params }) => {
-  const user = await getAuthUser(request);
+  return requireUser(request, async ({ user }) => {
+    let contract = await getContractForId(params.id as string, user.office.id);
+    if (!contract) throw notFound({ id: params.id });
 
-  let contract = await getContractForId(params.id as string, user.office.id);
-  if (!contract) throw notFound({ id: params.id });
+    if (contract.isContractClosed) {
+      return redirect(`/admin/contracts/${params?.id}`);
+    }
 
-  if (contract.isContractClosed) {
-    return redirect(`/admin/contracts/${params?.id}`);
-  }
-
-  return json({ contract } as LoaderData, {
-    headers: {
-      Vary: 'cookie',
-      'Cache-Control': 'private, max-age=0, must-revalidate',
-    },
+    return json({ contract } as LoaderData, {
+      headers: {
+        Vary: 'cookie',
+        'Cache-Control': 'private, max-age=0, must-revalidate',
+      },
+    });
   });
 };
 

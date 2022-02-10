@@ -23,6 +23,7 @@ import { z, ZodError } from 'zod';
 import invariant from 'tiny-invariant';
 import { useUser } from '~/hooks';
 import { createContract } from '~/services/contracts/index.server';
+import { requireUser } from '~/utils/requireUser.server';
 
 export const handle = {
   title: 'Create a new contract',
@@ -33,38 +34,40 @@ export const handle = {
 // (todo): Add action for creation within this ui
 // no need to transfer into upsert
 export let action: ActionFunction = async ({ request }) => {
-  let notification = await getNotifySession(request);
+  return requireUser(request, async ({ user }) => {
+    let notification = await getNotifySession(request);
 
-  let form = await request.formData();
-  try {
-    let { _action, ...createData } = newContractSchema.parse(form);
+    let form = await request.formData();
+    try {
+      let { _action, ...createData } = newContractSchema.parse(form);
 
-    invariant(_action === 'createContract', 'Invalid Action for this route.');
+      invariant(_action === 'createContract', 'Invalid Action for this route.');
 
-    let { id } = await createContract(createData);
+      let { id } = await createContract(createData);
 
-    notification.notify({
-      type: 'success',
-      title: 'Contract Created',
-      message: 'Contract Successfuly Created',
-    });
+      notification.notify({
+        type: 'success',
+        title: 'Contract Created',
+        message: 'Contract Successfuly Created',
+      });
 
-    return redirect(`/admin/contracts/${id}`, {
-      headers: {
-        'Set-Cookie': await notification.commit(),
-      },
-    });
-  } catch (error) {
-    if (error instanceof ZodError) {
-      return {
-        error: Object.entries(error.flatten().fieldErrors).map(
-          ([key, errors]) => ({ [key]: errors?.[0] })
-        ),
-      };
+      return redirect(`/admin/contracts/${id}`, {
+        headers: {
+          'Set-Cookie': await notification.commit(),
+        },
+      });
+    } catch (error) {
+      if (error instanceof ZodError) {
+        return {
+          error: Object.entries(error.flatten().fieldErrors).map(
+            ([key, errors]) => ({ [key]: errors?.[0] })
+          ),
+        };
+      }
+
+      return {};
     }
-
-    return {};
-  }
+  });
 };
 
 type CreateContractSchema = z.infer<typeof newContractSchema>;

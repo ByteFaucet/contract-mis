@@ -1,4 +1,4 @@
-import { LoaderFunction, redirect } from 'remix';
+import { ActionFunction, LoaderFunction, redirect } from 'remix';
 import { getUser, getUserFromRequest } from '~/services/user/index.server';
 
 type RequireUserProps = {
@@ -7,14 +7,14 @@ type RequireUserProps = {
 
 async function requireUser(
   request: Request,
-  cb: (props: RequireUserProps) => Response | Promise<Response>
+  cb: (props: RequireUserProps) => Promise<Response> | Promise<any>
 ) {
   let { id } = await getUserFromRequest(request);
   let user = await getUser(id);
 
   if (!user) throw redirect('/auth/logout');
 
-  return cb({ user });
+  return await cb({ user });
 }
 
 export { requireUser };
