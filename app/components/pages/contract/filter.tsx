@@ -109,7 +109,9 @@ export default function ContractFilterButton() {
     // for pagination and search
     let { total, search, page } = Object.fromEntries(params);
 
-    setFilterState({});
+    setFilterState({
+      global: 'project opened',
+    });
     params = new URLSearchParams(
       cleanForParams({
         total,
