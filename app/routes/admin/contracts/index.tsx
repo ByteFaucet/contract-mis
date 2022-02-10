@@ -310,10 +310,25 @@ export default function ContractsLayout() {
   };
 
   const columns = useMemo(() => {
-    let shouldShowStatus =
-      global === 'project closed' || flow === 'eot' || !hasFilters;
+    let parsed = filterSchema.safeParse({
+      global,
+      flow,
+      status,
+    });
 
-    if (global === 'project opened' && !flow) shouldShowStatus = true;
+    let shouldShowStatus = parsed.success;
+
+    if (parsed.success) {
+      let { data } = parsed;
+
+      shouldShowStatus =
+        data?.global === 'project closed' ||
+        data?.flow === 'eot' ||
+        !hasFilters;
+
+      if (data?.global === 'project opened' && !data?.flow)
+        shouldShowStatus = true;
+    }
 
     let cols = [
       {
