@@ -2,7 +2,7 @@
 import { json, Outlet, LoaderFunction } from 'remix';
 
 // design-system
-import { Group, Navbar, Button, AppShell, ScrollArea } from '@mantine/core';
+import { Group, Navbar, AppShell, ScrollArea } from '@mantine/core';
 
 // components
 import { Emblem } from '~/components/common';
@@ -12,37 +12,29 @@ import { UserCard } from '~/components/common/UserCard';
 // constants
 import { NAVLINKS } from '~/constants/navbar';
 
-// services
-import * as jwt from '~/services/jwt.server';
-import { getUserFromRequest, getUser } from '~/services/user/index.server';
-
-// third-party
-import { TelescopeIcon, ArrowLeftIcon } from '@primer/octicons-react';
-
 // types
 import { generateEtag, notModified } from '~/utils/etag.server';
-import { Link } from '~/components/common/remix';
+
 import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
+import { requireUser } from '~/utils/loader.server';
 
 export const loader: LoaderFunction = async ({ request }) => {
-  let { id } = await getUserFromRequest(request);
-  let user = await getUser(id);
-
-  let etag = generateEtag(JSON.stringify(user));
-  let notModifiedResponse = notModified(request, etag);
-
-  return (
-    notModifiedResponse ??
-    json(
-      { user },
-      {
-        headers: {
-          ETag: etag,
-          Vary: 'cookie',
-        },
-      }
-    )
-  );
+  return requireUser(request, ({ user }) => {
+    let etag = generateEtag(JSON.stringify(user));
+    let notModifiedResponse = notModified(request, etag);
+    return (
+      notModifiedResponse ??
+      json(
+        { user },
+        {
+          headers: {
+            ETag: etag,
+            Vary: 'cookie',
+          },
+        }
+      )
+    );
+  });
 };
 
 export default function AdminLayout() {

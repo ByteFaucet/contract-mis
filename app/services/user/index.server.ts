@@ -15,12 +15,17 @@ function getUser(userId: string) {
       isFirstPasswordSet: true,
       name: true,
       phoneNumber: true,
+      createdAt: true,
+      updatedAt: true,
+      isBlocked: true,
+      isActive: true,
+      role: true,
+      officeId: true,
       office: {
         include: {
           settings: true,
         },
       },
-      updatedAt: true,
     },
   });
 }

@@ -1,5 +1,3 @@
-import { useUser } from '~/hooks';
-
 import NepaliDate from 'nepali-date-converter';
 
 import { format } from 'date-fns';
@@ -7,11 +5,11 @@ import XLSX from 'xlsx';
 
 import startCase from 'lodash/startCase';
 
-import { Form, LoaderFunction, json } from 'remix';
+import { LoaderFunction } from 'remix';
 import { db } from '~/utils/db.server';
-import { getUser, getUserFromRequest } from '~/services/user/index.server';
 import { Contract } from '@prisma/client';
 import { toNepaliNumberString } from '~/utils/form';
+import { requireUser } from '~/utils/loader.server';
 
 const DEFAULT_SELECTIONS = {
   contractNo: true,
@@ -100,48 +98,46 @@ function parseSelections(selections?: string) {
 }
 
 export let loader: LoaderFunction = async ({ request }) => {
-  let { id } = await getUserFromRequest(request);
+  return requireUser(request, async ({ user }) => {
+    let url = new URL(request.url);
 
-  let user = await getUser(id);
+    let contracts = await db.contract.findMany({
+      where: {
+        officeId: user?.office.id,
+      },
+      select: parseSelections(url.searchParams.get('selections') ?? undefined),
+    });
 
-  let url = new URL(request.url);
+    let book = XLSX.utils.book_new();
+    let sheet = XLSX.utils.json_to_sheet(contracts.map(parseContractToExcel));
+    sheet['!cols'] = Array.from({
+      length: Object.keys(contracts?.[0] ?? []).length,
+    }).map(() => ({
+      wch: 24,
+    }));
 
-  let contracts = await db.contract.findMany({
-    where: {
-      officeId: user?.office.id,
-    },
-    select: parseSelections(url.searchParams.get('selections') ?? undefined),
-  });
+    XLSX.utils.book_append_sheet(book, sheet, `Contract Reports`);
 
-  let book = XLSX.utils.book_new();
-  let sheet = XLSX.utils.json_to_sheet(contracts.map(parseContractToExcel));
-  sheet['!cols'] = Array.from({
-    length: Object.keys(contracts?.[0] ?? []).length,
-  }).map(() => ({
-    wch: 24,
-  }));
+    if (!book?.Props) book.Props = {};
 
-  XLSX.utils.book_append_sheet(book, sheet, `Contract Reports`);
+    book.Props = {
+      Title: `${format(new Date(), 'yyyy/MM/dd-hh:mm:ss')} Contract Reports`,
+    };
 
-  if (!book?.Props) book.Props = {};
+    let buffer: Buffer = XLSX.write(book, {
+      type: 'buffer',
+    });
 
-  book.Props = {
-    Title: `${format(new Date(), 'yyyy/MM/dd-hh:mm:ss')} Contract Reports`,
-  };
-
-  let buffer: Buffer = XLSX.write(book, {
-    type: 'buffer',
-  });
-
-  return new Response(buffer, {
-    headers: {
-      'Content-Type':
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'Content-Length': `${buffer.length}`,
-      'Content-Disposition': `attachment; filename="${format(
-        new Date(),
-        'yyyy/MM/dd-hh:mm:ss'
-      )} Contract Reports.xlsx"`,
-    },
+    return new Response(buffer, {
+      headers: {
+        'Content-Type':
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'Content-Length': `${buffer.length}`,
+        'Content-Disposition': `attachment; filename="${format(
+          new Date(),
+          'yyyy/MM/dd-hh:mm:ss'
+        )} Contract Reports.xlsx"`,
+      },
+    });
   });
 };

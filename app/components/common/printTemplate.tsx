@@ -28,7 +28,12 @@ function PrintTemplateWithDataButton({
       >
         {label ?? 'Print Template'}
       </Button>
-      <iframe ref={iframeRef} className='hidden' srcDoc={template}></iframe>
+      <iframe
+        ref={iframeRef}
+        hidden
+        className='hidden'
+        srcDoc={template}
+      ></iframe>
     </>
   );
 }

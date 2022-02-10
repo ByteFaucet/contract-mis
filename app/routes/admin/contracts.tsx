@@ -1,14 +1,10 @@
 // remix
-import { Outlet, useMatches, LoaderFunction } from 'remix';
-
-// design-system
-import { Button } from '@mantine/core';
+import { Outlet, useMatches } from 'remix';
 
 // components
 import { AppHeader } from '~/components/common';
 
 // third-party
-import { PlusIcon } from '@primer/octicons-react';
 import { DefaultErrorBoundary } from '~/components/common/DefaultErrorBoundary';
 
 export default function ContractsLayout() {
