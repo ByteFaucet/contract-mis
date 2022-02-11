@@ -84,7 +84,8 @@ model Office {
   settings                  Settings                   @relation(fields: [settingsId], references: [id])
 
   // references
-  settingsId String @unique
+  settingsId String   @unique
+  Events     Events[]
 }
 
 model User {
@@ -237,4 +238,7 @@ model Events {
   flow         BusinessFlow
   type         EventType    @default(AUTOMATIC)
   status       EventStatus  @default(PENDING)
+
+  office   Office @relation(fields: [officeId], references: [id])
+  officeId String
 }
