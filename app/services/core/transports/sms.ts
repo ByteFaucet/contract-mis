@@ -45,5 +45,6 @@ export async function sendSMS(props: SMSProps) {
     return json;
   } catch (error) {
     console.log('[Error Sending SMS]: ', error);
+    throw error;
   }
 }

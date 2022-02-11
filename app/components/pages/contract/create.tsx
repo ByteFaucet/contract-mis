@@ -1,8 +1,7 @@
-import { Group, Accordion, AccordionItem, Button } from '@mantine/core';
+import { Group, Button } from '@mantine/core';
 
-import { TelescopeIcon, PlusIcon, FileDiffIcon } from '@primer/octicons-react';
+import { FileDiffIcon } from '@primer/octicons-react';
 import { useTransition } from 'remix';
-import { APGDetails } from './detailSections';
 
 import { ContentEditSection } from './sections/ContentEditForm';
 

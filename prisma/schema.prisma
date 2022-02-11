@@ -38,6 +38,7 @@ enum BusinessFlow {
 enum EventStatus {
   PENDING
   DELIVERED
+  FAILED
 }
 
 // this might be changed

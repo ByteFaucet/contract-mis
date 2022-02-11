@@ -71,6 +71,7 @@ export const loader: LoaderFunction = async ({ request }) => {
     request.headers.get('Cookie')
   );
   const notification = notifySession.get('__notification__') || null;
+
   return { notification };
 };
 
@@ -79,7 +80,7 @@ export default function App() {
   const isAuth =
     useMatches().filter(({ pathname }) => pathname === '/auth').length > 0;
 
-  const { notification } = useLoaderData();
+  const { notification } = useLoaderData() ?? {};
 
   return (
     <html lang='en' className='scroll-smooth'>

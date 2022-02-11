@@ -22,6 +22,7 @@ export const loader: LoaderFunction = async ({ request, context }) => {
   return requireUser(request, async ({ user }) => {
     let etag = generateEtag(JSON.stringify(user));
     let notModifiedResponse = notModified(request, etag);
+
     return (
       notModifiedResponse ??
       json(
