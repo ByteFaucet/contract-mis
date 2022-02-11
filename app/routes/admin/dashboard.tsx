@@ -154,7 +154,7 @@ export default function DashboardLayout() {
                 <Link
                   to={`/admin/contracts?${new URLSearchParams({
                     global: 'project opened',
-                    flow: 'contracts',
+                    flow: 'eot',
                     status: 'on time',
                   })}`}
                 >
@@ -168,7 +168,7 @@ export default function DashboardLayout() {
                 <Link
                   to={`/admin/contracts?${new URLSearchParams({
                     global: 'project opened',
-                    flow: 'contracts',
+                    flow: 'eot',
                     status: 'about to expire',
                   })}`}
                 >
@@ -182,7 +182,7 @@ export default function DashboardLayout() {
                 <Link
                   to={`/admin/contracts?${new URLSearchParams({
                     global: 'project opened',
-                    flow: 'contracts',
+                    flow: 'eot',
                     status: 'expired',
                   })}`}
                 >
