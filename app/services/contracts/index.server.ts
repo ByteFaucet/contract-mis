@@ -308,33 +308,6 @@ async function generateDashboardReports(officeId: string) {
 // #endregion
 
 // #region (Contracts)
-
-function parseOrderByAndFlow(
-  flow?: 'pbg' | 'apg' | 'insurance' | 'workSchedule',
-  order?: 'asc' | 'desc',
-  defaultValues: any = {}
-) {
-  switch (flow) {
-    case 'pbg':
-      return {
-        pbgCompletionDate: order ?? 'asc',
-      };
-    case 'apg':
-      return {
-        pbgCompletionDate: order ?? 'asc',
-      };
-    case 'insurance':
-      return {
-        insuranceCompletionDate: order ?? 'asc',
-      };
-    case 'workSchedule':
-      return {
-        workScheduleEnd: order ?? 'asc',
-      };
-    default:
-      return defaultValues;
-  }
-}
 async function countContracts(
   officeId: string,
   props?: Partial<FindContractProps>

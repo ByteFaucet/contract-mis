@@ -27,7 +27,8 @@
     "db:staging:push": "dotenv -e .env.staging npx prisma migrate reset",
     "full:reset": "yarn && yarn migrate:reset && yarn build",
     "start:app": "pm2 start ecosystem.config.js --name webapp && cross-env NODE_ENV=production electron main.electron.js && pm2 delete webapp",
-    "start:app:prod": "cross-env NODE_ENV=production electron main.electron.prod.js"
+    "start:app:prod": "cross-env NODE_ENV=production electron main.electron.prod.js",
+    "run:scheduler": "cross-env MOCK=enabled node -r esbuild-register ./server/scheduler.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^2.8.5",
@@ -109,7 +110,7 @@
     "tmp": "^0.2.1",
     "typescript": "^4.1.2",
     "vite": "^2.7.13",
-    "vitest": "^0.2.3"
+    "vitest": "^0.2.7"
   },
   "engines": {
     "node": ">=14"
