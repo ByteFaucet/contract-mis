@@ -1,8 +1,9 @@
 import { BusinessFlow, EventType, TemplateType } from '@prisma/client';
-import { db } from '../../utils/db.server';
-import { sendSMS } from '../sms.service';
+import { db } from '~/utils/db.server';
+import * as Transport from '~/services/core';
 
 type TransportFlowProps = {
+  officeId: string;
   template: Buffer;
   raw: string;
   to: string;
@@ -21,6 +22,11 @@ async function withEvent(
 
   let { id } = await db.events.create({
     data: {
+      office: {
+        connect: {
+          id: props.officeId,
+        },
+      },
       flow: props.flow,
       sentTemplate: props.raw,
       to: [props.to, ...(props?.cc?.split(',') ?? [])].join(';'),
@@ -63,7 +69,7 @@ function createSMSSender(smsSenderProps: SenderProps) {
     });
 
     try {
-      await sendSMS({
+      await Transport.sendSMS({
         text: props.template.toString(),
         to: `${props.to},${props.cc}`,
       });
@@ -77,80 +83,85 @@ function createSMSSender(smsSenderProps: SenderProps) {
 
 function createEmailSender(emailSenderProps: SenderProps) {
   return async (props: TransportFlowProps) => {
-    return async (props: TransportFlowProps) => {
-      let event = await withEvent({
-        ...props,
-        flow: emailSenderProps.flow,
-        templateType: 'EMAIL',
-      });
+    let event = await withEvent({
+      ...props,
+      flow: emailSenderProps.flow,
+      templateType: 'EMAIL',
+    });
 
-      try {
-        // (todo): Add different flow with attachment sending email
-        // also need cc functionality
-        await event.delivered();
-      } catch (error) {
-        console.log(emailSenderProps.errorMessage, error);
-        await event.failed();
-      }
-    };
+    try {
+      // (todo): Add different flow with attachment sending email
+      // also need cc functionality
+      await Transport.sendMail({
+        from: '',
+        subject: '',
+        text: '',
+        to: '',
+        cc: '',
+      });
+      await event.delivered();
+    } catch (error) {
+      console.log(emailSenderProps.errorMessage, error);
+      await event.failed();
+    }
   };
 }
 
-const eotContractorSMSFlow = createSMSSender({
+const sendSMSContractorEot = createSMSSender({
   flow: 'END_OF_TIME',
   errorMessage: '(failure): error sending contractor sms eot',
 });
 
-const pbgContractorSMSFlow = createSMSSender({
+const sendSMSContractorPbg = createSMSSender({
   flow: 'PERFORMANCE_BANK_GUARANTEE',
   errorMessage: '(failure): error sending contractor sms pbg',
 });
 
-const apgContractorSMSFlow = createSMSSender({
+const sendSMSContractorApg = createSMSSender({
   flow: 'ADVANCED_PAYMENT_GUARANTEE',
   errorMessage: '(failure): error sending contractor sms apg',
 });
 
-const insuranceContractorSMSFlow = createSMSSender({
+const sendSMSContractorInsurance = createSMSSender({
   flow: 'INSURANCE',
   errorMessage: '(failure): error sending contractor sms insurance',
 });
 
-const workScheduleContractorSMSFlow = createSMSSender({
+const sendSMSContractorworkSchedule = createSMSSender({
   flow: 'WORK_SCHEDULE',
   errorMessage: '(failure): error sending contractor sms insurance',
 });
 
-const eotContractorEmailFlow = createEmailSender({
+const sendEmailContractorEot = createEmailSender({
   errorMessage: '(failure): error sending email to contractor eot',
   flow: 'END_OF_TIME',
 });
-const pbgContractorEmailFlow = createEmailSender({
+const sendEmailContractorPbg = createEmailSender({
   errorMessage: '(failure): error sending email to contractor pbg',
   flow: 'PERFORMANCE_BANK_GUARANTEE',
 });
-const pbgBankEmailFlow = createEmailSender({
+const sendEmailBankPbg = createEmailSender({
   errorMessage: '(failure): error sending email to bank pbg',
   flow: 'PERFORMANCE_BANK_GUARANTEE',
 });
-const apgContractoEmailFlow = createEmailSender({
+const sendEmailContractorApg = createEmailSender({
   errorMessage: '(failure): error sending email to contractor apg',
   flow: 'ADVANCED_PAYMENT_GUARANTEE',
 });
-const apgBankEmailFlow = createEmailSender({
+const sendEmailBankApg = createEmailSender({
   errorMessage: '(failure): error sending email to bank apg',
   flow: 'ADVANCED_PAYMENT_GUARANTEE',
 });
 
 export {
-  eotContractorSMSFlow,
-  pbgContractorSMSFlow,
-  apgContractorSMSFlow,
-  insuranceContractorSMSFlow,
-  workScheduleContractorSMSFlow,
-  eotContractorEmailFlow,
-  pbgContractorEmailFlow,
-  pbgBankEmailFlow,
-  apgContractoEmailFlow,
-  apgBankEmailFlow,
+  sendSMSContractorEot,
+  sendSMSContractorPbg,
+  sendSMSContractorApg,
+  sendSMSContractorInsurance,
+  sendSMSContractorworkSchedule,
+  sendEmailContractorEot,
+  sendEmailContractorPbg,
+  sendEmailBankPbg,
+  sendEmailContractorApg,
+  sendEmailBankApg,
 };

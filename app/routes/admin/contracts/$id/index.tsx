@@ -41,7 +41,6 @@ export const loader: LoaderFunction = async ({ request, params }) => {
     if (!contract) throw notFound({ id: params.id });
 
     // email templates for the
-    // @ts-ignore
     let templates = await getEmailTemplatesForContract(user.office, contract);
 
     let etag = generateEtag(JSON.stringify({ contract, templates }));
