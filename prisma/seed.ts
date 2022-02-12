@@ -97,7 +97,7 @@ function generateContract() {
           },
           contracts: {
             createMany: {
-              data: Array.from({ length: 10 }).map(() => generateContract()),
+              data: Array.from({ length: 18 }).map(() => generateContract()),
             },
           },
         },
