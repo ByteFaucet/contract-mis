@@ -1,6 +1,8 @@
 import { Contract, Office, Prisma, Settings } from '@prisma/client';
 import { addDays, subDays } from 'date-fns';
 import { db } from './db';
+import { chunk } from 'lodash';
+import schedule from 'node-schedule';
 
 export const CORN_ID = 'contract-mis-cron';
 
@@ -234,8 +236,6 @@ async function automaticNofiticationSystem() {
     },
   });
 
-  await serverEvent.setOfficeEvents(allOfficeWithSettings.length);
-
   let officeGroupingBuckets: OfficeBuckets[] = [];
 
   let totalContractEvents = 0;
@@ -283,9 +283,21 @@ async function automaticNofiticationSystem() {
       },
     ];
   }
-
-  console.dir({ officeGroupingBuckets }, { depth: null });
+  await serverEvent.setOfficeEvents(officeGroupingBuckets.length);
   await serverEvent.setContractEvents(totalContractEvents);
+
+  let officeChunks = chunk(officeGroupingBuckets, 3);
+
+  for (let officeChunk of officeChunks) {
+    await Promise.all(
+      officeChunk.map(async (chunk) => {
+        console.log('Processing office chunk', chunk.id);
+        console.dir({
+          buckets: chunk.buckets,
+        });
+      })
+    );
+  }
 }
 
 async function startScheduler() {
