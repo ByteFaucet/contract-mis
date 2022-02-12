@@ -27,6 +27,8 @@ export const CONFIG = {
   APP_SECRET: process.env.APP_SECRET ?? 'supersecretadmin',
   APP_SALT_ROUNDS: process.env.APP_SALT_ROUNDS ?? 10,
   APP_DOMAIN: process.env.APP_DOMAIN ?? 'http://localhost:3000',
+  EMBLEM_URL:
+    'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644686916/contract-mis/Emblem-Nepal_mhwuk3.png',
 
   COOKIES: {
     SESSION: '__session__',
