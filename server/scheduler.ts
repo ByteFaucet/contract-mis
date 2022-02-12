@@ -1,5 +1,5 @@
-import { Office, Prisma, Settings } from '@prisma/client';
-import { add, sub } from 'date-fns';
+import { Contract, Office, Prisma, Settings } from '@prisma/client';
+import { addDays, subDays } from 'date-fns';
 import { db } from './db';
 
 export const CORN_ID = 'contract-mis-cron';
@@ -69,33 +69,44 @@ async function withServerEvent() {
   };
 }
 
+function compareToToday(endDate: Date): boolean {
+  let today = new Date();
+
+  let isYearSame = today.getFullYear() === endDate.getFullYear();
+  let isMonthSame = today.getMonth() === endDate.getMonth();
+  let isDaySame = today.getDate() === endDate.getDate();
+
+  return isYearSame && isMonthSame && isDaySame;
+}
+
 async function fetchContractsWithThresholds(
   office: Office,
   settings: Settings
 ) {
-  const findContracts = async (where: Prisma.ContractWhereInput = {}) => {
-    return await db.contract.findMany({
+  const findContracts = async (
+    where: Prisma.ContractWhereInput = {},
+    filter: (contarct: Contract) => boolean = () => true
+  ) => {
+    // auto filtering in the js land because
+    // cannot figure out a way to do it in postgresql
+    let contracts = await db.contract.findMany({
       where: {
         isContractClosed: false,
         officeId: office.id,
         ...where,
       },
     });
+
+    return contracts.filter(filter);
   };
 
-  // new Date() + thresold =>  Date: x
-  // completionDate => Date: y
-
-  // new Date() - completionDate() == threshold
-  // new Date() - 1, new Date()
-
   const thresholds = {
-    eot: settings.contractorThreshold,
-    pbg: settings.contractorThreshold,
-    insurance: settings.insuranceThreshold,
-    workSchedule: settings.workScheduleThreshold,
-    pbgBank: settings.bankThreshold,
-    workScheduleBank: settings.bankThreshold,
+    eot: settings.contractorThreshold + 1,
+    pbg: settings.contractorThreshold + 1,
+    insurance: settings.insuranceThreshold + 1,
+    workSchedule: settings.workScheduleThreshold + 1,
+    pbgBank: settings.bankThreshold + 1,
+    workScheduleBank: settings.bankThreshold + 1,
   };
 
   let [
@@ -106,63 +117,109 @@ async function fetchContractsWithThresholds(
     pbgContractsForBank,
     workScheduleContractsForBank,
   ] = await Promise.all([
-    findContracts({
-      intendedCompletionDate: {
-        equals: add(new Date(), { days: thresholds.eot }),
-        gte: sub(new Date(), { days: 1 }),
+    findContracts(
+      {
+        intendedCompletionDate: {
+          lte: addDays(new Date(), thresholds.eot),
+          gte: subDays(new Date(), 1),
+        },
       },
-    }),
-    findContracts({
-      pbgCompletionDate: {
-        equals: add(new Date(), { days: thresholds.pbg }),
-        gte: sub(new Date(), { days: 1 }),
+      (contract) => {
+        return compareToToday(
+          subDays(contract.intendedCompletionDate, thresholds.eot)
+        );
+      }
+    ),
+    findContracts(
+      {
+        pbgCompletionDate: {
+          lte: addDays(new Date(), thresholds.pbg),
+          gte: subDays(new Date(), 1),
+        },
       },
-    }),
-    findContracts({
-      insuranceCompletionDate: {
-        equals: add(new Date(), { days: thresholds.insurance }),
-        gte: sub(new Date(), { days: 1 }),
+      (contract) => {
+        return compareToToday(
+          subDays(contract.pbgCompletionDate, thresholds.pbg)
+        );
+      }
+    ),
+    findContracts(
+      {
+        insuranceCompletionDate: {
+          lte: addDays(new Date(), thresholds.insurance),
+          gte: subDays(new Date(), 1),
+        },
       },
-    }),
-    findContracts({
-      workScheduleEnd: {
-        equals: add(new Date(), { days: thresholds.workSchedule }),
-        gte: sub(new Date(), { days: 1 }),
+      (contract) => {
+        return compareToToday(
+          subDays(contract.insuranceCompletionDate, thresholds.insurance)
+        );
+      }
+    ),
+    findContracts(
+      {
+        workScheduleEnd: {
+          lte: addDays(new Date(), thresholds.workSchedule),
+          gte: subDays(new Date(), 1),
+        },
       },
-    }),
-    findContracts({
-      pbgCompletionDate: {
-        equals: add(new Date(), { days: thresholds.pbgBank }),
-        gte: sub(new Date(), { days: 1 }),
+      (contract) => {
+        return compareToToday(
+          subDays(contract.workScheduleEnd, thresholds.workSchedule)
+        );
+      }
+    ),
+    findContracts(
+      {
+        pbgCompletionDate: {
+          lte: addDays(new Date(), thresholds.pbgBank),
+          gte: subDays(new Date(), 1),
+        },
       },
-    }),
-    findContracts({
-      workScheduleEnd: {
-        equals: add(new Date(), { days: thresholds.workScheduleBank }),
-        gte: sub(new Date(), { days: 1 }),
+      (contract) => {
+        return compareToToday(
+          subDays(contract.pbgCompletionDate, thresholds.pbgBank)
+        );
+      }
+    ),
+    findContracts(
+      {
+        workScheduleEnd: {
+          lte: addDays(new Date(), thresholds.workScheduleBank),
+          gte: subDays(new Date(), 1),
+        },
       },
-    }),
+      (contract) => {
+        return compareToToday(
+          subDays(contract.workScheduleEnd, thresholds.workScheduleBank)
+        );
+      }
+    ),
   ]);
 
-  console.log({
-    thresholds,
-    eotContractsForContractor,
-    pbgContractsForContractor,
-    insuraceContractsForContractor,
-    workScheduleContractsForContractor,
-    pbgContractsForBank,
-    workScheduleContractsForBank,
-  });
-
   return {
-    eotContractsForContractor,
-    pbgContractsForContractor,
-    insuraceContractsForContractor,
-    workScheduleContractsForContractor,
-    pbgContractsForBank,
-    workScheduleContractsForBank,
+    eotContractorBucket: eotContractsForContractor,
+    pbgContractorBucket: pbgContractsForContractor,
+    insuranceContractorBucket: insuraceContractsForContractor,
+    workScheduleContractorBucket: workScheduleContractsForContractor,
+    pbgBankBucket: pbgContractsForBank,
+    workScheduleBankBucket: workScheduleContractsForBank,
   };
 }
+
+type OfficeBuckets = {
+  id: string;
+  office: Office;
+  settings: Settings;
+  buckets: {
+    eotContractorBucket: Contract[];
+    pbgContractorBucket: Contract[];
+    insuranceContractorBucket: Contract[];
+    workScheduleContractorBucket: Contract[];
+    pbgBankBucket: Contract[];
+    workScheduleBankBucket: Contract[];
+  };
+};
 
 async function automaticNofiticationSystem() {
   // create an entry on the event to
@@ -179,44 +236,56 @@ async function automaticNofiticationSystem() {
 
   await serverEvent.setOfficeEvents(allOfficeWithSettings.length);
 
-  let eotBucket = [];
-  let insuranceBucket = [];
-  let pbgBucket = [];
-  let workScheduleBucket = [];
+  let officeGroupingBuckets: OfficeBuckets[] = [];
 
-  // bank buckets
-  let pbgBankBucket = [];
-  let workScheduleBankBucket = [];
+  let totalContractEvents = 0;
 
-  // chunk the office
+  // fetch all the contracts
   for (let office of allOfficeWithSettings) {
     let {
-      eotContractsForContractor,
-      insuraceContractsForContractor,
-      pbgContractsForContractor,
-      workScheduleContractsForContractor,
-      pbgContractsForBank,
-      workScheduleContractsForBank,
+      eotContractorBucket,
+      insuranceContractorBucket,
+      pbgBankBucket,
+      pbgContractorBucket,
+      workScheduleBankBucket,
+      workScheduleContractorBucket,
     } = await fetchContractsWithThresholds(office, office.settings);
 
-    eotBucket.push(...eotContractsForContractor);
-    insuranceBucket.push(...insuraceContractsForContractor);
-    pbgBucket.push(...pbgContractsForContractor);
-    workScheduleBucket.push(...workScheduleContractsForContractor);
-    pbgBankBucket.push(...pbgContractsForBank);
-    workScheduleBankBucket.push(...workScheduleContractsForBank);
+    // (for) events
+    let currentOfficeContractEvents = [
+      eotContractorBucket,
+      insuranceContractorBucket,
+      pbgBankBucket,
+      pbgContractorBucket,
+      workScheduleBankBucket,
+      workScheduleContractorBucket,
+    ].reduce((acc, total) => acc + total.length, 0);
+
+    // we can skip add these data in memory because these office don't have anything
+    if (currentOfficeContractEvents == 0) continue;
+
+    totalContractEvents += currentOfficeContractEvents;
+
+    officeGroupingBuckets = [
+      ...officeGroupingBuckets,
+      {
+        id: office.id,
+        office,
+        settings: office.settings,
+        buckets: {
+          eotContractorBucket,
+          insuranceContractorBucket,
+          pbgBankBucket,
+          pbgContractorBucket,
+          workScheduleBankBucket,
+          workScheduleContractorBucket,
+        },
+      },
+    ];
   }
 
-  await serverEvent.setContractEvents(
-    [
-      eotBucket,
-      insuranceBucket,
-      pbgBucket,
-      workScheduleBucket,
-      pbgBankBucket,
-      workScheduleBankBucket,
-    ].reduce((acc, total) => acc + total.length, 0)
-  );
+  console.dir({ officeGroupingBuckets }, { depth: null });
+  await serverEvent.setContractEvents(totalContractEvents);
 }
 
 async function startScheduler() {
