@@ -18,6 +18,7 @@ type SendMailProps = {
   to: string;
   subject: string;
   text: string;
+  cc?: string;
 };
 
 export async function sendMail(props: SendMailProps) {

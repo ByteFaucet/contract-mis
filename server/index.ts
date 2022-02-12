@@ -8,7 +8,7 @@ import morgan from 'morgan';
 import basicAuth from 'express-basic-auth';
 import compression from 'compression';
 
-import { CORN_ID } from './cron';
+import { CORN_ID, startScheduler } from './scheduler';
 
 // constants
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
@@ -44,6 +44,8 @@ app.use(
 
 // (log)
 app.use(morgan(MODE === 'production' ? 'combined' : 'dev'));
+
+// startScheduler();
 
 // needs to handle all verbs (GET, POST, etc.)
 // (note): Register router must be protected by the basic auth for production

@@ -11,8 +11,8 @@ faker.seed(252306);
 function generateContract() {
   return {
     intendedCompletionDate: faker.date.between(
-      new Date(2022, 1, 1),
-      new Date(2024, 1, 1)
+      new Date('2022-01-01'),
+      new Date('2024-01-01')
     ),
     amount: parseFloat(faker.commerce.price(5_00_000, 100_000_000)),
     contractorName: faker.name.findName(),
@@ -26,26 +26,26 @@ function generateContract() {
     insuranceAmount: parseFloat(faker.commerce.price(5_00_000, 10_00_000)),
     insuranceCompanyName: faker.name.findName(),
     insuranceCompletionDate: faker.date.between(
-      new Date(2022, 1, 1),
-      new Date(2024, 1, 1)
+      new Date('2022-01-01'),
+      new Date('2024-01-01')
     ),
     insuranceCompanyEmail: faker.internet.email(),
     insuranceDescription: faker.lorem.words(20),
     insuranceIssuedDate: faker.date.between(
-      new Date(2022, 1, 1),
-      new Date(2024, 1, 1)
+      new Date('2022-01-01'),
+      new Date('2024-01-01')
     ),
 
     pbgNo: faker.phone.phoneNumber('98########'),
     pbgDescription: faker.lorem.words(20),
     pbgAmount: parseFloat(faker.commerce.price(5_00_000, 100_000_000)),
     pbgCompletionDate: faker.date.between(
-      new Date(2022, 1, 1),
-      new Date(2024, 1, 1)
+      new Date('2022-01-01'),
+      new Date('2024-01-01')
     ),
     pbgIssuedDate: faker.date.between(
-      new Date(2022, 1, 1),
-      new Date(2024, 1, 1)
+      new Date('2022-01-01'),
+      new Date('2024-01-01')
     ),
     contractNo: faker.internet.mac(),
     pbgBankEmail: faker.internet.email(),
@@ -54,12 +54,12 @@ function generateContract() {
     workScheduleBankName: faker.name.findName(),
     workFineAmount: parseFloat(faker.commerce.price(50_000, 1_00_000)),
     workScheduleEnd: faker.date.between(
-      new Date(2022, 1, 1),
-      new Date(2024, 1, 1)
+      new Date('2022-01-01'),
+      new Date('2024-01-01')
     ),
     workScheduleStart: faker.date.between(
-      new Date(2022, 1, 1),
-      new Date(2024, 1, 1)
+      new Date('2022-01-01'),
+      new Date('2024-01-01')
     ),
   };
 }

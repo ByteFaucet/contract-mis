@@ -38,6 +38,7 @@ enum BusinessFlow {
 enum EventStatus {
   PENDING
   DELIVERED
+  FAILED
 }
 
 // this might be changed
@@ -77,13 +78,18 @@ model Office {
   remainingSMS   Int @default(1000)
   remainingEmail Int @default(1000)
 
+
+  // by default only maintainece team can start the automation
+  isAutomationBlocked Boolean @default(true)
+
   users                     User[]
   contracts                 Contract[]
   advancedPaymentGuarantees AdvancedPaymentGuarantee[]
   settings                  Settings                   @relation(fields: [settingsId], references: [id])
 
   // references
-  settingsId String @unique
+  settingsId String   @unique
+  Events     Events[]
 }
 
 model User {
@@ -93,10 +99,9 @@ model User {
   lastLoginDate DateTime @default(now())
   password      String
 
-  isAutomationBlocked Boolean @default(false)
-  isBlocked           Boolean @default(false)
-  isActive            Boolean @default(true)
-  isFirstPasswordSet  Boolean @default(false)
+  isBlocked          Boolean @default(false)
+  isActive           Boolean @default(true)
+  isFirstPasswordSet Boolean @default(false)
 
   email       String   @unique
   name        String?
@@ -236,4 +241,23 @@ model Events {
   flow         BusinessFlow
   type         EventType    @default(AUTOMATIC)
   status       EventStatus  @default(PENDING)
+
+  office   Office @relation(fields: [officeId], references: [id])
+  officeId String
+}
+
+// For tracking the automatic system
+model ServerEvents {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  totalOfficeEvents   Int @default(0)
+  totalContractEvents Int @default(0)
+  totalSMSEvents      Int @default(0)
+  totalEmailEvents    Int @default(0)
+
+  totalSuccessEvents Int @default(0)
+  totalPendingEvents Int @default(0)
+  totalFailedEvents  Int @default(0)
 }

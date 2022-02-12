@@ -19,7 +19,7 @@ export async function sendSMS(props: SMSProps) {
   const params = new URLSearchParams({
     // (todo): Must be able to change this according the office name later on.
     // make sure you create an account in SparrowSMS first.
-    from: 'Demo',
+    from: 'Contract Management Information System',
     to,
     text,
     token: SPARROW_TOKEN,
@@ -45,5 +45,6 @@ export async function sendSMS(props: SMSProps) {
     return json;
   } catch (error) {
     console.log('[Error Sending SMS]: ', error);
+    throw error;
   }
 }

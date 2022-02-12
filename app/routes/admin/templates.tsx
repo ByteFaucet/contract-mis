@@ -4,27 +4,25 @@ import { DuplicateIcon, EyeIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
 import { useRef, useState } from 'react';
 import { json, LoaderFunction, useLoaderData } from 'remix';
-import invariant from 'tiny-invariant';
 import { AppHeader } from '~/components/common';
-import { authenticator } from '~/services/auth/index.server';
-import { getUser } from '~/services/user/index.server';
-import {
-  generateEtag,
-  getEmailTemplates,
-  notModified,
-} from '~/utils/etag.server';
+import { getAllTemplates } from '~/services/templates.server';
+
+import { generateEtag, notModified } from '~/utils/etag.server';
 import { requireUser } from '~/utils/requireUser.server';
 
 export let loader: LoaderFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
-    let etag = generateEtag(`${JSON.stringify(user.office, null, 2)}`);
-    let notModifiedResponse = notModified(request, etag);
+    let dir = await getAllTemplates(user.office);
+    let etag = generateEtag(
+      `${JSON.stringify(user.office, null, 2)}-%%${dir}%%`
+    );
 
+    let notModifiedResponse = notModified(request, etag);
     if (notModifiedResponse) return notModifiedResponse;
 
     return json(
       {
-        dir: await getEmailTemplates(user.office),
+        dir,
       },
       {
         headers: {
