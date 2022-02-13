@@ -65,7 +65,8 @@ export let action: ActionFunction = async ({ request, params }) => {
           let {
             _action: newAction,
             contractId: createContractId,
-
+            // (todo): remove this
+            officeId: createOfficeId,
             ...createAPGData
           } = newAPGSchema.parse(form);
 
@@ -94,8 +95,9 @@ export let action: ActionFunction = async ({ request, params }) => {
           let {
             _action: editAction,
             id,
+            // (todo): remove this
+            officeId: editOfficeId,
             contractId: updateContractId,
-
             ...updateAPGData
           } = editAPGSchema.parse(form);
 
