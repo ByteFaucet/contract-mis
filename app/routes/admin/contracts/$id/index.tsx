@@ -1,6 +1,6 @@
 // remix
 import { Group, Button, Anchor } from '@mantine/core';
-import { json, LoaderFunction, useLoaderData, useOutletContext } from 'remix';
+import { json, LoaderFunction, useLoaderData } from 'remix';
 import { Link } from '~/components/common/remix';
 
 import { PencilIcon } from '@primer/octicons-react';
@@ -85,7 +85,7 @@ export default function ContractDetailsRoute() {
           ) : (
             <Anchor
               component={Link}
-              prefetch='render'
+              prefetch='intent'
               to='edit'
               preserveParams
               variant='link'
