@@ -318,7 +318,9 @@ export default function ContractsLayout() {
       status,
     });
 
-    let shouldShowStatus = !parsed.success;
+    console.log({ search });
+
+    let shouldShowStatus = !parsed.success || Boolean(search);
 
     if (parsed.success) {
       let { data } = parsed;
@@ -443,7 +445,7 @@ export default function ContractsLayout() {
         },
       },
     ];
-  }, [settings, hasFilters]);
+  }, [settings, hasFilters, search]);
 
   const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
     // @ts-ignore

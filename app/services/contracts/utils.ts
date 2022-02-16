@@ -234,7 +234,6 @@ async function withFilter(
   officeId: string,
   props?: Partial<FindContractProps>
 ): Promise<Prisma.ContractWhereInput> {
-  console.log({ props });
   let searchParty: Prisma.ContractWhereInput = props?.search
     ? {
         OR: [
@@ -293,11 +292,6 @@ async function withFilter(
     whereInput = {
       isContractClosed: true,
     };
-
-  console.log({
-    searchParty,
-    whereInput,
-  });
 
   return {
     ...searchParty,
