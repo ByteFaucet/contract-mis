@@ -72,6 +72,15 @@ type LoaderData = {
 
 type TableCell = { row: { original: Contract } };
 
+type SearchParamsProps = {
+  total?: string;
+  page?: string;
+  search?: string;
+  flow?: Exclude<TFlow, 'eot'>;
+  global?: TContractStatus;
+  status?: TFlowStatus;
+};
+
 const STATUS_COLOR_MAP = {
   expired: {
     label: 'Expired',
@@ -99,14 +108,7 @@ export const loader: LoaderFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
     let { total, page, search, flow, global, status } = Object.fromEntries(
       new URL(request.url).searchParams
-    ) as {
-      total?: string;
-      page?: string;
-      search?: string;
-      flow?: Exclude<TFlow, 'eot'>;
-      global?: TContractStatus;
-      status?: TFlowStatus;
-    };
+    ) as SearchParamsProps;
 
     let contracts = await findManyContracts(user.office.id, {
       total: parseInt(total ?? '10'),
@@ -289,7 +291,7 @@ function ActiveFilters() {
 }
 
 export default function ContractsLayout() {
-  const { contracts, count, totalCount } = useLoaderData<LoaderData>();
+  const { contracts, totalCount } = useLoaderData<LoaderData>();
 
   const submit = useSubmit();
 
@@ -356,12 +358,12 @@ export default function ContractsLayout() {
         accessor: 'amount',
       },
       {
-        Header: 'Contractor Email',
-        accessor: 'contractorEmail',
+        Header: 'Project Name',
+        accessor: 'projectName',
       },
       {
-        Header: 'Contractor Mobile Number',
-        accessor: 'contractorPhone',
+        Header: 'Project Location',
+        accessor: 'projectLocation',
       },
       {
         Header: 'Completion Date',
