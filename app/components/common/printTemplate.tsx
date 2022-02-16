@@ -2,6 +2,7 @@ import { Button, Modal, TextInput } from '@mantine/core';
 import { DuplicateIcon } from '@primer/octicons-react';
 import { useMemo, useRef, useState } from 'react';
 import hbs from 'handlebars';
+import { Form } from 'remix';
 
 type PrintTemplateWithDataButtonProps = {
   template: string;
@@ -45,11 +46,13 @@ function PrintTemplateWithDataButton({
     setModalOpen(false);
   };
 
-  template = useMemo(() => {
+  let parsedTemplate = useMemo(() => {
+    if (!chana && chana?.length === 0) return;
+
     return hbs.compile(template)({
       chanaNo: chana,
     });
-  }, [chana]);
+  }, [chana, template]);
 
   return (
     <>
@@ -66,41 +69,50 @@ function PrintTemplateWithDataButton({
         opened={isModalOpen}
         onClose={() => setModalOpen(false)}
       >
-        <TextInput
-          label={'च. नं '}
-          required
-          onChange={(event) => setChana(event.target.value)}
-          description={'Please add च. नं '}
-        />
+        <Form
+          onSubmit={(event) => {
+            let form = new FormData(event.currentTarget);
+            event.preventDefault();
+            setChana(form.get('chana') as string);
+          }}
+        >
+          <TextInput
+            label={'च. नं '}
+            required
+            name='chana'
+            description={'Please add च. नं '}
+          />
+          <div className='sm:flex sm:flex-row-reverse mt-4'>
+            <Button
+              fullWidth
+              color='indigo'
+              leftIcon={<DuplicateIcon />}
+              onClick={printTemplate}
+              type='submit'
+            >
+              Print
+            </Button>
 
-        <div className='px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse mt-4'>
-          <Button
-            color='indigo'
-            fullWidth
-            leftIcon={<DuplicateIcon />}
-            onClick={printTemplate}
-            disabled={!Boolean(chana) && !isLoaded}
-          >
-            Print
-          </Button>
-
-          <Button
-            variant='outline'
-            data-autofocus
-            className='mr-2'
-            onClick={() => setModalOpen((state) => false)}
-          >
-            Cancel
-          </Button>
-        </div>
+            <Button
+              fullWidth
+              variant='outline'
+              data-autofocus
+              className='mr-2'
+              onClick={() => setModalOpen((state) => false)}
+            >
+              Cancel
+            </Button>
+          </div>
+        </Form>
       </Modal>
-      {chana && (
+      {parsedTemplate && (
         <iframe
           ref={iframeRef}
+          key={parsedTemplate}
           hidden
           onLoad={() => setIsLoaded(true)}
           className='hidden'
-          srcDoc={template}
+          srcDoc={parsedTemplate}
         ></iframe>
       )}
     </>
