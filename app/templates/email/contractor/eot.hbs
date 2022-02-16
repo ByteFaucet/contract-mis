@@ -45,7 +45,7 @@
   <section class="flex justify-between mt-12">
     <div>
       <p class="text-[red]">प.सं. {{ officePaSha }}</p>
-      <p class="text-[red]">च.नं.</p>
+      <p class="text-[red]">च.नं. {{ chanaNo }}</p>
     </div>
     <div class="flex">
       <p class="text-[red]">मिति:</p>
@@ -69,8 +69,7 @@
 
   <section class="flex justify-between mt-12">
     <p class="first-letter:ml-32 leading-loose text-justify">
-      यस कार्यलयसंग भएको {{ projectName }} संलता नं {{ contractNo }} को म्याद सकिन लागेकोले अबिलम्ब म्याद थप गरि पेश
-      गर्नुहोला ।
+      यस कार्यलयसंग भएको योजना {{  projectName }} (Contract ID: {{ contractNo }} ) को म्याद मिति:{{ contractEOTSubmissionDate }} मा सकिन सकिने हुँदाअबिलम्ब म्याद थप गरि पेश गर्नुहोला ।
     </p>
   </section>
 

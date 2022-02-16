@@ -36,7 +36,6 @@
       </p>
       <p class="text-sm text-[red]">{{ province }}, {{ district }}</p>
     </section>
-
     <section>
       <span class="text-[red] mr-2">फोन नं.:</span>
       ०१–५५५१६३७
@@ -46,7 +45,7 @@
   <section class="flex justify-between mt-12">
     <div>
       <p class="text-[red]">प.सं. {{ officePaSha }}</p>
-      <p class="text-[red]">च.नं.</p>
+      <p class="text-[red]">च.नं. {{ chanaNo }}</p>
     </div>
     <div class="flex">
       <p class="text-[red]">मिति:</p>
@@ -68,13 +67,16 @@
 
   <section class="flex justify-between mt-12">
     <p class="first-letter:ml-32 leading-loose text-justify">
-      यस बैंकमा जारी नं {{ contractNo }} भएको {{ projectName }} को Work Schedule को
-      म्याद भोलि सकिने भएकोले नयाँ Work Schedule को लागि सम्बन्धित कम्पनी सँग
-      अनुरोध गरिएकोमा निजले हालसम्म पनि नलाएको हुँदा भोलि म्याद सकिनु अगाडी यस
-      कार्यालयको को. ले. नि. का. मा रहेको खाता नं {{ bankAccountNumber }} मा रकम जम्मा
-      गरि जानकारी दिनु हुन अनुरोध गरिन्छ ।
+        यस बैंकमा जारी नं (Contract ID: {{ contractNo }}) भएको योजना {{ projectName }} को Work Schedule को
+        म्याद {{ tomorrowInNepali }} मा सकिने भएकोले नयाँ Work Schedule को लागि सम्बन्धित कम्पनी सँग
+        अनुरोध गरिएकोमा निजले हालसम्म पनि नलाएको हुँदा मिति: {{ bankSubmissionDate }} अगाडी यस
+        कार्यालयको को. ले. नि. का. मा रहेको खाता नं {{ bankAccountNumber }} मा रकम जम्मा
+        गरि जानकारी दिनु हुन अनुरोध गरिन्छ ।
     </p>
   </section>
+    <section class="flex justify-between mt-12">
+      <p>बोधार्थ: श्री {{ contractorName }},{{ contractorAddress }}</p>
+    </section>
 
   <section class="leading-loose mt-16 grid justify-end text-center">
     {{#if officeSign }}

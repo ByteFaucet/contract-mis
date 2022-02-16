@@ -1,4 +1,4 @@
-<!DOCTYPE htm l>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -35,7 +35,7 @@
       </p>
       <p class="text-sm text-[red]">{{ province }}, {{ district }}</p>
     </section>
-
+   
     <section>
       <span class="text-[red] mr-2">फोन नं.:</span>
       ०१–५५५१६३७
@@ -45,7 +45,7 @@
   <section class="flex justify-between mt-12">
     <div>
       <p class="text-[red]">प.सं. {{ officePaSha }}</p>
-      <p class="text-[red]">च.नं.</p>
+      <p class="text-[red]">च.नं. {{ chanaNo }}</p>
     </div>
     <div class="flex">
       <p class="text-[red]">मिति:</p>
@@ -67,13 +67,18 @@
 
   <section class="flex justify-between mt-12">
     <p class="first-letter:ml-32 leading-loose text-justify">
-      यस बैंकमा जारी नं {{ no }} भएको Advance Payment Gurantee को म्याद भोलि
-      सकिने भएकोले, म्याद थपको लागि सम्बन्धित कम्पनीसँग अनुरोध गरिएकोमा निजले
-      हालसम्म पनि नविकरण गरि नल्याएको कारणले भोलि म्याद सकिनु अगाडी यस
-      कार्यालयको को. ले. नि. का. मा रहेको खाता नं {{ bankAccountNumber }} मा रकम जम्मा
-      गरि जानकारी दिनुहुन अनुरोध गरिन्छ ।
+       यस बैंकमा जारी नं (APG.No: {{ no }} भएको योजना {{ projectName }} को Advance Payment Gurantee को म्याद {{
+        tomorrowInNepali }} सकिने भएकोले, म्याद थपको लागि सम्बन्धित कम्पनीसँग
+        अनुरोध गरिएकोमा निजले हालसम्म पनि नविकरण गरि नल्याएको कारणले मिति:{{
+        bankSubmissionDate }} अगाडी यस कार्यालयको को. ले. नि. का. मा रहेको खाता नं
+        {{ bankAccountNumber }} मा रकम जम्मा गरि जानकारी दिनुहुन अनुरोध गरिन्छ ।
     </p>
   </section>
+
+   <section class="flex justify-between mt-12">
+      <p>बोधार्थ: श्री {{ contractorName }},{{ contractorAddress }}</p>
+    </section>
+
 
   <section class="leading-loose mt-16 grid justify-end text-center">
     {{#if officeSign }}
