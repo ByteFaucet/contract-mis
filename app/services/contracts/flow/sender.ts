@@ -1,6 +1,6 @@
 import { BusinessFlow, EventType, TemplateType } from '@prisma/client';
 import { db } from '~/utils/db.server';
-import * as Transport from '~/services/core';
+import * as Transport from '~/services/core/index.server';
 
 type TransportFlowProps = {
   officeId: string;
