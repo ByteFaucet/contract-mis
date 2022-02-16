@@ -87,8 +87,8 @@ function PrintTemplateWithDataButton({
           })}
         >
           <TextInput
-            label={'च. नं '}
-            description={'Please add च. नं '}
+            label={'च. नं'}
+            description={'Please add च. नं'}
             {...register('chana', {
               required: 'च. नं  Required',
             })}
@@ -103,9 +103,9 @@ function PrintTemplateWithDataButton({
               type='submit'
             >
               {!chana || !chana.length
-                ? 'Waiting for chana'
+                ? 'Waiting for च. नं'
                 : !isLoaded
-                ? 'Loading Template...'
+                ? 'Loading...'
                 : 'Print'}
             </Button>
 
