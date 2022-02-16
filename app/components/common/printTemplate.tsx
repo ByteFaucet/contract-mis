@@ -88,6 +88,7 @@ function PrintTemplateWithDataButton({
         >
           <TextInput
             label={'च. नं'}
+            data-autofocus
             description={'Please add च. नं'}
             {...register('chana', {
               required: 'च. नं  Required',
@@ -97,15 +98,16 @@ function PrintTemplateWithDataButton({
           <div className='sm:flex sm:flex-row-reverse mt-4'>
             <Button
               fullWidth
-              data-autofocus
-              disabled={!isLoaded || !chana || !chana.length}
+              disabled={
+                !isLoaded || !chana || !chana.length || !iframeRef.current
+              }
               color='indigo'
               leftIcon={<DuplicateIcon />}
               type='submit'
             >
               {!chana || !chana.length
                 ? 'Waiting for च. नं'
-                : !isLoaded
+                : !iframeRef.current || !isLoaded
                 ? 'Loading...'
                 : 'Print'}
             </Button>

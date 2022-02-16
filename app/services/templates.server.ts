@@ -6,6 +6,8 @@ import path from 'path';
 import hbs from 'handlebars';
 
 import emblem from '../../public/assets/Emblem-Nepal.png';
+import { add } from 'date-fns';
+import { toNepaliNumberString } from '~/utils/form';
 
 async function* walk(dir: string): any {
   for await (const d of await fs.opendir(dir)) {
@@ -73,6 +75,21 @@ async function getEmailTemplatesForContract(
         insuranceCompanyName: contract.insuranceCompanyName,
         workScheduleBankName: contract.workScheduleBankName,
         bankAccountNumber: office.bankAccountNumber,
+        contractorAddress: contract.contractorAddress,
+        officePhoneNumber: toNepaliNumberString(office.phoneNumber),
+        // dates,
+        apgSubmissionDate: new NepaliDate(
+          add(new Date(), { days: office.settings.contractorThreshold })
+        ).format('YYYY/MM/DD', 'np'),
+        insuranceSubmissionDate: new NepaliDate(
+          add(new Date(), { days: office.settings.insuranceThreshold })
+        ).format('YYYY/MM/DD', 'np'),
+        contractEOTSubmissionDate: new NepaliDate(
+          add(new Date(), { days: office.settings.contractorThreshold })
+        ).format('YYYY/MM/DD', 'np'),
+        bankSubmissionDate: new NepaliDate(
+          add(new Date(), { days: office.settings.bankThreshold })
+        ).format('YYYY/MM/DD', 'np'),
       });
     }
 
@@ -123,6 +140,7 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         officeSign: office.officeHeadSign,
         officeStamp: office.officeStamp,
         officeHeadPost: office.postOfficeHead.split('\n'),
+        officePhoneNumber: toNepaliNumberString(office.phoneNumber),
         pbgBankName: '...........................',
         contractorName: '...........................',
         projectName: '...........................',
@@ -134,7 +152,22 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         bankName: '...........................',
         insuranceCompanyName: '...........................',
         workScheduleBankName: '...........................',
+        chanaNo: '.........',
+        contractorAddress: '...........................',
         bankAccountNumber: office.bankAccountNumber,
+        // dates
+        apgSubmissionDate: new NepaliDate(
+          add(new Date(), { days: office.settings.contractorThreshold })
+        ).format('YYYY/MM/DD', 'np'),
+        insuranceSubmissionDate: new NepaliDate(
+          add(new Date(), { days: office.settings.insuranceThreshold })
+        ).format('YYYY/MM/DD', 'np'),
+        contractEOTSubmissionDate: new NepaliDate(
+          add(new Date(), { days: office.settings.contractorThreshold })
+        ).format('YYYY/MM/DD', 'np'),
+        bankSubmissionDate: new NepaliDate(
+          add(new Date(), { days: office.settings.bankThreshold })
+        ).format('YYYY/MM/DD', 'np'),
       });
     }
 

@@ -13,7 +13,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
-      font: "Noto Sans", 'sans-serif'
+      font: "Noto Sans", 'sans-serif' !important;
     }
   </style>
 
@@ -39,7 +39,7 @@
 
     <section>
       <span class="text-[red] mr-2">फोन नं.:</span>
-      ०१–५५५१६३७
+      {{ officePhoneNumber }}
     </section>
   </section>
   <!-- pasa chana -->
@@ -68,8 +68,10 @@
 
   <section class="flex justify-between mt-12">
     <p class="first-letter:ml-32 leading-loose text-justify">
-      यस कार्यलयसंग तपाई {{ contractorName }} को भएको योजना {{  projectName }} (Contract ID: {{ contractNo }} ) को Insurance(Insurance No:{{ insuranceNo }}) को म्याद सकिन लागेकोले अबिलम्ब म्याद थप गरि पेश गर्नुहोला ।
-        अन्यथा म्याद सकिन एक दिन अगाडी (मिति:{{ InsuranceSubmissionDate }}) मा वीमा कम्पनीबाट Claim गरि Insurance बापतको रकम फिर्ता लिइने व्येहोरा जानकारी गराइन्छ ।
+      यस कार्यलयसंग तपाई {{ contractorName }} को भएको योजना {{ projectName }} (Contract ID: {{ contractNo }} ) को
+      Insurance(Insurance No:{{ insuranceNo }}) को म्याद सकिन लागेकोले अबिलम्ब म्याद थप गरि पेश गर्नुहोला ।
+      अन्यथा म्याद सकिन एक दिन अगाडी (मिति:{{ insuranceSubmissionDate }}) मा वीमा कम्पनीबाट Claim गरि Insurance बापतको
+      रकम फिर्ता लिइने व्येहोरा जानकारी गराइन्छ ।
     </p>
   </section>
 
