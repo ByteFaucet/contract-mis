@@ -318,8 +318,6 @@ export default function ContractsLayout() {
       status,
     });
 
-    console.log({ search });
-
     let shouldShowStatus = !parsed.success || Boolean(search);
 
     if (parsed.success) {

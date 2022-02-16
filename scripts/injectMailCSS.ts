@@ -26,7 +26,6 @@ async function* walk(dir: string): any {
     if (!templatePath.endsWith('.hbs') && !templatePath.endsWith('.txt'))
       continue;
 
-    console.log(path.join(process.cwd(), 'app', 'templates', 'core', path.sep));
     let [output, to, flow] = templatePath
       .replace(
         path.join(process.cwd(), 'app', 'templates', 'core', path.sep),
