@@ -4,6 +4,7 @@ import { ContentSection } from '../sections/ContentSection';
 import { mapDateToStatus } from '~/utils/status';
 import { useUser } from '~/hooks';
 import { PrintTemplateWithDataButton } from '~/components/common';
+import NepaliDate from 'nepali-date-converter';
 
 function InsuranceAndWork(
   insuranceAndWorkProps: Pick<
@@ -121,6 +122,9 @@ function InsuranceAndWork(
                 <PrintTemplateWithDataButton
                   template={insuranceTemplate}
                   label='Print Insurance Email Template'
+                  pdfTitle={`Insurance [${insuranceNo}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
                 />
               )}
             </section>
@@ -179,12 +183,18 @@ function InsuranceAndWork(
                 <PrintTemplateWithDataButton
                   template={contractorWorkScheduleTemplate}
                   label='Print Contractor WorkSchedule Email'
+                  pdfTitle={`Contractor WorkSchedule [Rs. ${workFineAmount}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
                 />
               )}
               {bankWorkScheduleTemplate && (
                 <PrintTemplateWithDataButton
                   template={bankWorkScheduleTemplate}
                   label='Print Bank WorkSchedule Email'
+                  pdfTitle={`Contractor Bank WorkSchedule [Rs. ${workFineAmount}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
                 />
               )}
             </section>

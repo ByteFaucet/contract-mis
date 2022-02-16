@@ -6,6 +6,7 @@ import { ContentSection } from '../sections/ContentSection';
 
 import hbs from 'handlebars';
 import { PrintTemplateWithDataButton } from '~/components/common';
+import NepaliDate from 'nepali-date-converter';
 
 function APGDetails(
   apg: AdvancedPaymentGuarantee & {
@@ -92,12 +93,18 @@ function APGDetails(
             <PrintTemplateWithDataButton
               template={contractorAPGEmailTemplate}
               label='Print Contractor APG Email'
+              pdfTitle={`Contractor APG [${no}]-[${new NepaliDate(
+                new Date()
+              ).format('ddd DD, MMMM YYYY', 'np')}]`}
             />
           )}
           {bankAPGEmailTemplate && (
             <PrintTemplateWithDataButton
               template={bankAPGEmailTemplate}
               label='Print Bank APG Email'
+              pdfTitle={`Contract Bank APG [${no}]-[${new NepaliDate(
+                new Date()
+              ).format('ddd DD, MMMM YYYY', 'np')}]`}
             />
           )}
         </section>

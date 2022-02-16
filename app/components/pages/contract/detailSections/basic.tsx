@@ -4,6 +4,7 @@ import { PrintTemplateWithDataButton } from '~/components/common';
 import { useUser } from '~/hooks';
 import { mapDateToStatus } from '~/utils/status';
 import { ContentSection } from '../sections/ContentSection';
+import NepaliDate from 'nepali-date-converter';
 
 function BasicDetails(
   basic: Pick<
@@ -117,6 +118,9 @@ function BasicDetails(
             <PrintTemplateWithDataButton
               template={contractorEotTemplate}
               label='Print Contractor Eot Email'
+              pdfTitle={`Intendend Completion [${contractNo}]-[${new NepaliDate(
+                new Date()
+              ).format('ddd DD, MMMM YYYY', 'np')}]`}
             />
           </section>
         )}

@@ -5,6 +5,8 @@ import { useUser } from '~/hooks';
 import { mapDateToStatus } from '~/utils/status';
 import { ContentSection } from '../sections/ContentSection';
 
+import NepaliDate from 'nepali-date-converter';
+
 function PBGDetails(
   pbg: Pick<
     Contract,
@@ -93,12 +95,18 @@ function PBGDetails(
             <PrintTemplateWithDataButton
               template={contractorPbgTemplate}
               label='Print Contractor PBG Email'
+              pdfTitle={`Contractor PBG: [${pbgNo}]-[${new NepaliDate(
+                new Date()
+              ).format('ddd DD, MMMM YYYY', 'np')}]`}
             />
           )}
           {bankPbgTemplate && (
             <PrintTemplateWithDataButton
               template={bankPbgTemplate}
               label='Print Bank PBG Email'
+              pdfTitle={`Bank PBG: [${pbgNo}]-[${new NepaliDate(
+                new Date()
+              ).format('ddd DD, MMMM YYYY', 'np')}]`}
             />
           )}
         </section>
