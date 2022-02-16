@@ -152,3 +152,7 @@ build
 server/build
 
 .DS_Store
+
+# Currently we don't do anything with images
+uploads/*
+!uploads/.gitkeep

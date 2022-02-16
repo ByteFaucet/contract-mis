@@ -1,6 +1,4 @@
 import { createHash } from 'crypto';
-import fs from 'fs/promises';
-import path from 'path';
 
 function generateEtag(tag: string) {
   return createHash('md5').update(tag).digest('hex');
