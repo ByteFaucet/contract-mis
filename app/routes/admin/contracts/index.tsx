@@ -253,14 +253,18 @@ function ActiveFilters() {
       {global && (
         <p>
           Project Status:{' '}
-          <Badge
-            size='lg'
-            className='inline'
-            color={STATUS_COLOR_MAP[global].color}
-            variant='filled'
+          <span
+            className={clsx(
+              'uppercase text-xs px-4   rounded-full font-bold text-white',
+              {
+                'bg-green-500': STATUS_COLOR_MAP[global].color === 'green',
+                'bg-yellow-500': STATUS_COLOR_MAP[global].color === 'yellow',
+                'bg-red-500': STATUS_COLOR_MAP[global].color === 'red',
+              }
+            )}
           >
             {STATUS_COLOR_MAP[global].label}
-          </Badge>
+          </span>
         </p>
       )}
 
@@ -276,14 +280,18 @@ function ActiveFilters() {
       {flow && status && (
         <p>
           Status:{' '}
-          <Badge
-            size='lg'
-            className='inline'
-            color={STATUS_COLOR_MAP[status].color}
-            variant='filled'
+          <span
+            className={clsx(
+              'uppercase text-xs px-4   rounded-full font-bold text-white',
+              {
+                'bg-green-500': STATUS_COLOR_MAP[status].color === 'green',
+                'bg-yellow-500': STATUS_COLOR_MAP[status].color === 'yellow',
+                'bg-red-500': STATUS_COLOR_MAP[status].color === 'red',
+              }
+            )}
           >
             {STATUS_COLOR_MAP[status].label}
-          </Badge>
+          </span>
         </p>
       )}
     </section>
