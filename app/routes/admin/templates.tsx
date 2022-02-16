@@ -3,7 +3,7 @@ import { Button, Modal, SegmentedControl } from '@mantine/core';
 import { DuplicateIcon, EyeIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
 import { useRef, useState } from 'react';
-import { json, LoaderFunction, useLoaderData } from 'remix';
+import { json, LoaderFunction, useLoaderData, useLocation } from 'remix';
 import { AppHeader } from '~/components/common';
 import { getAllTemplates } from '~/services/templates.server';
 
@@ -18,7 +18,7 @@ export let loader: LoaderFunction = async ({ request }) => {
     );
 
     let notModifiedResponse = notModified(request, etag);
-    if (notModifiedResponse) return notModifiedResponse;
+    // if (notModifiedResponse) return notModifiedResponse;
 
     return json(
       {
@@ -47,6 +47,7 @@ function EmailTemplateViewer({
 }) {
   let iframeRef = useRef<HTMLIFrameElement | null>(null);
   let [isViewerSeen, setViewerSeen] = useState(false);
+  let location = useLocation();
 
   let printTemplate = () => {
     if (!iframeRef.current) return;
@@ -87,6 +88,7 @@ function EmailTemplateViewer({
           <iframe
             ref={iframeRef}
             srcDoc={html}
+            key={location.key}
             className='w-full h-full'
           ></iframe>
         </section>
@@ -99,7 +101,11 @@ function EmailTemplateViewer({
         className='min-h-screen'
         onClose={() => setViewerSeen(false)}
       >
-        <iframe srcDoc={html} className='min-h-screen w-full'></iframe>
+        <iframe
+          key={location.key}
+          srcDoc={html}
+          className='min-h-screen w-full'
+        ></iframe>
       </Modal>
     </>
   );

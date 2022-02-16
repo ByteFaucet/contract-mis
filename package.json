@@ -4,10 +4,10 @@
   "description": "Contract Tracking MIS for Nepal Government",
   "version": "0.0.1",
   "scripts": {
-    "dev": "npm-run-all -p dev:core:* dev:css",
+    "dev": "yarn build:mail && npm-run-all -p dev:core:* dev:css",
     "dev:ui": "npm-run-all -p dev:ui:* dev:css",
     "build": "npm-run-all build:*",
-    "build:mail": "node -r esbuild-register ./scripts/injectMailCSS.ts",
+    "build:mail": "tailwindcss -i ./app/styles/core/mail.css -o ./app/styles/generated/mail.css --config tailwind.config.mail.js  --minify && node -r esbuild-register ./scripts/injectMailCSS.ts",
     "build:css": "tailwindcss -i ./app/styles/core/tailwind.css -o ./app/styles/generated/tailwind.css --minify",
     "build:remix": "remix build",
     "dev:ui:remix": "remix dev",

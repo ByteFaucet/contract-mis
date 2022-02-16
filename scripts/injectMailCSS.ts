@@ -1,8 +1,6 @@
 import path from 'path';
 import fs from 'fs/promises';
 import { parse } from 'node-html-parser';
-import { fileSync } from 'tmp';
-import { execSync } from 'child_process';
 
 async function* walk(dir: string): any {
   for await (const d of await fs.opendir(dir)) {
@@ -12,64 +10,83 @@ async function* walk(dir: string): any {
   }
 }
 
-const TAILWIND_CONFIG = `
-module.exports = {
-  content: ['*.hbs'],
-  theme: {
-    extend: {
-      fontFamily: {
-        noto: ['"Noto Sans"', 'sans-serif'],
-      },
-    },
-  },
-  plugins: [],
-};
-`;
-
-const DEFAULT_TAILWIND_CSS = `
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-`;
-
 (async function () {
-  // create a temp directory to store all the generated styles
-  // 1. create a temp dir
-
-  // pass in the config file, within the temporary config file.
-  let configFile = fileSync({
-    prefix: 'tailwind-config',
-    postfix: '.js',
-  });
-  await fs.writeFile(configFile.name, TAILWIND_CONFIG, 'utf-8');
+  // (note): Make sure the generate scripts runs ahead
+  // so that we can dynamically inject it within the head
+  let generatedMailCSS = await fs.readFile(
+    path.join(process.cwd(), 'app', 'styles', 'generated', 'mail.css'),
+    'utf-8'
+  );
 
   let templatePath: string;
   for await (templatePath of walk(
-    path.join(process.cwd(), 'app', 'templates')
+    path.join(process.cwd(), 'app', 'templates', 'core')
   )) {
     // we only require .hbs (email templates)
-    if (!templatePath.endsWith('.hbs')) continue;
+    if (!templatePath.endsWith('.hbs') && !templatePath.endsWith('.txt'))
+      continue;
 
+    console.log(path.join(process.cwd(), 'app', 'templates', 'core', path.sep));
     let [output, to, flow] = templatePath
-      .replace(path.join(process.cwd(), 'app', 'templates', path.sep), '')
+      .replace(
+        path.join(process.cwd(), 'app', 'templates', 'core', path.sep),
+        ''
+      )
       .replace('.hbs', '')
       .replace('.txt', '')
       .split(path.sep);
 
-    // let template =
-
     let contents = await fs.readFile(templatePath, 'utf-8');
 
-    let dom = parse(contents);
+    let dom;
+    // only mail should be complied with css
+    if (output === 'email') {
+      dom = parse(contents);
 
-    let tailwindcssCDN = dom.querySelector(
-      "script[src='https://cdn.tailwindcss.com']"
-    );
+      // check if exists then remove it
+      try {
+        let alreadyExisting = dom.querySelector('data-style="mailcss"');
+        if (alreadyExisting) alreadyExisting.remove();
+      } catch (error) {}
 
-    // pass it to the tailwind and get the styles
+      try {
+        let cdnScript = dom.querySelector(
+          'script[src="https://cdn.tailwindcss.com"]'
+        );
+        if (cdnScript) cdnScript.remove();
+      } catch (error) {}
 
-    // inject the sytles and rewrite the file
+      let head = dom.querySelector('head');
 
-    // add markets <!-- INJECTED TAILWIND STYLED --->
+      if (head?.innerHTML)
+        head.innerHTML = `${head.innerHTML}
+          <style data-style="mailcss">
+            ${generatedMailCSS}
+          </style>
+    `;
+    }
+
+    try {
+      // create directory first
+      await fs.mkdir(
+        path.join(process.cwd(), 'app', 'templates', 'generated', output, to),
+        { recursive: true }
+      );
+
+      await fs.writeFile(
+        path.join(
+          process.cwd(),
+          'app',
+          'templates',
+          'generated',
+          output,
+          to,
+          `${flow}.${output === 'email' ? 'hbs' : 'txt'}`
+        ),
+        output === 'email' ? dom?.toString() ?? contents : contents
+      );
+    } catch (error) {
+      console.log({ error });
+    }
   }
 })();

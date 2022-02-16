@@ -147,6 +147,8 @@ dist
 
 # (generated) css
 app/styles/generated/*.css
+app/templates/generated/**/*.hbs
+app/templates/generated/**/*.txt
 
 build
 server/build
