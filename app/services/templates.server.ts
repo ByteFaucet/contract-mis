@@ -69,6 +69,7 @@ async function getEmailTemplatesForContract(
         contractNo: contract.contractNo,
         no: '{{ no }}',
         bankName: '{{ bankName }}',
+        chanaNo: '{{ chanaNo }}',
         insuranceCompanyName: contract.insuranceCompanyName,
         workScheduleBankName: contract.workScheduleBankName,
         bankAccountNumber: office.bankAccountNumber,
