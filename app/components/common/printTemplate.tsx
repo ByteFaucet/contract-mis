@@ -1,8 +1,10 @@
 import { Button, Modal, TextInput } from '@mantine/core';
 import { DuplicateIcon } from '@primer/octicons-react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import hbs from 'handlebars';
 import { Form } from 'remix';
+import { useForm } from 'react-hook-form';
+import { mapErrorToMessage } from '~/utils/form';
 
 type PrintTemplateWithDataButtonProps = {
   template: string;
@@ -28,7 +30,18 @@ function PrintTemplateWithDataButton({
 }: PrintTemplateWithDataButtonProps) {
   let [isLoaded, setIsLoaded] = useState(false);
   let [isModalOpen, setModalOpen] = useState(false);
-  let [chana, setChana] = useState<string | null>(null);
+
+  let {
+    register,
+    watch,
+    handleSubmit,
+    reset,
+    formState: { errors: formErrors },
+  } = useForm({
+    defaultValues: {
+      chana: '',
+    },
+  });
 
   let iframeRef = useRef<HTMLIFrameElement | null>(null);
 
@@ -36,23 +49,26 @@ function PrintTemplateWithDataButton({
     'Contract Management Information System'
   );
 
+  let close = () => {
+    documentTitle.reset();
+    reset();
+    setModalOpen(false);
+  };
   let printTemplate = () => {
     if (!iframeRef.current || !isLoaded) return;
 
     documentTitle.setTitle(pdfTitle ?? `Contract Email`);
     iframeRef.current.contentWindow?.print();
-    documentTitle.reset();
-    setChana(null);
-    setModalOpen(false);
+    close();
   };
 
-  let parsedTemplate = useMemo(() => {
-    if (!chana && chana?.length === 0) return;
+  let chana = watch('chana');
 
-    return hbs.compile(template)({
-      chanaNo: chana,
-    });
-  }, [chana, template]);
+  let parsedTemplate = hbs.compile(template)({
+    chanaNo: chana,
+  });
+
+  let errors = mapErrorToMessage(formErrors);
 
   return (
     <>
@@ -64,33 +80,33 @@ function PrintTemplateWithDataButton({
       >
         {label ?? 'Print Template'}
       </Button>
-      <Modal
-        title='Please add च. नं '
-        opened={isModalOpen}
-        onClose={() => setModalOpen(false)}
-      >
+      <Modal title='Please add च. नं ' opened={isModalOpen} onClose={close}>
         <Form
-          onSubmit={(event) => {
-            let form = new FormData(event.currentTarget);
-            event.preventDefault();
-            setChana(form.get('chana') as string);
-          }}
+          onSubmit={handleSubmit(() => {
+            printTemplate();
+          })}
         >
           <TextInput
             label={'च. नं '}
-            required
-            name='chana'
             description={'Please add च. नं '}
+            {...register('chana', {
+              required: 'च. नं  Required',
+            })}
+            error={errors?.chana}
           />
           <div className='sm:flex sm:flex-row-reverse mt-4'>
             <Button
               fullWidth
+              disabled={!isLoaded || !chana || !chana.length}
               color='indigo'
               leftIcon={<DuplicateIcon />}
-              onClick={printTemplate}
               type='submit'
             >
-              Print
+              {!chana || !chana.length
+                ? 'Waiting for chana'
+                : !isLoaded
+                ? 'Loading Template...'
+                : 'Print'}
             </Button>
 
             <Button
@@ -98,17 +114,17 @@ function PrintTemplateWithDataButton({
               variant='outline'
               data-autofocus
               className='mr-2'
-              onClick={() => setModalOpen((state) => false)}
+              onClick={close}
             >
               Cancel
             </Button>
           </div>
         </Form>
       </Modal>
-      {parsedTemplate && (
+      {chana && isModalOpen && (
         <iframe
           ref={iframeRef}
-          key={parsedTemplate}
+          key={chana}
           hidden
           onLoad={() => setIsLoaded(true)}
           className='hidden'
