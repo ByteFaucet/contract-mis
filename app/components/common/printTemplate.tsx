@@ -97,6 +97,7 @@ function PrintTemplateWithDataButton({
           <div className='sm:flex sm:flex-row-reverse mt-4'>
             <Button
               fullWidth
+              data-autofocus
               disabled={!isLoaded || !chana || !chana.length}
               color='indigo'
               leftIcon={<DuplicateIcon />}
@@ -112,7 +113,6 @@ function PrintTemplateWithDataButton({
             <Button
               fullWidth
               variant='outline'
-              data-autofocus
               className='mr-2'
               onClick={close}
             >
