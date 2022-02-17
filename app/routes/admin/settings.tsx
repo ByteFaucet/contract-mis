@@ -257,9 +257,11 @@ export default function SettingsLayout() {
                 Signature of current head officer of public office
               </h4>
               {office.officeHeadSign ? (
-                <ImageViewer
+                <img
+                  width={64}
                   alt='Signature of Office Head'
-                  className='h-64 w-1/2 object-scale-down'
+                  className='object-scale-down h-64 w-64'
+                  height={64}
                   src={office.officeHeadSign}
                 />
               ) : (
@@ -274,10 +276,12 @@ export default function SettingsLayout() {
                 Stamp of current public office
               </h4>
               {office.officeStamp ? (
-                <ImageViewer
+                <img
+                  width={64}
                   alt='Stamp of Office'
+                  className='object-scale-down h-64 w-64'
+                  height={64}
                   src={office.officeStamp}
-                  className='h-64  w-1/2 object-scale-down'
                 />
               ) : (
                 <p>No Office Head Stamp Found</p>
