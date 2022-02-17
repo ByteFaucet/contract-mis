@@ -8,11 +8,11 @@ import morgan from 'morgan';
 import basicAuth from 'express-basic-auth';
 import compression from 'compression';
 
-import { CORN_ID, startScheduler } from './scheduler';
+import { CORN_ID } from './scheduler';
 
 // constants
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
-const BUILD_DIR = path.join(process.cwd(), 'build');
+const BUILD_DIR = path.join(process.cwd(), 'dist');
 const MODE = process.env.NODE_ENV || 'development';
 const PORT = process.env.PORT || 3000;
 const PROTECTED_ROUTES = [/^\/admin.*$/gm];
@@ -80,9 +80,8 @@ app.all(
       })
     : (req, res, next) => {
         purgeRequireCache();
-        const build = require(BUILD_DIR);
         return createRequestHandler({
-          build,
+          build: require(BUILD_DIR),
           mode: MODE,
         })(req, res, next);
       }
@@ -94,7 +93,6 @@ console.log(`todo: [Cron]: Starting ${CORN_ID}`);
 app.listen(PORT, () => {
   // (note): pre-loading the build-dir before starting the server
   // so it has a very fast initial response
-  require(BUILD_DIR);
   console.log(`Express server listening on port ${PORT}`);
 });
 

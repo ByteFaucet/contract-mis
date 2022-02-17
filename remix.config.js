@@ -5,6 +5,7 @@ module.exports = {
   appDirectory: 'app',
   assetsBuildDirectory: 'public/build',
   publicPath: '/build/',
-  serverBuildPath: 'dist/build',
+  serverBuildPath: 'dist/index.js',
   ignoredRouteFiles: ['.*'],
+  serverBuildTarget: 'node-cjs',
 };
