@@ -12,7 +12,7 @@ import { CORN_ID, startScheduler } from './scheduler';
 
 // constants
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
-const BUILD_DIR = path.join(process.cwd(), 'dist', 'build');
+const BUILD_DIR = path.join(process.cwd(), 'build');
 const MODE = process.env.NODE_ENV || 'development';
 const PORT = process.env.PORT || 3000;
 const PROTECTED_ROUTES = [/^\/admin.*$/gm];
