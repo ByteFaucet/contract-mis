@@ -62,8 +62,20 @@ async function getEmailTemplatesForContract(
         province: office.province,
         district: office.district,
         officePaSha: office.officePaSha,
-        officeSign: office.officeHeadSign,
-        officeStamp: office.officeStamp,
+        officeSign: office.officeHeadSign
+          ?.split('')
+          .map((char) => {
+            if (char === '"') return '&quot;';
+            return char;
+          })
+          .join(''),
+        officeStamp: office.officeStamp
+          ?.split('')
+          .map((char) => {
+            if (char === '"') return '&quot;';
+            return char;
+          })
+          .join(''),
         pbgBankName: contract.pbgBankName,
         officeHeadPost: office.postOfficeHead.split('\n'),
         contractorName: contract.contractorName,
@@ -75,6 +87,7 @@ async function getEmailTemplatesForContract(
         no: '{{ no }}',
         bankName: '{{ bankName }}',
         chanaNo: '{{ chanaNo }}',
+        downloadTitle: '{{ downloadTitle }}',
         insuranceCompanyName: contract.insuranceCompanyName,
         workScheduleBankName: contract.workScheduleBankName,
         bankAccountNumber: office.bankAccountNumber,
@@ -143,8 +156,20 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         province: office.province,
         district: office.district,
         officePaSha: office.officePaSha,
-        officeSign: office.officeHeadSign,
-        officeStamp: office.officeStamp,
+        officeSign: office.officeHeadSign
+          ?.split('')
+          .map((char) => {
+            if (char === '"') return '&quot;';
+            return char;
+          })
+          .join(''),
+        officeStamp: office.officeStamp
+          ?.split('')
+          .map((char) => {
+            if (char === '"') return '&quot;';
+            return char;
+          })
+          .join(''),
         officeHeadPost: office.postOfficeHead.split('\n'),
         officePhoneNumber: toNepaliNumberString(office.phoneNumber),
         pbgBankName: '...........................',
@@ -161,6 +186,7 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         chanaNo: '.........',
         contractorAddress: '...........................',
         bankAccountNumber: office.bankAccountNumber,
+        downloadTitle: `${output}-${flow}-${to} email template`,
         // dates
         apgSubmissionDate: new NepaliDate(
           add(new Date(), { days: office.settings.contractorThreshold })

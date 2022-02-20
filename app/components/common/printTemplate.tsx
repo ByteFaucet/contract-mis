@@ -1,6 +1,6 @@
 import { Button, Modal, TextInput } from '@mantine/core';
 import { DuplicateIcon } from '@primer/octicons-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import hbs from 'handlebars';
 import { Form } from 'remix';
 import { useForm } from 'react-hook-form';
@@ -66,6 +66,7 @@ function PrintTemplateWithDataButton({
 
   let parsedTemplate = hbs.compile(template)({
     chanaNo: chana,
+    downloadTitle: pdfTitle ?? `Contract Management Information System`,
   });
 
   let errors = mapErrorToMessage(formErrors);
