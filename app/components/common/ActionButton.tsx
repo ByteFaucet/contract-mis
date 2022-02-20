@@ -41,14 +41,17 @@ let ActionButton: React.FC<ActionButtonProps> = ({
       action={to}
       className={clx(className)}
     >
-      <HiddenInputFieldset values={payload} />
+      <HiddenInputFieldset
+        values={{
+          ...payload,
+          _action: action,
+        }}
+      />
       <Button
         loading={hasActionDispatched}
         leftIcon={icon}
         color={color}
         type='submit'
-        name='_action'
-        value={action}
       >
         {children}
       </Button>

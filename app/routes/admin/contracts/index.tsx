@@ -160,7 +160,7 @@ export let action: ActionFunction = async ({ request }) => {
 
     invariant(
       ['deleteContract', 'toggleProjectClosing'].includes(action),
-      'Invalid Dispatch for action'
+      `Invalid Dispatch for action: ${action}`
     );
 
     switch (action) {

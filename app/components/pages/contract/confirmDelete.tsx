@@ -80,6 +80,7 @@ export function ConfirmContractDelete({
             <Form method='post' action={action} preserveParams>
               <input hidden name='officeId' value={office.id} />
               <input hidden name='id' value={id} />
+              <input name='_action' hidden value='deleteContract' />
               <Button
                 variant='filled'
                 className='mr-2'
@@ -87,8 +88,6 @@ export function ConfirmContractDelete({
                 loading={isDeleting}
                 leftIcon={<TrashIcon size={12} />}
                 type='submit'
-                name='_action'
-                value='deleteContract'
               >
                 Delete Contract
               </Button>
