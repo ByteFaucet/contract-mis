@@ -33,13 +33,12 @@ function APGDetails(
     completionDate,
     settings.contractorThreshold
   );
-
   // templates need to compile with apg data
   let contractorAPGEmailTemplate = contractorApgEmailTemplate
     ? hbs.compile(contractorApgEmailTemplate)({
         no,
         bankName,
-        apgEndDate: new NepaliDate(apg.completionDate).format(
+        apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
           'YYYY/MM/DD',
           'np'
         ),
@@ -52,7 +51,7 @@ function APGDetails(
     ? hbs.compile(bankApgEmailTemplate)({
         no,
         bankName,
-        apgEndDate: new NepaliDate(apg.completionDate).format(
+        apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
           'YYYY/MM/DD',
           'np'
         ),
