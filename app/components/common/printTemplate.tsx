@@ -124,10 +124,9 @@ function PrintTemplateWithDataButton({
           </div>
         </Form>
       </Modal>
-      {chana && isModalOpen && (
+      {isModalOpen && (
         <iframe
           ref={iframeRef}
-          key={chana}
           hidden
           onLoad={() => setIsLoaded(true)}
           className='hidden'

@@ -43,6 +43,8 @@ function APGDetails(
           'YYYY/MM/DD',
           'np'
         ),
+        chanaNo: '{{ chanaNo }}',
+        downloadTitle: '{{ downloadTitle }}',
       })
     : undefined;
 
@@ -54,6 +56,8 @@ function APGDetails(
           'YYYY/MM/DD',
           'np'
         ),
+        chanaNo: '{{ chanaNo }}',
+        downloadTitle: '{{ downloadTitle }}',
       })
     : undefined;
 
