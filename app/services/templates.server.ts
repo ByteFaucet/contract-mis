@@ -94,6 +94,24 @@ async function getEmailTemplatesForContract(
         contractorAddress: contract.contractorAddress,
         officePhoneNumber: toNepaliNumberString(office.phoneNumber),
         // dates,
+        apgEndDate: '{{ apgEndDate }}',
+        pbgEndDate: new NepaliDate(contract.pbgCompletionDate).format(
+          'YYYY/MM/DD',
+          'np'
+        ),
+        eotEndDate: new NepaliDate(contract.intendedCompletionDate).format(
+          'YYYY/MM/DD',
+          'np'
+        ),
+        insuranceEndDate: new NepaliDate(
+          contract.insuranceCompletionDate
+        ).format('YYYY/MM/DD', 'np'),
+        workScheduleEndDate: new NepaliDate(contract.workScheduleEnd).format(
+          'YYYY/MM/DD',
+          'np'
+        ),
+
+        // archive
         apgSubmissionDate: new NepaliDate(
           add(new Date(), { days: office.settings.contractorThreshold })
         ).format('YYYY/MM/DD', 'np'),
@@ -101,7 +119,7 @@ async function getEmailTemplatesForContract(
           add(new Date(), { days: office.settings.insuranceThreshold })
         ).format('YYYY/MM/DD', 'np'),
         contractEOTSubmissionDate: new NepaliDate(
-          add(new Date(), { days: office.settings.contractorThreshold })
+          new Date(contract.intendedCompletionDate)
         ).format('YYYY/MM/DD', 'np'),
         bankSubmissionDate: new NepaliDate(
           add(new Date(), { days: office.settings.bankThreshold })
@@ -187,6 +205,13 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         contractorAddress: '...........................',
         bankAccountNumber: office.bankAccountNumber,
         downloadTitle: `${output}-${flow}-${to} email template`,
+        // dates
+        apgEndDate: '...........................',
+        pbgEndDate: '...........................',
+        eotEndDate: '...........................',
+        insuranceEndDate: '...........................',
+        workScheduleEndDate: '...........................',
+
         // dates
         apgSubmissionDate: new NepaliDate(
           add(new Date(), { days: office.settings.contractorThreshold })
