@@ -24,6 +24,7 @@ function InsuranceAndWork(
     insuranceDescription?: string | null;
   } & {
     insuranceTemplate?: string;
+    contractorInsuranceTemplate?: string;
     contractorWorkScheduleTemplate?: string;
     bankWorkScheduleTemplate?: string;
   }
@@ -47,6 +48,7 @@ function InsuranceAndWork(
     bankWorkScheduleTemplate,
     contractorWorkScheduleTemplate,
     insuranceTemplate,
+    contractorInsuranceTemplate,
   } = insuranceAndWorkProps;
 
   let insuranceCompletion = mapDateToStatus(
@@ -118,6 +120,15 @@ function InsuranceAndWork(
           <section className='my-4'>
             <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
             <section className='grid grid-cols-2 gap-2 py-2'>
+              {contractorInsuranceTemplate && (
+                <PrintTemplateWithDataButton
+                  template={contractorInsuranceTemplate}
+                  label='Print Contractor Insurance Email Template'
+                  pdfTitle={`Contractor Insurance [${insuranceNo}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
+                />
+              )}
               {insuranceTemplate && (
                 <PrintTemplateWithDataButton
                   template={insuranceTemplate}

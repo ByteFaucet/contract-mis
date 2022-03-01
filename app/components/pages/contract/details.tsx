@@ -18,6 +18,7 @@ import { useUser } from '~/hooks';
 import { mapDateToStatus } from '~/utils/status';
 import { groupContractForUi } from '~/utils/form';
 import { APGForm } from './sections/APGEditForm';
+import { template } from 'handlebars/runtime';
 
 type TemplateProps = {
   output: 'email';
@@ -55,6 +56,9 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
   // insurance
   let insuranceTemplate = templates.find(
     (template) => template.to === 'insurance' && template.flow === 'insurance'
+  );
+  let insuranceContractorTemplate = templates.find(
+    (template) => template.to === 'contractor' && template.flow === 'insurance'
   );
 
   // work schedule
@@ -95,6 +99,7 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
             contractorWorkScheduleTemplate?.template
           }
           insuranceTemplate={insuranceTemplate?.template}
+          contractorInsuranceTemplate={insuranceContractorTemplate?.template}
         />
       </section>
       <section className='my-4'>
