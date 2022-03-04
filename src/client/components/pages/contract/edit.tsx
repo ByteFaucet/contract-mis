@@ -216,23 +216,23 @@ export function ContractEditForm({
             <section>
               <Group position='apart' style={{ marginBottom: 5 }}>
                 <h2 className='my-4 text-sm font-bold'>
-                  Insurance Information
+                  Contract Insurance Information
                 </h2>
               </Group>
               <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
                 <ContentEditSection
-                  name='insuranceCompanyName'
+                  name='contractInsuranceCompanyName'
                   description='Insurance Issuing Company Name'
-                  errorMessage={formErrors?.insuranceCompanyName}
+                  errorMessage={formErrors?.contractInsuranceCompanyName}
                   control={control}
                   required
                   label='Insurance Company Name'
                   type='text'
                 />
                 <ContentEditSection
-                  name='insuranceAmount'
+                  name='contractInsuranceAmount'
                   description='Contract Insurance Amount'
-                  errorMessage={formErrors?.insuranceAmount}
+                  errorMessage={formErrors?.contractInsuranceAmount}
                   control={control}
                   required
                   label='Insurance Amount'
@@ -240,18 +240,18 @@ export function ContractEditForm({
                 />
 
                 <ContentEditSection
-                  name='insuranceNo'
+                  name='contractInsuranceNo'
                   description='Contract Insurance Number'
-                  errorMessage={formErrors?.insuranceNo}
+                  errorMessage={formErrors?.contractInsuranceNo}
                   control={control}
                   label='Insurance Number'
                   type='text'
                   required
                 />
                 <ContentEditSection
-                  name='insuranceCompanyEmail'
+                  name='contractInsuranceCompanyEmail'
                   description='Contract Insurance Company Email'
-                  errorMessage={formErrors?.insuranceCompanyEmail}
+                  errorMessage={formErrors?.contractInsuranceCompanyEmail}
                   control={control}
                   label='Insurance Company Email'
                   type='text'
@@ -260,9 +260,9 @@ export function ContractEditForm({
 
                 <section className='col-span-2'>
                   <ContentEditSection
-                    name='insuranceDescription'
+                    name='contractInsuranceDescription'
                     description='Contract Insurance Description'
-                    errorMessage={formErrors?.insuranceDescription}
+                    errorMessage={formErrors?.contractInsuranceDescription}
                     control={control}
                     label='Insurance Description'
                     type='description'
@@ -270,18 +270,18 @@ export function ContractEditForm({
                 </section>
 
                 <ContentEditSection
-                  name='insuranceIssuedDate'
+                  name='contractInsuranceIssuedDate'
                   description='Contract Insurance Issued Date'
-                  errorMessage={formErrors?.insuranceIssuedDate}
+                  errorMessage={formErrors?.contractInsuranceIssuedDate}
                   control={control}
                   label='Insurance Issued Date'
                   type='date'
                   required
                 />
                 <ContentEditSection
-                  name='insuranceCompletionDate'
+                  name='contractInsuranceCompletionDate'
                   description='Contract Insurance Completion Date'
-                  errorMessage={formErrors?.insuranceCompletionDate}
+                  errorMessage={formErrors?.contractInsuranceCompletionDate}
                   control={control}
                   label='Insurance Completion Date'
                   type='date'
@@ -289,64 +289,139 @@ export function ContractEditForm({
                 />
               </section>
             </section>
-
-            {/* Work Schedule Information */}
             <section>
               <Group position='apart' style={{ marginBottom: 5 }}>
                 <h2 className='my-4 text-sm font-bold'>
-                  Work Schedule Information
+                  Labor Insurance Information
                 </h2>
               </Group>
               <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
                 <ContentEditSection
-                  name='workScheduleStart'
-                  description='Contract Work Schedule Start Date'
-                  errorMessage={formErrors?.workScheduleStart}
+                  name='laborInsuranceCompanyName'
+                  description='Insurance Issuing Company Name'
+                  errorMessage={formErrors?.laborInsuranceCompanyName}
                   control={control}
                   required
-                  label='Schedule Start'
-                  type='date'
+                  label='Insurance Company Name'
+                  type='text'
                 />
                 <ContentEditSection
-                  name='workScheduleEnd'
-                  description='Contract Work Schedule End Date'
-                  errorMessage={formErrors?.workScheduleEnd}
+                  name='laborInsuranceAmount'
+                  description='Contract Insurance Amount'
+                  errorMessage={formErrors?.laborInsuranceAmount}
                   control={control}
                   required
-                  label='Schedule End'
-                  type='date'
+                  label='Insurance Amount'
+                  type='amount'
                 />
 
                 <ContentEditSection
-                  name='workScheduleBankName'
-                  description='Work Schedule Fine Processing Bank Name'
-                  errorMessage={formErrors?.workScheduleBankName}
+                  name='laborInsuranceNo'
+                  description='Contract Insurance Number'
+                  errorMessage={formErrors?.laborInsuranceNo}
                   control={control}
-                  required
-                  label='Bank Name'
+                  label='Insurance Number'
                   type='text'
+                  required
+                />
+                <ContentEditSection
+                  name='laborInsuranceCompanyEmail'
+                  description='Contract Insurance Company Email'
+                  errorMessage={formErrors?.laborInsuranceCompanyEmail}
+                  control={control}
+                  label='Insurance Company Email'
+                  type='text'
+                  required
                 />
 
-                <ContentEditSection
-                  name='workScheduleBankEmail'
-                  description='Work Schedule Fine Processing Bank Email'
-                  errorMessage={formErrors?.workScheduleBankEmail}
-                  control={control}
-                  required
-                  label='Bank Email'
-                  type='text'
-                />
                 <section className='col-span-2'>
                   <ContentEditSection
-                    name='workFineAmount'
-                    description='Work Schedule Fine Amount'
-                    errorMessage={formErrors?.workFineAmount}
+                    name='laborInsuranceDescription'
+                    description='Contract Insurance Description'
+                    errorMessage={formErrors?.laborInsuranceDescription}
                     control={control}
-                    required
-                    label='Fine Amount'
-                    type='amount'
+                    label='Insurance Description'
+                    type='description'
                   />
                 </section>
+
+                <ContentEditSection
+                  name='laborInsuranceIssuedDate'
+                  description='Contract Insurance Issued Date'
+                  errorMessage={formErrors?.laborInsuranceIssuedDate}
+                  control={control}
+                  label='Insurance Issued Date'
+                  type='date'
+                  required
+                />
+                <ContentEditSection
+                  name='laborInsuranceCompletionDate'
+                  description='Contract Insurance Completion Date'
+                  errorMessage={formErrors?.laborInsuranceCompletionDate}
+                  control={control}
+                  label='Insurance Completion Date'
+                  type='date'
+                  required
+                />
+              </section>
+            </section>
+          </section>
+          {/* Work Schedule Information */}
+          <section>
+            <Group position='apart' style={{ marginBottom: 5 }}>
+              <h2 className='my-4 text-sm font-bold'>
+                Work Schedule Information
+              </h2>
+            </Group>
+            <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
+              <ContentEditSection
+                name='workScheduleStart'
+                description='Contract Work Schedule Start Date'
+                errorMessage={formErrors?.workScheduleStart}
+                control={control}
+                required
+                label='Schedule Start'
+                type='date'
+              />
+              <ContentEditSection
+                name='workScheduleEnd'
+                description='Contract Work Schedule End Date'
+                errorMessage={formErrors?.workScheduleEnd}
+                control={control}
+                required
+                label='Schedule End'
+                type='date'
+              />
+
+              <ContentEditSection
+                name='workScheduleBankName'
+                description='Work Schedule Fine Processing Bank Name'
+                errorMessage={formErrors?.workScheduleBankName}
+                control={control}
+                required
+                label='Bank Name'
+                type='text'
+              />
+
+              <ContentEditSection
+                name='workScheduleBankEmail'
+                description='Work Schedule Fine Processing Bank Email'
+                errorMessage={formErrors?.workScheduleBankEmail}
+                control={control}
+                required
+                label='Bank Email'
+                type='text'
+              />
+              <section className='col-span-2'>
+                <ContentEditSection
+                  name='workFineAmount'
+                  description='Work Schedule Fine Amount'
+                  errorMessage={formErrors?.workFineAmount}
+                  control={control}
+                  required
+                  label='Fine Amount'
+                  type='amount'
+                />
               </section>
             </section>
           </section>

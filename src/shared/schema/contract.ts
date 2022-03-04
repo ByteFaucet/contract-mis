@@ -61,19 +61,45 @@ const CONTRACT_SCHEMA = {
   pbgBankEmail: zContract.email({ message: 'Must be an email' }),
 
   // insurance Information
-  insuranceNo: z.string({}).nonempty({ message: 'Insurance No is required' }),
-  insuranceCompanyName: z
+  contractInsuranceNo: z
+    .string({})
+    .nonempty({ message: 'Insurance No is required' }),
+  contractInsuranceCompanyName: z
     .string({
       required_error: 'Insurance Company Name is required',
     })
     .nonempty(),
-  insuranceCompanyEmail: zContract.email({ message: 'Must be a valid email' }),
-  insuranceAmount: zContract.amount({ message: 'Amount is required' }),
-  insuranceIssuedDate: zContract.date({ message: 'Issued date is required' }),
+  contractInsuranceCompanyEmail: zContract.email({
+    message: 'Must be a valid email',
+  }),
+  contractInsuranceAmount: zContract.amount({ message: 'Amount is required' }),
+  contractInsuranceIssuedDate: zContract.date({
+    message: 'Issued date is required',
+  }),
   contractInsuranceCompletionDate: zContract.date({
     message: 'Completion date is required',
   }),
-  insuranceDescription: z.string().optional(),
+  contractInsuranceDescription: z.string().optional(),
+
+  laborInsuranceNo: z
+    .string({})
+    .nonempty({ message: 'Insurance No is required' }),
+  laborInsuranceCompanyName: z
+    .string({
+      required_error: 'Insurance Company Name is required',
+    })
+    .nonempty(),
+  laborInsuranceCompanyEmail: zContract.email({
+    message: 'Must be a valid email',
+  }),
+  laborInsuranceAmount: zContract.amount({ message: 'Amount is required' }),
+  laborInsuranceIssuedDate: zContract.date({
+    message: 'Issued date is required',
+  }),
+  laborInsuranceCompletionDate: zContract.date({
+    message: 'Completion date is required',
+  }),
+  laborInsuranceDescription: z.string().optional(),
 
   // work schedule information
   workScheduleStart: zContract.date({

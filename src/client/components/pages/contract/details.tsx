@@ -91,13 +91,6 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
       </section>
       <section className='my-4'>
         <InsuranceAndWork
-          laborInsuranceNo={''}
-          laborInsuranceCompanyName={''}
-          laborInsuranceCompanyEmail={''}
-          laborInsuranceAmount={0}
-          laborInsuranceIssuedDate={new Date()}
-          laborInsuranceCompletionDate={new Date()}
-          laborInsuranceDescription={null}
           {...insuranceAndWorkSchedule}
           bankWorkScheduleTemplate={bankWorkScheduleTemplate?.template}
           contractorWorkScheduleTemplate={
