@@ -6,6 +6,8 @@ type ImageViewerProps = {
   src: string;
   alt?: string;
   className?: string;
+  width?: number | string;
+  height?: number | string;
 };
 
 export function ImageViewer(props: ImageViewerProps) {
@@ -17,6 +19,8 @@ export function ImageViewer(props: ImageViewerProps) {
         <img
           src={props.src}
           alt={props.alt}
+          width={props.width ?? 64}
+          height={props.height ?? 64}
           onClick={() => setIsExpanded(true)}
           className={clsx('cursor-pointer', props.className)}
         ></img>

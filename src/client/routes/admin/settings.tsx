@@ -25,6 +25,7 @@ import { useDidUpdate } from '@mantine/hooks';
 import { db } from '~/server/db/index.server';
 import { getNotifySession } from '~/shared/utils/notification.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
+import { ImageViewer } from '~/client/components/common/ImageViewer';
 
 type SettingContentSectionProps = {
   label: string;
@@ -259,7 +260,7 @@ export default function SettingsLayout() {
                 Signature of current head officer of public office
               </h4>
               {office.officeHeadSign ? (
-                <img
+                <ImageViewer
                   width={64}
                   alt='Signature of Office Head'
                   className='object-scale-down h-64 w-64'
@@ -278,7 +279,7 @@ export default function SettingsLayout() {
                 Stamp of current public office
               </h4>
               {office.officeStamp ? (
-                <img
+                <ImageViewer
                   width={64}
                   alt='Stamp of Office'
                   className='object-scale-down h-64 w-64'
