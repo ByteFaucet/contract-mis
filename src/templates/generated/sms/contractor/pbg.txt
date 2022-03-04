@@ -1,4 +1,0 @@
-PBG
-{{ projectName }}
-No: {{ pbgNo }}
-Remaining days: {{ remainingDays }}

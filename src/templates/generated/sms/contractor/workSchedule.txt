@@ -1,3 +1,0 @@
-WorkSchedule
-{{ projectName }}
-Remaining days: {{ remainingDays }}

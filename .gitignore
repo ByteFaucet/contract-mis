@@ -146,9 +146,9 @@ dist
 !.env.example
 
 # (generated) css
-app/styles/generated/*.css
-app/templates/generated/**/*.hbs
-app/templates/generated/**/*.txt
+src/client/styles/generated/*.css
+src/templates/generated/**/*.hbs
+src/templates/generated/**/*.txt
 
 build
 server/build

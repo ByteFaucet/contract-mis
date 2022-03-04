@@ -1,4 +1,0 @@
-Contract
-{{  projectName }}
-No: {{ contractNo }}
-Remaining days: {{ remainingDays  }}

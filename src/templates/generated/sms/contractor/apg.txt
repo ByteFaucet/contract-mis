@@ -1,4 +1,0 @@
-APG
-{{ projectName }}
-No: {{ no }}
-Remaining days: {{ remainingDays }}
