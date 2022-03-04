@@ -1,0 +1,357 @@
+import { Group } from '@mantine/core';
+
+import { useUser } from '@client/helpers/hooks';
+
+import { ContentEditSection } from './sections/ContentEditForm';
+
+type ContractDetailsProps = {
+  contract: TContractDetails;
+  control: any;
+  formErrors: Record<string, string>;
+};
+
+export function ContractEditForm({
+  contract: { id, advancedPaymentGuarantees },
+  control,
+  formErrors,
+}: ContractDetailsProps) {
+  let {
+    office: { id: officeId },
+  } = useUser();
+  return (
+    <>
+      <section className='grid grid-cols-1 lg:grid-cols-2 gap-6 justify-between'>
+        {/* Basic Information */}
+        <section className='w-full border rounded p-4'>
+          <Group position='apart' style={{ marginBottom: 5 }}>
+            <p className='font-bold text-lg'>Basic Information</p>
+          </Group>
+
+          <section className='grid grid-cols-1 gap-4 lg:grid-cols-2 w-full justify-items-stretch'>
+            {/* contractNo. */}
+
+            <ContentEditSection
+              name='contractNo'
+              description='Contract Number for the specific contract'
+              errorMessage={formErrors?.contractNo}
+              control={control}
+              required
+              label='Contract Number'
+              type='text'
+            />
+            <ContentEditSection
+              name='amount'
+              description='The total amount of the contract'
+              errorMessage={formErrors?.amount}
+              control={control}
+              required
+              label='Contract Amount'
+              type='amount'
+            />
+            <ContentEditSection
+              name='projectName'
+              description='Project Name for the contract'
+              errorMessage={formErrors?.projectName}
+              control={control}
+              required
+              label='Project Name'
+              type='text'
+            />
+            <ContentEditSection
+              name='projectLocation'
+              description='Project Location for the contract'
+              errorMessage={formErrors?.projectLocation}
+              control={control}
+              required
+              label='Project Location'
+              type='text'
+            />
+
+            {/* Completion Times */}
+            <section className='col-span-2'>
+              <ContentEditSection
+                name='intendedCompletionDate'
+                description='The date the contract is intended to be completed'
+                errorMessage={formErrors?.intendedCompletionDate}
+                control={control}
+                required
+                label='Contract Completion Date'
+                type='date'
+              />
+            </section>
+
+            {/* Contractor Details */}
+            <section className='col-span-2'>
+              <h2 className='mb-4 text-sm font-bold'>Contractor Information</h2>
+              <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
+                <ContentEditSection
+                  name='contractorName'
+                  description='The name of the contractor'
+                  errorMessage={formErrors?.contractorName}
+                  control={control}
+                  required
+                  label='Contractor Name'
+                  type='text'
+                />
+                <ContentEditSection
+                  name='contractorEmail'
+                  description='The address of the contractor'
+                  errorMessage={formErrors?.contractorEmail}
+                  control={control}
+                  required
+                  label='Contractor Email'
+                  type='text'
+                />
+                <ContentEditSection
+                  name='contractorPhone'
+                  description='The phone number of the contractor'
+                  errorMessage={formErrors?.contractorPhone}
+                  control={control}
+                  required
+                  label='Contractor Phone number'
+                  type='text'
+                />
+                <ContentEditSection
+                  name='contractorAddress'
+                  description='The email address of the contractor'
+                  errorMessage={formErrors?.contractorAddress}
+                  control={control}
+                  required
+                  label='Contractor Address'
+                  type='text'
+                />
+              </section>
+            </section>
+          </section>
+        </section>
+        {/* PBG Information */}
+        <section className='w-full border rounded p-4'>
+          <Group position='apart' style={{ marginBottom: 5 }}>
+            <p className='font-bold text-lg'>PBG Information</p>
+          </Group>
+          <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-items-stretch'>
+            {/* pbgNo. */}
+            <ContentEditSection
+              name='pbgNo'
+              description='The PBG number of the contract'
+              errorMessage={formErrors?.pbgNo}
+              control={control}
+              required
+              label='PBG Number'
+              type='text'
+            />
+
+            <ContentEditSection
+              name='pbgAmount'
+              description='The amount of the PBG'
+              errorMessage={formErrors?.pbgAmount}
+              control={control}
+              required
+              label='PBG Amount'
+              type='amount'
+            />
+
+            {/* pbgDescription */}
+            <section className='col-span-2'>
+              <ContentEditSection
+                name='pbgDescription'
+                description='The description of the PBG'
+                errorMessage={formErrors?.pbgDescription}
+                control={control}
+                label='PBG Description'
+                type='description'
+              />
+            </section>
+
+            <ContentEditSection
+              name='pbgBankName'
+              description='PBG issuing bank name'
+              errorMessage={formErrors?.pbgBankName}
+              control={control}
+              required
+              label='PBG Bank Name'
+              type='text'
+            />
+            <ContentEditSection
+              name='pbgBankEmail'
+              description='PBG issuing bank email'
+              errorMessage={formErrors?.pbgBankEmail}
+              control={control}
+              required
+              label='PBG Bank Email'
+              type='text'
+            />
+
+            {/* Issued and Completion Times */}
+            <ContentEditSection
+              name='pbgIssuedDate'
+              description='The date the PBG was issued'
+              errorMessage={formErrors?.pbgIssuedDate}
+              control={control}
+              required
+              label='PBG Issued Date'
+              type='date'
+            />
+            <ContentEditSection
+              name='pbgCompletionDate'
+              description='The date the PBG is expected to be completed'
+              errorMessage={formErrors?.pbgCompletionDate}
+              control={control}
+              required
+              label='PBG Completion Date'
+              type='date'
+            />
+          </section>
+        </section>
+      </section>
+      <section className='my-4'>
+        <section className='w-full border rounded p-4'>
+          <Group position='apart' style={{ marginBottom: 5 }}>
+            <p className='font-bold text-lg'>
+              Insurance and Work Schedule Information
+            </p>
+          </Group>
+          <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 gap-x-6'>
+            {/* Insurance Information */}
+            <section>
+              <Group position='apart' style={{ marginBottom: 5 }}>
+                <h2 className='my-4 text-sm font-bold'>
+                  Insurance Information
+                </h2>
+              </Group>
+              <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
+                <ContentEditSection
+                  name='insuranceCompanyName'
+                  description='Insurance Issuing Company Name'
+                  errorMessage={formErrors?.insuranceCompanyName}
+                  control={control}
+                  required
+                  label='Insurance Company Name'
+                  type='text'
+                />
+                <ContentEditSection
+                  name='insuranceAmount'
+                  description='Contract Insurance Amount'
+                  errorMessage={formErrors?.insuranceAmount}
+                  control={control}
+                  required
+                  label='Insurance Amount'
+                  type='amount'
+                />
+
+                <ContentEditSection
+                  name='insuranceNo'
+                  description='Contract Insurance Number'
+                  errorMessage={formErrors?.insuranceNo}
+                  control={control}
+                  label='Insurance Number'
+                  type='text'
+                  required
+                />
+                <ContentEditSection
+                  name='insuranceCompanyEmail'
+                  description='Contract Insurance Company Email'
+                  errorMessage={formErrors?.insuranceCompanyEmail}
+                  control={control}
+                  label='Insurance Company Email'
+                  type='text'
+                  required
+                />
+
+                <section className='col-span-2'>
+                  <ContentEditSection
+                    name='insuranceDescription'
+                    description='Contract Insurance Description'
+                    errorMessage={formErrors?.insuranceDescription}
+                    control={control}
+                    label='Insurance Description'
+                    type='description'
+                  />
+                </section>
+
+                <ContentEditSection
+                  name='insuranceIssuedDate'
+                  description='Contract Insurance Issued Date'
+                  errorMessage={formErrors?.insuranceIssuedDate}
+                  control={control}
+                  label='Insurance Issued Date'
+                  type='date'
+                  required
+                />
+                <ContentEditSection
+                  name='insuranceCompletionDate'
+                  description='Contract Insurance Completion Date'
+                  errorMessage={formErrors?.insuranceCompletionDate}
+                  control={control}
+                  label='Insurance Completion Date'
+                  type='date'
+                  required
+                />
+              </section>
+            </section>
+
+            {/* Work Schedule Information */}
+            <section>
+              <Group position='apart' style={{ marginBottom: 5 }}>
+                <h2 className='my-4 text-sm font-bold'>
+                  Work Schedule Information
+                </h2>
+              </Group>
+              <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
+                <ContentEditSection
+                  name='workScheduleStart'
+                  description='Contract Work Schedule Start Date'
+                  errorMessage={formErrors?.workScheduleStart}
+                  control={control}
+                  required
+                  label='Schedule Start'
+                  type='date'
+                />
+                <ContentEditSection
+                  name='workScheduleEnd'
+                  description='Contract Work Schedule End Date'
+                  errorMessage={formErrors?.workScheduleEnd}
+                  control={control}
+                  required
+                  label='Schedule End'
+                  type='date'
+                />
+
+                <ContentEditSection
+                  name='workScheduleBankName'
+                  description='Work Schedule Fine Processing Bank Name'
+                  errorMessage={formErrors?.workScheduleBankName}
+                  control={control}
+                  required
+                  label='Bank Name'
+                  type='text'
+                />
+
+                <ContentEditSection
+                  name='workScheduleBankEmail'
+                  description='Work Schedule Fine Processing Bank Email'
+                  errorMessage={formErrors?.workScheduleBankEmail}
+                  control={control}
+                  required
+                  label='Bank Email'
+                  type='text'
+                />
+                <section className='col-span-2'>
+                  <ContentEditSection
+                    name='workFineAmount'
+                    description='Work Schedule Fine Amount'
+                    errorMessage={formErrors?.workFineAmount}
+                    control={control}
+                    required
+                    label='Fine Amount'
+                    type='amount'
+                  />
+                </section>
+              </section>
+            </section>
+          </section>
+        </section>
+      </section>
+    </>
+  );
+}

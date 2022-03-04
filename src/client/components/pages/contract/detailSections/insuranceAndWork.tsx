@@ -1,0 +1,219 @@
+import { Group, Badge } from '@mantine/core';
+import type { Contract } from '@prisma/client';
+import { ContentSection } from '../sections/ContentSection';
+import { mapDateToStatus } from '@shared/utils/status';
+import { useUser } from '@client/helpers/hooks';
+import { PrintTemplateWithDataButton } from '@client/components/common';
+import NepaliDate from 'nepali-date-converter';
+
+function InsuranceAndWork(
+  insuranceAndWorkProps: Pick<
+    Contract,
+    | 'insuranceAmount'
+    | 'insuranceCompanyName'
+    | 'insuranceCompletionDate'
+    | 'insuranceIssuedDate'
+    | 'workScheduleBankEmail'
+    | 'workScheduleBankName'
+    | 'workScheduleEnd'
+    | 'workScheduleStart'
+    | 'insuranceCompanyEmail'
+    | 'workFineAmount'
+    | 'insuranceNo'
+  > & {
+    insuranceDescription?: string | null;
+  } & {
+    insuranceTemplate?: string;
+    contractorInsuranceTemplate?: string;
+    contractorWorkScheduleTemplate?: string;
+    bankWorkScheduleTemplate?: string;
+  }
+) {
+  let user = useUser();
+  let settings = user.office.settings;
+
+  let {
+    insuranceAmount,
+    insuranceCompanyName,
+    insuranceCompletionDate,
+    insuranceDescription,
+    insuranceIssuedDate,
+    workScheduleBankEmail,
+    workScheduleBankName,
+    workScheduleEnd,
+    workScheduleStart,
+    workFineAmount,
+    insuranceCompanyEmail,
+    insuranceNo,
+    bankWorkScheduleTemplate,
+    contractorWorkScheduleTemplate,
+    insuranceTemplate,
+    contractorInsuranceTemplate,
+  } = insuranceAndWorkProps;
+
+  let insuranceCompletion = mapDateToStatus(
+    insuranceCompletionDate,
+    settings.insuranceThreshold
+  );
+
+  let workScheduleCompletion = mapDateToStatus(
+    workScheduleEnd,
+    settings.workScheduleThreshold
+  );
+
+  return (
+    <section className='w-full border rounded p-4'>
+      <Group position='apart' style={{ marginBottom: 5 }}>
+        <p className='font-bold text-lg'>
+          Insurance and Work Schedule Information
+        </p>
+      </Group>
+      <section className='grid grid-cols-1 lg:grid-cols-2 gap-x-6'>
+        {/* Insurance Information */}
+        <section>
+          <Group position='apart' style={{ marginBottom: 5 }}>
+            <h2 className='my-4 text-sm font-bold'>Insurance Information</h2>
+            <Badge size='lg' color={insuranceCompletion.color} variant='filled'>
+              {insuranceCompletion.label}
+            </Badge>
+          </Group>
+          <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-between border rounded px-4'>
+            <ContentSection
+              title='Insurance Company Name'
+              content={insuranceCompanyName}
+              type='text'
+            />
+            <ContentSection
+              title='Insurance Amount'
+              content={insuranceAmount}
+              type='amount'
+            />
+            <ContentSection
+              title='Insurance Number'
+              content={insuranceNo}
+              type='text'
+            />
+            <ContentSection
+              title='Insurance Company Email'
+              content={insuranceCompanyEmail}
+              type='text'
+            />
+            <section className='col-span-2'>
+              <ContentSection
+                title='Insurance Description'
+                content={insuranceDescription ?? ''}
+                type='text'
+              />
+            </section>
+            <ContentSection
+              title='Insurance Issued Date'
+              content={insuranceIssuedDate}
+              type='date'
+              showRemaining={false}
+            />
+            <ContentSection
+              title='Insurance Completion Date'
+              content={insuranceCompletionDate}
+              type='date'
+            />
+          </section>
+          <section className='my-4'>
+            <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
+            <section className='grid grid-cols-2 gap-2 py-2'>
+              {contractorInsuranceTemplate && (
+                <PrintTemplateWithDataButton
+                  template={contractorInsuranceTemplate}
+                  label='Print Contractor Insurance Email Template'
+                  pdfTitle={`Contractor Insurance [${insuranceNo}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
+                />
+              )}
+              {insuranceTemplate && (
+                <PrintTemplateWithDataButton
+                  template={insuranceTemplate}
+                  label='Print Insurance Email Template'
+                  pdfTitle={`Insurance [${insuranceNo}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
+                />
+              )}
+            </section>
+          </section>
+        </section>
+
+        {/* Work Schedule Information */}
+        <section>
+          <Group position='apart' style={{ marginBottom: 5 }}>
+            <h2 className='my-4 text-sm font-bold'>
+              Work Schedule Information
+            </h2>
+            <Badge
+              size='lg'
+              color={workScheduleCompletion.color}
+              variant='filled'
+            >
+              {workScheduleCompletion.label}
+            </Badge>
+          </Group>
+          <section className='grid  grid-cols-1 lg:grid-cols-2 w-full justify-between border rounded px-4'>
+            <ContentSection
+              title='Schedule Start'
+              content={workScheduleStart}
+              type='date'
+              showRemaining={false}
+            />
+            <ContentSection
+              title='Schedule End'
+              content={workScheduleEnd}
+              type='date'
+            />
+
+            <ContentSection
+              title='Bank Name'
+              content={workScheduleBankName}
+              type='text'
+            />
+
+            <ContentSection
+              title='Bank Email'
+              content={workScheduleBankEmail}
+              type='text'
+            />
+            <ContentSection
+              title='Fine Amount'
+              content={workFineAmount}
+              type='amount'
+            />
+          </section>
+
+          <section className='my-4'>
+            <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
+            <section className='grid grid-cols-2 gap-2 py-2'>
+              {contractorWorkScheduleTemplate && (
+                <PrintTemplateWithDataButton
+                  template={contractorWorkScheduleTemplate}
+                  label='Print Contractor WorkSchedule Email'
+                  pdfTitle={`Contractor WorkSchedule [Rs. ${workFineAmount}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
+                />
+              )}
+              {bankWorkScheduleTemplate && (
+                <PrintTemplateWithDataButton
+                  template={bankWorkScheduleTemplate}
+                  label='Print Bank WorkSchedule Email'
+                  pdfTitle={`Contractor Bank WorkSchedule [Rs. ${workFineAmount}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
+                />
+              )}
+            </section>
+          </section>
+        </section>
+      </section>
+    </section>
+  );
+}
+
+export { InsuranceAndWork };

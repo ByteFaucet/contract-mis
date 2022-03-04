@@ -1,5 +1,5 @@
 module.exports = {
-  content: ['./app/templates/**/*.hbs'],
+  content: ['./src/templates/core/**/*.hbs'],
   theme: {
     extend: {
       colors: {

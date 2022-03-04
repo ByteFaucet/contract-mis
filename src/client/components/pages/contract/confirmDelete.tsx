@@ -1,0 +1,109 @@
+import { ActionIcon, Modal, Button } from '@mantine/core';
+import { useTransition } from 'remix';
+import { useUser } from '@client/helpers/hooks';
+
+import { useState } from 'react';
+import { TrashIcon } from '@primer/octicons-react';
+import { Form } from '@client/components/common/remix';
+import { useDidUpdate } from '@mantine/hooks';
+
+type ConfirmDeleteProps = {
+  id: string;
+  action?: string;
+  size?: 'small' | 'large';
+};
+
+export function ConfirmContractDelete({
+  id,
+  action = '?index',
+  size = 'small',
+}: ConfirmDeleteProps) {
+  let { office } = useUser();
+
+  let [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
+
+  let transition = useTransition();
+
+  let isDeleting =
+    transition.state === 'submitting' &&
+    transition.submission?.formData.get('_action') === 'deleteContract' &&
+    transition.submission?.formData.get('id') === id;
+
+  useDidUpdate(() => {
+    if (!isDeleting) setDeleteModalOpen(false);
+  }, [isDeleting]);
+
+  return (
+    <section>
+      {size === 'small' ? (
+        <ActionIcon
+          color='red'
+          variant='filled'
+          className='ml-2'
+          onClick={() => setDeleteModalOpen(true)}
+        >
+          <TrashIcon />
+        </ActionIcon>
+      ) : (
+        <Button
+          variant='filled'
+          color='red'
+          className='ml-2'
+          onClick={() => setDeleteModalOpen(true)}
+          leftIcon={<TrashIcon size={12} />}
+        >
+          <span>Delete Contract</span>
+        </Button>
+      )}
+
+      <Modal
+        opened={isDeleteModalOpen}
+        size='lg'
+        onClose={() => setDeleteModalOpen((state) => false)}
+      >
+        <section>
+          <div className='mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left'>
+            <h3
+              className='text-lg leading-6 font-medium text-gray-900'
+              id='modal-title'
+            >
+              Delete Contract
+            </h3>
+            <div className='mt-2'>
+              <p className='text-sm text-gray-500'>
+                Are you sure you want to delete this contract? All of your data
+                will be permanently removed. This action cannot be undone.
+              </p>
+            </div>
+          </div>
+          <div className='px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse mt-4'>
+            <Form method='post' action={action} preserveParams>
+              <input hidden name='officeId' value={office.id} />
+              <input hidden name='id' value={id} />
+              <input name='_action' hidden value='deleteContract' />
+              <Button
+                variant='filled'
+                className='mr-2'
+                color='red'
+                loading={isDeleting}
+                leftIcon={<TrashIcon size={12} />}
+                type='submit'
+              >
+                Delete Contract
+              </Button>
+            </Form>
+
+            <Button
+              variant='outline'
+              data-autofocus
+              className='mr-2'
+              onClick={() => setDeleteModalOpen((state) => false)}
+            >
+              Cancel
+            </Button>
+          </div>
+        </section>
+      </Modal>
+    </section>
+  );
+}

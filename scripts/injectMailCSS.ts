@@ -14,13 +14,20 @@ async function* walk(dir: string): any {
   // (note): Make sure the generate scripts runs ahead
   // so that we can dynamically inject it within the head
   let generatedMailCSS = await fs.readFile(
-    path.join(process.cwd(), 'app', 'styles', 'generated', 'mail.css'),
+    path.join(
+      process.cwd(),
+      'src',
+      'client',
+      'styles',
+      'generated',
+      'mail.css'
+    ),
     'utf-8'
   );
 
   let templatePath: string;
   for await (templatePath of walk(
-    path.join(process.cwd(), 'app', 'templates', 'core')
+    path.join(process.cwd(), 'src', 'templates', 'core')
   )) {
     // we only require .hbs (email templates)
     if (!templatePath.endsWith('.hbs') && !templatePath.endsWith('.txt'))
@@ -28,7 +35,7 @@ async function* walk(dir: string): any {
 
     let [output, to, flow] = templatePath
       .replace(
-        path.join(process.cwd(), 'app', 'templates', 'core', path.sep),
+        path.join(process.cwd(), 'src', 'templates', 'core', path.sep),
         ''
       )
       .replace('.hbs', '')
@@ -68,14 +75,14 @@ async function* walk(dir: string): any {
     try {
       // create directory first
       await fs.mkdir(
-        path.join(process.cwd(), 'app', 'templates', 'generated', output, to),
+        path.join(process.cwd(), 'src', 'templates', 'generated', output, to),
         { recursive: true }
       );
 
       await fs.writeFile(
         path.join(
           process.cwd(),
-          'app',
+          'src',
           'templates',
           'generated',
           output,

@@ -1,0 +1,4 @@
+Insurance
+{{ projectName }}
+{{ insuranceNo }}
+Remaining days: {{ remainingDays }}
