@@ -146,14 +146,17 @@ async function fetchContractsWithThresholds(
     ),
     findContracts(
       {
-        insuranceCompletionDate: {
+        contractInsuranceCompletionDate: {
           lte: addDays(new Date(), thresholds.insurance),
           gte: subDays(new Date(), 1),
         },
       },
       (contract) => {
         return compareToToday(
-          subDays(contract.insuranceCompletionDate, thresholds.insurance)
+          subDays(
+            contract.contractInsuranceCompletionDate,
+            thresholds.insurance
+          )
         );
       }
     ),

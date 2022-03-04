@@ -9,20 +9,25 @@ import NepaliDate from 'nepali-date-converter';
 function InsuranceAndWork(
   insuranceAndWorkProps: Pick<
     Contract,
-    | 'insuranceAmount'
-    | 'insuranceCompanyName'
-    | 'insuranceCompletionDate'
-    | 'insuranceIssuedDate'
     | 'workScheduleBankEmail'
     | 'workScheduleBankName'
     | 'workScheduleEnd'
     | 'workScheduleStart'
-    | 'insuranceCompanyEmail'
     | 'workFineAmount'
-    | 'insuranceNo'
-  > & {
-    insuranceDescription?: string | null;
-  } & {
+    | 'contractInsuranceNo'
+    | 'contractInsuranceCompanyName'
+    | 'contractInsuranceCompanyEmail'
+    | 'contractInsuranceAmount'
+    | 'contractInsuranceIssuedDate'
+    | 'contractInsuranceCompletionDate'
+    | 'laborInsuranceNo'
+    | 'laborInsuranceCompanyName'
+    | 'laborInsuranceCompanyEmail'
+    | 'laborInsuranceAmount'
+    | 'laborInsuranceIssuedDate'
+    | 'laborInsuranceCompletionDate'
+    | 'laborInsuranceDescription'
+  > & { contractInsuranceDescription?: string } & {
     insuranceTemplate?: string;
     contractorInsuranceTemplate?: string;
     contractorWorkScheduleTemplate?: string;
@@ -33,18 +38,25 @@ function InsuranceAndWork(
   let settings = user.office.settings;
 
   let {
-    insuranceAmount,
-    insuranceCompanyName,
-    insuranceCompletionDate,
-    insuranceDescription,
-    insuranceIssuedDate,
+    contractInsuranceNo,
+    contractInsuranceCompanyName,
+    contractInsuranceCompanyEmail,
+    contractInsuranceAmount,
+    contractInsuranceIssuedDate,
+    contractInsuranceCompletionDate,
+    contractInsuranceDescription,
+    laborInsuranceNo,
+    laborInsuranceCompanyName,
+    laborInsuranceCompanyEmail,
+    laborInsuranceAmount,
+    laborInsuranceIssuedDate,
+    laborInsuranceCompletionDate,
+    laborInsuranceDescription,
     workScheduleBankEmail,
     workScheduleBankName,
     workScheduleEnd,
     workScheduleStart,
     workFineAmount,
-    insuranceCompanyEmail,
-    insuranceNo,
     bankWorkScheduleTemplate,
     contractorWorkScheduleTemplate,
     insuranceTemplate,
@@ -52,7 +64,7 @@ function InsuranceAndWork(
   } = insuranceAndWorkProps;
 
   let insuranceCompletion = mapDateToStatus(
-    insuranceCompletionDate,
+    contractInsuranceCompletionDate,
     settings.insuranceThreshold
   );
 
@@ -80,40 +92,40 @@ function InsuranceAndWork(
           <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-between border rounded px-4'>
             <ContentSection
               title='Insurance Company Name'
-              content={insuranceCompanyName}
+              content={contractInsuranceCompanyName}
               type='text'
             />
             <ContentSection
               title='Insurance Amount'
-              content={insuranceAmount}
+              content={contractInsuranceAmount}
               type='amount'
             />
             <ContentSection
               title='Insurance Number'
-              content={insuranceNo}
+              content={contractInsuranceNo}
               type='text'
             />
             <ContentSection
               title='Insurance Company Email'
-              content={insuranceCompanyEmail}
+              content={contractInsuranceCompanyEmail}
               type='text'
             />
             <section className='col-span-2'>
               <ContentSection
                 title='Insurance Description'
-                content={insuranceDescription ?? ''}
+                content={contractInsuranceDescription ?? ''}
                 type='text'
               />
             </section>
             <ContentSection
               title='Insurance Issued Date'
-              content={insuranceIssuedDate}
+              content={contractInsuranceIssuedDate}
               type='date'
               showRemaining={false}
             />
             <ContentSection
               title='Insurance Completion Date'
-              content={insuranceCompletionDate}
+              content={contractInsuranceCompletionDate}
               type='date'
             />
           </section>
@@ -123,8 +135,8 @@ function InsuranceAndWork(
               {contractorInsuranceTemplate && (
                 <PrintTemplateWithDataButton
                   template={contractorInsuranceTemplate}
-                  label='Print Contractor Insurance Email Template'
-                  pdfTitle={`Contractor Insurance [${insuranceNo}]-[${new NepaliDate(
+                  label='Print Contractor Insurance Email'
+                  pdfTitle={`Contractor Insurance [${contractInsuranceNo}]-[${new NepaliDate(
                     new Date()
                   ).format('ddd DD, MMMM YYYY', 'np')}]`}
                 />
@@ -132,8 +144,8 @@ function InsuranceAndWork(
               {insuranceTemplate && (
                 <PrintTemplateWithDataButton
                   template={insuranceTemplate}
-                  label='Print Insurance Email Template'
-                  pdfTitle={`Insurance [${insuranceNo}]-[${new NepaliDate(
+                  label='Print Insurance Email'
+                  pdfTitle={`Insurance [${contractInsuranceNo}]-[${new NepaliDate(
                     new Date()
                   ).format('ddd DD, MMMM YYYY', 'np')}]`}
                 />

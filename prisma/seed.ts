@@ -22,19 +22,36 @@ function generateContract() {
     contractorPhone: faker.phone.phoneNumber('98########'),
     contractorEmail: faker.internet.email(),
 
-    insuranceNo: faker.phone.phoneNumber('98########'),
-    insuranceAmount: parseFloat(faker.commerce.price(5_00_000, 10_00_000)),
-    insuranceCompanyName: faker.name.findName(),
-    insuranceCompletionDate: faker.date.between(
+    contractInsuranceNo: faker.phone.phoneNumber('98########'),
+    contractInsuranceCompanyName: faker.name.findName(),
+    contractInsuranceCompanyEmail: faker.internet.email(),
+    contractInsuranceAmount: parseFloat(
+      faker.commerce.price(5_00_000, 100_000_000)
+    ),
+    contractInsuranceIssuedDate: faker.date.between(
       new Date('2022-01-01'),
       new Date('2024-01-01')
     ),
-    insuranceCompanyEmail: faker.internet.email(),
-    insuranceDescription: faker.lorem.words(20),
-    insuranceIssuedDate: faker.date.between(
+    contractInsuranceCompletionDate: faker.date.between(
       new Date('2022-01-01'),
       new Date('2024-01-01')
     ),
+    contractInsuranceDescription: faker.lorem.words(20),
+    laborInsuranceNo: faker.phone.phoneNumber('98########'),
+    laborInsuranceCompanyName: faker.name.findName(),
+    laborInsuranceCompanyEmail: faker.internet.email(),
+    laborInsuranceAmount: parseFloat(
+      faker.commerce.price(5_00_000, 100_000_000)
+    ),
+    laborInsuranceIssuedDate: faker.date.between(
+      new Date('2022-01-01'),
+      new Date('2024-01-01')
+    ),
+    laborInsuranceCompletionDate: faker.date.between(
+      new Date('2022-01-01'),
+      new Date('2024-01-01')
+    ),
+    laborInsuranceDescription: faker.lorem.words(20),
 
     pbgNo: faker.phone.phoneNumber('98########'),
     pbgDescription: faker.lorem.words(20),

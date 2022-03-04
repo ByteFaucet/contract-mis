@@ -88,20 +88,20 @@ async function createFilterQueries(
     expired: Prisma.ContractWhereInput;
   } = {
     'about to expire': {
-      insuranceCompletionDate: {
+      contractInsuranceCompletionDate: {
         lte: addDays(new Date(), threshold.insurance),
         gt: new Date(),
       },
       isContractClosed,
     },
     'on time': {
-      insuranceCompletionDate: {
+      contractInsuranceCompletionDate: {
         gt: addDays(new Date(), threshold.insurance),
       },
       isContractClosed,
     },
     expired: {
-      insuranceCompletionDate: {
+      contractInsuranceCompletionDate: {
         lte: new Date(),
       },
       isContractClosed,

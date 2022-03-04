@@ -82,13 +82,13 @@ async function getEmailTemplatesForContract(
         projectName: contract.projectName,
         remainingDays: contract.contractorName,
         pbgNo: contract.pbgNo,
-        insuranceNo: contract.insuranceNo,
+        insuranceNo: contract.contractInsuranceNo,
         contractNo: contract.contractNo,
         no: '{{ no }}',
         bankName: '{{ bankName }}',
         chanaNo: '{{ chanaNo }}',
         downloadTitle: '{{ downloadTitle }}',
-        insuranceCompanyName: contract.insuranceCompanyName,
+        insuranceCompanyName: contract.contractInsuranceCompanyName,
         workScheduleBankName: contract.workScheduleBankName,
         bankAccountNumber: office.bankAccountNumber,
         contractorAddress: contract.contractorAddress,
@@ -104,7 +104,7 @@ async function getEmailTemplatesForContract(
           'np'
         ),
         insuranceEndDate: new NepaliDate(
-          contract.insuranceCompletionDate
+          contract.contractInsuranceCompletionDate
         ).format('YYYY/MM/DD', 'np'),
         workScheduleEndDate: new NepaliDate(contract.workScheduleEnd).format(
           'YYYY/MM/DD',

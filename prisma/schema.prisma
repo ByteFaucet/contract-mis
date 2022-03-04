@@ -153,13 +153,20 @@ model Contract {
   pbgBankEmail      String
 
   // insurance details
-  insuranceNo             String
-  insuranceCompanyName    String
-  insuranceCompanyEmail   String
-  insuranceAmount         Float
-  insuranceIssuedDate     DateTime @default(now())
-  insuranceCompletionDate DateTime
-  insuranceDescription    String?
+  contractInsuranceNo             String
+  contractInsuranceCompanyName    String
+  contractInsuranceCompanyEmail   String
+  contractInsuranceAmount         Float
+  contractInsuranceIssuedDate     DateTime @default(now())
+  contractInsuranceCompletionDate DateTime
+  contractInsuranceDescription    String?
+  laborInsuranceNo                String
+  laborInsuranceCompanyName       String
+  laborInsuranceCompanyEmail      String
+  laborInsuranceAmount            Float
+  laborInsuranceIssuedDate        DateTime @default(now())
+  laborInsuranceCompletionDate    DateTime
+  laborInsuranceDescription       String?
 
   // work schedule
   workScheduleStart     DateTime

@@ -70,7 +70,7 @@ const CONTRACT_SCHEMA = {
   insuranceCompanyEmail: zContract.email({ message: 'Must be a valid email' }),
   insuranceAmount: zContract.amount({ message: 'Amount is required' }),
   insuranceIssuedDate: zContract.date({ message: 'Issued date is required' }),
-  insuranceCompletionDate: zContract.date({
+  contractInsuranceCompletionDate: zContract.date({
     message: 'Completion date is required',
   }),
   insuranceDescription: z.string().optional(),

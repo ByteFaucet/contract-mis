@@ -36,11 +36,11 @@ function getGroupInformation(column: string): string {
 
   if (
     [
-      'insuranceNo',
-      'insuranceCompanyName',
-      'insuranceAmount',
-      'insuranceIssuedDate',
-      'insuranceCompletionDate',
+      'contractInsuranceNo',
+      'contractInsuranceCompanyName',
+      'contractInsuranceAmount',
+      'contractInsuranceIssuedDate',
+      'contractInsuranceCompletionDate',
     ].includes(column)
   ) {
     return 'Insurance Information';
@@ -78,7 +78,7 @@ const CONTRACT_CONTENTS = [
   'insuranceCompanyName',
   'insuranceAmount',
   'insuranceIssuedDate',
-  'insuranceCompletionDate',
+  'contractInsuranceCompletionDate',
   'workScheduleStart',
   'workScheduleEnd',
   'workFineAmount',
