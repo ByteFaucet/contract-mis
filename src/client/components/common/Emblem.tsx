@@ -2,7 +2,7 @@
 import { Image } from '@mantine/core';
 
 // assets
-import NepalEmblem from '../../../../public/assets/Emblem-Nepal.png';
+import NepalEmblem from '~/assets/Emblem-Nepal.png';
 
 export function Emblem() {
   return (

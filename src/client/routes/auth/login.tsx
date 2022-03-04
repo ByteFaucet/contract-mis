@@ -20,14 +20,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // services
-import { authenticator } from '@server/services/auth/index.server';
+import { authenticator } from '~/server/services/auth/index.server';
 
 // helpers
-import { mapErrorToMessage, toFormData } from '@shared/utils/form';
-import { getNotifySession } from '@shared/utils/notification.server';
+import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
+import { getNotifySession } from '~/shared/utils/notification.server';
 
 // schema
-import { loginSchema } from '@shared/schema/auth';
+import { loginSchema } from '~/shared/schema/auth';
 
 export let action: ActionFunction = async ({ request }) => {
   let notification = await getNotifySession(request);

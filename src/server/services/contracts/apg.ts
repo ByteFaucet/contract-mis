@@ -1,10 +1,10 @@
 // prisma
-import { db } from '@server/db/index.server';
+import { db } from '~/server/db/index.server';
 import type { Prisma } from '@prisma/client';
 
 // third-party
 import { redirect } from 'remix';
-import { getNotifySession } from '@shared/utils/notification.server';
+import { getNotifySession } from '~/shared/utils/notification.server';
 
 type ApgBase = {
   id: string;

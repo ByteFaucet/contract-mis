@@ -2,7 +2,7 @@
 import { createCookieSessionStorage } from 'remix';
 
 // config
-import { CONFIG } from '@shared/config';
+import { CONFIG } from '~/shared/config';
 
 const ONE_WEEK = 1000 * 60 * 60 * 24 * 7; // one week in ms
 

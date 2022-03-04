@@ -18,7 +18,7 @@ import {
 import { PersonIcon, ChevronUpIcon, SignOutIcon } from '@primer/octicons-react';
 
 // hooks
-import { useUser } from '@client/helpers/hooks';
+import { useUser } from '~/client/helpers/hooks';
 
 function UserSettingPopup() {
   const [show, setShow] = useState(false);

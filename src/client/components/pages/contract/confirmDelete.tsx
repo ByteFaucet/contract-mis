@@ -1,10 +1,10 @@
 import { ActionIcon, Modal, Button } from '@mantine/core';
 import { useTransition } from 'remix';
-import { useUser } from '@client/helpers/hooks';
+import { useUser } from '~/client/helpers/hooks';
 
 import { useState } from 'react';
 import { TrashIcon } from '@primer/octicons-react';
-import { Form } from '@client/components/common/remix';
+import { Form } from '~/client/components/common/remix';
 import { useDidUpdate } from '@mantine/hooks';
 
 type ConfirmDeleteProps = {

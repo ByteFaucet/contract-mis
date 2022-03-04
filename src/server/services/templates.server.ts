@@ -5,9 +5,9 @@ import fs from 'fs/promises';
 import path from 'path';
 import hbs from 'handlebars';
 
-import emblem from '../../public/assets/Emblem-Nepal.png';
+import emblem from '~/assets/Emblem-Nepal.png';
 import { add } from 'date-fns';
-import { toNepaliNumberString } from '@shared/utils/form';
+import { toNepaliNumberString } from '~/shared/utils/form';
 
 async function* walk(dir: string): any {
   for await (const d of await fs.opendir(dir)) {

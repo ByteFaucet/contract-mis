@@ -10,20 +10,20 @@ import {
 // components
 import InitiateResetForm, {
   schema as InitiateFormSchema,
-} from '@client/components/pages/reset/initiateForm';
+} from '~/client/components/pages/reset/initiateForm';
 import ResetForm, {
   schema as ResetFormSchema,
-} from '@client/components/pages/reset/resetPassword';
+} from '~/client/components/pages/reset/resetPassword';
 
 // services
-import { verify } from '@server/services/jwt.server';
+import { verify } from '~/server/services/jwt.server';
 
 // sessions
-import { notificationSession } from '@server/services/session.server';
+import { notificationSession } from '~/server/services/session.server';
 
 // helpers
-import { mapErrorToMessage, toFormData } from '@shared/utils/form';
-import { getNotifySession } from '@shared/utils/notification.server';
+import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
+import { getNotifySession } from '~/shared/utils/notification.server';
 
 export const action: ActionFunction = async ({ request }) => {
   // (todo): handle ?next query for redirect

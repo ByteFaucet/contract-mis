@@ -6,10 +6,10 @@ import XLSX from 'xlsx';
 import startCase from 'lodash/startCase';
 
 import { LoaderFunction } from 'remix';
-import { db } from '@server/db/index.server';
+import { db } from '~/server/db/index.server';
 import { Contract } from '@prisma/client';
-import { toNepaliNumberString } from '@shared/utils/form';
-import { requireUser } from '@shared/utils/requireUser.server';
+import { toNepaliNumberString } from '~/shared/utils/form';
+import { requireUser } from '~/shared/utils/requireUser.server';
 
 const DEFAULT_SELECTIONS = {
   contractNo: true,

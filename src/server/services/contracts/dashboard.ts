@@ -1,4 +1,4 @@
-import { db } from '@server/db/index.server';
+import { db } from '~/server/db/index.server';
 
 import type { Prisma } from '@prisma/client';
 import { generateThresholdFromSettings, createFilterQueries } from './utils';

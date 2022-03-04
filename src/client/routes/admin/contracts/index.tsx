@@ -25,7 +25,7 @@ import {
 } from '@mantine/core';
 
 // components
-import { Form, Link } from '@client/components/common/remix';
+import { Form, Link } from '~/client/components/common/remix';
 
 // prisma
 
@@ -35,23 +35,23 @@ import {
   countContracts,
   toggleProjectCloseStatus,
   deleteContract,
-} from '@server/services/contracts/index.server';
+} from '~/server/services/contracts/index.server';
 
 // third-party
 import { useTable } from 'react-table';
 import { PlusIcon, PencilIcon, SearchIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
-import { ConfirmContractDelete } from '@client/components/pages/contract';
+import { ConfirmContractDelete } from '~/client/components/pages/contract';
 
-import { mapDateToStatus } from '@shared/utils/status';
-import { useUser } from '@client/helpers/hooks';
-import { ToggleProjectActionButton } from '@client/components/pages/contract/toggleClosed';
-import { generateEtag } from '@shared/utils/etag.server';
-import ContractFilterButton from '@client/components/pages/contract/filter';
-import { requireUser } from '@shared/utils/requireUser.server';
-import { DefaultErrorBoundary } from '@client/components/common/DefaultErrorBoundary';
+import { mapDateToStatus } from '~/shared/utils/status';
+import { useUser } from '~/client/helpers/hooks';
+import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
+import { generateEtag } from '~/shared/utils/etag.server';
+import ContractFilterButton from '~/client/components/pages/contract/filter';
+import { requireUser } from '~/shared/utils/requireUser.server';
+import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 import invariant from 'tiny-invariant';
-import { filterSchema } from '@shared/schema/contract';
+import { filterSchema } from '~/shared/schema/contract';
 
 type Contract = {
   id: string;

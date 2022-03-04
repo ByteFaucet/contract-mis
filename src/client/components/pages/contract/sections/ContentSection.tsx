@@ -1,7 +1,7 @@
 // third-party
 import { differenceInDays, format } from 'date-fns';
 import NepaliDate from 'nepali-date-converter';
-import { toNepaliNumberString } from '@shared/utils/form';
+import { toNepaliNumberString } from '~/shared/utils/form';
 
 // types
 type DateSection = {

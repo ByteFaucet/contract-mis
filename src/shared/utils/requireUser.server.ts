@@ -2,7 +2,7 @@ import { redirect } from 'remix';
 import {
   getUser,
   getUserFromRequest,
-} from '@server/services/user/index.server';
+} from '~/server/services/user/index.server';
 
 type RequireUserProps = {
   user: TAuthenticationUser;

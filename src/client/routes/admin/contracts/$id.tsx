@@ -14,16 +14,16 @@ import {
 } from 'remix';
 
 // prisma
-import { db } from '@server/db/index.server';
+import { db } from '~/server/db/index.server';
 
 // services
-import { getAuthUser } from '@server/services/auth/index.server';
+import { getAuthUser } from '~/server/services/auth/index.server';
 
 // third-party
 import { notFound } from 'remix-utils';
 
 // components
-import { Link } from '@client/components/common/remix';
+import { Link } from '~/client/components/common/remix';
 
 import { PlusIcon, TelescopeIcon, ArrowLeftIcon } from '@primer/octicons-react';
 
@@ -39,12 +39,12 @@ import {
   createApg,
   updateApg,
   deleteApg,
-} from '@server/services/contracts/index.server';
-import { editAPGSchema, newAPGSchema } from '@shared/schema/contract';
+} from '~/server/services/contracts/index.server';
+import { editAPGSchema, newAPGSchema } from '~/shared/schema/contract';
 
 import invariant from 'tiny-invariant';
-import { DefaultErrorBoundary } from '@client/components/common/DefaultErrorBoundary';
-import { requireUser } from '@shared/utils/requireUser.server';
+import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
+import { requireUser } from '~/shared/utils/requireUser.server';
 
 export let action: ActionFunction = async ({ request, params }) => {
   return requireUser(request, async ({ user }) => {

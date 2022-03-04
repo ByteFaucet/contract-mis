@@ -5,7 +5,7 @@ import { Link, Outlet, useMatches } from 'remix';
 import { Anchor, Group, Paper, Text } from '@mantine/core';
 
 // components
-import { Emblem } from '@client/components/common';
+import { Emblem } from '~/client/components/common';
 
 const routes = [
   {

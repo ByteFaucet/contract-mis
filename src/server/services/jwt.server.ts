@@ -2,7 +2,7 @@
 import { sign as jwtSign, verify as jwtVerify } from 'jsonwebtoken';
 
 // config
-import { CONFIG } from '@shared/config';
+import { CONFIG } from '~/shared/config';
 
 export function sign(
   payload: Record<string, any>,

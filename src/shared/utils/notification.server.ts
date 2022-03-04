@@ -1,5 +1,5 @@
 // session
-import { notificationSession } from '@server/services/session.server';
+import { notificationSession } from '~/server/services/session.server';
 
 type NotificationProps = {
   title: string;

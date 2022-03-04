@@ -1,8 +1,8 @@
 import { Badge, Group } from '@mantine/core';
 import type { Contract } from '@prisma/client';
-import { PrintTemplateWithDataButton } from '@client/components/common';
-import { useUser } from '@client/helpers/hooks';
-import { mapDateToStatus } from '@shared/utils/status';
+import { PrintTemplateWithDataButton } from '~/client/components/common';
+import { useUser } from '~/client/helpers/hooks';
+import { mapDateToStatus } from '~/shared/utils/status';
 import { ContentSection } from '../sections/ContentSection';
 import NepaliDate from 'nepali-date-converter';
 

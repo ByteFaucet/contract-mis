@@ -22,10 +22,10 @@ import {
   useLocation,
   useTransition,
 } from 'remix';
-import { AppHeader } from '@client/components/common';
-import { DownloadReportsButton } from '@client/components/pages/dashboard/downloadReport';
-import { generateDashboardReports } from '@server/services/contracts/index.server';
-import { requireUser } from '@shared/utils/requireUser.server';
+import { AppHeader } from '~/client/components/common';
+import { DownloadReportsButton } from '~/client/components/pages/dashboard/downloadReport';
+import { generateDashboardReports } from '~/server/services/contracts/index.server';
+import { requireUser } from '~/shared/utils/requireUser.server';
 
 function QuickLink({ to, label }: { to: string; label: string }) {
   let transition = useTransition();

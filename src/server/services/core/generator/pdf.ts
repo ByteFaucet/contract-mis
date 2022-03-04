@@ -5,7 +5,7 @@ import path from 'path';
 import NepaliDate from 'nepali-date-converter';
 
 // default context for template
-import { CONFIG } from '@shared/config';
+import { CONFIG } from '~/shared/config';
 
 import { RendererContenxt } from './types';
 import { Office, Settings } from '@prisma/client';

@@ -1,6 +1,6 @@
 import { addDays, subDays } from 'date-fns';
 import type { Prisma } from '@prisma/client';
-import { db } from '@server/db/index.server';
+import { db } from '~/server/db/index.server';
 import { isNumber } from 'lodash';
 
 type ThresholdProps = {

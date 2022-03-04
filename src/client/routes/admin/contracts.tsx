@@ -2,10 +2,10 @@
 import { Outlet, useMatches } from 'remix';
 
 // components
-import { AppHeader } from '@client/components/common';
+import { AppHeader } from '~/client/components/common';
 
 // third-party
-import { DefaultErrorBoundary } from '@client/components/common/DefaultErrorBoundary';
+import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 
 export default function ContractsLayout() {
   let matches = useMatches();

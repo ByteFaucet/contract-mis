@@ -2,14 +2,14 @@
 import { FormStrategy } from './strategies/form';
 
 // services
-import { db } from '@server/db/index.server';
+import { db } from '~/server/db/index.server';
 import { comparePassword, hashPassword } from '../crypto.server';
 import { getUser } from '../user/index.server';
 import { sessionStorage } from '../session.server';
 
 // thrid-party
 import { Authenticator, AuthorizationError } from 'remix-auth';
-import { loginSchema, RegisterSchema } from '@shared/schema/auth';
+import { loginSchema, RegisterSchema } from '~/shared/schema/auth';
 
 export async function login({ email, password }: LoginProps) {
   // (todo): Handle Error Checking

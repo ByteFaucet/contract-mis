@@ -1,12 +1,12 @@
-import { ActionButton } from '@client/components/common/ActionButton';
-import { useUser } from '@client/helpers/hooks';
+import { ActionButton } from '~/client/components/common/ActionButton';
+import { useUser } from '~/client/helpers/hooks';
 
 import { LockIcon, TrashIcon, UnlockIcon } from '@primer/octicons-react';
 import { useState, useEffect } from 'react';
 import { useFetchers, useTransition } from 'remix';
 import { ActionIcon, Button, Modal } from '@mantine/core';
 
-import { Form } from '@client/components/common/remix';
+import { Form } from '~/client/components/common/remix';
 import { useDidUpdate } from '@mantine/hooks';
 
 type ToggleProjectCloseStatusProps = {

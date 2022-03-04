@@ -1,11 +1,11 @@
 import { Group, Badge } from '@mantine/core';
 import { AdvancedPaymentGuarantee } from '@prisma/client';
-import { useUser } from '@client/helpers/hooks';
-import { mapDateToStatus } from '@shared/utils/status';
+import { useUser } from '~/client/helpers/hooks';
+import { mapDateToStatus } from '~/shared/utils/status';
 import { ContentSection } from '../sections/ContentSection';
 
 import hbs from 'handlebars';
-import { PrintTemplateWithDataButton } from '@client/components/common';
+import { PrintTemplateWithDataButton } from '~/client/components/common';
 import NepaliDate from 'nepali-date-converter';
 
 function APGDetails(

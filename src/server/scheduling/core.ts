@@ -2,8 +2,8 @@ import { Office, Settings } from '@prisma/client';
 import {
   createRenderable,
   generatedHtmlToPdf,
-} from '@server/services/core/generator/pdf';
-import { RendererContenxt } from '@server/services/core/generator/types';
+} from '~/server/services/core/generator/pdf';
+import { RendererContenxt } from '~/server/services/core/generator/types';
 
 function createFlowExceutor<
   T extends TTemplateType,

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PlusIcon } from '@primer/octicons-react';
 import { ContentEditSection } from './ContentEditForm';
 import { useForm } from 'react-hook-form';
-import { mapErrorToMessage, toFormData } from '@shared/utils/form';
+import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import {
@@ -12,7 +12,7 @@ import {
   editAPGSchema,
   EditAPGValidationSchema,
   CreateAPGValidationSchema,
-} from '@shared/schema/contract';
+} from '~/shared/schema/contract';
 import { Form, useSubmit, useTransition } from 'remix';
 import { useDidUpdate } from '@mantine/hooks';
 

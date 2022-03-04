@@ -11,11 +11,11 @@ import {
 import { TelescopeIcon, PlusIcon } from '@primer/octicons-react';
 
 // hooks
-import { useUser } from '@client/helpers/hooks';
+import { useUser } from '~/client/helpers/hooks';
 
 // utils
-import { mapDateToStatus } from '@shared/utils/status';
-import { groupContractForUi } from '@shared/utils/form';
+import { mapDateToStatus } from '~/shared/utils/status';
+import { groupContractForUi } from '~/shared/utils/form';
 import { APGForm } from './sections/APGEditForm';
 
 type TemplateProps = {

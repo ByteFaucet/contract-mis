@@ -1,7 +1,7 @@
 import { Badge, Button, Modal, Select } from '@mantine/core';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { LoaderFunction, useSearchParams, useSubmit } from 'remix';
-import { filterSchema } from '@shared/schema/contract';
+import { filterSchema } from '~/shared/schema/contract';
 
 const STATUS_COLOR_MAP = {
   expired: {

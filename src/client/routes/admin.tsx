@@ -5,18 +5,18 @@ import { json, Outlet, LoaderFunction } from 'remix';
 import { Group, Navbar, AppShell, ScrollArea } from '@mantine/core';
 
 // components
-import { Emblem } from '@client/components/common';
-import { NavLink } from '@client/components/common/NavLink';
-import { UserCard } from '@client/components/common/UserCard';
+import { Emblem } from '~/client/components/common';
+import { NavLink } from '~/client/components/common/NavLink';
+import { UserCard } from '~/client/components/common/UserCard';
 
 // constants
-import { NAVLINKS } from '@client/helpers/constants/navbar';
+import { NAVLINKS } from '~/client/helpers/constants/navbar';
 
 // types
-import { generateEtag, notModified } from '@shared/utils/etag.server';
+import { generateEtag, notModified } from '~/shared/utils/etag.server';
 
-import { DefaultErrorBoundary } from '@client/components/common/DefaultErrorBoundary';
-import { requireUser } from '@shared/utils/requireUser.server';
+import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
+import { requireUser } from '~/shared/utils/requireUser.server';
 
 export const loader: LoaderFunction = async ({ request, context }) => {
   return requireUser(request, async ({ user }) => {

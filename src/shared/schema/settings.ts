@@ -1,6 +1,6 @@
 import * as z from 'zod';
 
-import { zContract } from '@shared/utils/zod-contract';
+import { zContract } from '~/shared/utils/zod-contract';
 import { zfd } from 'zod-form-data';
 
 const officeUpdateSchema = zfd.formData({

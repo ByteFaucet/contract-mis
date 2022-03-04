@@ -1,6 +1,6 @@
 // prisma
 import { Office, User } from '@prisma/client';
-import { db } from '@server/db/index.server';
+import { db } from '~/server/db/index.server';
 import { authenticator } from '../auth/index.server';
 
 function getUser(userId: string) {

@@ -1,9 +1,9 @@
 import { Group, Badge } from '@mantine/core';
 import type { Contract } from '@prisma/client';
 import { ContentSection } from '../sections/ContentSection';
-import { mapDateToStatus } from '@shared/utils/status';
-import { useUser } from '@client/helpers/hooks';
-import { PrintTemplateWithDataButton } from '@client/components/common';
+import { mapDateToStatus } from '~/shared/utils/status';
+import { useUser } from '~/client/helpers/hooks';
+import { PrintTemplateWithDataButton } from '~/client/components/common';
 import NepaliDate from 'nepali-date-converter';
 
 function InsuranceAndWork(

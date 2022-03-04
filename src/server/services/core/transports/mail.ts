@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 import smtpTransport from 'nodemailer-smtp-transport';
-import { CONFIG } from '@shared/config';
+import { CONFIG } from '~/shared/config';
 
 const transporter = nodemailer.createTransport(
   smtpTransport({

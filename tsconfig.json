@@ -11,13 +11,14 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@server/*": ["./src/server/*"],
-      "@client/*": ["./src/client/*"],
-      "@shared/*": ["./src/shared/*"]
+      "~/server/*": ["./src/server/*"],
+      "~/client/*": ["./src/client/*"],
+      "~/shared/*": ["./src/shared/*"],
+      "~/assets/*": ["./public/assets/*"]
     },
     "types": ["vitest/globals"],
 
     // Remix takes care of building everything in `remix build`.
-    "noEmit": true
+    "noEmit": false
   }
 }

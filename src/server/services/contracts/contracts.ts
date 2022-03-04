@@ -1,7 +1,7 @@
 import { formatDistanceToNow } from 'date-fns';
-import { db } from '@server/db/index.server';
+import { db } from '~/server/db/index.server';
 import { withFilter, withPagination } from './utils';
-import { getNotifySession } from '@shared/utils/notification.server';
+import { getNotifySession } from '~/shared/utils/notification.server';
 import { json, redirect } from 'remix';
 import type { Prisma } from '@prisma/client';
 

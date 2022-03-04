@@ -1,5 +1,5 @@
 // utils
-import { getNotifySession } from '@shared/utils/notification.server';
+import { getNotifySession } from '~/shared/utils/notification.server';
 
 // types
 import {
@@ -12,18 +12,18 @@ import {
   useTransition,
 } from 'remix';
 import { useForm } from 'react-hook-form';
-import { mapErrorToMessage, toFormData } from '@shared/utils/form';
-import { ContractCreateForm } from '@client/components/pages/contract/create';
+import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
+import { ContractCreateForm } from '~/client/components/pages/contract/create';
 import { Group, Button } from '@mantine/core';
 import { FileDiffIcon } from '@primer/octicons-react';
-import { DefaultErrorBoundary } from '@client/components/common/DefaultErrorBoundary';
+import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { newContractSchema } from '@shared/schema/contract';
+import { newContractSchema } from '~/shared/schema/contract';
 import { z, ZodError } from 'zod';
 import invariant from 'tiny-invariant';
-import { useUser } from '@client/helpers/hooks';
-import { createContract } from '@server/services/contracts/index.server';
-import { requireUser } from '@shared/utils/requireUser.server';
+import { useUser } from '~/client/helpers/hooks';
+import { createContract } from '~/server/services/contracts/index.server';
+import { requireUser } from '~/shared/utils/requireUser.server';
 
 export const handle = {
   title: 'Create a new contract',

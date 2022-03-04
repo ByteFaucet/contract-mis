@@ -12,19 +12,19 @@ import {
   useSubmit,
   useTransition,
 } from 'remix';
-import { AppHeader } from '@client/components/common';
-import { ContentEditSection } from '@client/components/pages/contract/sections/ContentEditForm';
-import { useUser } from '@client/helpers/hooks';
+import { AppHeader } from '~/client/components/common';
+import { ContentEditSection } from '~/client/components/pages/contract/sections/ContentEditForm';
+import { useUser } from '~/client/helpers/hooks';
 import {
   officeUpdateSchema,
   OfficeUpdateSchemaProps,
-} from '@shared/schema/settings';
-import { mapErrorToMessage, toFormData } from '@shared/utils/form';
+} from '~/shared/schema/settings';
+import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
 import invariant from 'tiny-invariant';
 import { useDidUpdate } from '@mantine/hooks';
-import { db } from '@server/db/index.server';
-import { getNotifySession } from '@shared/utils/notification.server';
-import { requireUser } from '@shared/utils/requireUser.server';
+import { db } from '~/server/db/index.server';
+import { getNotifySession } from '~/shared/utils/notification.server';
+import { requireUser } from '~/shared/utils/requireUser.server';
 
 type SettingContentSectionProps = {
   label: string;

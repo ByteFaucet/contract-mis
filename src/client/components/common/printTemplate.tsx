@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import hbs from 'handlebars';
 import { Form } from 'remix';
 import { useForm } from 'react-hook-form';
-import { mapErrorToMessage } from '@shared/utils/form';
+import { mapErrorToMessage } from '~/shared/utils/form';
 
 type PrintTemplateWithDataButtonProps = {
   template: string;

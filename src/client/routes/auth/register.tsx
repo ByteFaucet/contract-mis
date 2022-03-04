@@ -27,12 +27,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // services
-import { authenticator, register } from '@server/services/auth/index.server';
+import { authenticator, register } from '~/server/services/auth/index.server';
 
 // helpers
-import { mapErrorToMessage, toFormData } from '@shared/utils/form';
-import { getNotifySession } from '@shared/utils/notification.server';
-import { registerSchema, RegisterSchema } from '@shared/schema/auth';
+import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
+import { getNotifySession } from '~/shared/utils/notification.server';
+import { registerSchema, RegisterSchema } from '~/shared/schema/auth';
 
 export let action: ActionFunction = async ({ request }) => {
   let notification = await getNotifySession(request);

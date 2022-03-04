@@ -28,12 +28,12 @@ import { ArrowLeftIcon } from '@primer/octicons-react';
 import { FlashNotificationProvider } from './components/common/FlashNotification';
 
 // assets
-import TypicalNepali from '../../public/assets/nepali-back.png';
+import TypicalNepali from '~/assets/nepali-back.png';
 
 // session
-import { notificationSession } from '@server/services/session.server';
-import { Emblem } from './components/common';
-import { DefaultErrorBoundary } from './components/common/DefaultErrorBoundary';
+import { notificationSession } from '~/server/services/session.server';
+import { Emblem } from '~/client/components/common';
+import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 
 export const links: LinksFunction = () => {
   return [

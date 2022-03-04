@@ -3,7 +3,7 @@ import * as z from 'zod';
 import { zfd } from 'zod-form-data';
 
 // utils
-import { zContract } from '@shared/utils/zod-contract';
+import { zContract } from '~/shared/utils/zod-contract';
 
 const CONTRACT_SCHEMA = {
   // basic information

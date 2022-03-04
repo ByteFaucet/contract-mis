@@ -3,9 +3,9 @@ import { Group, Button, PasswordInput } from '@mantine/core';
 import { LockClosedIcon } from '@radix-ui/react-icons';
 import { useForm } from 'react-hook-form';
 import { useActionData, useSubmit, useTransition } from 'remix';
-import { mapErrorToMessage, toFormData } from '@shared/utils/form';
+import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
 import * as z from 'zod';
-import { Form } from '@client/components/common/remix';
+import { Form } from '~/client/components/common/remix';
 
 // form validation resolver:
 export const schema = z.object({
