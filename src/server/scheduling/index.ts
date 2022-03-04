@@ -2,7 +2,6 @@ import { Contract, Office, Prisma, Settings } from '@prisma/client';
 import { addDays, subDays } from 'date-fns';
 import { db } from '@server/db/index.server';
 import { chunk } from 'lodash';
-import schedule from 'node-schedule';
 
 export const CORN_ID = 'contract-mis-cron';
 

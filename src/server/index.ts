@@ -8,14 +8,12 @@ import morgan from 'morgan';
 import basicAuth from 'express-basic-auth';
 import compression from 'compression';
 
-// import { CORN_ID } from './scheduling';
-
 // constants
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 const BUILD_DIR = path.join(process.cwd(), 'dist');
 const MODE = process.env.NODE_ENV || 'development';
 const PORT = process.env.PORT || 3000;
-const PROTECTED_ROUTES = [/^\/admin.*$/gm];
+// const PROTECTED_ROUTES = [/^\/admin.*$/gm];
 
 const app = express();
 app.use(compression());
