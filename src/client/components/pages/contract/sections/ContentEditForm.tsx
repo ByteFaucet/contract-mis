@@ -4,11 +4,12 @@ import { DatePicker } from '@mantine/dates';
 
 // third party
 import { Controller } from 'react-hook-form';
+import ImageInput from '~/client/components/common/ImageInput';
 
 type ContentEditSectionProps = {
   // cannot type this so just keeping this
   control: any;
-  type: 'text' | 'description' | 'amount' | 'date';
+  type: 'text' | 'description' | 'amount' | 'date' | 'file' | 'image';
 
   name: string;
   label: string;
@@ -85,6 +86,24 @@ function ContentEditSection(props: ContentEditSectionProps) {
               description={description}
             />
           )}
+        />
+      );
+    case 'image':
+      return (
+        <Controller
+          name={name}
+          control={control}
+          render={({ field }) => {
+            return (
+              <ImageInput
+                {...field}
+                required={required}
+                label={label}
+                error={errorMessage}
+                description={description}
+              />
+            );
+          }}
         />
       );
     case 'text':

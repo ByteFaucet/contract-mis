@@ -117,6 +117,7 @@ const CONTRACT_SCHEMA = {
     })
     .nonempty(),
   workScheduleBankEmail: zContract.email({ message: 'Must be an email' }),
+  workScheduleImage: zfd.text().optional(),
 };
 
 // Contract
@@ -130,6 +131,7 @@ const newContractSchema = zfd.formData({
   // for the form work properly
   _action: z.literal('createContract'),
 });
+
 const editContractSchema = zfd.formData({
   ...CONTRACT_SCHEMA,
 

@@ -1,6 +1,10 @@
 // third party
 import * as z from 'zod';
+import { ZodError } from 'zod';
 import { zfd } from 'zod-form-data';
+
+const MAX_FILE_SIZE = 5 * 1_048_576;
+const IMAGE_TYPES = ['image/jpeg', 'image/png'];
 
 export const zContract = {
   amount: ({ message }: { message: string }) =>
@@ -48,4 +52,37 @@ export const zContract = {
         .email({ message: 'Must be a valid email' })
         .nonempty()
     ),
+  image: ({ message }: { message: string }) =>
+    zfd.file().refine((file) => {
+      if (!file)
+        throw new ZodError([
+          {
+            code: 'custom',
+            message,
+            path: [],
+          },
+        ]);
+
+      if (file.size > MAX_FILE_SIZE) {
+        throw new ZodError([
+          {
+            code: 'custom',
+            message: 'File too big, must be less than 5MB',
+            path: [],
+          },
+        ]);
+      }
+
+      if (!IMAGE_TYPES.includes(file.type)) {
+        throw new ZodError([
+          {
+            code: 'custom',
+            message: 'Image must be jpeg or png',
+            path: [],
+          },
+        ]);
+      }
+
+      return file;
+    }),
 };

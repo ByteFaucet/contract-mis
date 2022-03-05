@@ -5,6 +5,7 @@ import { mapDateToStatus } from '~/shared/utils/status';
 import { useUser } from '~/client/helpers/hooks';
 import { PrintTemplateWithDataButton } from '~/client/components/common';
 import NepaliDate from 'nepali-date-converter';
+import { ImageViewer } from '~/client/components/common/ImageViewer';
 
 function InsuranceAndWork(
   insuranceAndWorkProps: Pick<
@@ -27,6 +28,7 @@ function InsuranceAndWork(
     | 'laborInsuranceIssuedDate'
     | 'laborInsuranceCompletionDate'
     | 'laborInsuranceDescription'
+    | 'workScheduleImage'
   > & { contractInsuranceDescription?: string } & {
     insuranceTemplate?: string;
     contractorInsuranceTemplate?: string;
@@ -60,6 +62,8 @@ function InsuranceAndWork(
     bankWorkScheduleTemplate,
     contractorWorkScheduleTemplate,
     insuranceTemplate,
+    workScheduleImage,
+
     contractorInsuranceTemplate,
   } = insuranceAndWorkProps;
 
@@ -247,6 +251,13 @@ function InsuranceAndWork(
             content={workFineAmount}
             type='amount'
           />
+          <section className='col-span-2'>
+            <ContentSection
+              type='image'
+              title='Gnatt Chart For Contract'
+              content={workScheduleImage}
+            />
+          </section>
         </section>
 
         <section className='my-4'>

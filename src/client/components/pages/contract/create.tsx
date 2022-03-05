@@ -2,6 +2,7 @@ import { Group, Button } from '@mantine/core';
 
 import { FileDiffIcon } from '@primer/octicons-react';
 import { useTransition } from 'remix';
+import { useMediaUploaderDetector } from '~/client/helpers/hooks';
 
 import { ContentEditSection } from './sections/ContentEditForm';
 
@@ -15,6 +16,7 @@ export function ContractCreateForm({
   formErrors,
 }: ContractDetailsProps) {
   let transition = useTransition();
+  let isMediaUploading = useMediaUploaderDetector();
 
   let dispatchingEdit =
     transition.submission?.formData.get('_action') === 'createContract' &&
@@ -424,6 +426,17 @@ export function ContractCreateForm({
                   type='amount'
                 />
               </section>
+              <section className='col-span-2'>
+                <ContentEditSection
+                  name='workScheduleImage'
+                  description='Work Schedule Gnatt Chart'
+                  errorMessage={formErrors?.workScheduleImage}
+                  control={control}
+                  required
+                  label='Gnatt Chart'
+                  type='image'
+                />
+              </section>
             </section>
           </section>
         </section>
@@ -434,12 +447,14 @@ export function ContractCreateForm({
           color='indigo'
           type='submit'
           name='_action'
-          loading={dispatchingEdit}
+          loading={dispatchingEdit || isMediaUploading}
           value='createContract'
           form='contract-create-form'
           leftIcon={<FileDiffIcon size={12} />}
         >
-          <span>Create Contract</span>
+          <span>
+            {isMediaUploading ? 'Waiting for media...' : 'Create Contract'}
+          </span>
         </Button>
       </Group>
     </>

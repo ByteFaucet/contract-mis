@@ -9,17 +9,25 @@ import invariant from 'tiny-invariant';
 config();
 
 // check for necessary environment variables
-invariant(
-  process.env?.EMAIL_USER,
-  'EMAIL_USER must be defined for the project'
-);
-invariant(
-  process.env?.EMAIL_PASSWORD,
-  'EMAIL_PASSWORD must be defined for the project'
-);
+// invariant(
+//   process.env?.EMAIL_USER,
+//   'EMAIL_USER must be defined for the project'
+// );
+// invariant(
+//   process.env?.EMAIL_PASSWORD,
+//   'EMAIL_PASSWORD must be defined for the project'
+// );
 invariant(
   process.env?.SPARROW_TOKEN,
   'SPARROW_TOKEN must be defined for the project'
+);
+invariant(
+  process.env?.CLOUDINARY_KEY,
+  'CLOUDINARY_KEY must be defined for the project'
+);
+invariant(
+  process.env?.CLOUDINARY_SECRET,
+  'CLOUDINARY_SECRET must be defined for the project'
 );
 
 export const CONFIG = {
@@ -49,5 +57,9 @@ export const CONFIG = {
   EMAIL: {
     user: process.env.EMAIL_USER || '',
     password: process.env.EMAIL_PASSWORD || '',
+  },
+  CLOUDINARY: {
+    API_KEY: process.env.CLOUDINARY_KEY,
+    API_SECRET: process.env.CLOUDINARY_SECRET,
   },
 };

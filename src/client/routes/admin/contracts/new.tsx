@@ -21,9 +21,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { newContractSchema } from '~/shared/schema/contract';
 import { z, ZodError } from 'zod';
 import invariant from 'tiny-invariant';
-import { useUser } from '~/client/helpers/hooks';
+import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
 import { createContract } from '~/server/services/contracts/index.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
+import { parseMultiPartFormWithFile } from '~/shared/utils/uploader.server';
 
 export const handle = {
   title: 'Create a new contract',
@@ -37,7 +38,9 @@ export let action: ActionFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
     let notification = await getNotifySession(request);
 
+    // handle form data with multipart form input
     let form = await request.formData();
+
     try {
       let { _action, ...createData } = newContractSchema.parse(form);
 
@@ -86,6 +89,7 @@ export default function ContractNew() {
     resolver: zodResolver(newContractSchema),
   });
   let { errors: actionErrors } = useActionData() ?? {};
+  let isMediaUploading = useMediaUploaderDetector();
 
   let user = useUser();
 
@@ -108,11 +112,13 @@ export default function ContractNew() {
           type='submit'
           name='_action'
           value='createContract'
-          loading={dispatchingEdit}
+          loading={dispatchingEdit || isMediaUploading}
           form='contract-create-form'
           leftIcon={<FileDiffIcon size={12} />}
         >
-          <span>Create Contract</span>
+          <span>
+            {isMediaUploading ? 'Waiting for media...' : 'Create Contract'}
+          </span>
         </Button>
       </Group>
       <Form

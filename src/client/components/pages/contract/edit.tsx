@@ -1,6 +1,6 @@
 import { Group } from '@mantine/core';
 
-import { useUser } from '~/client/helpers/hooks';
+import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
 
 import { ContentEditSection } from './sections/ContentEditForm';
 
@@ -18,6 +18,7 @@ export function ContractEditForm({
   let {
     office: { id: officeId },
   } = useUser();
+
   return (
     <>
       <section className='grid grid-cols-1 lg:grid-cols-2 gap-6 justify-between'>
@@ -421,6 +422,17 @@ export function ContractEditForm({
                   required
                   label='Fine Amount'
                   type='amount'
+                />
+              </section>
+              <section className='col-span-2'>
+                <ContentEditSection
+                  name='workScheduleImage'
+                  description='Work Schedule Gnatt Chart'
+                  errorMessage={formErrors?.workScheduleImage}
+                  control={control}
+                  required
+                  label='Gnatt Chart'
+                  type='image'
                 />
               </section>
             </section>

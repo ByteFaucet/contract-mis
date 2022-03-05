@@ -39,7 +39,7 @@ import {
   EditContractValidationSchema,
 } from '~/shared/schema/contract';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useUser } from '~/client/helpers/hooks';
+import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
 import { ZodError } from 'zod';
 import { APGForm } from '~/client/components/pages/contract/sections/APGEditForm';
 import { ConfirmAPGDelete } from '~/client/components/pages/contract/advancedPaymentGuarantee/confirmAPGDelete';
@@ -121,6 +121,7 @@ export default function ContractDetails() {
     handleSubmit,
     formState: { errors: formErrors, isDirty },
   } = useForm<EditContractValidationSchema>({
+    // @ts-ignore
     defaultValues: {
       ...pbg,
       ...basic,
@@ -137,6 +138,8 @@ export default function ContractDetails() {
 
   let errors = mapErrorToMessage(formErrors);
 
+  let isMediaUploading = useMediaUploaderDetector();
+
   return (
     <section>
       <Group position='apart' className='mb-4 mt-2 items-center mx-2'>
@@ -146,14 +149,18 @@ export default function ContractDetails() {
           type='submit'
           name='_action'
           value='editContract'
-          disabled={!isDirty}
+          disabled={!isDirty || isMediaUploading}
           loading={dispatchingEdit}
           form='contract-edit-form'
           leftIcon={<FileDiffIcon size={12} />}
         >
-          <span>
-            {!isDirty ? 'Please make changes to update' : 'Update Contract'}
-          </span>
+          {isMediaUploading ? (
+            <span>Waiting for media...</span>
+          ) : (
+            <span>
+              {!isDirty ? 'Please make changes to update' : 'Update Contract'}
+            </span>
+          )}
         </Button>
         <section>
           <ToggleProjectActionButton

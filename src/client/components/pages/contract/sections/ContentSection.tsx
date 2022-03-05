@@ -1,6 +1,7 @@
 // third-party
 import { differenceInDays, format } from 'date-fns';
 import NepaliDate from 'nepali-date-converter';
+import { ImageViewer } from '~/client/components/common/ImageViewer';
 import { toNepaliNumberString } from '~/shared/utils/form';
 
 // types
@@ -20,7 +21,17 @@ type TextSection = {
   content: string | null;
   type: 'text';
 };
-type ContentSectionProps = DateSection | AmountSection | TextSection;
+
+type ImageSection = {
+  title: string;
+  content: string | null;
+  type: 'image';
+};
+type ContentSectionProps =
+  | DateSection
+  | AmountSection
+  | TextSection
+  | ImageSection;
 
 function ContentSection({
   title,
@@ -70,6 +81,18 @@ function ContentSection({
               days
             </p>
           )}
+        </section>
+      );
+      break;
+    case 'image':
+      transformedContent = (
+        <section className='h-full w-96'>
+          <ImageViewer
+            className='rounded max-w-[16rem] max-h-[24rem]'
+            clickToView
+            src={content}
+            alt={title}
+          />
         </section>
       );
       break;

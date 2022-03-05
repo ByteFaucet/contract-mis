@@ -67,6 +67,7 @@ function groupContractForUi({
     workScheduleEnd,
     workScheduleStart,
     workFineAmount,
+    workScheduleImage,
     contractInsuranceNo,
   },
 }: {
@@ -114,6 +115,7 @@ function groupContractForUi({
       laborInsuranceCompletionDate,
       laborInsuranceDescription,
       laborInsuranceIssuedDate,
+      workScheduleImage,
     },
     advancedPaymentGuarantees,
   };

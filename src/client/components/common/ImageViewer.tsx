@@ -1,4 +1,5 @@
 import { Image, Modal, Avatar } from '@mantine/core';
+import { EyeIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
 import { useState } from 'react';
 
@@ -8,6 +9,7 @@ type ImageViewerProps = {
   className?: string;
   width?: number | string;
   height?: number | string;
+  clickToView?: boolean;
 };
 
 export function ImageViewer(props: ImageViewerProps) {
@@ -15,14 +17,27 @@ export function ImageViewer(props: ImageViewerProps) {
 
   return (
     <>
-      <section className='relative isolate'>
+      <section className='relative text-gray-200 isolate'>
+        {props.clickToView && (
+          <>
+            <div className='absolute w-full  h-full bg-gray-50 z-10 opacity-70 grid place-content-center cursor-pointer'></div>
+            <div
+              className='absolute z-20  w-full h-full grid place-content-center cursor-pointer rounded'
+              onClick={() => setIsExpanded(true)}
+            >
+              <div className='text-gray-700  font-bold text-xs flex items-center '>
+                <EyeIcon size={18} />
+                <span className='ml-2'>Click to enlarge</span>
+              </div>
+            </div>
+          </>
+        )}
+
         <img
           src={props.src}
           alt={props.alt}
-          width={props.width ?? 64}
-          height={props.height ?? 64}
           onClick={() => setIsExpanded(true)}
-          className={clsx('cursor-pointer', props.className)}
+          className={clsx('cursor-pointer object-contain', props.className)}
         ></img>
       </section>
 
@@ -30,10 +45,10 @@ export function ImageViewer(props: ImageViewerProps) {
         opened={isExpanded}
         onClose={() => setIsExpanded(false)}
         hideCloseButton
-        centered
+        size='xl'
       >
         <section className='grid place-content-center'>
-          <Image src={props.src} alt={props.alt} />
+          <Image src={props.src} alt={props.alt} width='100%' height='100%' />
         </section>
       </Modal>
     </>
