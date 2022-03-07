@@ -106,8 +106,6 @@ async function fetchContractsWithThresholds(
     pbg: settings.contractorThreshold + 1,
     insurance: settings.insuranceThreshold + 1,
     workSchedule: settings.workScheduleThreshold + 1,
-    pbgBank: settings.bankThreshold + 1,
-    workScheduleBank: settings.bankThreshold + 1,
   };
 
   let [
@@ -115,8 +113,6 @@ async function fetchContractsWithThresholds(
     pbgContractsForContractor,
     insuraceContractsForContractor,
     workScheduleContractsForContractor,
-    pbgContractsForBank,
-    workScheduleContractsForBank,
   ] = await Promise.all([
     findContracts(
       {
@@ -173,32 +169,6 @@ async function fetchContractsWithThresholds(
         );
       }
     ),
-    findContracts(
-      {
-        pbgCompletionDate: {
-          lte: addDays(new Date(), thresholds.pbgBank),
-          gte: subDays(new Date(), 1),
-        },
-      },
-      (contract) => {
-        return compareToToday(
-          subDays(contract.pbgCompletionDate, thresholds.pbgBank)
-        );
-      }
-    ),
-    findContracts(
-      {
-        workScheduleEnd: {
-          lte: addDays(new Date(), thresholds.workScheduleBank),
-          gte: subDays(new Date(), 1),
-        },
-      },
-      (contract) => {
-        return compareToToday(
-          subDays(contract.workScheduleEnd, thresholds.workScheduleBank)
-        );
-      }
-    ),
   ]);
 
   return {
@@ -206,8 +176,6 @@ async function fetchContractsWithThresholds(
     pbgContractorBucket: pbgContractsForContractor,
     insuranceContractorBucket: insuraceContractsForContractor,
     workScheduleContractorBucket: workScheduleContractsForContractor,
-    pbgBankBucket: pbgContractsForBank,
-    workScheduleBankBucket: workScheduleContractsForBank,
   };
 }
 
@@ -220,8 +188,6 @@ type OfficeBuckets = {
     pbgContractorBucket: Contract[];
     insuranceContractorBucket: Contract[];
     workScheduleContractorBucket: Contract[];
-    pbgBankBucket: Contract[];
-    workScheduleBankBucket: Contract[];
   };
 };
 
@@ -247,9 +213,7 @@ async function automaticNofiticationSystem() {
     let {
       eotContractorBucket,
       insuranceContractorBucket,
-      pbgBankBucket,
       pbgContractorBucket,
-      workScheduleBankBucket,
       workScheduleContractorBucket,
     } = await fetchContractsWithThresholds(office, office.settings);
 
@@ -257,9 +221,7 @@ async function automaticNofiticationSystem() {
     let currentOfficeContractEvents = [
       eotContractorBucket,
       insuranceContractorBucket,
-      pbgBankBucket,
       pbgContractorBucket,
-      workScheduleBankBucket,
       workScheduleContractorBucket,
     ].reduce((acc, total) => acc + total.length, 0);
 
@@ -277,9 +239,7 @@ async function automaticNofiticationSystem() {
         buckets: {
           eotContractorBucket,
           insuranceContractorBucket,
-          pbgBankBucket,
           pbgContractorBucket,
-          workScheduleBankBucket,
           workScheduleContractorBucket,
         },
       },

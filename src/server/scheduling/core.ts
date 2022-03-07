@@ -21,20 +21,59 @@ function createFlowExceutor<
   };
 }
 
+// #region (Email Flow Excecutors)
 const eotContractorEmailFlow = createFlowExceutor({
   output: 'email',
   flow: 'eot',
   to: 'contractor',
 });
-const eotContractorSMSFlow = createFlowExceutor({
-  output: 'sms',
-  flow: 'eot',
-  to: 'contractor',
-});
-
 const pbgContractorEmailFlow = createFlowExceutor({
   output: 'email',
   flow: 'pbg',
+  to: 'contractor',
+});
+const pbgBankEmailFlow = createFlowExceutor({
+  output: 'email',
+  to: 'bank',
+  flow: 'pbg',
+});
+const insuranceContractorEmailFlow = createFlowExceutor({
+  output: 'email',
+  flow: 'insurance',
+  to: 'contractor',
+});
+const insuranceToInsuranceEmailFlow = createFlowExceutor({
+  output: 'email',
+  to: 'insurance',
+  flow: 'insurance',
+});
+const apgContractorEmailFlow = createFlowExceutor({
+  output: 'email',
+  flow: 'apg',
+  to: 'contractor',
+});
+const apgBankEmailFlow = createFlowExceutor({
+  output: 'email',
+  to: 'bank',
+  flow: 'apg',
+});
+const workScheduleContractorEmailFlow = createFlowExceutor({
+  output: 'email',
+  flow: 'workSchedule',
+  to: 'contractor',
+});
+const workScheduleBankEmailFlow = createFlowExceutor({
+  output: 'email',
+  flow: 'workSchedule',
+  to: 'bank',
+});
+
+// #endregion
+
+// #region (SMS Flow Executor)
+const eotContractorSMSFlow = createFlowExceutor({
+  output: 'sms',
+  flow: 'eot',
   to: 'contractor',
 });
 
@@ -44,33 +83,9 @@ const pbgContractorSMSFlow = createFlowExceutor({
   to: 'contractor',
 });
 
-const pbgBankEmailFlow = createFlowExceutor({
-  output: 'email',
-  to: 'bank',
-  flow: 'pbg',
-});
-
-const insuranceContractorEmailFlow = createFlowExceutor({
-  output: 'email',
-  flow: 'insurance',
-  to: 'contractor',
-});
-
 const insuranceContractorSMSFlow = createFlowExceutor({
   output: 'sms',
   flow: 'insurance',
-  to: 'contractor',
-});
-
-const insuranceToInsuranceEmailFlow = createFlowExceutor({
-  output: 'email',
-  to: 'insurance',
-  flow: 'insurance',
-});
-
-const apgContractorEmailFlow = createFlowExceutor({
-  output: 'email',
-  flow: 'apg',
   to: 'contractor',
 });
 
@@ -80,28 +95,12 @@ const apgContractorSMSFlow = createFlowExceutor({
   to: 'contractor',
 });
 
-const apgBankEmailFlow = createFlowExceutor({
-  output: 'email',
-  to: 'bank',
-  flow: 'apg',
-});
-
-const workScheduleContractorEmailFlow = createFlowExceutor({
-  output: 'email',
-  flow: 'workSchedule',
-  to: 'contractor',
-});
-
 const workScheduleContractorSMSFlow = createFlowExceutor({
   output: 'sms',
   flow: 'workSchedule',
   to: 'contractor',
 });
 
-const workScheduleBankEmailFlow = createFlowExceutor({
-  output: 'email',
-  flow: 'workSchedule',
-  to: 'bank',
-});
+// #endregion
 
 export { workScheduleBankEmailFlow, workScheduleContractorEmailFlow };
