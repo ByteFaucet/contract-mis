@@ -467,7 +467,7 @@ export default function ContractsLayout() {
             icon={<SearchIcon />}
             label={<span className='text-lg'>Search</span>}
             defaultValue={(searchParams.get('search') as string) ?? ''}
-            description='Search by Contract No. or Contractor Email'
+            description='Search by Contract No. or Project Name'
           />
 
           <Button
