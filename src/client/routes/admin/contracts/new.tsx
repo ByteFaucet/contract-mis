@@ -24,7 +24,6 @@ import invariant from 'tiny-invariant';
 import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
 import { createContract } from '~/server/services/contracts/index.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
-import { parseMultiPartFormWithFile } from '~/shared/utils/uploader.server';
 
 export const handle = {
   title: 'Create a new contract',
@@ -79,7 +78,6 @@ export default function ContractNew() {
   let {
     control,
     handleSubmit,
-
     formState: { errors: formErrors },
   } = useForm<CreateContractSchema>({
     defaultValues: {
@@ -125,10 +123,6 @@ export default function ContractNew() {
         id='contract-create-form'
         method='post'
         onSubmit={handleSubmit((values) => {
-          console.log(
-            'Timezone',
-            new Intl.DateTimeFormat().resolvedOptions().timeZone
-          );
           submit(
             toFormData({
               ...values,
