@@ -11,7 +11,9 @@ const officeUpdateSchema = zfd.formData({
   municipality: z.string({ required_error: 'Required' }).nonempty(),
   officePaSha: z.string({ required_error: 'Required' }).nonempty(),
   postOfficeHead: z.string({ required_error: 'Required' }).nonempty(),
-  phoneNumber: zContract.mobile({ message: 'Must be valid nepali mobile' }),
+  phoneNumber: z
+    .string({ required_error: 'Office Phone Number is required' })
+    .nonempty(),
   bankAccountNumber: z
     .string()
     .nonempty({ message: 'Please provide bank account number for office' }),
@@ -30,6 +32,23 @@ const officeUpdateSchema = zfd.formData({
     },
     {
       message: 'All data must be an email',
+    }
+  ),
+  keyPersonPhoneNumbers: z.custom(
+    (data) => {
+      if (typeof data === 'string') {
+        try {
+          let parsed = data.split('\n').filter((phone) => phone.length !== 0);
+
+          parsed.forEach((phone) => {
+            zContract.mobile({ message: 'Required' }).parse(phone);
+          });
+          return parsed.join('\n');
+        } catch (error) {}
+      }
+    },
+    {
+      message: 'All data must be an valid nepali number',
     }
   ),
   officeHead: z.string({ required_error: 'Required' }).nonempty(),

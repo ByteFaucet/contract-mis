@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import hbs from 'handlebars';
 import { Form } from 'remix';
 import { useForm } from 'react-hook-form';
-import { mapErrorToMessage } from '~/shared/utils/form';
+import { mapErrorToMessage, toNepaliNumberString } from '~/shared/utils/form';
 
 type PrintTemplateWithDataButtonProps = {
   template: string;
@@ -65,7 +65,7 @@ function PrintTemplateWithDataButton({
   let chana = watch('chana');
 
   let parsedTemplate = hbs.compile(template)({
-    chanaNo: chana,
+    chanaNo: toNepaliNumberString(chana),
     downloadTitle: pdfTitle ?? `Contract Management Information System`,
   });
 

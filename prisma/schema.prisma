@@ -53,13 +53,14 @@ model Office {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  name              String
-  phoneNumber       String
-  officePaSha       String
-  keyPersonEmails   String?
-  officeHead        String
-  postOfficeHead    String
-  bankAccountNumber String
+  name                  String
+  phoneNumber           String
+  officePaSha           String
+  keyPersonPhoneNumbers String?
+  keyPersonEmails       String?
+  officeHead            String
+  postOfficeHead        String
+  bankAccountNumber     String
 
   // images
   officeHeadSign String?

@@ -4,14 +4,7 @@ import { Button, Group, Modal, Image } from '@mantine/core';
 import { PencilIcon } from '@primer/octicons-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import {
-  ActionFunction,
-  Form,
-  json,
-  useActionData,
-  useSubmit,
-  useTransition,
-} from 'remix';
+import { ActionFunction, Form, json, useSubmit, useTransition } from 'remix';
 import { AppHeader } from '~/client/components/common';
 import { ContentEditSection } from '~/client/components/pages/contract/sections/ContentEditForm';
 import { useUser } from '~/client/helpers/hooks';
@@ -107,6 +100,7 @@ export default function SettingsLayout() {
     keyPersonEmails,
     officeHead,
     bankAccountNumber,
+    keyPersonPhoneNumbers,
   } = office;
   let submit = useSubmit();
 
@@ -128,6 +122,7 @@ export default function SettingsLayout() {
       officeHead,
       id: office.id,
       bankAccountNumber,
+      keyPersonPhoneNumbers,
       _action: 'updateOfficeInformation',
     },
     resolver: zodResolver(officeUpdateSchema),
@@ -144,6 +139,8 @@ export default function SettingsLayout() {
   }, [isUpdating]);
 
   let errors = mapErrorToMessage(formErrors);
+
+  console.log({ errors });
 
   return (
     <>
@@ -197,8 +194,8 @@ export default function SettingsLayout() {
             />
 
             <SettingContentSection
-              label='Office Key Person Mobile Number'
-              description='SMS Alerts for verification are sent to this number'
+              label='Office Phone Number'
+              description='Office Phone Number'
               content={office.phoneNumber}
             />
             <SettingContentSection
@@ -224,7 +221,7 @@ export default function SettingsLayout() {
             />
             <SettingContentSection
               label='Office Key Person Emails'
-              description='Emails Alerts for verification are sent to this number'
+              description='Emails Alerts for verification are sent to these email'
               content={
                 <ol>
                   {office.keyPersonEmails
@@ -233,6 +230,22 @@ export default function SettingsLayout() {
                     .map((email, index) => (
                       <li key={email}>
                         {index + 1}. {email}
+                      </li>
+                    ))}
+                </ol>
+              }
+            />
+            <SettingContentSection
+              label='Office Key Person Phone numbers'
+              description='SMS Alerts for verification are sent to these number'
+              content={
+                <ol>
+                  {office.keyPersonPhoneNumbers
+                    ?.split('\n')
+                    .filter((phone) => phone.length !== 0)
+                    .map((phone, index) => (
+                      <li key={phone}>
+                        {index + 1}. {phone}
                       </li>
                     ))}
                 </ol>
@@ -325,8 +338,8 @@ export default function SettingsLayout() {
             <ContentEditSection
               control={control}
               errorMessage={errors?.phoneNumber}
-              label='Office Key Person Mobile Number'
-              description='Office Key Person Mobile Number'
+              label='Office Phone Number'
+              description='Office Phone Number'
               name='phoneNumber'
               type='text'
               required
@@ -392,8 +405,17 @@ export default function SettingsLayout() {
                 control={control}
                 errorMessage={errors?.keyPersonEmails}
                 label='Office Key Person Emails'
-                description='Emails Alerts for verification are sent to this number'
+                description='Emails Alerts for verification are sent to these email'
                 name='keyPersonEmails'
+                type='description'
+                required
+              />
+              <ContentEditSection
+                control={control}
+                errorMessage={errors?.keyPersonPhoneNumbers}
+                label='Office Key Person Phone Numbers'
+                description='Phone Alerts for verification are sent to these number'
+                name='keyPersonPhoneNumbers'
                 type='description'
                 required
               />

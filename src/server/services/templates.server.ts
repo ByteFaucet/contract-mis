@@ -61,7 +61,7 @@ async function getEmailTemplatesForContract(
         emblem,
         province: office.province,
         district: office.district,
-        officePaSha: office.officePaSha,
+        officePaSha: toNepaliNumberString(office.officePaSha),
         officeSign: office.officeHeadSign
           ?.split('')
           .map((char) => {
@@ -173,7 +173,7 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         emblem,
         province: office.province,
         district: office.district,
-        officePaSha: office.officePaSha,
+        officePaSha: toNepaliNumberString(office.officePaSha),
         officeSign: office.officeHeadSign
           ?.split('')
           .map((char) => {

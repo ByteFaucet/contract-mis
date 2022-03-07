@@ -1,4 +1,4 @@
- {{ for }} Insurance {{ for }}
+{{ for }} Insurance
 {{ projectName }}
 {{ insuranceNo }}
 Remaining days: {{ remainingDays }}

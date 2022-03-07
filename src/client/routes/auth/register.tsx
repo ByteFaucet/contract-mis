@@ -184,7 +184,7 @@ export default function RegisterRoute() {
               required
               label='Office Phone Number'
               placeholder='9801234567'
-              description='Mobile Number for sms alerts'
+              description='Office Phone Number'
               error={errors?.phoneNumber}
               {...register('phoneNumber')}
             />
