@@ -86,7 +86,7 @@ function ContentSection({
       break;
     case 'image':
       transformedContent = (
-        <section className='h-full w-96'>
+        <section className='max-w-[16rem] max-h-[24rem]'>
           <ImageViewer
             className='rounded max-w-[16rem] max-h-[24rem]'
             clickToView

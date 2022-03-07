@@ -1,5 +1,6 @@
 import { InputWrapper, Progress } from '@mantine/core';
 import { useId } from '@mantine/hooks';
+import clsx from 'clsx';
 import { useState, useRef, useEffect } from 'react';
 import { useFetcher } from 'remix';
 import { UPLOADER_FLOW_CONFIG } from '~/client/helpers/constants';
@@ -89,7 +90,14 @@ export default function ImageInput(props: ImageInputProps) {
               />
             </section>
           ) : (
-            <div className='max-w-[16rem] max-h-[24rem] mt-2 border-2 border-dashed rounded-md'>
+            <div
+              className={clsx(
+                'max-w-[16rem] max-h-[24rem] mt-2 rounded-md overflow-hidden',
+                {
+                  'border-2 border-gray-700  border-dashed': !Boolean(url),
+                }
+              )}
+            >
               {url ? (
                 <ImageViewer
                   clickToView
@@ -102,7 +110,7 @@ export default function ImageInput(props: ImageInputProps) {
                   onClick={() => {
                     inputRef.current?.click();
                   }}
-                  className='w-full h-full text-sm p-4 cursor-pointer grid place-content-center'
+                  className='w-full h-full text-sm p-4 text-gray-500 cursor-pointer grid place-content-center'
                 >
                   <p>Please Upload An Image</p>
                 </div>
