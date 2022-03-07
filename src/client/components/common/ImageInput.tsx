@@ -25,8 +25,6 @@ export default function ImageInput(props: ImageInputProps) {
   let id = useId();
   let hiddenId = useId();
 
-  console.log({ value: props.value });
-
   useEffect(() => {
     if (!file || !file?.[0]) return;
     // (todo): run validations
