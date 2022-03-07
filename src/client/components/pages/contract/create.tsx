@@ -432,7 +432,6 @@ export function ContractCreateForm({
                   description='Work Schedule Gnatt Chart'
                   errorMessage={formErrors?.workScheduleImage}
                   control={control}
-                  required
                   label='Gnatt Chart'
                   type='image'
                 />
