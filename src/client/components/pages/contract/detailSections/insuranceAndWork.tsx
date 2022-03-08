@@ -27,9 +27,11 @@ function InsuranceAndWork(
     | 'laborInsuranceAmount'
     | 'laborInsuranceIssuedDate'
     | 'laborInsuranceCompletionDate'
-    | 'laborInsuranceDescription'
-    | 'workScheduleImage'
-  > & { contractInsuranceDescription?: string } & {
+  > & {
+    contractInsuranceDescription?: string;
+    laborInsuranceDescription?: string;
+    workScheduleImage?: string;
+  } & {
     insuranceTemplate?: string;
     contractorInsuranceTemplate?: string;
     contractorWorkScheduleTemplate?: string;
@@ -251,13 +253,15 @@ function InsuranceAndWork(
             content={workFineAmount}
             type='amount'
           />
-          <section className='col-span-2'>
-            <ContentSection
-              type='image'
-              title='Gnatt Chart For Contract'
-              content={workScheduleImage}
-            />
-          </section>
+          {workScheduleImage && (
+            <section className='col-span-2'>
+              <ContentSection
+                type='image'
+                title='Gnatt Chart For Contract'
+                content={workScheduleImage}
+              />
+            </section>
+          )}
         </section>
 
         <section className='my-4'>

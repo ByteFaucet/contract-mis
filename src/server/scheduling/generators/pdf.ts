@@ -57,18 +57,16 @@ async function createRenderable<
       type,
       `${flow}${output === 'email' ? '.hbs' : '.txt'}`
     ),
-
     'utf-8'
   );
 
   let complier = hbs.compile(template);
 
   return (
-    props: RendererContenxt<`${O}-${T}-${F}`>,
+    props: Record<string, any>,
     office?: Office & { settings: Settings }
   ) =>
     complier({
-      ...props, // (note): We inject default context like, today's date and emblem by default.
       emblem: CONFIG.EMBLEM_URL,
       officeStamp: type === 'contractor' ? office?.officeStamp : undefined,
       province: office?.province ?? '.....................',
@@ -77,6 +75,7 @@ async function createRenderable<
       todayInNepali: new NepaliDate(new Date()).format('DD/MM/YYYY', 'np'),
       officeSign: type === 'contractor' ? office?.officeHeadSign : undefined,
       officeHeadPost: office?.postOfficeHead.split('\n'),
+      ...props, // (note): We inject default context like, today's date and emblem by default.
     });
 }
 

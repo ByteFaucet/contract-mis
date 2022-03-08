@@ -19,7 +19,7 @@ export async function sendSMS(props: SMSProps) {
   const params = new URLSearchParams({
     // (todo): Must be able to change this according the office name later on.
     // make sure you create an account in SparrowSMS first.
-    from: 'Contract Management Information System',
+    from: 'IdoAlert',
     to,
     text,
     token: SPARROW_TOKEN,

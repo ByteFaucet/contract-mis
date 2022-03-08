@@ -7,7 +7,7 @@ type TransportFlowProps = {
   template: Buffer;
   raw: string;
   to: string;
-  cc?: string;
+  cc?: string | null;
   eventType?: EventType;
 };
 type SenderProps = {
@@ -69,9 +69,17 @@ function createSMSSender(smsSenderProps: SenderProps) {
     });
 
     try {
+      let to = props?.cc
+        ? `${props.to},${props.cc.split('\n').join(',')}`
+        : `${props.to}`;
+
       await Transport.sendSMS({
         text: props.template.toString(),
-        to: `${props.to},${props.cc}`,
+        to,
+      });
+      console.log('[Transporting SMS]', {
+        text: props.template.toString(),
+        to,
       });
       await event.delivered();
     } catch (error) {
