@@ -104,6 +104,8 @@ export default function MailTo(props: MailToProps) {
                   {to} / {flow}
                 </p>
                 <a
+                  target='_blank'
+                  rel='noopener noreferrer'
                   href={createMailToLink({
                     to: props.email,
                     cc: user.office.keyPersonEmails,
