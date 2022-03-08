@@ -21,9 +21,9 @@ const registerSchema = zfd
       .string()
       .nonempty({ message: 'Confirm Password is required' })
       .min(8),
-    phoneNumber: zContract.mobile({
-      message: 'Must be valid nepali mobile number',
-    }),
+    phoneNumber: z
+      .string()
+      .nonempty({ message: 'Office Phonenumber is required' }),
     officePaSha: z
       .string()
       .nonempty({ message: 'Office Pa Sha Number is required' }),
