@@ -19,13 +19,14 @@ import {
 import { notFound } from 'remix-utils';
 import { getAuthUser } from '~/server/services/auth/index.server';
 import { getContractForId } from '~/server/services/contracts/index.server';
-import { Accordion, AccordionItem, Button, Group } from '@mantine/core';
+import { Accordion, AccordionItem, Alert, Button, Group } from '@mantine/core';
 import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/shared/utils/etag.server';
 import {
   PencilIcon,
   FileDiffIcon,
   TelescopeIcon,
+  AlertFillIcon,
 } from '@primer/octicons-react';
 import { useForm } from 'react-hook-form';
 import { groupContractForUi } from '~/shared/utils/form';
@@ -190,8 +191,42 @@ export default function ContractDetails() {
           control={control}
           formErrors={errors}
         />
+        <div className='w-full flex justify-end'>
+          <Button
+            variant='filled'
+            color='indigo'
+            type='submit'
+            name='_action'
+            value='editContract'
+            disabled={!isDirty || isMediaUploading}
+            loading={dispatchingEdit}
+            form='contract-edit-form'
+            leftIcon={<FileDiffIcon size={12} />}
+          >
+            {isMediaUploading ? (
+              <span>Waiting for media...</span>
+            ) : (
+              <span>
+                {!isDirty ? 'Please make changes to update' : 'Update Contract'}
+              </span>
+            )}
+          </Button>
+        </div>
       </Form>
-      <section className='my-4' id='apg-section'>
+      {isDirty && (
+        <Alert
+          color='yellow'
+          className='my-4'
+          icon={<AlertFillIcon size={16} />}
+          title='Warning!'
+          variant='filled'
+        >
+          You have changed the contract information. Please click the{' '}
+          <strong>Update Contract</strong> before creating/editing Advanced
+          Payment Guarantees
+        </Alert>
+      )}
+      <section className='my-8' id='apg-section'>
         <section className='flex justify-between items-baseline my-2 mr-2'>
           <h2 className='mb-4 text-lg font-bold'>
             Advanced Payment Guarantees

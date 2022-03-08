@@ -85,6 +85,9 @@ function ContentEditSection(props: ContentEditSectionProps) {
               required={required}
               error={errorMessage}
               description={description}
+              style={{
+                fontFamily: "'Noto Sans', 'sans-serif'",
+              }}
             />
           )}
         />
