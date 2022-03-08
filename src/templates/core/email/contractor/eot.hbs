@@ -1,90 +1,97 @@
-<!DOCTYPE html>
-  <html lang="en">
+<html lang='en'>
 
   <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset='UTF-8' />
+    <meta http-equiv='X-UA-Compatible' content='IE=edge' />
 
-    <title>{{ downloadTitle }}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet" />
+    <title>{{downloadTitle}}</title>
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      href='https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap'
+      rel='stylesheet'
+    />
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src='https://cdn.tailwindcss.com'></script>
     <style>
-      body {
-        font: "Noto Sans", 'sans-serif' !important;
-      }
+      body { font: "Noto Sans", 'sans-serif' !important; }
     </style>
 
   </head>
 
-  <body class="container p-4 mx-auto min-h-screen font-noto">
-    <section class="flex items-center justify-between">
+  <body class='container p-4 mx-auto min-h-screen font-noto'>
+    <section class='flex items-center justify-between'>
 
-      <img class="h-full w-32" src="{{ emblem }}" />
-      <section class="text-center grid relative">
+      <img class='h-full w-32' src='{{emblem}}' />
+      <section class='text-center grid relative'>
         {{#if officeStamp}}
-        <img class="h-64 w-64 absolute top-0 right-0 -mt-12 -mr-32 print:hidden" src="{{ officeStamp }}" />
+          <img
+            class='h-64 w-64 absolute top-0 right-0 -mt-12 -mr-32'
+            src='{{officeStamp}}'
+          />
         {{/if}}
-        <p class="text-xs text-[red] font-semibold mb-2">प्रदेश सरकार</p>
-        <p class="text-md text-[red]">भौतिक पूर्वाधार विकास मन्त्रालय</p>
-        <p class="text-md text-[red] mb-2">यातायात पूर्वाधार निर्देशनालय</p>
-        <p class="text-2xl text-[red] font-bold mb-2">
+        <p class='text-xs text-[red] font-semibold mb-2'>प्रदेश सरकार</p>
+        <p class='text-md text-[red]'>भौतिक पूर्वाधार विकास मन्त्रालय</p>
+        <p class='text-md text-[red] mb-2'>यातायात पूर्वाधार निर्देशनालय</p>
+        <p class='text-2xl text-[red] font-bold mb-2'>
           पूर्वाधार विकास कार्यालय
         </p>
-        <p class="text-sm text-[red]">{{ province }}, {{ district }}</p>
+        <p class='text-sm text-[red]'>{{province}}, {{district}}</p>
       </section>
 
       <section>
-        <span class="text-[red] mr-2">फोन नं.:</span>
-        {{ officePhoneNumber }}
+        <span class='text-[red] mr-2'>फोन नं.:</span>
+        {{officePhoneNumber}}
       </section>
     </section>
     <!-- pasa chana -->
-    <section class="flex justify-between mt-12">
+    <section class='flex justify-between mt-12'>
       <div>
-        <p class="text-[red]">प.सं. {{ officePaSha }}</p>
-        <p class="text-[red]">च.नं. {{ chanaNo }}</p>
+        <p class='text-[red]'>प.सं. {{officePaSha}}</p>
+        <p class='text-[red]'>च.नं. {{chanaNo}}</p>
       </div>
-      <div class="flex">
-        <p class="text-[red]">मिति:</p>
-        <section class="ml-2 flex flex-col">
-          <p>{{ todayInNepali }}</p>
-          <p class="-mt-4">..................</p>
+      <div class='flex'>
+        <p class='text-[red]'>मिति:</p>
+        <section class='ml-2 flex flex-col'>
+          <p>{{todayInNepali}}</p>
+          <p class='-mt-4'>..................</p>
         </section>
       </div>
     </section>
 
-    <section class="text-center flex justify-center mt-12">
+    <section class='text-center flex justify-center mt-12'>
       <p>विषय :–</p>
       <p>
-        <class class="ml-2">Contract को म्याद थपको बारेमा । </class>
+        <class class='ml-2'>Contract को म्याद थपको बारेमा । </class>
       </p>
     </section>
 
-    <section class="mt-12">
-      <p>श्री <span>{{ contractorName }}</span>,</p>
+    <section class='mt-12'>
+      <p>श्री <span>{{contractorName}}</span>,</p>
     </section>
 
-    <section class="flex justify-between mt-12">
-      <p class="first-letter:ml-32 leading-loose text-justify">
-        यस कार्यलयसंग भएको योजना {{ projectName }} (Contract ID: {{ contractNo }} ) को म्याद मिति:{{
-        eotEndDate }} मा सकिने हुँदा अबिलम्ब म्याद थप गरि पेश गर्नुहोला ।
+    <section class='flex justify-between mt-12'>
+      <p class='first-letter:ml-32 leading-loose text-justify'>
+        यस कार्यलयसंग भएको योजना
+        {{projectName}}
+        (Contract ID:
+        {{contractNo}}
+        ) को म्याद मिति:{{eotEndDate}}
+        मा सकिने हुँदा अबिलम्ब म्याद थप गरि पेश गर्नुहोला ।
       </p>
     </section>
 
-    <section class="leading-loose mt-16 grid justify-end text-center">
-      {{#if officeSign }}
-      <div class="flex justify-center print:hidden">
-        <img class="h-48 w-48 object-scale-down" src="{{ officeSign }}" />
-      </div>
+    <section class='leading-loose mt-16 grid justify-end text-center'>
+      {{#if officeSign}}
+        <div class='flex justify-center'>
+          <img class='h-48 w-48 object-scale-down' src='{{officeSign}}' />
+        </div>
       {{/if}}
       <p>........................</p>
       {{#each officeHeadPost}}
-      <p>{{this}}</p>
+        <p>{{this}}</p>
       {{/each}}
     </section>
   </body>
 
-  </html>
+</html>
