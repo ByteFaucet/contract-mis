@@ -50,8 +50,9 @@ async function createRenderable<
   const template = await fs.readFile(
     path.join(
       process.cwd(),
-      'app',
+      'src',
       'templates',
+      'generated',
       output,
       type,
       `${flow}${output === 'email' ? '.hbs' : '.txt'}`

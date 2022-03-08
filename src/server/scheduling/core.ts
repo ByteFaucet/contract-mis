@@ -2,8 +2,8 @@ import { Office, Settings } from '@prisma/client';
 import {
   createRenderable,
   generatedHtmlToPdf,
-} from '~/server/services/core/generator/pdf';
-import { RendererContenxt } from '~/server/services/core/generator/types';
+} from '~/server/scheduling/generators/pdf';
+import { RendererContenxt } from '~/server/scheduling/generators/types';
 
 function createFlowExceutor<
   T extends TTemplateType,
@@ -17,52 +17,52 @@ function createFlowExceutor<
     let renderer = await createRenderable({ output, flow, type: to });
     // (todo): add the sending email and sms within this,
     // so we don't have to repeat the same thing over and over again
-    return renderer(props, office);
+    let html = renderer(props, office);
   };
 }
 
 // #region (Email Flow Excecutors)
-const eotContractorEmailFlow = createFlowExceutor({
+export const eotContractorEmailFlow = createFlowExceutor({
   output: 'email',
   flow: 'eot',
   to: 'contractor',
 });
-const pbgContractorEmailFlow = createFlowExceutor({
+export const pbgContractorEmailFlow = createFlowExceutor({
   output: 'email',
   flow: 'pbg',
   to: 'contractor',
 });
-const pbgBankEmailFlow = createFlowExceutor({
+export const pbgBankEmailFlow = createFlowExceutor({
   output: 'email',
   to: 'bank',
   flow: 'pbg',
 });
-const insuranceContractorEmailFlow = createFlowExceutor({
+export const insuranceContractorEmailFlow = createFlowExceutor({
   output: 'email',
   flow: 'insurance',
   to: 'contractor',
 });
-const insuranceToInsuranceEmailFlow = createFlowExceutor({
+export const insuranceToInsuranceEmailFlow = createFlowExceutor({
   output: 'email',
   to: 'insurance',
   flow: 'insurance',
 });
-const apgContractorEmailFlow = createFlowExceutor({
+export const apgContractorEmailFlow = createFlowExceutor({
   output: 'email',
   flow: 'apg',
   to: 'contractor',
 });
-const apgBankEmailFlow = createFlowExceutor({
+export const apgBankEmailFlow = createFlowExceutor({
   output: 'email',
   to: 'bank',
   flow: 'apg',
 });
-const workScheduleContractorEmailFlow = createFlowExceutor({
+export const workScheduleContractorEmailFlow = createFlowExceutor({
   output: 'email',
   flow: 'workSchedule',
   to: 'contractor',
 });
-const workScheduleBankEmailFlow = createFlowExceutor({
+export const workScheduleBankEmailFlow = createFlowExceutor({
   output: 'email',
   flow: 'workSchedule',
   to: 'bank',
@@ -71,36 +71,34 @@ const workScheduleBankEmailFlow = createFlowExceutor({
 // #endregion
 
 // #region (SMS Flow Executor)
-const eotContractorSMSFlow = createFlowExceutor({
+export const eotContractorSMSFlow = createFlowExceutor({
   output: 'sms',
   flow: 'eot',
   to: 'contractor',
 });
 
-const pbgContractorSMSFlow = createFlowExceutor({
+export const pbgContractorSMSFlow = createFlowExceutor({
   output: 'sms',
   flow: 'pbg',
   to: 'contractor',
 });
 
-const insuranceContractorSMSFlow = createFlowExceutor({
+export const insuranceContractorSMSFlow = createFlowExceutor({
   output: 'sms',
   flow: 'insurance',
   to: 'contractor',
 });
 
-const apgContractorSMSFlow = createFlowExceutor({
+export const apgContractorSMSFlow = createFlowExceutor({
   output: 'sms',
   flow: 'apg',
   to: 'contractor',
 });
 
-const workScheduleContractorSMSFlow = createFlowExceutor({
+export const workScheduleContractorSMSFlow = createFlowExceutor({
   output: 'sms',
   flow: 'workSchedule',
   to: 'contractor',
 });
 
 // #endregion
-
-export { workScheduleBankEmailFlow, workScheduleContractorEmailFlow };
