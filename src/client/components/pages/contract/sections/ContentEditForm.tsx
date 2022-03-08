@@ -61,6 +61,7 @@ function ContentEditSection(props: ContentEditSectionProps) {
           render={({ field }) => (
             <NumberInput
               {...field}
+              precision={2}
               hideControls
               label={label}
               required={required}
