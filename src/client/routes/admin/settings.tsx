@@ -33,7 +33,7 @@ function SettingContentSection(props: SettingContentSectionProps) {
       <h4 className='text-sm font-semibold text-gray-400'>
         {props.description}
       </h4>
-      <section className='font-semibold text-gray-800 mt-4'>
+      <section className='font-semibold text-gray-800 mt-4 font-noto'>
         {props.content}
       </section>
     </section>
