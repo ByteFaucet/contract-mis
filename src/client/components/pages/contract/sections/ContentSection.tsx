@@ -2,6 +2,7 @@
 import { differenceInDays, format } from 'date-fns';
 import NepaliDate from 'nepali-date-converter';
 import { ImageViewer } from '~/client/components/common/ImageViewer';
+import MailTo from '~/client/components/common/Mailto';
 import { toNepaliNumberString } from '~/shared/utils/form';
 
 // types
@@ -27,11 +28,17 @@ type ImageSection = {
   content: string | null;
   type: 'image';
 };
+type EmailSection = {
+  title: string;
+  content: string | null;
+  type: 'email';
+};
 type ContentSectionProps =
   | DateSection
   | AmountSection
   | TextSection
-  | ImageSection;
+  | ImageSection
+  | EmailSection;
 
 function ContentSection({
   title,
@@ -95,6 +102,9 @@ function ContentSection({
           />
         </section>
       );
+      break;
+    case 'email':
+      transformedContent = <MailTo email={content} />;
       break;
     case 'text':
     default:

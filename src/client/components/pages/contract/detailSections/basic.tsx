@@ -95,7 +95,7 @@ function BasicDetails(
             <ContentSection
               title='Contractor Email'
               content={contractorEmail}
-              type='text'
+              type='email'
             />
             <ContentSection
               title='Contractor Phone number'
