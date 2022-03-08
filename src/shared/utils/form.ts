@@ -113,9 +113,9 @@ function groupContractForUi({
       laborInsuranceCompanyName,
       laborInsuranceCompanyEmail,
       laborInsuranceCompletionDate,
-      laborInsuranceDescription,
+      laborInsuranceDescription: laborInsuranceDescription ?? undefined,
       laborInsuranceIssuedDate,
-      workScheduleImage,
+      workScheduleImage: workScheduleImage ?? undefined,
     },
     advancedPaymentGuarantees,
   };

@@ -79,7 +79,7 @@ const CONTRACT_SCHEMA = {
   contractInsuranceCompletionDate: zContract.date({
     message: 'Completion date is required',
   }),
-  contractInsuranceDescription: z.string().optional(),
+  contractInsuranceDescription: zfd.text().optional(),
 
   laborInsuranceNo: z
     .string({})
@@ -99,7 +99,7 @@ const CONTRACT_SCHEMA = {
   laborInsuranceCompletionDate: zContract.date({
     message: 'Completion date is required',
   }),
-  laborInsuranceDescription: z.string().optional(),
+  laborInsuranceDescription: zfd.text().optional(),
 
   // work schedule information
   workScheduleStart: zContract.date({
