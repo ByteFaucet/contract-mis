@@ -58,7 +58,8 @@ async function getEmailTemplatesForContract(
     if (output === 'email') {
       contents = hbs.compile(contents)({
         todayInNepali: new NepaliDate(new Date()).format('YYYY/MM/DD', 'np'),
-        emblem,
+        emblem:
+          'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644686916/contract-mis/Emblem-Nepal_mhwuk3.png',
         province: office.province,
         district: office.district,
         officePaSha: toNepaliNumberString(office.officePaSha),
@@ -170,7 +171,8 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
     if (output === 'email') {
       contents = hbs.compile(contents)({
         todayInNepali: new NepaliDate(new Date()).format('YYYY/MM/DD', 'np'),
-        emblem,
+        emblem:
+          'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644686916/contract-mis/Emblem-Nepal_mhwuk3.png',
         province: office.province,
         district: office.district,
         officePaSha: toNepaliNumberString(office.officePaSha),
