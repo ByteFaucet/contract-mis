@@ -374,7 +374,7 @@ export default function ContractsLayout() {
         accessor: 'projectLocation',
       },
       {
-        Header: 'Completion Date',
+        Header: 'Project Completion Date',
         accessor: 'humanizedCompletion',
       },
     ];
