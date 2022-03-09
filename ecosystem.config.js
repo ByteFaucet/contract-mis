@@ -6,7 +6,7 @@ module.exports = {
     },
     {
       name: 'db-studio',
-      script: 'npx prisma studio',
+      script: 'npx prisma studio --browser none',
     },
   ],
 };
