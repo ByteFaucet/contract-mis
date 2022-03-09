@@ -91,12 +91,12 @@ app.all(
 // console.log(`todo: [Cron]: Starting ${CORN_ID}`);
 
 console.log('[Registering Scheduler]');
-const rule = new schedule.RecurrenceRule();
-rule.tz = 'Asia/Kathmandu';
-rule.hour = 6;
-const job = schedule.scheduleJob(rule, startScheduler);
+// const rule = new schedule.RecurrenceRule();
+// rule.tz = 'Asia/Kathmandu';
+// rule.hour = 6;
+// const job = schedule.scheduleJob(rule, startScheduler);
 
-console.log(`[Next Scheduled for]: ${rule.nextInvocationDate(new Date())}`);
+// console.log(`[Next Scheduled for]: ${rule.nextInvocationDate(new Date())}`);
 
 app.listen(PORT, () => {
   // (note): pre-loading the build-dir before starting the server
@@ -105,7 +105,7 @@ app.listen(PORT, () => {
 });
 
 process.on('beforeExit', () => {
-  job.cancel();
+  // job.cancel();
 });
 
 ////////////////////////////////////////////////////////////////////////////////
