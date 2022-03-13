@@ -96,21 +96,19 @@ async function getEmailTemplatesForContract(
         officePhoneNumber: toNepaliNumberString(office.phoneNumber),
         // dates,
         apgEndDate: '{{ apgEndDate }}',
-        pbgEndDate: new NepaliDate(contract.pbgCompletionDate).format(
-          'YYYY/MM/DD',
-          'np'
-        ),
+        pbgEndDate: new NepaliDate(
+          contract?.pbgCompletionDate ?? new Date()
+        ).format('YYYY/MM/DD', 'np'),
         eotEndDate: new NepaliDate(contract.intendedCompletionDate).format(
           'YYYY/MM/DD',
           'np'
         ),
         insuranceEndDate: new NepaliDate(
-          contract.contractInsuranceCompletionDate
+          contract?.contractInsuranceCompletionDate ?? new Date()
         ).format('YYYY/MM/DD', 'np'),
-        workScheduleEndDate: new NepaliDate(contract.workScheduleEnd).format(
-          'YYYY/MM/DD',
-          'np'
-        ),
+        workScheduleEndDate: new NepaliDate(
+          contract?.workScheduleEnd ?? new Date()
+        ).format('YYYY/MM/DD', 'np'),
 
         // archive
         apgSubmissionDate: new NepaliDate(

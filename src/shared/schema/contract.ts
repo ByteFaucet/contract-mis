@@ -7,116 +7,133 @@ import { zContract } from '~/shared/utils/zod-contract';
 
 const CONTRACT_SCHEMA = {
   // basic information
-  contractNo: z
-    .string({ required_error: 'Contract Number is required' })
-    .nonempty(),
+  contractNo: z.string({ required_error: 'Contract Number is required' }),
   amount: zContract.amount({ message: 'Amount is required' }),
   intendedCompletionDate: zContract.date({
     message: 'Intended completion date is required',
   }),
-  projectName: z
-    .string({ required_error: 'Project Name is required' })
-    .nonempty(),
-  projectLocation: z
-    .string({
-      required_error: "Project's location is required",
-    })
-    .nonempty(),
-
+  projectName: z.string({ required_error: 'Project Name is required' }),
+  projectLocation: z.string({
+    required_error: "Project's location is required",
+  }),
   // contractor information
-  contractorName: z
-    .string({
-      required_error: 'Contractor Name is required',
-    })
-    .nonempty(),
-  contractorAddress: z
-    .string({
-      required_error: 'Contractor Address is required',
-    })
-    .nonempty(),
+  contractorName: z.string({
+    required_error: 'Contractor Name is required',
+  }),
+  contractorAddress: z.string({
+    required_error: 'Contractor Address is required',
+  }),
   contractorPhone: zContract.mobile({
     message: 'Contractor phone number is required',
   }),
-  contractorEmail: zContract.email({ message: 'Must be an email' }),
+  contractorEmail: zContract.email({ message: 'Must be an email' }).optional(),
 
   // pbg Information
   pbgNo: z
     .string({
       required_error: 'PBG Number is required',
     })
-    .nonempty(),
+    .optional(),
   pbgDescription: z
     .string({
       required_error: 'PBG Description is required',
     })
     .optional(),
-  pbgAmount: zContract.amount({ message: 'Amount is required' }),
-  pbgCompletionDate: zContract.date({ message: 'Completion date is required' }),
+  pbgAmount: zContract.amount({ message: 'Amount is required' }).optional(),
+  pbgCompletionDate: zContract
+    .date({ message: 'Completion date is required' })
+    .optional(),
   pbgIssuedDate: zContract.date({ message: 'Issued date is required' }),
   pbgBankName: z
     .string({
       required_error: 'Bank Name is required',
     })
-    .nonempty(),
-  pbgBankEmail: zContract.email({ message: 'Must be an email' }),
+    .optional(),
+  pbgBankEmail: zContract.email({ message: 'Must be an email' }).optional(),
 
   // insurance Information
   contractInsuranceNo: z
     .string({})
-    .nonempty({ message: 'Insurance No is required' }),
+    .nonempty({ message: 'Insurance No is required' })
+    .optional(),
   contractInsuranceCompanyName: z
     .string({
       required_error: 'Insurance Company Name is required',
     })
-    .nonempty(),
-  contractInsuranceCompanyEmail: zContract.email({
-    message: 'Must be a valid email',
-  }),
-  contractInsuranceAmount: zContract.amount({ message: 'Amount is required' }),
-  contractInsuranceIssuedDate: zContract.date({
-    message: 'Issued date is required',
-  }),
-  contractInsuranceCompletionDate: zContract.date({
-    message: 'Completion date is required',
-  }),
+    .optional(),
+  contractInsuranceCompanyEmail: zContract
+    .email({
+      message: 'Must be a valid email',
+    })
+    .optional(),
+  contractInsuranceAmount: zContract
+    .amount({ message: 'Amount is required' })
+    .optional(),
+  contractInsuranceIssuedDate: zContract
+    .date({
+      message: 'Issued date is required',
+    })
+    .optional(),
+  contractInsuranceCompletionDate: zContract
+    .date({
+      message: 'Completion date is required',
+    })
+    .optional(),
   contractInsuranceDescription: zfd.text().optional(),
 
   laborInsuranceNo: z
     .string({})
-    .nonempty({ message: 'Insurance No is required' }),
+    .nonempty({ message: 'Insurance No is required' })
+    .optional(),
   laborInsuranceCompanyName: z
     .string({
       required_error: 'Insurance Company Name is required',
     })
-    .nonempty(),
-  laborInsuranceCompanyEmail: zContract.email({
-    message: 'Must be a valid email',
-  }),
-  laborInsuranceAmount: zContract.amount({ message: 'Amount is required' }),
-  laborInsuranceIssuedDate: zContract.date({
-    message: 'Issued date is required',
-  }),
-  laborInsuranceCompletionDate: zContract.date({
-    message: 'Completion date is required',
-  }),
+    .optional(),
+  laborInsuranceCompanyEmail: zContract
+    .email({
+      message: 'Must be a valid email',
+    })
+    .optional(),
+  laborInsuranceAmount: zContract
+    .amount({ message: 'Amount is required' })
+    .optional(),
+  laborInsuranceIssuedDate: zContract
+    .date({
+      message: 'Issued date is required',
+    })
+    .optional(),
+  laborInsuranceCompletionDate: zContract
+    .date({
+      message: 'Completion date is required',
+    })
+    .optional(),
   laborInsuranceDescription: zfd.text().optional(),
 
   // work schedule information
-  workScheduleStart: zContract.date({
-    message: 'Work schedule start must be a valid date',
-  }),
-  workScheduleEnd: zContract.date({
-    message: 'Work schedule end must be a valid date',
-  }),
-  workFineAmount: zContract.amount({
-    message: 'Work Schedule fine amount is required',
-  }),
+  workScheduleStart: zContract
+    .date({
+      message: 'Work schedule start must be a valid date',
+    })
+    .optional(),
+  workScheduleEnd: zContract
+    .date({
+      message: 'Work schedule end must be a valid date',
+    })
+    .optional(),
+  workFineAmount: zContract
+    .amount({
+      message: 'Work Schedule fine amount is required',
+    })
+    .optional(),
   workScheduleBankName: z
     .string({
       required_error: 'Work schedule bank name is required',
     })
-    .nonempty(),
-  workScheduleBankEmail: zContract.email({ message: 'Must be an email' }),
+    .optional(),
+  workScheduleBankEmail: zContract
+    .email({ message: 'Must be an email' })
+    .optional(),
   workScheduleImage: zfd.text().optional(),
 };
 
@@ -146,7 +163,7 @@ const editContractSchema = zfd.formData({
 
 // Advanced Payment Guarantees
 const APG_SCHEMA = {
-  no: z.string({ required_error: 'APG Number is required' }).nonempty(),
+  no: z.string({ required_error: 'APG Number is required' }).optional(),
   description: z.string().optional(),
   amount: zContract.amount({ message: 'Amount is required' }),
   completionDate: zContract.date({ message: 'Completion date is required' }),
@@ -155,7 +172,7 @@ const APG_SCHEMA = {
     .string({
       required_error: 'APG bank name is required',
     })
-    .nonempty(),
+    .optional(),
   bankEmail: zContract.email({ message: 'Must be an email' }),
 };
 

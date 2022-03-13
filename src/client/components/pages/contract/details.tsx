@@ -102,10 +102,11 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
       </section>
       <section className='my-4'>
         <h2 className='mb-4 text-lg font-bold'>Advanced Payment Guarantees</h2>
-        {advancedPaymentGuarantees?.length !== 0 ? (
+        {advancedPaymentGuarantees?.length !== 0 &&
+        advancedPaymentGuarantees !== undefined ? (
           <section className='border rounded'>
             <Accordion offsetIcon={false} iconPosition='right' initialItem={0}>
-              {advancedPaymentGuarantees.map((apg) => {
+              {advancedPaymentGuarantees?.map((apg) => {
                 let status = mapDateToStatus(
                   apg.completionDate,
                   settings.contractorThreshold

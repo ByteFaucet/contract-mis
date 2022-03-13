@@ -139,42 +139,42 @@ model Contract {
   contractorName    String
   contractorAddress String
   contractorPhone   String
-  contractorEmail   String
+  contractorEmail   String?
 
   // apg details
   advancedPaymentGuarantees AdvancedPaymentGuarantee[]
 
   // pbg details
-  pbgNo             String
+  pbgNo             String?
   pbgDescription    String?
-  pbgAmount         Float
-  pbgCompletionDate DateTime @default(now())
-  pbgIssuedDate     DateTime
-  pbgBankName       String
-  pbgBankEmail      String
+  pbgAmount         Float?
+  pbgCompletionDate DateTime? @default(now())
+  pbgIssuedDate     DateTime?
+  pbgBankName       String?
+  pbgBankEmail      String?
 
   // insurance details
-  contractInsuranceNo             String
-  contractInsuranceCompanyName    String
-  contractInsuranceCompanyEmail   String
-  contractInsuranceAmount         Float
-  contractInsuranceIssuedDate     DateTime @default(now())
-  contractInsuranceCompletionDate DateTime
+  contractInsuranceNo             String?
+  contractInsuranceCompanyName    String?
+  contractInsuranceCompanyEmail   String?
+  contractInsuranceAmount         Float?
+  contractInsuranceIssuedDate     DateTime? @default(now())
+  contractInsuranceCompletionDate DateTime?
   contractInsuranceDescription    String?
-  laborInsuranceNo                String
-  laborInsuranceCompanyName       String
-  laborInsuranceCompanyEmail      String
-  laborInsuranceAmount            Float
-  laborInsuranceIssuedDate        DateTime @default(now())
-  laborInsuranceCompletionDate    DateTime
+  laborInsuranceNo                String?
+  laborInsuranceCompanyName       String?
+  laborInsuranceCompanyEmail      String?
+  laborInsuranceAmount            Float?
+  laborInsuranceIssuedDate        DateTime? @default(now())
+  laborInsuranceCompletionDate    DateTime?
   laborInsuranceDescription       String?
 
   // work schedule
-  workScheduleStart     DateTime
-  workScheduleEnd       DateTime
-  workFineAmount        Float
-  workScheduleBankName  String
-  workScheduleBankEmail String
+  workScheduleStart     DateTime?
+  workScheduleEnd       DateTime?
+  workFineAmount        Float?
+  workScheduleBankName  String?
+  workScheduleBankEmail String?
   workScheduleImage     String?
 
   // references

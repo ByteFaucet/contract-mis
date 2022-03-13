@@ -29,8 +29,8 @@ function mapErrorToMessage(formErrors: Record<string, FieldError | undefined>) {
   }, {} as Record<string, string>);
 }
 
-function groupContractForUi({
-  contract: {
+function groupContractForUi({ contract }: { contract: TContractDetails }) {
+  let {
     pbgAmount,
     pbgBankEmail,
     pbgBankName,
@@ -69,10 +69,13 @@ function groupContractForUi({
     workFineAmount,
     workScheduleImage,
     contractInsuranceNo,
-  },
-}: {
-  contract: TContractDetails;
-}) {
+  } = Object.fromEntries(
+    Object.entries(contract).map(([key, value]) => {
+      if (value === null) return [key, undefined];
+      return [key, value];
+    })
+  ) as TContractDetails;
+
   return {
     pbg: {
       pbgAmount,

@@ -101,7 +101,6 @@ export function ContractCreateForm({
                   description='The address of the contractor'
                   errorMessage={formErrors?.contractorEmail}
                   control={control}
-                  required
                   label='Contractor Email'
                   type='text'
                 />
@@ -139,7 +138,6 @@ export function ContractCreateForm({
               description='The PBG number of the contract'
               errorMessage={formErrors?.pbgNo}
               control={control}
-              required
               label='PBG Number'
               type='text'
             />
@@ -149,7 +147,6 @@ export function ContractCreateForm({
               description='The amount of the PBG'
               errorMessage={formErrors?.pbgAmount}
               control={control}
-              required
               label='PBG Amount'
               type='amount'
             />
@@ -171,7 +168,6 @@ export function ContractCreateForm({
               description='PBG issuing bank name'
               errorMessage={formErrors?.pbgBankName}
               control={control}
-              required
               label='PBG Bank Name'
               type='text'
             />
@@ -180,7 +176,6 @@ export function ContractCreateForm({
               description='PBG issuing bank email'
               errorMessage={formErrors?.pbgBankEmail}
               control={control}
-              required
               label='PBG Bank Email'
               type='text'
             />
@@ -191,7 +186,6 @@ export function ContractCreateForm({
               description='The date the PBG was issued'
               errorMessage={formErrors?.pbgIssuedDate}
               control={control}
-              required
               label='PBG Issued Date'
               type='date'
             />
@@ -200,7 +194,6 @@ export function ContractCreateForm({
               description='The date the PBG is expected to be completed'
               errorMessage={formErrors?.pbgCompletionDate}
               control={control}
-              required
               label='PBG Completion Date'
               type='date'
             />
@@ -228,7 +221,6 @@ export function ContractCreateForm({
                   description='Insurance Issuing Company Name'
                   errorMessage={formErrors?.contractInsuranceCompanyName}
                   control={control}
-                  required
                   label='Insurance Company Name'
                   type='text'
                 />
@@ -237,7 +229,6 @@ export function ContractCreateForm({
                   description='Contract Insurance Amount'
                   errorMessage={formErrors?.contractInsuranceAmount}
                   control={control}
-                  required
                   label='Insurance Amount'
                   type='amount'
                 />
@@ -249,7 +240,6 @@ export function ContractCreateForm({
                   control={control}
                   label='Insurance Number'
                   type='text'
-                  required
                 />
                 <ContentEditSection
                   name='contractInsuranceCompanyEmail'
@@ -258,7 +248,6 @@ export function ContractCreateForm({
                   control={control}
                   label='Insurance Company Email'
                   type='text'
-                  required
                 />
 
                 <section className='col-span-2'>
@@ -279,7 +268,6 @@ export function ContractCreateForm({
                   control={control}
                   label='Insurance Issued Date'
                   type='date'
-                  required
                 />
                 <ContentEditSection
                   name='contractInsuranceCompletionDate'
@@ -288,7 +276,6 @@ export function ContractCreateForm({
                   control={control}
                   label='Insurance Completion Date'
                   type='date'
-                  required
                 />
               </section>
             </section>
@@ -304,7 +291,6 @@ export function ContractCreateForm({
                   description='Insurance Issuing Company Name'
                   errorMessage={formErrors?.laborInsuranceCompanyName}
                   control={control}
-                  required
                   label='Insurance Company Name'
                   type='text'
                 />
@@ -313,7 +299,6 @@ export function ContractCreateForm({
                   description='Contract Insurance Amount'
                   errorMessage={formErrors?.laborInsuranceAmount}
                   control={control}
-                  required
                   label='Insurance Amount'
                   type='amount'
                 />
@@ -325,7 +310,6 @@ export function ContractCreateForm({
                   control={control}
                   label='Insurance Number'
                   type='text'
-                  required
                 />
                 <ContentEditSection
                   name='laborInsuranceCompanyEmail'
@@ -334,7 +318,6 @@ export function ContractCreateForm({
                   control={control}
                   label='Insurance Company Email'
                   type='text'
-                  required
                 />
 
                 <section className='col-span-2'>
@@ -355,7 +338,6 @@ export function ContractCreateForm({
                   control={control}
                   label='Insurance Issued Date'
                   type='date'
-                  required
                 />
                 <ContentEditSection
                   name='laborInsuranceCompletionDate'
@@ -364,7 +346,6 @@ export function ContractCreateForm({
                   control={control}
                   label='Insurance Completion Date'
                   type='date'
-                  required
                 />
               </section>
             </section>
@@ -382,7 +363,6 @@ export function ContractCreateForm({
                 description='Contract Work Schedule Start Date'
                 errorMessage={formErrors?.workScheduleStart}
                 control={control}
-                required
                 label='Schedule Start'
                 type='date'
               />
@@ -391,7 +371,6 @@ export function ContractCreateForm({
                 description='Contract Work Schedule End Date'
                 errorMessage={formErrors?.workScheduleEnd}
                 control={control}
-                required
                 label='Schedule End'
                 type='date'
               />
@@ -401,7 +380,6 @@ export function ContractCreateForm({
                 description='Work Schedule Fine Processing Bank Name'
                 errorMessage={formErrors?.workScheduleBankName}
                 control={control}
-                required
                 label='Bank Name'
                 type='text'
               />
@@ -411,7 +389,6 @@ export function ContractCreateForm({
                 description='Work Schedule Fine Processing Bank Email'
                 errorMessage={formErrors?.workScheduleBankEmail}
                 control={control}
-                required
                 label='Bank Email'
                 type='text'
               />
@@ -421,7 +398,6 @@ export function ContractCreateForm({
                   description='Work Schedule Fine Amount'
                   errorMessage={formErrors?.workFineAmount}
                   control={control}
-                  required
                   label='Fine Amount'
                   type='amount'
                 />

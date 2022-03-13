@@ -45,7 +45,6 @@ export let action: ActionFunction = async ({ request }) => {
         title: 'Login Succesful',
         type: 'success',
       });
-
       errorOrResponse.headers.append('Set-Cookie', await notification.commit());
 
       if (next) errorOrResponse.headers.set('Location', next);

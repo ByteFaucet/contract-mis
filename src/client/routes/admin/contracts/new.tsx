@@ -59,6 +59,7 @@ export let action: ActionFunction = async ({ request }) => {
         },
       });
     } catch (error) {
+      console.log({ error });
       if (error instanceof ZodError) {
         return {
           error: Object.entries(error.flatten().fieldErrors).map(
