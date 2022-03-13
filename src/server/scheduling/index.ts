@@ -155,6 +155,8 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!contract?.pbgCompletionDate) return false;
+
         return compareToToday(
           subDays(contract.pbgCompletionDate, thresholds.pbg)
         );
@@ -168,6 +170,7 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!contract?.pbgCompletionDate) return false;
         return compareToToday(
           subDays(contract.pbgCompletionDate, thresholds.bank)
         );
@@ -182,6 +185,8 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!contract?.contractInsuranceCompletionDate) return false;
+
         return compareToToday(
           subDays(contract.contractInsuranceCompletionDate, thresholds.eot)
         );
@@ -195,6 +200,8 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!contract?.contractInsuranceCompletionDate) return false;
+
         return compareToToday(
           subDays(
             contract.contractInsuranceCompletionDate,
@@ -213,6 +220,8 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!contract?.laborInsuranceCompletionDate) return false;
+
         return compareToToday(
           subDays(contract.laborInsuranceCompletionDate, thresholds.eot)
         );
@@ -226,6 +235,8 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!contract.laborInsuranceCompletionDate) return false;
+
         return compareToToday(
           subDays(contract.laborInsuranceCompletionDate, thresholds.insurance)
         );
@@ -241,6 +252,8 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!contract.workScheduleEnd) return false;
+
         return compareToToday(
           subDays(contract.workScheduleEnd, thresholds.eot)
         );
@@ -254,6 +267,8 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!contract.workScheduleEnd) return false;
+
         return compareToToday(
           subDays(contract.workScheduleEnd, thresholds.workSchedule)
         );

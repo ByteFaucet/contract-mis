@@ -10,6 +10,7 @@ import { db } from '~/server/db/index.server';
 import { Contract } from '@prisma/client';
 import { toNepaliNumberString } from '~/shared/utils/form';
 import { requireUser } from '~/shared/utils/requireUser.server';
+import { getAllFiscalYears } from '~/shared/utils/reports.server';
 
 const DEFAULT_SELECTIONS = {
   contractNo: true,
@@ -97,13 +98,48 @@ function parseSelections(selections?: string) {
     : Object.fromEntries(parsedSelections);
 }
 
+function parseFiscal(fiscal?: string) {
+  if (!fiscal) return {};
+
+  let fiscalYears = getAllFiscalYears();
+  let validFiscalYears = Object.keys(fiscalYears);
+
+  let selectedFiscalYears = fiscal.split('::');
+
+  let parsedFiscals = selectedFiscalYears
+    .filter((select) => {
+      return validFiscalYears.includes(select);
+    })
+    .map((select) => {
+      let [start, end] = fiscalYears[select];
+
+      return {
+        createdAt: {
+          gte: new Date(start),
+          lte: new Date(end),
+        },
+      };
+    });
+
+  return parsedFiscals.length === 0 ? {} : { OR: parsedFiscals };
+}
+
 export let loader: LoaderFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
     let url = new URL(request.url);
 
+    console.log({
+      fiscal: parseFiscal(url.searchParams.get('fiscalYears') ?? undefined),
+      selections: parseSelections(
+        url.searchParams.get('selections') ?? undefined
+      ),
+    });
+
     let contracts = await db.contract.findMany({
       where: {
         officeId: user?.office.id,
+
+        ...parseFiscal(url.searchParams.get('fiscalYears') ?? undefined),
       },
       select: parseSelections(url.searchParams.get('selections') ?? undefined),
     });

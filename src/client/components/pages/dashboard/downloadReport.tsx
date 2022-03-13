@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Form, Link, useFetcher, useLocation, useSearchParams } from 'remix';
 import startCase from 'lodash/startCase';
 import { useDidUpdate } from '@mantine/hooks';
+import { toNepaliNumberString } from '~/shared/utils/form';
 
 function getGroupInformation(column: string): string {
   if (
@@ -92,9 +93,12 @@ const CONTRACT_CONTENTS = [
   };
 });
 
-export function DownloadReportsButton() {
+type DownloadReportsButtonProps = { fiscalYears: string[] };
+
+export function DownloadReportsButton(props: DownloadReportsButtonProps) {
   let [isModalOpen, setModalOpen] = useState(false);
   let [selections, setSelections] = useState<string[]>([]);
+  let [fiscalYear, setFiscalYear] = useState<string[]>([]);
   let location = useLocation();
 
   let [isDownloadStart, setIsDownloadStart] = useState(false);
@@ -102,6 +106,7 @@ export function DownloadReportsButton() {
   useEffect(() => {
     if (!isModalOpen) {
       setSelections([]);
+      setFiscalYear([]);
       setIsDownloadStart(false);
     }
   }, [isModalOpen]);
@@ -112,6 +117,7 @@ export function DownloadReportsButton() {
 
   let params = new URLSearchParams({
     selections: selections.join('::'),
+    fiscalYears: fiscalYear.join('::'),
   });
 
   return (
@@ -167,6 +173,24 @@ export function DownloadReportsButton() {
           label='Content Included in the report'
           placeholder='Please select content to included in the report.'
           description='Select content to be included in the report. By default all fields are generated with the report'
+        />
+        <MultiSelect
+          className='mt-4'
+          disabled={isDownloadStart}
+          data={props.fiscalYears.map((fiscalYear) => {
+            return {
+              label: fiscalYear,
+              value: fiscalYear,
+            };
+          })}
+          onChange={(values) => {
+            setFiscalYear(values);
+          }}
+          variant={fiscalYear.length === 0 ? 'filled' : 'default'}
+          value={fiscalYear}
+          label='Report for Fiscal Year/(s)'
+          placeholder='Please select fiscal year to filter the report.'
+          description='Select content to be included in the report. By default all fiscal year data are generated with the report'
         />
         <Button
           data-autofocus

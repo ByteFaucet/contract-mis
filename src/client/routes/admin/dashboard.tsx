@@ -25,6 +25,7 @@ import {
 import { AppHeader } from '~/client/components/common';
 import { DownloadReportsButton } from '~/client/components/pages/dashboard/downloadReport';
 import { generateDashboardReports } from '~/server/services/contracts/index.server';
+import { getAllFiscalYears } from '~/shared/utils/reports.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
 function QuickLink({ to, label }: { to: string; label: string }) {
@@ -87,19 +88,22 @@ function Stat({
 
 type LoaderData = {
   reports: Awaited<ReturnType<typeof generateDashboardReports>>;
+  fiscalYears: string[];
 };
 
 export let loader: LoaderFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
     let reports = await generateDashboardReports(user.office.id);
+    let fiscalYears = getAllFiscalYears();
     return json({
       reports,
+      fiscalYears: Object.keys(fiscalYears),
     } as LoaderData);
   });
 };
 
 export default function DashboardLayout() {
-  let { reports } = useLoaderData<LoaderData>();
+  let { reports, fiscalYears } = useLoaderData<LoaderData>();
 
   let location = useLocation();
 
@@ -107,7 +111,7 @@ export default function DashboardLayout() {
     <>
       <AppHeader title='Dashboard' />
       <section className='grid place-content-end'>
-        <DownloadReportsButton key={location.key} />
+        <DownloadReportsButton fiscalYears={fiscalYears} key={location.key} />
       </section>
       <section className='mb-8'>
         <h2 className='font-bold text-gray-700 text-2xl mb-2'>Quick Links</h2>
