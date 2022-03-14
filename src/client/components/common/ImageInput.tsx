@@ -52,7 +52,6 @@ export const ImageInput: React.FC<ImageInputProps> = React.forwardRef(
     }, [fetcher.data?.url, hiddenId]);
 
     let url = props?.value;
-    console.log({ props });
     return (
       <>
         <section className='w-full h-full'>

@@ -18,6 +18,16 @@ type ContentEditSectionProps = {
   required?: boolean;
 };
 
+function parseDate(date?: Date | string | null): Date | null {
+  if (
+    date === null ||
+    date === undefined ||
+    new Date(date).toString() === 'Invalid Date'
+  )
+    return null;
+  return new Date(date);
+}
+
 function ContentEditSection(props: ContentEditSectionProps) {
   let { type, control, name, label, description, errorMessage, required } =
     props;
@@ -28,34 +38,20 @@ function ContentEditSection(props: ContentEditSectionProps) {
         <Controller
           name={name}
           control={control}
-          render={({ field }) => (
-            <DatePicker
-              {...field}
-              maxDate={new Date(2033, 4, 13)}
-              value={
-                new Date(field.value).toString() !== 'Invalid Date' &&
-                field.value !== undefined
-                  ? new Date(field.value)
-                  : undefined
-              }
-              onChange={(date) => {
-                if (date === null) {
-                  field.onChange(undefined);
-                } else {
-                  field.onChange(
-                    new Date(date).toString() !== 'Invalid Date'
-                      ? new Date(date)
-                      : undefined
-                  );
-                }
-              }}
-              clearable={true}
-              label={label}
-              required={required}
-              error={errorMessage}
-              description={description}
-            />
-          )}
+          render={({ field }) => {
+            return (
+              <DatePicker
+                maxDate={new Date(2033, 4, 13)}
+                value={parseDate(field.value)}
+                onChange={(date) => field.onChange(parseDate(date))}
+                clearable={true}
+                label={label}
+                required={required}
+                error={errorMessage}
+                description={description}
+              />
+            );
+          }}
         />
       );
     case 'amount':
