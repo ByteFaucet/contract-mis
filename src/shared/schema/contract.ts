@@ -165,16 +165,14 @@ const editContractSchema = zfd.formData({
 
 // Advanced Payment Guarantees
 const APG_SCHEMA = {
-  no: z.string({ required_error: 'APG Number is required' }).optional(),
-  description: z.string().optional(),
+  no: z.string({ required_error: 'APG Number is required' }),
+  description: z.string(),
   amount: zContract.amount({ message: 'Amount is required' }),
   completionDate: zContract.date({ message: 'Completion date is required' }),
   issuedDate: zContract.date({ message: 'Issued date is required' }),
-  bankName: z
-    .string({
-      required_error: 'APG bank name is required',
-    })
-    .optional(),
+  bankName: z.string({
+    required_error: 'APG bank name is required',
+  }),
   bankEmail: zContract.email({ message: 'Must be an email' }),
 };
 

@@ -75,6 +75,8 @@ export let action: ActionFunction = async ({ request }) => {
         );
       }
 
+      // @ts-ignore: Because of date being undefined.
+      // check and make it work
       let { id } = await createContract(createData);
 
       notification.notify({

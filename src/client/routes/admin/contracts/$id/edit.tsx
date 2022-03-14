@@ -18,7 +18,10 @@ import {
 } from '~/client/components/pages/contract';
 import { notFound } from 'remix-utils';
 import { getAuthUser } from '~/server/services/auth/index.server';
-import { getContractForId } from '~/server/services/contracts/index.server';
+import {
+  checkForUniqueContract,
+  getContractForId,
+} from '~/server/services/contracts/index.server';
 import { Accordion, AccordionItem, Alert, Button, Group } from '@mantine/core';
 import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/shared/utils/etag.server';
@@ -60,12 +63,39 @@ export const handle = {
 export let action: ActionFunction = async ({ request }) => {
   return requireUser(request, async () => {
     let form = await request.formData();
+    let notification = await getNotifySession(request);
 
     try {
       let { _action, id, officeId, ...updateContractData } =
         editContractSchema.parse(form);
 
       invariant(_action === 'editContract', 'Must be an edit action');
+      let alreadyExist = await checkForUniqueContract({
+        where: {
+          contractNo: updateContractData.contractNo,
+        },
+      });
+
+      if (alreadyExist) {
+        notification.notify({
+          type: 'error',
+          title: 'Duplicate Contract No',
+          message: 'Please use different contract no',
+        });
+
+        return json(
+          {
+            errors: {
+              contractNo: 'ContractNo already in use.',
+            },
+          },
+          {
+            headers: {
+              'Set-Cookie': await notification.commit(),
+            },
+          }
+        );
+      }
 
       return await updateContract(request, {
         id: id as string,
