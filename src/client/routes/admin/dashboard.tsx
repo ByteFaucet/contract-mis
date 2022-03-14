@@ -23,12 +23,13 @@ import {
   useTransition,
 } from 'remix';
 import { AppHeader } from '~/client/components/common';
+import { MarqueeTitle } from '~/client/components/common/MarqueeTitle';
 import { DownloadReportsButton } from '~/client/components/pages/dashboard/downloadReport';
 import { generateDashboardReports } from '~/server/services/contracts/index.server';
 import { getAllFiscalYears } from '~/shared/utils/reports.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
-function QuickLink({ to, label }: { to: string; label: string }) {
+function QuickLink({ to, label }: { to: string; label: string; }) {
   let transition = useTransition();
 
   let isLoading =
@@ -110,6 +111,7 @@ export default function DashboardLayout() {
   return (
     <>
       <AppHeader title='Dashboard' />
+      <MarqueeTitle title="Welcome to, Contract deadline tracking system" />
       <section className='grid place-content-end'>
         <DownloadReportsButton fiscalYears={fiscalYears} key={location.key} />
       </section>
