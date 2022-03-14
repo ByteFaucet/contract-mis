@@ -2,7 +2,8 @@ module.exports = {
   apps: [
     {
       name: 'webapp',
-      script: 'node -r esbuild-register ./src/server',
+      script: 'npm',
+      args: 'start',
     },
     {
       name: 'db-studio',
