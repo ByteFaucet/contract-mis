@@ -34,6 +34,8 @@ function InsuranceAndWork(
   } & {
     insuranceTemplate?: string;
     contractorInsuranceTemplate?: string;
+    laborInsuranceTemplate?: string;
+    laborInsuranceContractorTempalte?: string;
     contractorWorkScheduleTemplate?: string;
     bankWorkScheduleTemplate?: string;
   }
@@ -67,6 +69,8 @@ function InsuranceAndWork(
     workScheduleImage,
 
     contractorInsuranceTemplate,
+    laborInsuranceTemplate,
+    laborInsuranceContractorTempalte,
   } = insuranceAndWorkProps;
 
   let insuranceCompletion = mapDateToStatus(
@@ -209,6 +213,29 @@ function InsuranceAndWork(
               content={laborInsuranceCompletionDate}
               type='date'
             />
+          </section>
+           <section className='my-4'>
+            <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
+            <section className='grid grid-cols-2 gap-2 py-2'>
+              {laborInsuranceContractorTempalte && (
+                <PrintTemplateWithDataButton
+                  template={laborInsuranceContractorTempalte}
+                  label='Print Contractor Insurance Email'
+                  pdfTitle={`Contractor Insurance [${contractInsuranceNo}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
+                />
+              )}
+              {laborInsuranceTemplate && (
+                <PrintTemplateWithDataButton
+                  template={laborInsuranceTemplate}
+                  label='Print Insurance Email'
+                  pdfTitle={`Insurance [${contractInsuranceNo}]-[${new NepaliDate(
+                    new Date()
+                  ).format('ddd DD, MMMM YYYY', 'np')}]`}
+                />
+              )}
+            </section>
           </section>
         </section>
       </section>

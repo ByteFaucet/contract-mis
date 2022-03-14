@@ -19,7 +19,7 @@ async function* walk(dir: string): any {
 
 type Templates = {
   output: 'email';
-  flow: 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
+  flow: 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule' | 'laborInsurance';
   to: 'bank' | 'contractor' | 'insurance';
   template: string;
 }[];
@@ -94,6 +94,8 @@ async function getEmailTemplatesForContract(
         bankAccountNumber: office.bankAccountNumber,
         contractorAddress: contract.contractorAddress,
         officePhoneNumber: toNepaliNumberString(office.phoneNumber),
+        laborInsuranceNo: contract.laborInsuranceNo,
+        laborInsuranceCompanyName: contract.laborInsuranceCompanyName,
         // dates,
         apgEndDate: '{{ apgEndDate }}',
         pbgEndDate: new NepaliDate(
@@ -106,6 +108,10 @@ async function getEmailTemplatesForContract(
         insuranceEndDate: new NepaliDate(
           contract?.contractInsuranceCompletionDate ?? new Date()
         ).format('YYYY/MM/DD', 'np'),
+        laborInsuranceEndDate: new NepaliDate(
+          contract?.laborInsuranceCompletionDate ?? new Date()
+        ).format('YYYY/MM/DD', 'np'),
+
         workScheduleEndDate: new NepaliDate(
           contract?.workScheduleEnd ?? new Date()
         ).format('YYYY/MM/DD', 'np'),
@@ -211,6 +217,8 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         eotEndDate: '...........................',
         insuranceEndDate: '...........................',
         workScheduleEndDate: '...........................',
+        laborInsuranceNo: '...........................',
+        laborInsuranceCompanyName: '...........................',
 
         // dates
         apgSubmissionDate: new NepaliDate(
@@ -224,6 +232,9 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         ).format('YYYY/MM/DD', 'np'),
         bankSubmissionDate: new NepaliDate(
           add(new Date(), { days: office.settings.bankThreshold })
+        ).format('YYYY/MM/DD', 'np'),
+        laborInsuranceEndDate: new NepaliDate(
+          add(new Date(), { days: office.settings.contractorThreshold })
         ).format('YYYY/MM/DD', 'np'),
       });
     }

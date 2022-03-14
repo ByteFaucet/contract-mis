@@ -20,7 +20,7 @@ import { APGForm } from './sections/APGEditForm';
 
 type TemplateProps = {
   output: 'email';
-  flow: 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
+  flow: 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule' | 'laborInsurance';
   to: 'bank' | 'contractor' | 'insurance';
   template: string;
 };
@@ -57,6 +57,14 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
   );
   let insuranceContractorTemplate = templates.find(
     (template) => template.to === 'contractor' && template.flow === 'insurance'
+  );
+
+  // labor insurance
+   let laborInsuranceTemplate = templates.find(
+    (template) => template.to === 'insurance' && template.flow === 'laborInsurance'
+  );
+  let laborInsuranceContractorTempalte = templates.find(
+    (template) => template.to === 'contractor' && template.flow === 'laborInsurance'
   );
 
   // work schedule
@@ -98,6 +106,8 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
           }
           insuranceTemplate={insuranceTemplate?.template}
           contractorInsuranceTemplate={insuranceContractorTemplate?.template}
+          laborInsuranceTemplate={laborInsuranceTemplate?.template}
+          laborInsuranceContractorTempalte={laborInsuranceContractorTempalte?.template}
         />
       </section>
       <section className='my-4'>
