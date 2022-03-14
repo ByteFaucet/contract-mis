@@ -134,7 +134,7 @@ const CONTRACT_SCHEMA = {
   workScheduleBankEmail: zContract
     .email({ message: 'Must be an email' })
     .optional(),
-  workScheduleImage: zfd.text().optional(),
+  workScheduleImage: z.string().optional(),
 };
 
 // Contract

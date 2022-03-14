@@ -99,7 +99,7 @@ export default function MailTo(props: MailToProps) {
         <section className='grid grid-cols-2 gap-4'>
           {validFlows.map(([to, flow]) => {
             return (
-              <section className=''>
+              <section key={`${to}/${flow}`}>
                 <p className='capitalize text-gray-600 font-semibold'>
                   {to} / {flow}
                 </p>

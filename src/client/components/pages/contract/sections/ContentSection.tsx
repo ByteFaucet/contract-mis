@@ -52,9 +52,7 @@ function ContentSection({
     return (
       <section className='my-4'>
         <p className='text-sm text-gray-500 font-semibold'>{title}</p>
-        <section className='text-md text-gray-800 italic'>
-        content-not-found
-        </section>
+        <section className='text-md text-gray-800 italic'>empty</section>
       </section>
     );
 
@@ -128,7 +126,7 @@ function ContentSection({
         );
     }
   } catch (error) {
-    transformedContent = <span className='italic'>content-not-found</span>;
+    transformedContent = <span className='italic'>empty</span>;
   }
 
   return (

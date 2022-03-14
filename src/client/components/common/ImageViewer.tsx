@@ -44,7 +44,7 @@ export function ImageViewer(props: ImageViewerProps) {
       <Modal
         opened={isExpanded}
         onClose={() => setIsExpanded(false)}
-        hideCloseButton
+        withCloseButton={false}
         size='xl'
       >
         <section className='grid place-content-center'>
