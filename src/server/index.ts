@@ -10,6 +10,8 @@ import compression from 'compression';
 import schedule from 'node-schedule';
 import { startScheduler } from './scheduling';
 
+import * as serverBuild from '@remix-run/dev/server-build';
+
 // constants
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 const BUILD_DIR = path.join(process.cwd(), 'dist');
@@ -59,32 +61,19 @@ if (MODE === 'production')
         bytefaucet: process.env.ADMIN_PASSWORD || 'supersecretpassword',
       },
     }),
-    createRequestHandler({ build: require(BUILD_DIR), mode: MODE })
+    createRequestHandler({ build: serverBuild, mode: MODE })
   );
 
 app.all(
   '*',
-  MODE === 'production'
-    ? createRequestHandler({
-        // `remix build` and `remix dev` output files to a build directory, you need
-        // to pass that build to the request handler
-        build: require(BUILD_DIR),
-
-        // return anything you want here to be available as `context` in your
-        // loaders and actions. This is where you can bridge the gap between Remix
-        // and your server
-        getLoadContext(req, res) {
-          console.log('[Requesting URL]: ', req.url);
-          return {};
-        },
-      })
-    : (req, res, next) => {
-        purgeRequireCache();
-        return createRequestHandler({
-          build: require(BUILD_DIR),
-          mode: MODE,
-        })(req, res, next);
-      }
+  createRequestHandler({
+    build: serverBuild,
+    mode: MODE,
+    getLoadContext(req, res) {
+      console.log('[Requesting URL]: ', req.url);
+      return {};
+    },
+  })
 );
 
 // (todo): Start all the cron processing here
@@ -108,17 +97,3 @@ app.listen(PORT, () => {
 process.on('beforeExit', () => {
   job.cancel();
 });
-
-////////////////////////////////////////////////////////////////////////////////
-function purgeRequireCache() {
-  // purge require cache on requests for "server side HMR" this won't let
-  // you have in-memory objects between requests in development,
-  // alternatively you can set up nodemon/pm2-dev to restart the server on
-  // file changes, we prefer the DX of this though, so we've included it
-  // for you by default
-  for (const key in require.cache) {
-    if (key.startsWith(BUILD_DIR)) {
-      delete require.cache[key];
-    }
-  }
-}

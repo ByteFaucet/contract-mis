@@ -45,7 +45,7 @@ export default function AdminLayout() {
   return (
     <div>
       <Paper
-        padding='xl'
+        p='xl'
         shadow='xl'
         className='max-w-lg mx-auto my-20 md:mt-24 lg:mt-32'
       >

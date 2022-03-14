@@ -2,10 +2,13 @@
  * @type {import('@remix-run/dev/config').AppConfig}
  */
 module.exports = {
+  server: './src/server/index.ts',
+  ignoredRouteFiles: ['.*'],
+  devServerBroadcastDelay: 250,
   appDirectory: 'src/client',
   assetsBuildDirectory: 'public/build',
   publicPath: '/build/',
-  serverBuildPath: 'dist/index.js',
-  ignoredRouteFiles: ['.*'],
+  serverBuildPath: 'build/index.js',
   serverBuildTarget: 'node-cjs',
+  devServerPort: 8002,
 };
