@@ -24,6 +24,16 @@ type Templates = {
   template: string;
 }[];
 
+function handleEmptyStates(value: any) {
+  if (!value) return '...........................';
+  return value;
+}
+
+function formatDate(date?: Date | null) {
+  if (!date) return '...........................';
+  return new NepaliDate(date).format('YYYY/MM/DD', 'np');
+}
+
 async function getEmailTemplatesForContract(
   office: Office & { settings: Settings },
   contract: Contract
@@ -77,44 +87,39 @@ async function getEmailTemplatesForContract(
             return char;
           })
           .join(''),
-        pbgBankName: contract.pbgBankName,
+        pbgBankName: handleEmptyStates(contract.pbgBankName),
         officeHeadPost: office.postOfficeHead.split('\n'),
-        contractorName: contract.contractorName,
-        projectName: contract.projectName,
-        remainingDays: contract.contractorName,
-        pbgNo: contract.pbgNo,
-        insuranceNo: contract.contractInsuranceNo,
-        contractNo: contract.contractNo,
+        contractorName: handleEmptyStates(contract.contractorName),
+        projectName: handleEmptyStates(contract.projectName),
+        remainingDays: handleEmptyStates(contract.contractorName),
+        pbgNo: handleEmptyStates(contract.pbgNo),
+        insuranceNo: handleEmptyStates(contract.contractInsuranceNo),
+        contractNo: handleEmptyStates(contract.contractNo),
         no: '{{ no }}',
         bankName: '{{ bankName }}',
         chanaNo: '{{ chanaNo }}',
         downloadTitle: '{{ downloadTitle }}',
-        insuranceCompanyName: contract.contractInsuranceCompanyName,
-        workScheduleBankName: contract.workScheduleBankName,
+        insuranceCompanyName: handleEmptyStates(
+          contract.contractInsuranceCompanyName
+        ),
+        workScheduleBankName: handleEmptyStates(contract.workScheduleBankName),
         bankAccountNumber: office.bankAccountNumber,
-        contractorAddress: contract.contractorAddress,
+        contractorAddress: handleEmptyStates(contract.contractorAddress),
         officePhoneNumber: toNepaliNumberString(office.phoneNumber),
-        laborInsuranceNo: contract.laborInsuranceNo,
-        laborInsuranceCompanyName: contract.laborInsuranceCompanyName,
+        laborInsuranceNo: handleEmptyStates(contract.laborInsuranceNo),
+        laborInsuranceCompanyName: handleEmptyStates(
+          contract.laborInsuranceCompanyName
+        ),
         // dates,
         apgEndDate: '{{ apgEndDate }}',
-        pbgEndDate: new NepaliDate(
-          contract?.pbgCompletionDate ?? new Date()
-        ).format('YYYY/MM/DD', 'np'),
-        eotEndDate: new NepaliDate(contract.intendedCompletionDate).format(
-          'YYYY/MM/DD',
-          'np'
+        pbgEndDate: formatDate(contract?.pbgCompletionDate),
+        eotEndDate: formatDate(contract.intendedCompletionDate),
+        insuranceEndDate: formatDate(contract?.contractInsuranceCompletionDate),
+        laborInsuranceEndDate: formatDate(
+          contract?.laborInsuranceCompletionDate
         ),
-        insuranceEndDate: new NepaliDate(
-          contract?.contractInsuranceCompletionDate ?? new Date()
-        ).format('YYYY/MM/DD', 'np'),
-        laborInsuranceEndDate: new NepaliDate(
-          contract?.laborInsuranceCompletionDate ?? new Date()
-        ).format('YYYY/MM/DD', 'np'),
 
-        workScheduleEndDate: new NepaliDate(
-          contract?.workScheduleEnd ?? new Date()
-        ).format('YYYY/MM/DD', 'np'),
+        workScheduleEndDate: formatDate(contract?.workScheduleEnd),
 
         // archive
         apgSubmissionDate: new NepaliDate(
