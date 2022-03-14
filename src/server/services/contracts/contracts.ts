@@ -210,7 +210,7 @@ async function updateContract(
       });
     }
 
-    return redirect(`/admin/contracts/${id}`, {
+    return redirect(`/admin/contracts/${id}/edit`, {
       headers: {
         'Set-Cookie': await notification.commit(),
       },
