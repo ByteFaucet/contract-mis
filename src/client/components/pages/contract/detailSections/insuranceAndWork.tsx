@@ -104,7 +104,7 @@ function InsuranceAndWork(
               type='text'
             />
             <ContentSection
-              title='Insurance Amount'
+              title='Insurance Premium'
               content={contractInsuranceAmount}
               type='amount'
             />
@@ -177,7 +177,7 @@ function InsuranceAndWork(
               type='text'
             />
             <ContentSection
-              title='Insurance Amount'
+              title='Insurance Premium'
               content={laborInsuranceAmount}
               type='amount'
             />
