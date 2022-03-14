@@ -5,7 +5,6 @@ import { mapDateToStatus } from '~/shared/utils/status';
 import { useUser } from '~/client/helpers/hooks';
 import { PrintTemplateWithDataButton } from '~/client/components/common';
 import NepaliDate from 'nepali-date-converter';
-import { ImageViewer } from '~/client/components/common/ImageViewer';
 
 function InsuranceAndWork(
   insuranceAndWorkProps: Pick<
@@ -75,12 +74,17 @@ function InsuranceAndWork(
 
   let insuranceCompletion = mapDateToStatus(
     contractInsuranceCompletionDate,
-    settings.insuranceThreshold
+    settings.contractorThreshold
+  );
+
+  let laborInsuranceCompletion = mapDateToStatus(
+    laborInsuranceCompletionDate,
+    settings.contractorThreshold
   );
 
   let workScheduleCompletion = mapDateToStatus(
     workScheduleEnd,
-    settings.workScheduleThreshold
+    settings.contractorThreshold
   );
 
   return (
@@ -170,8 +174,8 @@ function InsuranceAndWork(
             <h2 className='my-4 text-sm font-bold'>
               Manpower Insurance Information
             </h2>
-            <Badge size='lg' color={insuranceCompletion.color} variant='filled'>
-              {insuranceCompletion.label}
+            <Badge size='lg' color={laborInsuranceCompletion.color} variant='filled'>
+              {laborInsuranceCompletion.label}
             </Badge>
           </Group>
           <section className='grid grid-cols-1 lg:grid-cols-2 w-full justify-between border rounded px-4'>
@@ -214,7 +218,7 @@ function InsuranceAndWork(
               type='date'
             />
           </section>
-           <section className='my-4'>
+          <section className='my-4'>
             <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
             <section className='grid grid-cols-2 gap-2 py-2'>
               {laborInsuranceContractorTempalte && (
