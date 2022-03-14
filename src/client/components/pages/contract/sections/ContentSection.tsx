@@ -52,7 +52,7 @@ function ContentSection({
     return (
       <section className='my-4'>
         <p className='text-sm text-gray-500 font-semibold'>{title}</p>
-        <section className='text-md text-gray-800 italic'>empty</section>
+        <section className='text-md text-gray-800 italic text-lg font-bold'>-</section>
       </section>
     );
 
