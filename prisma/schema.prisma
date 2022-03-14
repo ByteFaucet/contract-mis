@@ -148,7 +148,7 @@ model Contract {
   pbgNo             String?
   pbgDescription    String?
   pbgAmount         Float?
-  pbgCompletionDate DateTime? @default(now())
+  pbgCompletionDate DateTime?
   pbgIssuedDate     DateTime?
   pbgBankName       String?
   pbgBankEmail      String?
@@ -158,14 +158,14 @@ model Contract {
   contractInsuranceCompanyName    String?
   contractInsuranceCompanyEmail   String?
   contractInsuranceAmount         Float?
-  contractInsuranceIssuedDate     DateTime? @default(now())
+  contractInsuranceIssuedDate     DateTime?
   contractInsuranceCompletionDate DateTime?
   contractInsuranceDescription    String?
   laborInsuranceNo                String?
   laborInsuranceCompanyName       String?
   laborInsuranceCompanyEmail      String?
   laborInsuranceAmount            Float?
-  laborInsuranceIssuedDate        DateTime? @default(now())
+  laborInsuranceIssuedDate        DateTime?
   laborInsuranceCompletionDate    DateTime?
   laborInsuranceDescription       String?
 

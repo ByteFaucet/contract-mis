@@ -43,7 +43,9 @@ const CONTRACT_SCHEMA = {
   pbgCompletionDate: zContract
     .date({ message: 'Completion date is required' })
     .optional(),
-  pbgIssuedDate: zContract.date({ message: 'Issued date is required' }),
+  pbgIssuedDate: zContract
+    .date({ message: 'Issued date is required' })
+    .optional(),
   pbgBankName: z
     .string({
       required_error: 'Bank Name is required',

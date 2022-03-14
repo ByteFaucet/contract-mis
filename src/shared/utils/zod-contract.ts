@@ -28,7 +28,11 @@ export const zContract = {
             message,
           }
         )
-        .transform((value) => new Date(value as Date))
+        .transform((value) => {
+          if (value !== null || value !== undefined)
+            return new Date(value as Date);
+          return undefined;
+        })
     ),
   mobile: ({ message }: { message: string }) =>
     zfd.text(
