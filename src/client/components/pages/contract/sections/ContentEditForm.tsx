@@ -33,18 +33,23 @@ function ContentEditSection(props: ContentEditSectionProps) {
               {...field}
               maxDate={new Date(2033, 4, 13)}
               value={
-                new Date(field.value).toString() !== 'Invalid Date'
+                new Date(field.value).toString() !== 'Invalid Date' &&
+                field.value !== undefined
                   ? new Date(field.value)
                   : undefined
               }
               onChange={(date) => {
-                field.onChange(
-                  date && new Date(date).toString() !== 'Invalid Date'
-                    ? new Date(date)
-                    : undefined
-                );
+                if (date === null) {
+                  field.onChange(undefined);
+                } else {
+                  field.onChange(
+                    new Date(date).toString() !== 'Invalid Date'
+                      ? new Date(date)
+                      : undefined
+                  );
+                }
               }}
-              clearable={false}
+              clearable={true}
               label={label}
               required={required}
               error={errorMessage}

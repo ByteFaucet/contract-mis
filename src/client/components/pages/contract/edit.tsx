@@ -224,10 +224,10 @@ export function ContractEditForm({
                 />
                 <ContentEditSection
                   name='contractInsuranceAmount'
-                  description='Contract Insurance Amount'
+                  description='Contract Insurance Premium'
                   errorMessage={formErrors?.contractInsuranceAmount}
                   control={control}
-                  label='Insurance Amount'
+                  label='Insurance Premium'
                   type='amount'
                 />
 
@@ -294,10 +294,10 @@ export function ContractEditForm({
                 />
                 <ContentEditSection
                   name='laborInsuranceAmount'
-                  description='Contract Insurance Amount'
+                  description='Contract Insurance Premium'
                   errorMessage={formErrors?.laborInsuranceAmount}
                   control={control}
-                  label='Insurance Amount'
+                  label='Insurance Premium'
                   type='amount'
                 />
 
