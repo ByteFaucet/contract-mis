@@ -4,6 +4,7 @@ import { withFilter, withPagination } from './utils';
 import { getNotifySession } from '~/shared/utils/notification.server';
 import { json, redirect } from 'remix';
 import type { Prisma } from '@prisma/client';
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime';
 
 type FindContractProps = {
   total: number;
@@ -185,11 +186,30 @@ async function updateContract(
     });
   } catch (error) {
     console.log('Updating contract error: ', error);
-    notification.notify({
-      title: 'Error Updating Contract',
-      type: 'error',
-      message: 'Contract could not be updated',
-    });
+    if (error instanceof PrismaClientKnownRequestError) {
+      switch (error.code) {
+        case 'P2002':
+          notification.notify({
+            type: 'error',
+            title: 'Duplicate Contract No',
+            message: 'Please use different contract no',
+          });
+          break;
+        default:
+          notification.notify({
+            title: 'Error Updating Contract',
+            type: 'error',
+            message: 'Contract could not be updated',
+          });
+      }
+    } else {
+      notification.notify({
+        title: 'Error Updating Contract',
+        type: 'error',
+        message: 'Contract could not be updated',
+      });
+    }
+
     return redirect(`/admin/contracts/${id}`, {
       headers: {
         'Set-Cookie': await notification.commit(),

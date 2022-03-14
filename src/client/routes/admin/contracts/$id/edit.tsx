@@ -70,32 +70,6 @@ export let action: ActionFunction = async ({ request }) => {
         editContractSchema.parse(form);
 
       invariant(_action === 'editContract', 'Must be an edit action');
-      let alreadyExist = await checkForUniqueContract({
-        where: {
-          contractNo: updateContractData.contractNo,
-        },
-      });
-
-      if (alreadyExist) {
-        notification.notify({
-          type: 'error',
-          title: 'Duplicate Contract No',
-          message: 'Please use different contract no',
-        });
-
-        return json(
-          {
-            errors: {
-              contractNo: 'ContractNo already in use.',
-            },
-          },
-          {
-            headers: {
-              'Set-Cookie': await notification.commit(),
-            },
-          }
-        );
-      }
 
       return await updateContract(request, {
         id: id as string,
