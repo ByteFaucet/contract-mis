@@ -155,7 +155,7 @@ function APGForm(props: APGFormProps) {
             <ContentEditSection
               name='bankName'
               label='Bank Name'
-              description='APG issuing bank name'
+              description='APG issuing bank name and branch name'
               type='text'
               required
               control={control}

@@ -163,7 +163,7 @@ export function ContractEditForm({
 
             <ContentEditSection
               name='pbgBankName'
-              description='PBG issuing bank name'
+              description='PBG issuing bank name and branch name'
               errorMessage={formErrors?.pbgBankName}
               control={control}
               label='PBG Bank Name'
@@ -375,7 +375,7 @@ export function ContractEditForm({
 
               <ContentEditSection
                 name='workScheduleBankName'
-                description='Work Schedule Fine Processing Bank Name'
+                description='Work Schedule Fine Processing Bank Name and Branch Name'
                 errorMessage={formErrors?.workScheduleBankName}
                 control={control}
                 label='Bank Name'
