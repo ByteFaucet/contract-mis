@@ -57,11 +57,11 @@ type Contract = {
   id: string;
   contractNo: string;
   amount: number;
-  contractorEmail: string;
-  contractorPhone: string;
   intendedCompletionDate: Date;
   humanizedCompletion: string;
   isContractClosed: boolean;
+  projectName: string;
+  projectLocation: string;
 };
 
 type LoaderData = {
@@ -202,14 +202,16 @@ function ContractRow({ row }: any) {
   return (
     <tr
       {...row.getRowProps()}
-      className={clsx('px-6 py-4 whitespace-nowrap text-sm', {
+      className={clsx('px-6 py-4 text-sm ', {
         'opacity-20 bg-red-200': isDeleting,
       })}
     >
       {row.cells.map((cell: any) => {
         return (
-          <td {...cell.getCellProps()} className='px-3 py-4'>
-            <span>{cell.render('Cell')}</span>
+          <td {...cell.getCellProps()} className='px-3 py-4 w-48'>
+            <section className='line-clamp-2 w-full'>
+              {cell.render('Cell')}
+            </section>
           </td>
         );
       })}
