@@ -140,8 +140,6 @@ export default function SettingsLayout() {
 
   let errors = mapErrorToMessage(formErrors);
 
-  console.log({ errors });
-
   return (
     <>
       <section className='mr-4 '>

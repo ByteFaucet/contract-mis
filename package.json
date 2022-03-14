@@ -4,8 +4,9 @@
   "description": "Contract Tracking MIS for Nepal Government",
   "version": "0.0.1",
   "scripts": {
-    "dev": "yarn build:mail && npm-run-all -p dev:*",
-    "dev:node": "cross-env NODE_ENV=development nodemon ./build/index.js --watch ./build/index.js",
+    "dev":"pm2-dev ./ecosystem.dev.config.js",
+    "dev:old": "yarn build:mail && npm-run-all -p dev:*",
+    "dev:node": "cross-env NODE_ENV=development node ./build/index.js",
     "dev:remix": "cross-env NODE_ENV=development remix watch",
     "dev:css": "tailwindcss -i ./src/client/styles/core/tailwind.css -o ./src/client/styles/generated/tailwind.css --minify --watch",
     "build": "npm-run-all build:*",
