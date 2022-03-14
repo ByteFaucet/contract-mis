@@ -141,6 +141,12 @@ async function createContract(data: Prisma.ContractCreateInput) {
   });
 }
 
+async function checkForUniqueContract(
+  findUnique: Prisma.ContractFindUniqueArgs
+) {
+  return await db.contract.findUnique(findUnique);
+}
+
 async function updateContract(
   request: Request,
   {
@@ -241,4 +247,5 @@ export {
   toggleProjectCloseStatus,
   createContract,
   updateContract,
+  checkForUniqueContract,
 };

@@ -22,7 +22,10 @@ import { newContractSchema } from '~/shared/schema/contract';
 import { z, ZodError } from 'zod';
 import invariant from 'tiny-invariant';
 import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
-import { createContract } from '~/server/services/contracts/index.server';
+import {
+  checkForUniqueContract,
+  createContract,
+} from '~/server/services/contracts/index.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
 export const handle = {
@@ -45,6 +48,33 @@ export let action: ActionFunction = async ({ request }) => {
 
       invariant(_action === 'createContract', 'Invalid Action for this route.');
 
+      let alreadyExist = await checkForUniqueContract({
+        where: {
+          contractNo: createData.contractNo,
+        },
+      });
+
+      if (alreadyExist) {
+        notification.notify({
+          type: 'error',
+          title: 'Duplicate Contract No',
+          message: 'Please use different contract no',
+        });
+
+        return json(
+          {
+            errors: {
+              contractNo: 'ContractNo already in use.',
+            },
+          },
+          {
+            headers: {
+              'Set-Cookie': await notification.commit(),
+            },
+          }
+        );
+      }
+
       let { id } = await createContract(createData);
 
       notification.notify({
@@ -59,10 +89,9 @@ export let action: ActionFunction = async ({ request }) => {
         },
       });
     } catch (error) {
-      console.log({ error });
       if (error instanceof ZodError) {
         return {
-          error: Object.entries(error.flatten().fieldErrors).map(
+          errors: Object.entries(error.flatten().fieldErrors).map(
             ([key, errors]) => ({ [key]: errors?.[0] })
           ),
         };
@@ -101,6 +130,8 @@ export default function ContractNew() {
     (transition.state === 'submitting' || transition.state === 'loading');
 
   let errors = { ...actionErrors, ...mapErrorToMessage(formErrors) };
+
+  console.log({ errors });
 
   return (
     <section>
