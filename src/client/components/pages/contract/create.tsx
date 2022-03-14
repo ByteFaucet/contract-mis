@@ -212,7 +212,7 @@ export function ContractCreateForm({
             <section>
               <Group position='apart' style={{ marginBottom: 5 }}>
                 <h2 className='my-4 text-sm font-bold'>
-                  Equipment Insurance Information
+                  Equipment and Work Insurance Information
                 </h2>
               </Group>
               <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>
@@ -282,7 +282,7 @@ export function ContractCreateForm({
             <section>
               <Group position='apart' style={{ marginBottom: 5 }}>
                 <h2 className='my-4 text-sm font-bold'>
-                  Labor Insurance Information
+                  Manpower Insurance Information
                 </h2>
               </Group>
               <section className='grid grid-cols-1 gap-2 lg:grid-cols-2 w-full justify-between border rounded p-4'>

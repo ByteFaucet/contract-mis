@@ -91,7 +91,7 @@ function InsuranceAndWork(
         <section>
           <Group position='apart' style={{ marginBottom: 5 }}>
             <h2 className='my-4 text-sm font-bold'>
-              Equipment Insurance Information
+              Equipment and Work Insurance Information
             </h2>
             <Badge size='lg' color={insuranceCompletion.color} variant='filled'>
               {insuranceCompletion.label}
@@ -164,7 +164,7 @@ function InsuranceAndWork(
         <section>
           <Group position='apart' style={{ marginBottom: 5 }}>
             <h2 className='my-4 text-sm font-bold'>
-              Labor Insurance Information
+              Manpower Insurance Information
             </h2>
             <Badge size='lg' color={insuranceCompletion.color} variant='filled'>
               {insuranceCompletion.label}
