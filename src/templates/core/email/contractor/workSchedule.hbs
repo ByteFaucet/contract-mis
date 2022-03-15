@@ -81,6 +81,28 @@
         पेश नगरेकोमा हर्जाना रकम फिर्तालिने व्येहोरा जानकारी गराइन्छ ।
       </p>
     </section>
+    <!-- Information Table Section -->
+    <section class="mt-2">
+      <table role="table" class="w-full ">
+        <thead class="border border-black">
+          <tr role="row" class="divide-x divide-black">
+            <th colspan="1" role="columnheader" class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">S.No.</th>
+            <th colspan="1" role="columnheader" class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Contract No.</th>
+            <th colspan="1" role="columnheader" class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Project Name</th>
+            <th colspan="1" role="columnheader" class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Completion Date</th>
+         </tr>
+        </thead>
+        <tbody role="rowgroup" class="">
+          <tr role="row" class="px-6 py-4 text-sm border border-black divide-x divide-black">
+            <td role="cell" class="px-3 py-4"><section class="line-clamp-2 w-full">1</section></td>
+            <td role="cell" class="px-3 py-4"><section class="line-clamp-2 w-full">{{ contractNo }}</section></td>
+            <td role="cell" class="px-3 py-4"><section class="line-clamp-2 w-full">{{ projectName }}</section></td>
+            <td role="cell" class="px-3 py-4"><section class="line-clamp-2 w-full">{{ workScheduleEndDate }}</section></td>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
     <section class='leading-loose mt-2 grid justify-end text-center'>
       {{#if officeSign}}

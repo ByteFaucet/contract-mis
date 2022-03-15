@@ -1,4 +1,4 @@
-Contract
-{{  projectName }}
-No: {{ contractNo }}
+Contract expired!
+ContractNo:{{contractNo}}
 Remaining days: {{ remainingDays  }}
+Please update on time!

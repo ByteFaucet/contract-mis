@@ -1,4 +1,5 @@
-APG
-{{ projectName }}
-No: {{ no }}
+APG expired!
+APG No: {{ no }}
+ContractNo:{{contractNo}}
 Remaining days: {{ remainingDays }}
+Please update on time!

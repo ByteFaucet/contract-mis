@@ -1,4 +1,5 @@
-{{ for }} Insurance
-{{ projectName }}
-{{ insuranceNo }}
+Insurance expired!
+Ins No: {{ insuranceNo }}
+ContractNo:{{contractNo}}
 Remaining days: {{ remainingDays }}
+Please update on time!

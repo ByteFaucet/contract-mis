@@ -1,3 +1,5 @@
-WorkSchedule
+WorkSchedule expired!
+ContractNo:{{contractNo}}
 {{ projectName }}
 Remaining days: {{ remainingDays }}
+Please update on time!

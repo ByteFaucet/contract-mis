@@ -1,4 +1,5 @@
-PBG
-{{ projectName }}
-No: {{ pbgNo }}
+PBG expired
+PBG No: {{ pbgNo }}
+ContractNo:{{contractNo}}
 Remaining days: {{ remainingDays }}
+Please update on time!
