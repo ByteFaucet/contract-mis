@@ -568,7 +568,7 @@
     ws "^7.4.5"
     xdm "^2.0.0"
 
-"@remix-run/express@1.2.3", "@remix-run/express@^1.2.3":
+"@remix-run/express@^1.2.3":
   version "1.2.3"
   resolved "https://npm.remix.run/download/@remix-run/express/1.2.3/8da216e30f18caf0088b7b0cfbd04ba393e1a135a8151d48689347d492485030"
   integrity sha512-n0zljgsTSR7qz/joIgwptTC2xJullBcvaPqzjYakIFDFZg1wJ/6dT3fpdTnwzonUlCYgQpY8VFX5V701ABC0AQ==
@@ -601,16 +601,6 @@
     history "^5.3.0"
     react-router-dom "^6.2.2"
 
-"@remix-run/serve@^1.2.3":
-  version "1.2.3"
-  resolved "https://npm.remix.run/download/@remix-run/serve/1.2.3/8ef21c4fa32dae894e217ba1173fd16628d3411a0d959a4ea710793fd7179cc9"
-  integrity sha512-lmkJxQ1C00CYVhMIjWPKbfSsY2yX97kwJ1xqwIhFn/+4bfAwU2WAXnDA4ZpVLQeybV7tsVUtHfHC/vdx5Tw5mQ==
-  dependencies:
-    "@remix-run/express" "1.2.3"
-    compression "^1.7.4"
-    express "^4.17.1"
-    morgan "^1.10.0"
-
 "@remix-run/server-runtime@1.2.3":
   version "1.2.3"
   resolved "https://npm.remix.run/download/@remix-run/server-runtime/1.2.3/70db8649652c5dae16d5d21c1a8ffc665704c1834c2ae1813bbd06e2481dc51e"
@@ -622,14 +612,6 @@
     react-router-dom "^6.2.2"
     set-cookie-parser "^2.4.8"
     source-map "^0.7.3"
-
-"@remix-run/vercel@^1.2.3":
-  version "1.2.3"
-  resolved "https://npm.remix.run/download/@remix-run/vercel/1.2.3/17bd10e6c2a00448b43485375e5ae6f51cecddfd34228dbd6288ea8249fec3a0"
-  integrity sha512-Lavs/MAujxeP7+hsT2McRFre0l9WltaPJ7IVjWC2svAq2hVXYotTiYvFqnL+N2960jWkpUP+alK6ozkUgk5r4A==
-  dependencies:
-    "@remix-run/node" "1.2.3"
-    "@remix-run/server-runtime" "1.2.3"
 
 "@rollup/pluginutils@^4.0.0":
   version "4.1.2"
@@ -2836,7 +2818,7 @@ express-basic-auth@^1.2.1:
   dependencies:
     basic-auth "^2.0.1"
 
-express@^4.17.1, express@^4.17.2:
+express@^4.17.2:
   version "4.17.2"
   resolved "https://registry.npmjs.org/express/-/express-4.17.2.tgz"
   integrity sha512-oxlxJxcQlYwqPWKVJJtvQiwHgosH/LrLSPA+H4UxpyvSS6jC5aH+5MoHFM+KABgTOt0APue4w66Ha8jCUo9QGg==
