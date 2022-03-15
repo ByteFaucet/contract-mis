@@ -111,7 +111,6 @@ export default function DashboardLayout() {
   return (
     <>
       <AppHeader title='Dashboard' />
-      <MarqueeTitle title="Welcome to, Contract deadline tracking system" />
       <section className='grid place-content-end'>
         <DownloadReportsButton fiscalYears={fiscalYears} key={location.key} />
       </section>

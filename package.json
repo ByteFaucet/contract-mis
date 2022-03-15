@@ -4,7 +4,7 @@
   "description": "Contract Tracking MIS for Nepal Government",
   "version": "0.0.1",
   "scripts": {
-    "dev":"pm2-dev ./ecosystem.dev.config.js",
+    "dev": "pm2-dev ./ecosystem.dev.config.js",
     "dev:old": "yarn build:mail && npm-run-all -p dev:*",
     "dev:node": "cross-env NODE_ENV=development node ./build/index.js",
     "dev:remix": "cross-env NODE_ENV=development remix watch",
@@ -59,6 +59,7 @@
     "express": "^4.17.2",
     "express-basic-auth": "^1.2.1",
     "faker": "^4.1.0",
+    "framer-motion": "^6.2.8",
     "handlebars": "^4.7.7",
     "i18next": "^21.6.4",
     "js-cookie": "^3.0.1",
