@@ -114,7 +114,7 @@ function parseFiscal(fiscal?: string) {
       let [start, end] = fiscalYears[select];
 
       return {
-        createdAt: {
+        pbgIssuedDate: {
           gte: new Date(start),
           lte: new Date(end),
         },
@@ -129,16 +129,16 @@ export let loader: LoaderFunction = async ({ request }) => {
     let url = new URL(request.url);
 
     console.log({
-      fiscal: parseFiscal(url.searchParams.get('fiscalYears') ?? undefined),
-      selections: parseSelections(
-        url.searchParams.get('selections') ?? undefined
+      fiscal: JSON.stringify(
+        parseFiscal(url.searchParams.get('fiscalYears') ?? undefined),
+        null,
+        2
       ),
     });
 
     let contracts = await db.contract.findMany({
       where: {
         officeId: user?.office.id,
-
         ...parseFiscal(url.searchParams.get('fiscalYears') ?? undefined),
       },
       select: parseSelections(url.searchParams.get('selections') ?? undefined),

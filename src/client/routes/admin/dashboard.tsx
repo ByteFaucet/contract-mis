@@ -110,6 +110,9 @@ export default function DashboardLayout() {
 
   return (
     <>
+     <h2 className='font-bold text-lg md:text-3xl bg-blue-800 text-blue-50 p-4 rounded mb-4 text-center'>
+          Contract Information Management And Deadline Tracking System
+        </h2>
       <AppHeader title='Dashboard' />
       <section className='grid place-content-end'>
         <DownloadReportsButton fiscalYears={fiscalYears} key={location.key} />

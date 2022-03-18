@@ -23,9 +23,6 @@ module.exports = {
       autorestart: false,
       watch: [
         './tailwind.config.js',
-        './src/client/**/*.ts',
-        './src/client/**/*.tsx',
-        './src/client/styles/core/tailwind.css',
       ],
       env: {
         NODE_ENV: process.env.NODE_ENV ?? 'development',

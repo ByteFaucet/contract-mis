@@ -4,7 +4,7 @@
 module.exports = {
   server: './src/server/index.ts',
   ignoredRouteFiles: ['.*'],
-  devServerBroadcastDelay: 3000,
+  devServerBroadcastDelay: 2000,
   appDirectory: 'src/client',
   assetsBuildDirectory: 'public/build',
   publicPath: '/build/',

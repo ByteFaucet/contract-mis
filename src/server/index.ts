@@ -78,22 +78,21 @@ app.all(
 
 // (todo): Start all the cron processing here
 // console.log(`todo: [Cron]: Starting ${CORN_ID}`);
-
-console.log('[Registering Scheduler]');
-const rule = new schedule.RecurrenceRule();
-rule.tz = 'Asia/Kathmandu';
-rule.minute = 0;
-rule.hour = 6;
-const job = schedule.scheduleJob(rule, startScheduler);
-
-console.log(`[Next Scheduled for]: ${rule.nextInvocationDate(new Date())}`);
+if (MODE === 'production') {
+  console.log('[Registering Scheduler]');
+  const rule = new schedule.RecurrenceRule();
+  rule.tz = 'Asia/Kathmandu';
+  rule.minute = 0;
+  rule.hour = 6;
+  const job = schedule.scheduleJob(rule, startScheduler);
+  console.log(`[Next Scheduled for]: ${rule.nextInvocationDate(new Date())}`);
+  process.on('beforeExit', () => {
+    job.cancel();
+  });
+}
 
 app.listen(PORT, () => {
   // (note): pre-loading the build-dir before starting the server
   // so it has a very fast initial response
   console.log(`Express server listening on port ${PORT}`);
-});
-
-process.on('beforeExit', () => {
-  job.cancel();
 });

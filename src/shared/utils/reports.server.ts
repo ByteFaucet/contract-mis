@@ -18,7 +18,7 @@ function getAllFiscalYears() {
         `${thisYear % 100}/${nextYear % 100}`,
         [
           new NepaliDate(`${thisYear} 04 01`).toJsDate(),
-          new NepaliDate(`${thisYear} 03 31`).toJsDate(),
+          new NepaliDate(`${nextYear} 03 31`).toJsDate(),
         ],
       ];
     })

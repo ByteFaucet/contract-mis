@@ -11,7 +11,7 @@ const routes = [
   {
     path: '/auth/login',
     label: 'Already have an account? Login',
-    heading: 'Welcome to Contract Management Information System',
+    heading: 'Contract Management Information System',
   },
   // (note): is protected through basic auth
   // {
@@ -49,9 +49,17 @@ export default function AdminLayout() {
         shadow='xl'
         className='max-w-lg mx-auto my-20 md:mt-24 lg:mt-32'
       >
-        <div className='grid place-content-center'>
-          <div className='h-48 w-48'>
+        <div className='flex items-center justify-center mb-2'>
+          <div className='h-auto w-32'>
             <Emblem />
+          </div>
+          <div className='h-48 overflow-hidden'>
+            <div className='font-noto text-center text-gray-700 text-sm'>
+              <p>प्रदेश सरकार</p>
+              <p>भौतिक पूर्वाधार विकास मन्त्रालय</p>
+              <p>यातायात पूर्वाधार निर्देशनालय</p>
+              <p className='font-bold text-lg'>पूर्वाधार विकास कार्यालय</p>
+            </div>
           </div>
         </div>
         <Text size='xl' weight={500} className='mb-4 text-center'>

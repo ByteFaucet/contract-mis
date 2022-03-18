@@ -74,7 +74,7 @@ export default function AdminLayout() {
                 <Emblem />
               </div>
             </div>
-            <div className="h-32 overflow-hidden">
+            <div className='h-32 overflow-hidden'>
               <motion.div
                 variants={marqueeVariants}
                 animate='animate'
