@@ -50,10 +50,10 @@ export default function AdminLayout() {
         className='max-w-lg mx-auto my-20 md:mt-24 lg:mt-32'
       >
         <div className='flex items-center justify-center mb-2'>
-          <div className='h-auto w-32'>
+          <div className='h-auto w-40'>
             <Emblem />
           </div>
-          <div className='h-48 overflow-hidden'>
+          <div className='ml-4'>
             <div className='font-noto text-center text-gray-700 text-sm'>
               <p>प्रदेश सरकार</p>
               <p>भौतिक पूर्वाधार विकास मन्त्रालय</p>
