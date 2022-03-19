@@ -131,7 +131,7 @@ export function CatchBoundary() {
       >
         <div className='h-screen w-screen '>
           <Paper
-            padding='xl'
+            p='xl'
             shadow='xl'
             className='max-w-lg mx-auto my-20 md:mt-24 lg:mt-32 grid gap-4'
           >
