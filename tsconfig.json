@@ -11,9 +11,9 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "~/server/*": ["./src/server/*"],
-      "~/client/*": ["./src/client/*"],
-      "~/shared/*": ["./src/shared/*"],
+      "~/server/*": ["./src/app/server/*"],
+      "~/client/*": ["./src/app/*"],
+      "~/shared/*": ["./src/app/shared/*"],
       "~/assets/*": ["./public/assets/*"]
     },
     "types": ["vitest/globals"],

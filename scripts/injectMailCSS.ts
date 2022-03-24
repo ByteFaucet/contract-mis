@@ -14,14 +14,7 @@ async function* walk(dir: string): any {
   // (note): Make sure the generate scripts runs ahead
   // so that we can dynamically inject it within the head
   let generatedMailCSS = await fs.readFile(
-    path.join(
-      process.cwd(),
-      'src',
-      'client',
-      'styles',
-      'generated',
-      'mail.css'
-    ),
+    path.join(process.cwd(), 'src', 'styles', 'generated', 'mail.css'),
     'utf-8'
   );
 

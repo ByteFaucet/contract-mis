@@ -1,11 +1,19 @@
 /**
  * @type {import('@remix-run/dev/config').AppConfig}
  */
+
+const PRODUCTION_SERVER =
+  process.env.NODE_ENV === 'production'
+    ? {
+        server: './src/server/index.ts',
+      }
+    : {};
+
 module.exports = {
-  server: './src/server/index.ts',
+  ...PRODUCTION_SERVER,
   ignoredRouteFiles: ['.*'],
   devServerBroadcastDelay: 2000,
-  appDirectory: 'src/client',
+  appDirectory: 'src/app',
   assetsBuildDirectory: 'public/build',
   publicPath: '/build/',
   serverBuildPath: 'build/index.js',
