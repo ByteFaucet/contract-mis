@@ -47,7 +47,7 @@ async function getEmailTemplatesForContract(
 
   let templatePath: string;
   for await (templatePath of walk(
-    path.join(process.cwd(), 'src', 'templates', 'generated')
+    path.join(process.cwd(), 'src', 'app', 'templates', 'generated')
   )) {
     // we only require .hbs (email templates) and .txt (sms templates)
     if (!templatePath.endsWith('.hbs')) continue;
@@ -58,7 +58,14 @@ async function getEmailTemplatesForContract(
     // parse into { output, to, flow }
     let [output, to, flow] = templatePath
       .replace(
-        path.join(process.cwd(), 'src', 'templates', 'generated', path.sep),
+        path.join(
+          process.cwd(),
+          'src',
+          'app',
+          'templates',
+          'generated',
+          path.sep
+        ),
         ''
       )
       .replace('.hbs', '')
@@ -158,7 +165,7 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
 
   let templatePath: string;
   for await (templatePath of walk(
-    path.join(process.cwd(), 'src', 'templates', 'generated')
+    path.join(process.cwd(), 'src', 'app', 'templates', 'generated')
   )) {
     // we only require .hbs (email templates) and .txt (sms templates)
     if (!templatePath.endsWith('.hbs') && !templatePath.endsWith('.txt'))
@@ -170,7 +177,14 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
     // parse into { output, to, flow }
     let [output, to, flow] = templatePath
       .replace(
-        path.join(process.cwd(), 'src', 'templates', 'generated', path.sep),
+        path.join(
+          process.cwd(),
+          'src',
+          'app',
+          'templates',
+          'generated',
+          path.sep
+        ),
         ''
       )
       .replace('.hbs', '')
