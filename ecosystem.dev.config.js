@@ -11,15 +11,16 @@ module.exports = {
     },
     {
       name: 'Remix',
+      autorestart: false,
       script: 'npm run dev:remix',
-      watch: ['./src/server/**/*.ts'],
+      ignore_watch: ['.'],
       env: {
         NODE_ENV: process.env.NODE_ENV ?? 'development',
       },
     },
     {
       name: 'TailwindCSS',
-      script: 'npm run dev:css',
+      script: 'npm run ui:css',
       autorestart: false,
       watch: ['./tailwind.config.js'],
       env: {
