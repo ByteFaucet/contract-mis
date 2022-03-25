@@ -68,7 +68,15 @@ async function* walk(dir: string): any {
     try {
       // create directory first
       await fs.mkdir(
-        path.join(process.cwd(), 'src', 'templates', 'generated', output, to),
+        path.join(
+          process.cwd(),
+          'src',
+          'app',
+          'templates',
+          'generated',
+          output,
+          to
+        ),
         { recursive: true }
       );
 
@@ -76,6 +84,7 @@ async function* walk(dir: string): any {
         path.join(
           process.cwd(),
           'src',
+          'app',
           'templates',
           'generated',
           output,

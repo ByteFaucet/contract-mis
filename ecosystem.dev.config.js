@@ -36,7 +36,7 @@ module.exports = {
         './tailwind.config.mail.js',
         './src/templates/core/**/*.hbs',
         './src/templates/core/**/*.txt',
-        './src/client/styles/core/mail.css',
+        './src/styles/core/mail.css',
       ],
     },
     // Prisma Studio Configuration

@@ -15,7 +15,7 @@ import {
 import type { MetaFunction } from 'remix';
 
 // styles
-import tailwindCss from '../styles/generated/tailwind.css';
+import tailwindCss from './styles/generated/tailwind.css';
 
 // design-system
 import { NotificationsProvider } from '@mantine/notifications';
@@ -36,7 +36,6 @@ import { Emblem } from '~/client/components/common';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 
 export const links: LinksFunction = () => {
-  console.log({ tailwindCss });
   return [
     {
       rel: 'stylesheet',

@@ -11,7 +11,7 @@
     "ui:css": "tailwindcss -i ./src/styles/core/tailwind.css -o ./src/styles/generated/tailwind.css --minify --watch",
     "build": "npm-run-all build:*",
     "build:mail": "tailwindcss -i ./src/styles/core/mail.css -o ./src/styles/generated/mail.css --config tailwind.config.mail.js  --minify && node -r esbuild-register ./scripts/injectMailCSS.ts",
-    "build:css": "tailwindcss -i ./src/styles/core/tailwind.css -o ./src/styles/generated/tailwind.css --minify",
+    "build:css": "tailwindcss -i ./src/styles/core/tailwind.css -o ./src/app/styles/generated/tailwind.css --minify",
     "build:remix": "remix build",
     "postinstall": "remix setup node",
     "test": "vitest",
