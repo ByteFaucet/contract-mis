@@ -23,11 +23,9 @@ type SendMailProps = {
 
 export async function sendMail(props: SendMailProps) {
   const { from, to, subject, text } = props;
-  const mailOptions = {
+  await transporter.sendMail({
     from,
     to,
     subject,
-    text,
-  };
-  await transporter.sendMail(mailOptions);
+  });
 }

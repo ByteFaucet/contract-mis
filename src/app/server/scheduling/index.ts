@@ -490,9 +490,6 @@ async function automaticNofiticationSystem() {
     await Promise.all(
       officeChunk.map(async (chunk) => {
         console.log('Processing office chunk', chunk.id);
-        console.dir({
-          buckets: chunk.buckets,
-        });
 
         // 1. Ones with the contracts
         await Promise.all(

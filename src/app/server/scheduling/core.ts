@@ -1,6 +1,5 @@
 import { Office, Settings } from '@prisma/client';
 import { createRenderable } from '~/server/scheduling/generators/pdf';
-import { RendererContenxt } from '~/server/scheduling/generators/types';
 
 export function createFlowExceutor<
   T extends TTemplateType,

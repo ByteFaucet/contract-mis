@@ -11,8 +11,6 @@ import {
   sendSMSContractorInsurance,
   sendSMSContractorworkSchedule,
 } from './sender';
-import fs from 'fs/promises';
-import path from 'path';
 import { createFlowExceutor } from './core';
 import { differenceInDays } from 'date-fns';
 
@@ -59,7 +57,7 @@ export async function pbgContractorFlow(
     projectName: contract.projectName,
     pbgNo: contract.pbgNo,
     remainingDays: differenceInDays(
-      new Date(contract.pbgCompletionDate),
+      new Date(contract.pbgCompletionDate!),
       new Date()
     ),
   });
@@ -94,7 +92,7 @@ export async function insuranceContractorFlow(
     projectName: contract.projectName,
     insuranceNo: contract.contractInsuranceNo,
     remainingDays: differenceInDays(
-      new Date(contract.contractInsuranceCompletionDate),
+      new Date(contract.contractInsuranceCompletionDate!),
       new Date()
     ),
   });
@@ -129,7 +127,7 @@ export async function laborInsuranceContractorFlow(
     projectName: contract.projectName,
     insuranceNo: contract.laborInsuranceNo,
     remainingDays: differenceInDays(
-      new Date(contract.laborInsuranceCompletionDate),
+      new Date(contract.laborInsuranceCompletionDate!),
       new Date()
     ),
   });
@@ -162,7 +160,7 @@ export async function workScheduleContractorFlow(
   let sms = await smsRenderer({
     projectName: contract.projectName,
     remainingDays: differenceInDays(
-      new Date(contract.workScheduleEnd),
+      new Date(contract.workScheduleEnd!),
       new Date()
     ),
   });

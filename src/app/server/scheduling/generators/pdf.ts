@@ -51,6 +51,7 @@ async function createRenderable<
     path.join(
       process.cwd(),
       'src',
+      'app',
       'templates',
       'generated',
       output,

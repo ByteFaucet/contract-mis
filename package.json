@@ -45,6 +45,7 @@
     "@types/js-cookie": "^3.0.1",
     "@types/jsonwebtoken": "^8.5.6",
     "@types/react-table": "^7.7.9",
+    "async-mutex": "^0.3.2",
     "bcrypt": "^5.0.1",
     "cloudinary": "^1.28.1",
     "clsx": "^1.1.1",

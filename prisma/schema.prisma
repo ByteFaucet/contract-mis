@@ -86,8 +86,9 @@ model Office {
   settings                  Settings                   @relation(fields: [settingsId], references: [id])
 
   // references
-  settingsId String   @unique
-  Events     Events[]
+  settingsId       String            @unique
+  Events           Events[]
+  referenceNumbers ReferenceNumber[]
 }
 
 model User {
@@ -182,6 +183,7 @@ model Contract {
   userId   String?
 
 
+  ReferenceNumber ReferenceNumber[]
   @@unique([id, officeId])
 }
 
@@ -251,6 +253,21 @@ model Events {
 
   office   Office @relation(fields: [officeId], references: [id])
   officeId String
+}
+
+model ReferenceNumber {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  trackableId Int
+  fiscalYear  DateTime @default(now())
+
+  office   Office @relation(fields: [officeId], references: [id])
+  officeId String
+
+  contract   Contract @relation(fields: [contractId], references: [id])
+  contractId String
 }
 
 // For tracking the automatic system

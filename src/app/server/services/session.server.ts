@@ -18,6 +18,8 @@ export const sessionStorage = createCookieSessionStorage({
     httpOnly: true,
     secrets: [CONFIG.APP_SECRET],
     secure: CONFIG.NODE_ENV === 'production',
+    // (note): bug after 1 week of inactivity there might a issue
+    // because we are not properly logging out the user.
     expires: new Date(Date.now() + ONE_WEEK),
   },
 });
