@@ -6,3 +6,4 @@ export * from './FlashNotification';
 export * from './HiddenInputFieldset';
 export * from './ActionButton';
 export * from './printTemplate';
+export * from './UserCard';

@@ -1,12 +1,10 @@
-import { ActionIcon, Modal, Button } from '@mantine/core';
-import { useTransition } from 'remix';
-import { useUser } from '~/client/helpers/hooks';
-
-import { useEffect, useState } from 'react';
-import { TrashIcon } from '@primer/octicons-react';
-import { Form } from '~/client/components/common/remix';
-import { ActionButton } from '~/client/components/common';
+import { ActionIcon, Button, Modal } from '@mantine/core';
 import { useDidUpdate } from '@mantine/hooks';
+import { TrashIcon } from '@primer/octicons-react';
+import { useState } from 'react';
+import { useTransition } from 'remix';
+import { Form } from '~/client/components/common/remix';
+import { useUser } from '~/client/helpers/hooks';
 
 type ConfirmAPGDeleteProps = {
   id: string;

@@ -1,21 +1,18 @@
 // design syste
-import { Badge, Button, Anchor, Accordion, AccordionItem } from '@mantine/core';
-
+import { Accordion, AccordionItem, Badge } from '@mantine/core';
+import { TelescopeIcon } from '@primer/octicons-react';
+// hooks
+import { useUser } from '~/client/helpers/hooks';
+import { groupContractForUi } from '~/shared/utils/form';
+// utils
+import { mapDateToStatus } from '~/shared/utils/status';
 // components
 import {
   APGDetails,
-  PBGDetails,
   BasicDetails,
   InsuranceAndWork,
+  PBGDetails,
 } from './detailSections';
-import { TelescopeIcon, PlusIcon } from '@primer/octicons-react';
-
-// hooks
-import { useUser } from '~/client/helpers/hooks';
-
-// utils
-import { mapDateToStatus } from '~/shared/utils/status';
-import { groupContractForUi } from '~/shared/utils/form';
 import { APGForm } from './sections/APGEditForm';
 
 type TemplateProps = {
@@ -60,11 +57,13 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
   );
 
   // labor insurance
-   let laborInsuranceTemplate = templates.find(
-    (template) => template.to === 'insurance' && template.flow === 'laborInsurance'
+  let laborInsuranceTemplate = templates.find(
+    (template) =>
+      template.to === 'insurance' && template.flow === 'laborInsurance'
   );
   let laborInsuranceContractorTempalte = templates.find(
-    (template) => template.to === 'contractor' && template.flow === 'laborInsurance'
+    (template) =>
+      template.to === 'contractor' && template.flow === 'laborInsurance'
   );
 
   // work schedule
@@ -107,7 +106,9 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
           insuranceTemplate={insuranceTemplate?.template}
           contractorInsuranceTemplate={insuranceContractorTemplate?.template}
           laborInsuranceTemplate={laborInsuranceTemplate?.template}
-          laborInsuranceContractorTempalte={laborInsuranceContractorTempalte?.template}
+          laborInsuranceContractorTempalte={
+            laborInsuranceContractorTempalte?.template
+          }
         />
       </section>
       <section className='my-4'>

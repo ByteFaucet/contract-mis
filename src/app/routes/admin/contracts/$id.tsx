@@ -1,49 +1,19 @@
 // remix
-import {
-  LoaderFunction,
-  useLoaderData,
-  json,
-  ErrorBoundaryComponent,
-  useCatch,
-  useNavigate,
-  Outlet,
-  useTransition,
-  ActionFunction,
-  useFetcher,
-  redirect,
-} from 'remix';
-
-// prisma
-import { db } from '~/server/db/index.server';
-
-// services
-import { getAuthUser } from '~/server/services/index.server';
-
-// third-party
-import { notFound } from 'remix-utils';
-
-// components
-import { Link } from '~/client/components/common/remix';
-
-import { PlusIcon, TelescopeIcon, ArrowLeftIcon } from '@primer/octicons-react';
-
-// types
-import type { Contract } from '@prisma/client';
-import { Anchor, Button } from '@mantine/core';
-import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useNotifications } from '@mantine/notifications';
+import { ArrowLeftIcon, TelescopeIcon } from '@primer/octicons-react';
+import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useEffect } from 'react';
-import { useScrollIntoView } from '@mantine/hooks';
-import {
-  getContractForId,
-  createApg,
-  updateApg,
-  deleteApg,
-} from '~/server/services/index.server';
-import { editAPGSchema, newAPGSchema } from '~/shared/schema/contract';
-
+import { ActionFunction, Outlet, redirect, useCatch, useNavigate } from 'remix';
 import invariant from 'tiny-invariant';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
+// components
+import { Link } from '~/client/components/common/remix';
+import {
+  createApg,
+  deleteApg,
+  updateApg,
+} from '~/server/services/index.server';
+import { editAPGSchema, newAPGSchema } from '~/shared/schema/contract';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
 export let action: ActionFunction = async ({ request, params }) => {

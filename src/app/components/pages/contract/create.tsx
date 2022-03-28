@@ -1,9 +1,7 @@
-import { Group, Button } from '@mantine/core';
-
+import { Button, Group } from '@mantine/core';
 import { FileDiffIcon } from '@primer/octicons-react';
 import { useTransition } from 'remix';
 import { useMediaUploaderDetector } from '~/client/helpers/hooks';
-
 import { ContentEditSection } from './sections/ContentEditForm';
 
 type ContractDetailsProps = {

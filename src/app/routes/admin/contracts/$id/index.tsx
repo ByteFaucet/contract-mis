@@ -1,21 +1,21 @@
 // remix
-import { Group, Button, Anchor } from '@mantine/core';
-import { json, LoaderFunction, useLoaderData } from 'remix';
-import { Link } from '~/client/components/common/remix';
-
+import { Anchor, Button, Group } from '@mantine/core';
 import { PencilIcon } from '@primer/octicons-react';
-
+import { useEffect } from 'react';
+import { json, LoaderFunction, useLoaderData } from 'remix';
+import { notFound } from 'remix-utils';
+import { Link } from '~/client/components/common/remix';
 // components
 import {
   ConfirmContractDelete,
   ContractDetails,
 } from '~/client/components/pages/contract';
-import { notFound } from 'remix-utils';
-import { getContractForId } from '~/server/services/index.server';
 import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
+import {
+  getContractForId,
+  getEmailTemplatesForContract,
+} from '~/server/services/index.server';
 import { generateEtag, notModified } from '~/shared/utils/etag.server';
-import { useEffect } from 'react';
-import { getEmailTemplatesForContract } from '~/server/services/index.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
 type LoaderData = {

@@ -6,9 +6,7 @@ import { Group, Navbar, AppShell, ScrollArea } from '@mantine/core';
 
 // components
 import { motion } from 'framer-motion';
-import { Emblem } from '~/client/components/common';
-import { NavLink } from '~/client/components/common/NavLink';
-import { UserCard } from '~/client/components/common/UserCard';
+import { Emblem, NavLink, UserCard } from '~/client/components/common';
 
 // constants
 import { NAVLINKS } from '~/client/helpers/constants/navbar';

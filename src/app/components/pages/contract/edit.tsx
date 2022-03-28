@@ -1,7 +1,5 @@
 import { Group } from '@mantine/core';
-
-import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
-
+import { useUser } from '~/client/helpers/hooks';
 import { ContentEditSection } from './sections/ContentEditForm';
 
 type ContractDetailsProps = {

@@ -1,53 +1,45 @@
 // remix
-import {
-  useLoaderData,
-  LoaderFunction,
-  json,
-  Form,
-  ActionFunction,
-  useLocation,
-  redirect,
-  useTransition,
-  useSubmit,
-} from 'remix';
-
-import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
-import {
-  ConfirmContractDelete,
-  ContractEditForm,
-} from '~/client/components/pages/contract';
-import { notFound } from 'remix-utils';
-import { getAuthUser } from '~/server/services/index.server';
-import {
-  checkForUniqueContract,
-  getContractForId,
-} from '~/server/services/index.server';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Accordion, AccordionItem, Alert, Button, Group } from '@mantine/core';
-import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
-import { generateEtag, notModified } from '~/shared/utils/etag.server';
 import {
-  PencilIcon,
+  AlertFillIcon,
   FileDiffIcon,
   TelescopeIcon,
-  AlertFillIcon,
 } from '@primer/octicons-react';
 import { useForm } from 'react-hook-form';
-import { groupContractForUi } from '~/shared/utils/form';
-import { getNotifySession } from '~/shared/utils/notification.server';
-import { updateContract } from '~/server/services/index.server';
-
+import {
+  ActionFunction,
+  Form,
+  json,
+  LoaderFunction,
+  redirect,
+  useLoaderData,
+  useSubmit,
+  useTransition,
+} from 'remix';
+import { notFound } from 'remix-utils';
 import invariant from 'tiny-invariant';
-
+import { ZodError } from 'zod';
+import { ContractEditForm } from '~/client/components/pages/contract';
+import { ConfirmAPGDelete } from '~/client/components/pages/contract/advancedPaymentGuarantee/confirmAPGDelete';
+import { APGDetails } from '~/client/components/pages/contract/detailSections';
+import { APGForm } from '~/client/components/pages/contract/sections/APGEditForm';
+import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
+import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
+import {
+  getContractForId,
+  updateContract,
+} from '~/server/services/index.server';
 import {
   editContractSchema,
   EditContractValidationSchema,
 } from '~/shared/schema/contract';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
-import { ZodError } from 'zod';
-import { APGForm } from '~/client/components/pages/contract/sections/APGEditForm';
-import { ConfirmAPGDelete } from '~/client/components/pages/contract/advancedPaymentGuarantee/confirmAPGDelete';
-import { APGDetails } from '~/client/components/pages/contract/detailSections';
+import {
+  groupContractForUi,
+  mapErrorToMessage,
+  toFormData,
+} from '~/shared/utils/form';
+import { getNotifySession } from '~/shared/utils/notification.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
 type LoaderData = {

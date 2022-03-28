@@ -10,7 +10,6 @@ import {
   CrossCircledIcon,
   ExclamationTriangleIcon,
 } from '@radix-ui/react-icons';
-import { useEffect } from 'react';
 
 type NotificationMessage = {
   title: string;
