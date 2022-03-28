@@ -18,10 +18,7 @@ import {
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 // components
 import { Form } from '~/client/components/common/remix';
-import {
-  countInvoice,
-  findManyInvoice,
-} from '~/server/services/invoice/invoice';
+import { countInvoice, findManyInvoice } from '~/server/services/index.server';
 import { generateEtag } from '~/shared/utils/etag.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 

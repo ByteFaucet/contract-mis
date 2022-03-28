@@ -25,7 +25,7 @@ import {
 import { AppHeader } from '~/client/components/common';
 import { MarqueeTitle } from '~/client/components/common/MarqueeTitle';
 import { DownloadReportsButton } from '~/client/components/pages/dashboard/downloadReport';
-import { generateDashboardReports } from '~/server/services/contracts/index.server';
+import { generateDashboardReports } from '~/server/services/index.server';
 import { getAllFiscalYears } from '~/shared/utils/reports.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 

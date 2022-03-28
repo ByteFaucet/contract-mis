@@ -11,11 +11,11 @@ import {
   ContractDetails,
 } from '~/client/components/pages/contract';
 import { notFound } from 'remix-utils';
-import { getContractForId } from '~/server/services/contracts/index.server';
+import { getContractForId } from '~/server/services/index.server';
 import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/shared/utils/etag.server';
 import { useEffect } from 'react';
-import { getEmailTemplatesForContract } from '~/server/services/templates.server';
+import { getEmailTemplatesForContract } from '~/server/services/index.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
 type LoaderData = {

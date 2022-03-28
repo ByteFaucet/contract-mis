@@ -1,8 +1,5 @@
 import { redirect } from 'remix';
-import {
-  getUser,
-  getUserFromRequest,
-} from '~/server/services/user/index.server';
+import { getUser, getUserFromRequest } from '~/server/services/index.server';
 
 type RequireUserProps = {
   user: TAuthenticationUser;

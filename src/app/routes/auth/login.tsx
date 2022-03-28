@@ -20,7 +20,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // services
-import { authenticator } from '~/server/services/auth/index.server';
+import { authenticator } from '~/server/services/index.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/shared/utils/form';

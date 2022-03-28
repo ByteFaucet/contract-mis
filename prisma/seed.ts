@@ -1,5 +1,5 @@
 import { Contract } from '@prisma/client';
-import { hashPassword } from '~/server/services/crypto.server';
+import { hashPassword } from '~/server/services/index.server';
 import { db } from '~/server/db/index.server';
 
 import faker from 'faker';

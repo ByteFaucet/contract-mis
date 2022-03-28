@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import { useRef, useState } from 'react';
 import { json, LoaderFunction, useLoaderData, useLocation } from 'remix';
 import { AppHeader } from '~/client/components/common';
-import { getAllTemplates } from '~/server/services/templates.server';
+import { getAllTemplates } from '~/server/services/index.server';
 
 import { generateEtag, notModified } from '~/shared/utils/etag.server';
 import { requireUser } from '~/shared/utils/requireUser.server';

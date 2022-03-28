@@ -31,7 +31,7 @@ import { FlashNotificationProvider } from './components/common/FlashNotification
 import TypicalNepali from '~/assets/nepali-back.png';
 
 // session
-import { notificationSession } from '~/server/services/session.server';
+import { notificationSession } from '~/server/services/index.server';
 import { Emblem } from '~/client/components/common';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 

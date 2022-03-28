@@ -25,7 +25,7 @@ import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
 import {
   checkForUniqueContract,
   createContract,
-} from '~/server/services/contracts/index.server';
+} from '~/server/services/index.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
 export const handle = {

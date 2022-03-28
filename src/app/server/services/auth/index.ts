@@ -3,9 +3,9 @@ import { FormStrategy } from './strategies/form';
 
 // services
 import { db } from '~/server/db/index.server';
-import { comparePassword, hashPassword } from '../crypto.server';
-import { getUser } from '../user/index.server';
-import { sessionStorage } from '../session.server';
+import { comparePassword, hashPassword } from '../crypto';
+import { getUser } from '../user';
+import { sessionStorage } from '../session';
 
 // thrid-party
 import { Authenticator, AuthorizationError } from 'remix-auth';

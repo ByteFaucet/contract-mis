@@ -17,7 +17,7 @@ import {
 import { db } from '~/server/db/index.server';
 
 // services
-import { getAuthUser } from '~/server/services/auth/index.server';
+import { getAuthUser } from '~/server/services/index.server';
 
 // third-party
 import { notFound } from 'remix-utils';
@@ -39,7 +39,7 @@ import {
   createApg,
   updateApg,
   deleteApg,
-} from '~/server/services/contracts/index.server';
+} from '~/server/services/index.server';
 import { editAPGSchema, newAPGSchema } from '~/shared/schema/contract';
 
 import invariant from 'tiny-invariant';

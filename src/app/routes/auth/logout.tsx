@@ -2,7 +2,7 @@
 import { LoaderFunction, redirect } from 'remix';
 
 // services
-import { getSession, destroySession } from '~/server/services/session.server';
+import { getSession, destroySession } from '~/server/services/index.server';
 
 // (note): This is only a resource route that handles session deletion
 // we can link to this route or useSubmit with 'get' to this route to delete the session

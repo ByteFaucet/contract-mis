@@ -2,7 +2,7 @@
 import { LoaderFunction, redirect } from 'remix';
 
 // services
-import { authenticator } from '~/server/services/auth/index.server';
+import { authenticator } from '~/server/services/index.server';
 
 export const loader: LoaderFunction = async ({ request }) => {
   // check the authentcation if need be, but we handle that

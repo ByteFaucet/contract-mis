@@ -16,10 +16,10 @@ import ResetForm, {
 } from '~/client/components/pages/reset/resetPassword';
 
 // services
-import { verify } from '~/server/services/jwt.server';
+import { verify } from '~/server/services/index.server';
 
 // sessions
-import { notificationSession } from '~/server/services/session.server';
+import { notificationSession } from '~/server/services/index.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/shared/utils/form';

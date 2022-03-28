@@ -35,7 +35,7 @@ import {
   countContracts,
   toggleProjectCloseStatus,
   deleteContract,
-} from '~/server/services/contracts/index.server';
+} from '~/server/services/index.server';
 
 // third-party
 import { useTable } from 'react-table';

@@ -17,11 +17,11 @@ import {
   ContractEditForm,
 } from '~/client/components/pages/contract';
 import { notFound } from 'remix-utils';
-import { getAuthUser } from '~/server/services/auth/index.server';
+import { getAuthUser } from '~/server/services/index.server';
 import {
   checkForUniqueContract,
   getContractForId,
-} from '~/server/services/contracts/index.server';
+} from '~/server/services/index.server';
 import { Accordion, AccordionItem, Alert, Button, Group } from '@mantine/core';
 import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
 import { generateEtag, notModified } from '~/shared/utils/etag.server';
@@ -34,7 +34,7 @@ import {
 import { useForm } from 'react-hook-form';
 import { groupContractForUi } from '~/shared/utils/form';
 import { getNotifySession } from '~/shared/utils/notification.server';
-import { updateContract } from '~/server/services/contracts/index.server';
+import { updateContract } from '~/server/services/index.server';
 
 import invariant from 'tiny-invariant';
 
