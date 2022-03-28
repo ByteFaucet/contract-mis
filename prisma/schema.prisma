@@ -86,9 +86,9 @@ model Office {
   settings                  Settings                   @relation(fields: [settingsId], references: [id])
 
   // references
-  settingsId       String            @unique
+  settingsId       String    @unique
   Events           Events[]
-  referenceNumbers ReferenceNumber[]
+  referenceNumbers Invoice[]
 }
 
 model User {
@@ -183,7 +183,7 @@ model Contract {
   userId   String?
 
 
-  ReferenceNumber ReferenceNumber[]
+  ReferenceNumber Invoice[]
   @@unique([id, officeId])
 }
 
@@ -255,7 +255,7 @@ model Events {
   officeId String
 }
 
-model ReferenceNumber {
+model Invoice {
   id        String   @id @default(cuid())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

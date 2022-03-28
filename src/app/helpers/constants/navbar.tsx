@@ -3,6 +3,7 @@ import {
   GearIcon,
   StackIcon,
   VersionsIcon,
+  CrossReferenceIcon,
   CodespacesIcon,
 } from '@primer/octicons-react';
 
@@ -19,6 +20,11 @@ export const navlinks = () => [
     label: 'Contracts',
     to: 'contracts',
     icon: <StackIcon />,
+  },
+  {
+    label: 'Invoice',
+    to: 'invoice',
+    icon: <CrossReferenceIcon />,
   },
   {
     label: 'Templates',
