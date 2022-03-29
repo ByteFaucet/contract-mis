@@ -7,7 +7,7 @@
     "dev": "cross-env NODE_ENV=development remix build && pm2-dev ./ecosystem.dev.config.js",
     "dev:node": "cross-env NODE_ENV=development node ./build/index.js",
     "dev:remix": "cross-env NODE_ENV=development remix watch",
-    "ui:css": "tailwindcss -i ./src/styles/core/tailwind.css -o ./src/styles/generated/tailwind.css --minify --watch",
+    "ui:css": "tailwindcss -i ./src/styles/core/tailwind.css -o ./src/app/styles/generated/tailwind.css --minify --watch",
     "build": "npm-run-all build:*",
     "build:mail": "tailwindcss -i ./src/styles/core/mail.css -o ./src/styles/generated/mail.css --config tailwind.config.mail.js  --minify && node -r esbuild-register ./scripts/injectMailCSS.ts",
     "build:css": "tailwindcss -i ./src/styles/core/tailwind.css -o ./src/app/styles/generated/tailwind.css --minify",

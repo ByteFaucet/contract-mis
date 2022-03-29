@@ -19,7 +19,7 @@ import tailwindCss from './styles/generated/tailwind.css';
 
 // design-system
 import { NotificationsProvider } from '@mantine/notifications';
-import { MantineProvider, ScrollArea, Button, Paper } from '@mantine/core';
+import { MantineProvider, Button, Paper } from '@mantine/core';
 
 // third-party
 import { ArrowLeftIcon } from '@primer/octicons-react';
