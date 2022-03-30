@@ -1,11 +1,13 @@
 // remix
-import { Link, Outlet, useMatches } from 'remix';
+import { Link, LoaderFunction, Outlet, useLoaderData, useMatches } from 'remix';
 
 // design-system
 import { Anchor, Group, Paper, Text } from '@mantine/core';
 
 // components
 import { Emblem } from '~/client/components/common';
+import { db } from '~/server/db/index.server';
+import { Office } from '@prisma/client';
 
 const routes = [
   {
@@ -27,10 +29,31 @@ const routes = [
 ];
 
 type RouteProp = typeof routes[number];
+type LoaderData = {
+  office?: Office;
+};
+
+export const loader: LoaderFunction = async ({ context }) => {
+  if (context?.officeId) {
+    let office = await db.office.findFirst({
+      where: {
+        id: context?.officeId,
+      },
+    });
+    return {
+      office: office ?? undefined,
+    } as LoaderData;
+  }
+
+  return {
+    office: undefined,
+  } as LoaderData;
+};
 
 export default function AdminLayout() {
   const matches = useMatches();
   const pathname = matches.slice(-1)[0].pathname;
+  const { office } = useLoaderData<LoaderData>();
 
   const footerRoutes = routes.filter((route) => route.path !== pathname);
 
@@ -59,6 +82,12 @@ export default function AdminLayout() {
               <p>भौतिक पूर्वाधार विकास मन्त्रालय</p>
               <p>यातायात पूर्वाधार निर्देशनालय</p>
               <p className='font-bold text-lg'>पूर्वाधार विकास कार्यालय</p>
+              {office && (
+                <section>
+                  <span>{office.ward}</span>-<span>{office.municipality}</span>,
+                  <span>{office.district} </span>,<span>{office.province}</span>
+                </section>
+              )}
             </div>
           </div>
         </div>

@@ -70,8 +70,10 @@ app.all(
     build: serverBuild,
     mode: MODE,
     getLoadContext(req, res) {
-      console.log('[Requesting URL]: ', req.url);
-      return {};
+      let officeId = req.header('contract-mis-office') ?? undefined;
+      return {
+        officeId,
+      };
     },
   })
 );
