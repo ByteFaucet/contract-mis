@@ -80,6 +80,7 @@ async function getEmailTemplatesForContract(
         province: office.province,
         district: office.district,
         officePaSha: toNepaliNumberString(office.officePaSha),
+        officeEmail: office.officeEmail,
         officeSign: office.officeHeadSign
           ?.split('')
           .map((char) => {
@@ -198,6 +199,7 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
           'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644686916/contract-mis/Emblem-Nepal_mhwuk3.png',
         province: office.province,
         district: office.district,
+        officeEmail: office.officeEmail,
         officePaSha: toNepaliNumberString(office.officePaSha),
         officeSign: office.officeHeadSign
           ?.split('')

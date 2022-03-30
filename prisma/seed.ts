@@ -93,6 +93,7 @@ function generateContract() {
       office: {
         create: {
           id: 'demo-office',
+          officeEmail: 'demo@office.gov.np',
           name: 'Office',
           district: 'District',
           municipality: 'Municipality',

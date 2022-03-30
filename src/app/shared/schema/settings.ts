@@ -11,6 +11,7 @@ const officeUpdateSchema = zfd.formData({
   municipality: z.string({ required_error: 'Required' }).nonempty(),
   officePaSha: z.string({ required_error: 'Required' }).nonempty(),
   postOfficeHead: z.string({ required_error: 'Required' }).nonempty(),
+  officeEmail: z.string({ required_error: 'Requrired' }).nonempty(),
   phoneNumber: z
     .string({ required_error: 'Office Phone Number is required' })
     .nonempty(),

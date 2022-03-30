@@ -101,6 +101,7 @@ export default function SettingsLayout() {
     officeHead,
     bankAccountNumber,
     keyPersonPhoneNumbers,
+    officeEmail,
   } = office;
   let submit = useSubmit();
 
@@ -123,6 +124,7 @@ export default function SettingsLayout() {
       id: office.id,
       bankAccountNumber,
       keyPersonPhoneNumbers,
+      officeEmail: officeEmail ?? undefined,
       _action: 'updateOfficeInformation',
     },
     resolver: zodResolver(officeUpdateSchema),
@@ -195,6 +197,11 @@ export default function SettingsLayout() {
               label='Office Phone Number'
               description='Office Phone Number'
               content={office.phoneNumber}
+            />
+            <SettingContentSection
+              label='Office Email Address'
+              description='Office Email Address'
+              content={office.officeEmail}
             />
             <SettingContentSection
               label='Office Head'
@@ -339,6 +346,15 @@ export default function SettingsLayout() {
               label='Office Phone Number'
               description='Office Phone Number'
               name='phoneNumber'
+              type='text'
+              required
+            />
+            <ContentEditSection
+              control={control}
+              errorMessage={errors?.officeEmail}
+              label='Office Email Address'
+              description='Office Email Address'
+              name='officeEmail'
               type='text'
               required
             />
