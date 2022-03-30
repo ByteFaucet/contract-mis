@@ -43,7 +43,7 @@ async function findManyContracts(
         ...(await withFilter(officeId, props)),
       },
       orderBy: {
-        updatedAt: 'desc',
+        createdAt: 'desc',
       },
       select: {
         id: true,
