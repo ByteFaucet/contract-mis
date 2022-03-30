@@ -4,6 +4,7 @@ module.exports = {
     {
       name: 'Server',
       script: 'npm run dev:node',
+      watch_delay: 700,
       watch: ['./build/index.js', './.env'],
       env: {
         NODE_ENV: process.env.NODE_ENV ?? 'development',
@@ -11,7 +12,6 @@ module.exports = {
     },
     {
       name: 'Remix',
-      autorestart: false,
       script: 'npm run dev:remix',
       ignore_watch: ['.'],
       env: {
