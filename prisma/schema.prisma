@@ -260,6 +260,9 @@ model Events {
 
   office   Office @relation(fields: [officeId], references: [id])
   officeId String
+
+  invoice   Invoice? @relation(fields: [invoiceId], references: [id])
+  invoiceId String?
 }
 
 model Invoice {
@@ -275,6 +278,8 @@ model Invoice {
 
   contract   Contract @relation(fields: [contractId], references: [id])
   contractId String
+
+  events Events[]
 }
 
 // For tracking the automatic system
