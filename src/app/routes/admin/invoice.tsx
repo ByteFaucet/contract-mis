@@ -27,6 +27,7 @@ export default function ReferenceNumberLayout() {
           title={routeWithHandle.title}
           showBack={routeWithHandle.showBack}
           showRefresh={routeWithHandle.showRefresh}
+          to='/admin/invoice'
         />
         <Outlet />
       </section>

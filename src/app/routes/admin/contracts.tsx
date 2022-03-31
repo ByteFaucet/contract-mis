@@ -27,6 +27,7 @@ export default function ContractsLayout() {
           title={routeWithHandle.title}
           showBack={routeWithHandle.showBack}
           showRefresh={routeWithHandle.showRefresh}
+          to='/admin/contracts'
         />
         <Outlet />
       </section>

@@ -85,8 +85,20 @@ async function withFilter(officeId: string, props?: Partial<FindInvoiceProps>) {
     ? {
         OR: [
           {
-            trackableId: { equals: props.search ? parseInt(props.search) : 0 },
+            trackableId: {
+              equals:
+                parseInt(props.search) !== NaN ? parseInt(props.search) : 0,
+            },
           },
+          // (note): Breaks react-table
+          // {
+          //   contract: {
+          //     contractNo: {
+          //       mode: 'insensitive',
+          //       contains: props.search,
+          //     },
+          //   },
+          // },
         ],
       }
     : {};
@@ -131,13 +143,27 @@ async function findManyInvoice(
           id: true,
           fiscalYear: true,
           trackableId: true,
+          contract: {
+            select: {
+              id: true,
+              contractNo: true,
+            },
+          },
+          createdAt: true,
+          events: {
+            select: {
+              flow: true,
+            },
+          },
         },
       })
     ).map((invoice) => {
-      let { fiscalYear } = getCurrentFiscalYear(invoice.fiscalYear);
+      let { events, fiscalYear: invoiceFiscalYear, ...rest } = invoice;
+      let { fiscalYear } = getCurrentFiscalYear(invoiceFiscalYear);
       return {
-        ...invoice,
+        ...rest,
         fiscalYear,
+        flow: invoice.events?.[0].flow ?? 'Unknown',
       };
     });
   } catch (error) {
@@ -145,4 +171,20 @@ async function findManyInvoice(
   }
 }
 
-export { createInvoice, findManyInvoice, countInvoice };
+async function getInvoiceForId(id: string, officeId: string) {
+  return await db.invoice.findFirst({
+    where: {
+      id,
+      officeId,
+    },
+    include: {
+      events: {
+        orderBy: {
+          createdAt: 'desc',
+        },
+      },
+    },
+  });
+}
+
+export { createInvoice, findManyInvoice, countInvoice, getInvoiceForId };

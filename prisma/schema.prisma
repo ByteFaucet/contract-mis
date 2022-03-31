@@ -93,9 +93,9 @@ model Office {
   settings                  Settings                   @relation(fields: [settingsId], references: [id])
 
   // references
-  settingsId       String    @unique
-  Events           Events[]
-  referenceNumbers Invoice[]
+  settingsId String    @unique
+  events     Events[]
+  invoices   Invoice[]
 }
 
 model User {

@@ -7,11 +7,13 @@ type AppHeaderProps = {
   title: string;
   showBack?: boolean;
   showRefresh?: boolean;
+  to?: string;
 };
 
 export function AppHeader({
   title,
   showBack,
+  to,
   showRefresh = true,
 }: AppHeaderProps) {
   let location = useLocation();
@@ -19,9 +21,9 @@ export function AppHeader({
     <>
       <section className='flex justify-between items-baseline border-b border-gray-200 pb-2 mb-4 '>
         <section className='font-semibold capitalize tracking-wide '>
-          {showBack && (
+          {showBack && to && (
             <Link
-              to={'/admin/contracts'}
+              to={to}
               className='flex items-center text-blue-600 mr-2 flex-shrink-0 mb-2'
               preserveParams
             >

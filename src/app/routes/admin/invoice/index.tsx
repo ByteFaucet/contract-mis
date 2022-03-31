@@ -1,8 +1,17 @@
 // react
 // design-system
-import { Button, Pagination, Select, Text, TextInput } from '@mantine/core';
-import { SearchIcon } from '@primer/octicons-react';
+import {
+  Anchor,
+  Button,
+  Pagination,
+  Select,
+  Text,
+  TextInput,
+} from '@mantine/core';
+import { LinkExternalIcon, SearchIcon } from '@primer/octicons-react';
+import { BusinessFlow } from '@prisma/client';
 import clsx from 'clsx';
+import NepaliDate from 'nepali-date-converter';
 import { useMemo } from 'react';
 // third-party
 import { useTable } from 'react-table';
@@ -17,24 +26,34 @@ import {
 } from 'remix';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 // components
-import { Form } from '~/client/components/common/remix';
+import { Form, Link } from '~/client/components/common/remix';
 import { countInvoice, findManyInvoice } from '~/server/services/index.server';
 import { generateEtag } from '~/shared/utils/etag.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
-type Invoice = {
-  id: string;
-  fiscalYear: string;
-  trackableId: number;
-};
+type Invoice = Awaited<ReturnType<typeof findManyInvoice>>;
 
 type LoaderData = {
-  invoices: Invoice[];
+  invoices: Invoice;
   count: number;
   totalCount: number;
 };
 
-type TableCell = { row: { original: Invoice } };
+type TableCell = {
+  row: {
+    original: {
+      fiscalYear: string;
+      flow: BusinessFlow;
+      id: string;
+      createdAt: Date;
+      trackableId: number;
+      contract: {
+        id: string;
+        contractNo: string;
+      };
+    };
+  };
+};
 
 type SearchParamsProps = {
   total?: string;
@@ -108,25 +127,83 @@ export default function ContractsLayout() {
     page: '1',
   });
 
-  const { total, page } = Object.fromEntries(searchParams.entries()) as {
+  const { total, page, search } = Object.fromEntries(searchParams) as {
     total: string;
     page: string;
+    search?: string;
   };
 
   const columns = useMemo(() => {
     let cols = [
       {
         Header: 'चलानी नम्बेर',
-        accessor: 'trackableId',
+        id: 'trackableId',
+        Cell: ({ row }: TableCell) => {
+          const { original } = row;
+          return (
+            <Anchor
+              component={Link}
+              to={original.id}
+              weight={'bold'}
+              prefetch='intent'
+              preserveParams
+            >
+              <section className='text-sm text-ellipsis hover:underline underline-offset-2'>
+                <p className='font-noto'>
+                  चलानी नम्बेर: {original.trackableId}
+                </p>
+                <p>Fiscal Year {original.fiscalYear}</p>
+              </section>
+            </Anchor>
+          );
+        },
       },
       {
-        Header: 'Fiscal Year',
-        accessor: 'fiscalYear',
+        Header: 'Flow',
+        accessor: 'flow',
+      },
+      {
+        Header: 'Related Contract',
+        id: 'related-contract',
+        Cell: ({ row }: TableCell) => {
+          const { original } = row;
+
+          return (
+            <Anchor
+              component={Link}
+              to={`/admin/contracts/${original.contract.id}`}
+              weight={'bold'}
+              prefetch='intent'
+            >
+              <section className='text-sm text-ellipsis hover:underline underline-offset-2'>
+                <p className='font-noto'>{original.contract.contractNo}</p>
+                <p className='text-xs text-gray-600 italic'>
+                  Click to view contract
+                </p>
+              </section>
+            </Anchor>
+          );
+        },
+      },
+      {
+        Header: 'Created At',
+        id: 'createdAt',
+        Cell: ({ row }: TableCell) => {
+          const { original } = row;
+          return (
+            <p className='text-lg font-noto'>
+              {new NepaliDate(new Date(original.createdAt)).format(
+                'ddd DD, MMMM YYYY',
+                'np'
+              )}
+            </p>
+          );
+        },
       },
     ];
 
     return cols;
-  }, []);
+  }, [search]);
 
   const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
     // @ts-ignore
@@ -171,7 +248,7 @@ export default function ContractsLayout() {
                   {headerGroup.headers.map((column) => (
                     <th
                       {...column.getHeaderProps()}
-                      className='px-4 py-4 text-left text-xs font-bold text-gray-800 capitalize m-0'
+                      className='px-4 py-4 text-left font-noto font-bold text-gray-800 capitalize m-0'
                     >
                       {column.render('Header')}
                     </th>
@@ -183,7 +260,7 @@ export default function ContractsLayout() {
               {...getTableBodyProps()}
               className=' divide-y divide-gray-800'
             >
-              {invoices.length ? (
+              {invoices?.length ? (
                 rows.map((row, i) => {
                   prepareRow(row);
                   return <InvoiceNoRow key={row.original.id} row={row} />;
@@ -200,7 +277,7 @@ export default function ContractsLayout() {
           <section className='flex w-full justify-between'>
             <div className='w-32'>
               <Select
-                disabled={!invoices.length}
+                disabled={!invoices?.length}
                 placeholder='Select'
                 defaultValue={total ?? '10'}
                 onChange={(total) => {
@@ -231,8 +308,8 @@ export default function ContractsLayout() {
               />
             </div>
             <Pagination
-              key={`${+page} ${+total} ${totalCount} ${invoices.length}`}
-              page={invoices.length ? +page ?? 1 : 0}
+              key={`${+page} ${+total} ${totalCount} ${invoices?.length}`}
+              page={invoices?.length ? +page ?? 1 : 0}
               onChange={(page) => {
                 searchParams.set('page', String(page));
                 submit(null, {
@@ -240,7 +317,7 @@ export default function ContractsLayout() {
                   method: 'get',
                 });
               }}
-              total={totalForPage(+total, totalCount, invoices.length)}
+              total={totalForPage(+total, totalCount, invoices?.length)}
             />
           </section>
         </section>
