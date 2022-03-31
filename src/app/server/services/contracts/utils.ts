@@ -196,11 +196,11 @@ async function generateThresholdFromSettings(
     };
 
   return {
-    contracts: settings.contractorThreshold + 1,
-    pbg: settings.contractorThreshold + 1,
-    insurance: settings.contractorThreshold + 1,
-    workSchedule: settings.contractorThreshold + 1,
-    apg: settings.contractorThreshold + 1,
+    contracts: settings.reminderEotThreshold + 1,
+    pbg: settings.reminderPbgThreshold + 1,
+    insurance: settings.reminderInsuraceThreshold + 1,
+    workSchedule: settings.reminderWorkScheduleThreshold + 1,
+    apg: settings.reminderApgThreshold + 1,
   };
 }
 
