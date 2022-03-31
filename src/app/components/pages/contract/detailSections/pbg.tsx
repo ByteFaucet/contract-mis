@@ -38,7 +38,7 @@ function PBGDetails(
 
   let completionStatus = mapDateToStatus(
     pbgCompletionDate,
-    settings.contractorThreshold
+    settings.reminderPbgThreshold
   );
 
   return (

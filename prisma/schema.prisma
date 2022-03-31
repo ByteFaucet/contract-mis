@@ -217,13 +217,19 @@ model Settings {
 
   office Office?
 
-  // thresholds (in days)
-  // (note): only fetch the contracts
-  // that have exact match to the threshold
-  bankThreshold         Int @default(1)
-  insuranceThreshold    Int @default(1)
-  contractorThreshold   Int @default(15)
-  workScheduleThreshold Int @default(5)
+  // reminder thresholds
+  reminderEotThreshold          Int @default(15)
+  reminderPbgThreshold          Int @default(15)
+  reminderApgThreshold          Int @default(15)
+  reminderWorkScheduleThreshold Int @default(15)
+  reminderInsuraceThreshold     Int @default(15)
+
+  // final delivery thresholds
+  finalDeliveryEotThreshold          Int @default(1)
+  finalDeliveryPbgThreshold          Int @default(1)
+  finalDeliveryApgThreshold          Int @default(1)
+  finalDeliveryWorkScheduleThreshold Int @default(1)
+  finalDeliveryInsuranceThreshold    Int @default(1)
 
   officeId String? @unique
 }

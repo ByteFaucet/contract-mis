@@ -30,7 +30,7 @@ function APGDetails(
 
   let completionStatus = mapDateToStatus(
     completionDate,
-    settings.contractorThreshold
+    settings.reminderApgThreshold
   );
   // templates need to compile with apg data
   let contractorAPGEmailTemplate = contractorApgEmailTemplate

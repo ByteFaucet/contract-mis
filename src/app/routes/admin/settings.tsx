@@ -26,6 +26,12 @@ type SettingContentSectionProps = {
   content: (string | number) | React.ReactNode;
 };
 
+type ThresholdItemProps = {
+  label: string;
+  description: string;
+  content: (string | number) | React.ReactNode;
+};
+
 function SettingContentSection(props: SettingContentSectionProps) {
   return (
     <section className='w-full p-4 border rounded bg-gray-50'>
@@ -34,6 +40,20 @@ function SettingContentSection(props: SettingContentSectionProps) {
         {props.description}
       </h4>
       <section className='font-semibold text-gray-800 mt-4 font-noto'>
+        {props.content}
+      </section>
+    </section>
+  );
+}
+
+function ThresholdItem(props: ThresholdItemProps) {
+  return (
+    <section className='mb-4'>
+      <h3 className='text-md font-bold text-gray-700'>{props.label}</h3>
+      <h4 className='text-sm font-semibold text-gray-400'>
+        {props.description}
+      </h4>
+      <section className='font-semibold text-gray-800 font-noto'>
         {props.content}
       </section>
     </section>
@@ -146,29 +166,6 @@ export default function SettingsLayout() {
     <>
       <section className='mr-4 '>
         <AppHeader title='Application Settings' />
-
-        <section className='border-b border-gray-300 pb-4'>
-          <h2 className='text-center  text-indigo-600 bg-gray-50 mb-4 p-2 rounded font-semibold text-sm'>
-            Please contact the maintenance team to update threshold
-          </h2>
-          <section className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-4'>
-            <SettingContentSection
-              label='Contractor Email/SMS Threshold'
-              description='PBG and APG uses this threshold for sending email and sms to contractor'
-              content={`${office.settings.contractorThreshold} days`}
-            />
-            <SettingContentSection
-              label='Bank/Insurance Threshold'
-              description='PBG and APG uses this threshold for sending email and sms to bank/insurance'
-              content={`${office.settings.bankThreshold} days`}
-            />
-            <SettingContentSection
-              label='Work Schedule Threshold'
-              description='Work Schedule uses this threshold for sending email and sms to contractor'
-              content={`${office.settings.workScheduleThreshold} days`}
-            />
-          </section>
-        </section>
         <section className='mt-4 border-b border-gray-300 pb-4'>
           <Group position='right'>
             <Button
@@ -261,6 +258,83 @@ export default function SettingsLayout() {
               description='Bank Account Number'
               content={office.bankAccountNumber}
             />
+          </section>
+        </section>
+
+        <section className='border-b border-gray-300 pb-4'>
+          <h2 className='text-center  text-indigo-600 bg-gray-50 mb-4 p-2 rounded font-semibold text-sm'>
+            Please contact the maintenance team to update threshold
+          </h2>
+          <section className='grid grid-cols-1 md:grid-cols-2  gap-4'>
+            <section className='w-full p-4 border rounded bg-gray-50'>
+              <h2 className='text-lg text-center font-bold text-gray-700 border-b border-gray-600'>
+                Reminder Thresholds
+              </h2>
+              <p className='text-sm font-bold text-gray-700 mb-4'>
+                Following thresholds are used to remind the contractor about
+                thier contract expiring soon.
+              </p>
+              <ThresholdItem
+                label='End of Time Threshold'
+                description='No. of days before expiration to remind the contractor by Email/SMS'
+                content={`${office.settings.reminderEotThreshold} days`}
+              />
+              <ThresholdItem
+                label='PBG Threshold'
+                description='No. of days before expiration to remind the contractor by Email/SMS'
+                content={`${office.settings.reminderPbgThreshold} days`}
+              />
+              <ThresholdItem
+                label='APG Threshold'
+                description='No. of days before expiration to remind the contractor by Email/SMS'
+                content={`${office.settings.reminderApgThreshold} days`}
+              />
+              <ThresholdItem
+                label='WorkSchedule Threshold'
+                description='No. of days before expiration to remind the contractor by Email/SMS'
+                content={`${office.settings.reminderWorkScheduleThreshold} days`}
+              />
+              <ThresholdItem
+                label='Insurance Email/SMS Threshold'
+                description='No. of days before expiration to remind the contractor by Email/SMS'
+                content={`${office.settings.reminderInsuraceThreshold} days`}
+              />
+            </section>
+            <section className='w-full p-4 border rounded bg-gray-50'>
+              <h2 className='text-lg text-center font-bold text-gray-700 border-b border-gray-600'>
+                Final Delivery Thresholds
+              </h2>
+              <p className='text-sm font-bold text-gray-700 mb-4'>
+                Following thresholds are used to send the email to bank,
+                insurace or the contract because contractors failed to submit
+                their new information
+              </p>
+              <ThresholdItem
+                label='End of Time Threshold'
+                description='No. of days before expiration to send the email/sms to contractor'
+                content={`${office.settings.finalDeliveryEotThreshold} days`}
+              />
+              <ThresholdItem
+                label='PBG Threshold'
+                description='No. of days before expiration to send the email/sms to bank'
+                content={`${office.settings.finalDeliveryPbgThreshold} days`}
+              />
+              <ThresholdItem
+                label='APG Threshold'
+                description='No. of days before expiration to send the email/sms to bank'
+                content={`${office.settings.finalDeliveryApgThreshold} days`}
+              />
+              <ThresholdItem
+                label='WorkSchedule Threshold'
+                description='No. of days before expiration to send the email/sms to bank'
+                content={`${office.settings.finalDeliveryWorkScheduleThreshold} days`}
+              />
+              <ThresholdItem
+                label='Insurance Threshold'
+                description='No. of days before expiration to send the email/sms to insurance'
+                content={`${office.settings.finalDeliveryInsuranceThreshold} days`}
+              />
+            </section>
           </section>
         </section>
 

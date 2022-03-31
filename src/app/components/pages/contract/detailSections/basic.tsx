@@ -40,7 +40,7 @@ function BasicDetails(
 
   let completionStatus = isContractClosed
     ? { label: 'project closed', color: 'red' }
-    : mapDateToStatus(intendedCompletionDate, settings.contractorThreshold);
+    : mapDateToStatus(intendedCompletionDate, settings.reminderEotThreshold);
 
   return (
     <section className='w-full border rounded p-4 relative'>

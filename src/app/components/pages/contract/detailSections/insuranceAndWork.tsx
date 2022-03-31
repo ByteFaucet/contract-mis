@@ -74,17 +74,17 @@ function InsuranceAndWork(
 
   let insuranceCompletion = mapDateToStatus(
     contractInsuranceCompletionDate,
-    settings.contractorThreshold
+    settings.reminderInsuraceThreshold
   );
 
   let laborInsuranceCompletion = mapDateToStatus(
     laborInsuranceCompletionDate,
-    settings.contractorThreshold
+    settings.reminderInsuraceThreshold
   );
 
   let workScheduleCompletion = mapDateToStatus(
     workScheduleEnd,
-    settings.contractorThreshold
+    settings.reminderWorkScheduleThreshold
   );
 
   return (
@@ -174,7 +174,11 @@ function InsuranceAndWork(
             <h2 className='my-4 text-sm font-bold'>
               Manpower Insurance Information
             </h2>
-            <Badge size='lg' color={laborInsuranceCompletion.color} variant='filled'>
+            <Badge
+              size='lg'
+              color={laborInsuranceCompletion.color}
+              variant='filled'
+            >
               {laborInsuranceCompletion.label}
             </Badge>
           </Group>

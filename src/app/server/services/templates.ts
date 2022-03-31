@@ -128,20 +128,6 @@ async function getEmailTemplatesForContract(
         ),
 
         workScheduleEndDate: formatDate(contract?.workScheduleEnd),
-
-        // archive
-        apgSubmissionDate: new NepaliDate(
-          add(new Date(), { days: office.settings.contractorThreshold })
-        ).format('YYYY/MM/DD', 'np'),
-        insuranceSubmissionDate: new NepaliDate(
-          add(new Date(), { days: office.settings.insuranceThreshold })
-        ).format('YYYY/MM/DD', 'np'),
-        contractEOTSubmissionDate: new NepaliDate(
-          new Date(contract.intendedCompletionDate)
-        ).format('YYYY/MM/DD', 'np'),
-        bankSubmissionDate: new NepaliDate(
-          add(new Date(), { days: office.settings.bankThreshold })
-        ).format('YYYY/MM/DD', 'np'),
       });
     }
 
@@ -240,23 +226,6 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         workScheduleEndDate: '...........................',
         laborInsuranceNo: '...........................',
         laborInsuranceCompanyName: '...........................',
-
-        // dates
-        apgSubmissionDate: new NepaliDate(
-          add(new Date(), { days: office.settings.contractorThreshold })
-        ).format('YYYY/MM/DD', 'np'),
-        insuranceSubmissionDate: new NepaliDate(
-          add(new Date(), { days: office.settings.insuranceThreshold })
-        ).format('YYYY/MM/DD', 'np'),
-        contractEOTSubmissionDate: new NepaliDate(
-          add(new Date(), { days: office.settings.contractorThreshold })
-        ).format('YYYY/MM/DD', 'np'),
-        bankSubmissionDate: new NepaliDate(
-          add(new Date(), { days: office.settings.bankThreshold })
-        ).format('YYYY/MM/DD', 'np'),
-        laborInsuranceEndDate: new NepaliDate(
-          add(new Date(), { days: office.settings.contractorThreshold })
-        ).format('YYYY/MM/DD', 'np'),
       });
     }
 

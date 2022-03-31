@@ -394,7 +394,7 @@ export default function ContractsLayout() {
               ? { label: 'project closed', color: 'red' }
               : mapDateToStatus(
                   original.intendedCompletionDate,
-                  settings.contractorThreshold
+                  settings.reminderEotThreshold
                 );
 
             return (

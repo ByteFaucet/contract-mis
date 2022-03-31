@@ -8,7 +8,7 @@ function mapDateToStatus(
 
   if (isPast(new Date(date))) return { color: 'red', label: 'expired' };
 
-  if (isPast(sub(new Date(date), { days: threshold +1 })))
+  if (isPast(sub(new Date(date), { days: threshold + 1 })))
     return { color: 'yellow', label: 'about to expire' };
 
   return { color: 'green', label: 'on time' };

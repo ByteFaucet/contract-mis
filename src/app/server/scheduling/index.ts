@@ -108,12 +108,19 @@ async function fetchContractsWithThresholds(
     return contracts.filter(filter);
   };
 
-  const thresholds = {
-    eot: settings.contractorThreshold + 1,
-    pbg: settings.contractorThreshold + 1,
-    insurance: settings.insuranceThreshold + 1,
-    workSchedule: settings.workScheduleThreshold + 1,
-    bank: settings.bankThreshold + 1,
+  const reminderThresholds = {
+    eot: settings.reminderEotThreshold + 1,
+    pbg: settings.reminderPbgThreshold + 1,
+    apg: settings.reminderApgThreshold + 1,
+    workSchedule: settings.reminderWorkScheduleThreshold + 1,
+    insurance: settings.reminderInsuraceThreshold + 1,
+  };
+  const finalDeliveryThresholds = {
+    eot: settings.finalDeliveryEotThreshold + 1,
+    pbg: settings.finalDeliveryPbgThreshold + 1,
+    apg: settings.finalDeliveryApgThreshold + 1,
+    workSchedule: settings.finalDeliveryWorkScheduleThreshold + 1,
+    insurance: settings.finalDeliveryInsuranceThreshold + 1,
   };
 
   let [
@@ -136,13 +143,13 @@ async function fetchContractsWithThresholds(
     findContracts(
       {
         intendedCompletionDate: {
-          lte: addDays(new Date(), thresholds.eot),
+          lte: addDays(new Date(), reminderThresholds.eot),
           gte: subDays(new Date(), 1),
         },
       },
       (contract) => {
         return compareToToday(
-          subDays(contract.intendedCompletionDate, thresholds.eot)
+          subDays(contract.intendedCompletionDate, reminderThresholds.eot)
         );
       }
     ),
@@ -150,7 +157,7 @@ async function fetchContractsWithThresholds(
     findContracts(
       {
         pbgCompletionDate: {
-          lte: addDays(new Date(), thresholds.pbg),
+          lte: addDays(new Date(), reminderThresholds.pbg),
           gte: subDays(new Date(), 1),
         },
       },
@@ -158,21 +165,21 @@ async function fetchContractsWithThresholds(
         if (!contract?.pbgCompletionDate) return false;
 
         return compareToToday(
-          subDays(contract.pbgCompletionDate, thresholds.pbg)
+          subDays(contract.pbgCompletionDate, reminderThresholds.pbg)
         );
       }
     ),
     findContracts(
       {
         pbgCompletionDate: {
-          lte: addDays(new Date(), thresholds.bank),
+          lte: addDays(new Date(), finalDeliveryThresholds.pbg),
           gte: subDays(new Date(), 1),
         },
       },
       (contract) => {
         if (!contract?.pbgCompletionDate) return false;
         return compareToToday(
-          subDays(contract.pbgCompletionDate, thresholds.bank)
+          subDays(contract.pbgCompletionDate, finalDeliveryThresholds.pbg)
         );
       }
     ),
@@ -180,22 +187,7 @@ async function fetchContractsWithThresholds(
     findContracts(
       {
         contractInsuranceCompletionDate: {
-          lte: addDays(new Date(), thresholds.eot),
-          gte: subDays(new Date(), 1),
-        },
-      },
-      (contract) => {
-        if (!contract?.contractInsuranceCompletionDate) return false;
-
-        return compareToToday(
-          subDays(contract.contractInsuranceCompletionDate, thresholds.eot)
-        );
-      }
-    ),
-    findContracts(
-      {
-        contractInsuranceCompletionDate: {
-          lte: addDays(new Date(), thresholds.insurance),
+          lte: addDays(new Date(), reminderThresholds.insurance),
           gte: subDays(new Date(), 1),
         },
       },
@@ -205,7 +197,25 @@ async function fetchContractsWithThresholds(
         return compareToToday(
           subDays(
             contract.contractInsuranceCompletionDate,
-            thresholds.insurance
+            reminderThresholds.insurance
+          )
+        );
+      }
+    ),
+    findContracts(
+      {
+        contractInsuranceCompletionDate: {
+          lte: addDays(new Date(), finalDeliveryThresholds.insurance),
+          gte: subDays(new Date(), 1),
+        },
+      },
+      (contract) => {
+        if (!contract?.contractInsuranceCompletionDate) return false;
+
+        return compareToToday(
+          subDays(
+            contract.contractInsuranceCompletionDate,
+            finalDeliveryThresholds.insurance
           )
         );
       }
@@ -215,7 +225,7 @@ async function fetchContractsWithThresholds(
     findContracts(
       {
         laborInsuranceCompletionDate: {
-          lte: addDays(new Date(), thresholds.eot),
+          lte: addDays(new Date(), reminderThresholds.insurance),
           gte: subDays(new Date(), 1),
         },
       },
@@ -223,14 +233,17 @@ async function fetchContractsWithThresholds(
         if (!contract?.laborInsuranceCompletionDate) return false;
 
         return compareToToday(
-          subDays(contract.laborInsuranceCompletionDate, thresholds.eot)
+          subDays(
+            contract.laborInsuranceCompletionDate,
+            reminderThresholds.insurance
+          )
         );
       }
     ),
     findContracts(
       {
         laborInsuranceCompletionDate: {
-          lte: addDays(new Date(), thresholds.insurance),
+          lte: addDays(new Date(), finalDeliveryThresholds.insurance),
           gte: subDays(new Date(), 1),
         },
       },
@@ -238,7 +251,10 @@ async function fetchContractsWithThresholds(
         if (!contract.laborInsuranceCompletionDate) return false;
 
         return compareToToday(
-          subDays(contract.laborInsuranceCompletionDate, thresholds.insurance)
+          subDays(
+            contract.laborInsuranceCompletionDate,
+            finalDeliveryThresholds.insurance
+          )
         );
       }
     ),
@@ -247,7 +263,7 @@ async function fetchContractsWithThresholds(
     findContracts(
       {
         workScheduleEnd: {
-          lte: addDays(new Date(), thresholds.eot),
+          lte: addDays(new Date(), reminderThresholds.workSchedule),
           gte: subDays(new Date(), 1),
         },
       },
@@ -255,14 +271,14 @@ async function fetchContractsWithThresholds(
         if (!contract.workScheduleEnd) return false;
 
         return compareToToday(
-          subDays(contract.workScheduleEnd, thresholds.eot)
+          subDays(contract.workScheduleEnd, reminderThresholds.workSchedule)
         );
       }
     ),
     findContracts(
       {
         workScheduleEnd: {
-          lte: addDays(new Date(), thresholds.workSchedule),
+          lte: addDays(new Date(), finalDeliveryThresholds.workSchedule),
           gte: subDays(new Date(), 1),
         },
       },
@@ -270,7 +286,10 @@ async function fetchContractsWithThresholds(
         if (!contract.workScheduleEnd) return false;
 
         return compareToToday(
-          subDays(contract.workScheduleEnd, thresholds.workSchedule)
+          subDays(
+            contract.workScheduleEnd,
+            finalDeliveryThresholds.workSchedule
+          )
         );
       }
     ),
@@ -321,32 +340,31 @@ async function fetchAPGWithThresholds(office: Office, settings: Settings) {
     return apg.filter(filter);
   };
 
-  const thresholds = {
-    eot: settings.contractorThreshold + 1,
-    bank: settings.bankThreshold + 1,
-  };
-
   let [apgForContractorBucket, apgForBankBucket] = await Promise.all([
     findAPG(
       {
         completionDate: {
-          lte: addDays(new Date(), thresholds.eot),
+          lte: addDays(new Date(), settings.reminderApgThreshold + 1),
           gte: subDays(new Date(), 1),
         },
       },
       (apg) => {
-        return compareToToday(subDays(apg.completionDate, thresholds.eot));
+        return compareToToday(
+          subDays(apg.completionDate, settings.reminderApgThreshold + 1)
+        );
       }
     ),
     findAPG(
       {
         completionDate: {
-          lte: addDays(new Date(), thresholds.bank),
+          lte: addDays(new Date(), settings.finalDeliveryApgThreshold + 1),
           gte: subDays(new Date(), 1),
         },
       },
       (apg) => {
-        return compareToToday(subDays(apg.completionDate, thresholds.bank));
+        return compareToToday(
+          subDays(apg.completionDate, settings.finalDeliveryApgThreshold + 1)
+        );
       }
     ),
   ]);
