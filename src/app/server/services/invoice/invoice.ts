@@ -48,7 +48,7 @@ async function createInvoice(props: CreateInvoiceProps) {
         },
       },
       orderBy: {
-        updatedAt: 'desc',
+        createdAt: 'desc',
       },
       select: {
         trackableId: true,
@@ -56,10 +56,22 @@ async function createInvoice(props: CreateInvoiceProps) {
     });
 
     return db.invoice.create({
+      select: {
+        id: true,
+        trackableId: true,
+      },
       data: {
         trackableId: latestTrackableId ? latestTrackableId.trackableId + 1 : 1,
-        contractId: props.contractId,
-        officeId: props.officeId,
+        contract: {
+          connect: {
+            id: props.contractId,
+          },
+        },
+        office: {
+          connect: {
+            id: props.officeId,
+          },
+        },
       },
     });
   } finally {

@@ -27,5 +27,12 @@ export async function sendMail(props: SendMailProps) {
     from,
     to,
     subject,
+    attachments: [
+      {
+        filename: 'IDO_Notice.pdf',
+        contentType: 'application/pdf',
+        content: Buffer.from(''),
+      },
+    ],
   });
 }

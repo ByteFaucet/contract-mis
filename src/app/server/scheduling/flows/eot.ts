@@ -1,0 +1,124 @@
+import { Contract, Office, Settings } from '@prisma/client';
+import { differenceInDays } from 'date-fns';
+import { createInvoice } from '~/server/services/invoice';
+import { createFlowExceutor } from '../core';
+import { generatedHtmlToPdf } from '../generators/pdf';
+import { createEmailSender, createSMSSender } from '../sender';
+import { getEmailTemplateProps } from '../utils';
+
+// (renderers)
+const reminderSMSRenderer = createFlowExceutor({
+  flow: 'eot',
+  output: 'sms',
+  to: 'contractor',
+});
+const reminderEmailRenderer = createFlowExceutor({
+  flow: 'eot',
+  output: 'email',
+  to: 'contractor',
+});
+const finalDeliverySMSRenderer = reminderSMSRenderer;
+const finalDeliveryEmailRenderer = createFlowExceutor({
+  flow: 'eot',
+  output: 'email',
+  to: 'bank',
+});
+
+// (transports)
+const smsTransport = createSMSSender({
+  errorMessage: '(failure): error sending contractor sms eot',
+  flow: 'END_OF_TIME',
+});
+const emailTransport = createEmailSender({
+  errorMessage: '(failure): error sending email to contractor eot',
+  flow: 'END_OF_TIME',
+});
+
+async function reminderEotFlow(
+  contract: Contract,
+  office: Office & { settings: Settings }
+) {
+  // 1. ask for the invoice
+  const invoice = await createInvoice({
+    contractId: contract.id,
+    officeId: office.id,
+  });
+
+  // 2. create renderers for sms and email
+  const [smsTemplate, emailTemplate] = await Promise.all([
+    reminderSMSRenderer({
+      projectName: contract.projectName,
+      contractNo: contract.contractNo,
+      remainingDays: differenceInDays(
+        new Date(contract.intendedCompletionDate),
+        new Date()
+      ),
+    }),
+    reminderEmailRenderer(
+      getEmailTemplateProps({
+        invoiceNo: String(invoice.trackableId),
+        office,
+        contract,
+      })
+    ),
+  ]);
+
+  // 3. transport the notifications through sms and email
+
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (contract.contractorEmail) {
+    emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: contract.contractorEmail,
+      cc: office.keyPersonEmails,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+}
+async function finalDeliveryEotFlow(
+  contract: Contract,
+  office: Office & { settings: Settings }
+) {
+  // 1. ask for the invoice
+  const invoice = await createInvoice({
+    contractId: contract.id,
+    officeId: office.id,
+  });
+
+  // 2. create renderers for sms and email
+  const [smsTemplate, emailTemplate] = await Promise.all([
+    finalDeliverySMSRenderer({
+      projectName: contract.projectName,
+      contractNo: contract.contractNo,
+      remainingDays: differenceInDays(
+        new Date(contract.intendedCompletionDate),
+        new Date()
+      ),
+    }),
+    finalDeliveryEmailRenderer(
+      getEmailTemplateProps({
+        invoiceNo: String(invoice.trackableId),
+        office,
+        contract,
+      })
+    ),
+  ]);
+
+  // 3. transport the notifications through sms and email
+}
+
+export { reminderEotFlow, finalDeliveryEotFlow };

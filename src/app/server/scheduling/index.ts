@@ -9,73 +9,32 @@ import { addDays, subDays } from 'date-fns';
 import { db } from '~/server/db/index.server';
 import { chunk } from 'lodash';
 import * as EXEC_FLOW from './flows';
+import { withServerEvent } from './utils';
+
+type OfficeBuckets = {
+  id: string;
+  office: Office;
+  settings: Settings;
+  buckets: {
+    eotContractorBucket: Contract[];
+    pbgContractorBucket: Contract[];
+    insuranceContractorBucket: Contract[];
+    workScheduleContractorBucket: Contract[];
+    insuranceFinalBucket: Contract[];
+    laborInsuraceContractorBucket: Contract[];
+    laborInsuranceFinalBucket: Contract[];
+    pbgBankBucket: Contract[];
+    workScheduleBankBucket: Contract[];
+  };
+  apgBuckets: {
+    apgForContractorBucket: (AdvancedPaymentGuarantee & {
+      contract: Contract;
+    })[];
+    apgForBankBucket: (AdvancedPaymentGuarantee & { contract: Contract })[];
+  };
+};
 
 export const CORN_ID = 'contract-mis-cron';
-
-async function withServerEvent() {
-  let { id } = await db.serverEvents.create({
-    data: {},
-  });
-
-  async function serverEventsUpdater(data: Prisma.ServerEventsUpdateInput) {
-    return await db.serverEvents.update({
-      where: {
-        id,
-      },
-      data,
-    });
-  }
-
-  return {
-    setOfficeEvents: async (total: number) => {
-      serverEventsUpdater({
-        totalOfficeEvents: total,
-      });
-    },
-    setContractEvents: async (total: number) => {
-      serverEventsUpdater({
-        totalContractEvents: total,
-      });
-    },
-    setSuccessEvents: async (total: number) => {
-      serverEventsUpdater({
-        totalSuccessEvents: total,
-      });
-    },
-    setFailedEvents: async (total: number) => {
-      serverEventsUpdater({
-        totalFailedEvents: total,
-      });
-    },
-    setPendingEvents: async (total: number) => {
-      serverEventsUpdater({
-        totalPendingEvents: total,
-      });
-    },
-    setSMSEvents: async (total: number) => {
-      serverEventsUpdater({
-        totalSMSEvents: total,
-      });
-    },
-    setEmailEvents: async (total: number) => {
-      serverEventsUpdater({
-        totalEmailEvents: total,
-      });
-    },
-
-    fetch: async () => {
-      return await db.serverEvents.findUnique({
-        where: { id },
-      });
-    },
-
-    clean: async () => {
-      return await db.serverEvents.delete({
-        where: { id },
-      });
-    },
-  };
-}
 
 function compareToToday(endDate: Date): boolean {
   let today = new Date();
@@ -375,51 +334,39 @@ async function fetchAPGWithThresholds(office: Office, settings: Settings) {
   };
 }
 
-type OfficeBuckets = {
-  id: string;
-  office: Office;
-  settings: Settings;
-  buckets: {
-    eotContractorBucket: Contract[];
-    pbgContractorBucket: Contract[];
-    insuranceContractorBucket: Contract[];
-    workScheduleContractorBucket: Contract[];
-    insuranceFinalBucket: Contract[];
-    laborInsuraceContractorBucket: Contract[];
-    laborInsuranceFinalBucket: Contract[];
-    pbgBankBucket: Contract[];
-    workScheduleBankBucket: Contract[];
-  };
-  apgBuckets: {
-    apgForContractorBucket: AdvancedPaymentGuarantee[];
-    apgForBankBucket: AdvancedPaymentGuarantee[];
-  };
-};
-
-let BUCKET_TO_FLOWS = {
+let BUCKET_TO_FLOWS: Record<
+  string,
+  (
+    contract: Contract,
+    office: Office & { settings: Settings },
+    apg: (AdvancedPaymentGuarantee & { contract: Contract }) | null
+  ) => Promise<void>
+> = {
   // eot
-  eotContractorBucket: EXEC_FLOW.eotContractorFlow,
+  eotContractorBucket: EXEC_FLOW.reminderEotFlow,
 
   // pbg
-  pbgContractorBucket: EXEC_FLOW.pbgContractorFlow,
-  pbgBankBucket: EXEC_FLOW.pbgBankFlow,
+  pbgContractorBucket: EXEC_FLOW.reminderPbgFlow,
+  pbgBankBucket: EXEC_FLOW.finalDeliveryPbgFlow,
 
   // insurance
-  insuranceContractorBucket: EXEC_FLOW.insuranceContractorFlow,
-  insuranceFinalBucket: EXEC_FLOW.insuranceFinalFlow,
+  insuranceContractorBucket: EXEC_FLOW.reminderInsuranceFlow,
+  insuranceFinalBucket: EXEC_FLOW.finalDeliveryInsuranceFlow,
 
   // labor
-  laborInsuraceContractorBucket: EXEC_FLOW.laborInsuranceContractorFlow,
-  laborInsuranceFinalBucket: EXEC_FLOW.laborInsuranceFinalFlow,
+  laborInsuraceContractorBucket: EXEC_FLOW.reminderLaborInsuranceFlow,
+  laborInsuranceFinalBucket: EXEC_FLOW.finalDeliveryLaborInsuranceFlow,
 
   // work schedule
-  workScheduleContractorBucket: EXEC_FLOW.workScheduleContractorFlow,
-  workScheduleBankBucket: EXEC_FLOW.workScheduleBankFlow,
+  workScheduleContractorBucket: EXEC_FLOW.reminderWorkScheduleFlow,
+  workScheduleBankBucket: EXEC_FLOW.finalDeliveryWorkScheduleFlow,
 
   // apg
-  apgForContractorBucket: EXEC_FLOW.apgContractorFlow,
-  apgForBankBucket: EXEC_FLOW.apgBankFlow,
+  apgForContractorBucket: EXEC_FLOW.reminderApgFlow,
+  apgForBankBucket: EXEC_FLOW.finalDeliveryApgFlow,
 };
+
+type Buckets = keyof typeof BUCKET_TO_FLOWS;
 
 async function automaticNofiticationSystem() {
   // create an entry on the event to
@@ -514,16 +461,19 @@ async function automaticNofiticationSystem() {
           Object.entries(chunk.buckets).map(async ([bucketName, contracts]) => {
             if (!contracts || contracts.length === 0) return;
 
-            // @ts-ignore
-            let flowExecutor = BUCKET_TO_FLOWS?.[bucketName];
+            let flowExecutor = BUCKET_TO_FLOWS?.[bucketName as Buckets];
             if (!flowExecutor) return;
             await Promise.all(
               contracts.map(
                 async (contract) =>
-                  await flowExecutor(contract, {
-                    ...chunk.office,
-                    settings: chunk.settings,
-                  })
+                  await flowExecutor(
+                    contract,
+                    {
+                      ...chunk.office,
+                      settings: chunk.settings,
+                    },
+                    null
+                  )
               )
             );
           })
@@ -534,16 +484,19 @@ async function automaticNofiticationSystem() {
           Object.entries(chunk.apgBuckets).map(async ([bucketName, apgs]) => {
             if (!apgs || apgs.length === 0) return;
 
-            // @ts-ignore
-            let flowExecutor = BUCKET_TO_FLOWS?.[bucketName];
+            let flowExecutor = BUCKET_TO_FLOWS?.[bucketName as Buckets];
             if (!flowExecutor) return;
             await Promise.all(
               apgs.map(
                 async (apg) =>
-                  await flowExecutor(apg, {
-                    ...chunk.office,
-                    settings: chunk.settings,
-                  })
+                  await flowExecutor(
+                    apg.contract,
+                    {
+                      ...chunk.office,
+                      settings: chunk.settings,
+                    },
+                    apg
+                  )
               )
             );
           })

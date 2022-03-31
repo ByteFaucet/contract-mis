@@ -1,0 +1,184 @@
+import { Contract, Office, Settings } from '@prisma/client';
+import { differenceInDays } from 'date-fns';
+import { createInvoice } from '~/server/services/invoice';
+import { createFlowExceutor } from '../core';
+import { createEmailSender, createSMSSender } from '../sender';
+import { getEmailTemplateProps } from '../utils';
+
+// (renderers)
+const reminderSMSRenderer = createFlowExceutor({
+  flow: 'insurance',
+  output: 'sms',
+  to: 'contractor',
+});
+const reminderEmailRenderer = createFlowExceutor({
+  flow: 'insurance',
+  output: 'email',
+  to: 'contractor',
+});
+const finalDeliverySMSRenderer = reminderSMSRenderer;
+const finalDeliveryEmailRenderer = createFlowExceutor({
+  flow: 'insurance',
+  output: 'email',
+  to: 'insurance',
+});
+
+// labor insurance renderers
+const reminderLaborEmailRenderer = createFlowExceutor({
+  flow: 'laborInsurance',
+  output: 'email',
+  to: 'contractor',
+});
+const finalDeliveryLaborEmailRenderer = createFlowExceutor({
+  flow: 'laborInsurance',
+  output: 'email',
+  to: 'insurance',
+});
+
+// (transports)
+const smsTransport = createSMSSender({
+  errorMessage: '(failure): error sending contractor sms insurance',
+  flow: 'INSURANCE',
+});
+const emailTransport = createEmailSender({
+  errorMessage: '(failure): error sending email to contractor insurance',
+  flow: 'INSURANCE',
+});
+
+async function reminderInsuranceFlow(
+  contract: Contract,
+  office: Office & { settings: Settings }
+) {
+  // 1. ask for the invoice
+  const invoice = await createInvoice({
+    contractId: contract.id,
+    officeId: office.id,
+  });
+
+  // 2. create renderers for sms and email
+  const [smsTemplate, emailTemplate] = await Promise.all([
+    reminderSMSRenderer({
+      for: 'Equipment',
+      projectName: contract.projectName,
+      insuranceNo: contract.contractInsuranceNo,
+      remainingDays: differenceInDays(
+        new Date(contract.contractInsuranceCompletionDate!),
+        new Date()
+      ),
+    }),
+    reminderEmailRenderer(
+      getEmailTemplateProps({
+        invoiceNo: String(invoice.trackableId),
+        office,
+        contract,
+      })
+    ),
+  ]);
+
+  // 3. transport the notifications through sms and email
+}
+async function finalDeliveryInsuranceFlow(
+  contract: Contract,
+  office: Office & { settings: Settings }
+) {
+  // 1. ask for the invoice
+  const invoice = await createInvoice({
+    contractId: contract.id,
+    officeId: office.id,
+  });
+
+  // 2. create renderers for sms and email
+  const [smsTemplate, emailTemplate] = await Promise.all([
+    finalDeliverySMSRenderer({
+      for: 'Equipment',
+      projectName: contract.projectName,
+      insuranceNo: contract.contractInsuranceNo,
+      remainingDays: differenceInDays(
+        new Date(contract.contractInsuranceCompletionDate!),
+        new Date()
+      ),
+    }),
+    finalDeliveryEmailRenderer(
+      getEmailTemplateProps({
+        invoiceNo: String(invoice.trackableId),
+        office,
+        contract,
+      })
+    ),
+  ]);
+
+  // 3. transport the notifications through sms and email
+}
+
+// (labor: insurance)
+async function reminderLaborInsuranceFlow(
+  contract: Contract,
+  office: Office & { settings: Settings }
+) {
+  // 1. ask for the invoice
+  const invoice = await createInvoice({
+    contractId: contract.id,
+    officeId: office.id,
+  });
+
+  // 2. create renderers for sms and email
+  const [smsTemplate, emailTemplate] = await Promise.all([
+    reminderSMSRenderer({
+      for: 'Labor',
+      projectName: contract.projectName,
+      insuranceNo: contract.contractInsuranceNo,
+      remainingDays: differenceInDays(
+        new Date(contract.contractInsuranceCompletionDate!),
+        new Date()
+      ),
+    }),
+    reminderLaborEmailRenderer(
+      getEmailTemplateProps({
+        invoiceNo: String(invoice.trackableId),
+        office,
+        contract,
+      })
+    ),
+  ]);
+
+  // 3. transport the notifications through sms and email
+}
+async function finalDeliveryLaborInsuranceFlow(
+  contract: Contract,
+  office: Office & { settings: Settings }
+) {
+  // 1. ask for the invoice
+  const invoice = await createInvoice({
+    contractId: contract.id,
+    officeId: office.id,
+  });
+
+  // 2. create renderers for sms and email
+  const [smsTemplate, emailTemplate] = await Promise.all([
+    finalDeliverySMSRenderer({
+      for: 'Labor',
+      projectName: contract.projectName,
+      insuranceNo: contract.contractInsuranceNo,
+      remainingDays: differenceInDays(
+        new Date(contract.contractInsuranceCompletionDate!),
+        new Date()
+      ),
+    }),
+    finalDeliveryLaborEmailRenderer(
+      getEmailTemplateProps({
+        invoiceNo: String(invoice.trackableId),
+        office,
+        contract,
+      })
+    ),
+  ]);
+
+  // 3. transport the notifications through sms and email
+}
+
+export {
+  reminderInsuranceFlow,
+  finalDeliveryInsuranceFlow,
+  reminderLaborInsuranceFlow,
+  finalDeliveryLaborInsuranceFlow,
+};

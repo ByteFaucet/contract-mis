@@ -1,0 +1,110 @@
+import {
+  AdvancedPaymentGuarantee,
+  Contract,
+  Office,
+  Settings,
+} from '@prisma/client';
+import { differenceInDays } from 'date-fns';
+import invariant from 'tiny-invariant';
+import { createInvoice } from '~/server/services/invoice';
+import { createFlowExceutor } from '../core';
+import { createEmailSender, createSMSSender } from '../sender';
+import { getEmailTemplateProps } from '../utils';
+
+// (renderers)
+const reminderSMSRenderer = createFlowExceutor({
+  flow: 'apg',
+  output: 'sms',
+  to: 'contractor',
+});
+const reminderEmailRenderer = createFlowExceutor({
+  flow: 'apg',
+  output: 'email',
+  to: 'contractor',
+});
+const finalDeliverySMSRenderer = reminderSMSRenderer;
+const finalDeliveryEmailRenderer = createFlowExceutor({
+  flow: 'apg',
+  output: 'email',
+  to: 'bank',
+});
+
+// (transports)
+const smsTransport = createSMSSender({
+  errorMessage: '(failure): error sending contractor sms apg',
+  flow: 'END_OF_TIME',
+});
+const emailTransport = createEmailSender({
+  errorMessage: '(failure): error sending email to contractor apg',
+  flow: 'END_OF_TIME',
+});
+
+async function reminderApgFlow(
+  contract: Contract,
+  office: Office & { settings: Settings },
+  apg: (AdvancedPaymentGuarantee & { contract: Contract }) | null
+) {
+  if (!apg) {
+    console.log("(error): APG wasn't provided for apg flow");
+    return;
+  }
+
+  // 1. ask for the invoice
+  const invoice = await createInvoice({
+    contractId: contract.id,
+    officeId: office.id,
+  });
+
+  // 2. create renderers for sms and email
+  const [smsTemplate, emailTemplate] = await Promise.all([
+    reminderSMSRenderer({
+      projectName: contract.projectName,
+      no: apg.no,
+      remainingDays: differenceInDays(new Date(apg.completionDate), new Date()),
+    }),
+    reminderEmailRenderer(
+      getEmailTemplateProps({
+        invoiceNo: String(invoice.trackableId),
+        office,
+        contract,
+      })
+    ),
+  ]);
+
+  // 3. transport the notifications through sms and email
+}
+async function finalDeliveryApgFlow(
+  contract: Contract,
+  office: Office & { settings: Settings },
+  apg: (AdvancedPaymentGuarantee & { contract: Contract }) | null
+) {
+  if (!apg) {
+    console.log("(error): APG wasn't provided for apg flow");
+    return;
+  }
+  // 1. ask for the invoice
+  const invoice = await createInvoice({
+    contractId: contract.id,
+    officeId: office.id,
+  });
+
+  // 2. create renderers for sms and email
+  const [smsTemplate, emailTemplate] = await Promise.all([
+    finalDeliverySMSRenderer({
+      projectName: contract.projectName,
+      no: apg.no,
+      remainingDays: differenceInDays(new Date(apg.completionDate), new Date()),
+    }),
+    finalDeliveryEmailRenderer(
+      getEmailTemplateProps({
+        invoiceNo: String(invoice.trackableId),
+        office,
+        contract,
+      })
+    ),
+  ]);
+
+  // 3. transport the notifications through sms and email
+}
+
+export { reminderApgFlow, finalDeliveryApgFlow };

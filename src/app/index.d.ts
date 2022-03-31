@@ -60,7 +60,13 @@ type TContractDetails = TContract & {
 };
 // #endregion
 
-type TFlow = 'apg' | 'pbg' | 'eot' | 'insurance' | 'workSchedule';
+type TFlow =
+  | 'apg'
+  | 'pbg'
+  | 'eot'
+  | 'insurance'
+  | 'workSchedule'
+  | 'laborInsurance';
 type TOutput = 'email' | 'sms';
 type TFlowStatus = 'on time' | 'about to expire' | 'expired';
 type TContractStatus = 'project closed' | 'project opened';

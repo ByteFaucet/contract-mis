@@ -1,6 +1,6 @@
-import { BusinessFlow, EventType, TemplateType } from '@prisma/client';
-import { db } from '~/server/db/index.server';
+import { BusinessFlow, EventType } from '@prisma/client';
 import * as Transport from './transports';
+import { withEvent } from './utils';
 
 type TransportFlowProps = {
   officeId: string;
@@ -9,58 +9,16 @@ type TransportFlowProps = {
   to: string;
   cc?: string | null;
   eventType?: EventType;
+  invoiceId?: string;
 };
+
 type SenderProps = {
   flow: BusinessFlow;
   errorMessage: string;
 };
 
-async function withEvent(
-  props: TransportFlowProps & { flow: BusinessFlow; templateType: TemplateType }
-) {
-  let eventType = props.eventType ?? 'AUTOMATIC';
-
-  let { id } = await db.events.create({
-    data: {
-      office: {
-        connect: {
-          id: props.officeId,
-        },
-      },
-      flow: props.flow,
-      sentTemplate: props.raw,
-      to: [props.to, ...(props?.cc?.split(',') ?? [])].join(';'),
-      templateType: props.templateType,
-      status: 'PENDING',
-      type: eventType,
-    },
-  });
-
-  return {
-    delivered: async () => {
-      await db.events.update({
-        where: {
-          id,
-        },
-        data: {
-          status: 'DELIVERED',
-        },
-      });
-    },
-    failed: async () => {
-      await db.events.update({
-        where: {
-          id,
-        },
-        data: {
-          status: 'FAILED',
-        },
-      });
-    },
-  };
-}
-
-function createSMSSender(smsSenderProps: SenderProps) {
+export function createSMSSender(smsSenderProps: SenderProps) {
+  1;
   return async (props: TransportFlowProps) => {
     let event = await withEvent({
       ...props,
@@ -89,7 +47,7 @@ function createSMSSender(smsSenderProps: SenderProps) {
   };
 }
 
-function createEmailSender(emailSenderProps: SenderProps) {
+export function createEmailSender(emailSenderProps: SenderProps) {
   return async (props: TransportFlowProps) => {
     let event = await withEvent({
       ...props,
@@ -114,62 +72,3 @@ function createEmailSender(emailSenderProps: SenderProps) {
     }
   };
 }
-
-const sendSMSContractorEot = createSMSSender({
-  flow: 'END_OF_TIME',
-  errorMessage: '(failure): error sending contractor sms eot',
-});
-
-const sendSMSContractorPbg = createSMSSender({
-  flow: 'PERFORMANCE_BANK_GUARANTEE',
-  errorMessage: '(failure): error sending contractor sms pbg',
-});
-
-const sendSMSContractorApg = createSMSSender({
-  flow: 'ADVANCED_PAYMENT_GUARANTEE',
-  errorMessage: '(failure): error sending contractor sms apg',
-});
-
-const sendSMSContractorInsurance = createSMSSender({
-  flow: 'INSURANCE',
-  errorMessage: '(failure): error sending contractor sms insurance',
-});
-
-const sendSMSContractorworkSchedule = createSMSSender({
-  flow: 'WORK_SCHEDULE',
-  errorMessage: '(failure): error sending contractor sms insurance',
-});
-
-const sendEmailContractorEot = createEmailSender({
-  errorMessage: '(failure): error sending email to contractor eot',
-  flow: 'END_OF_TIME',
-});
-const sendEmailContractorPbg = createEmailSender({
-  errorMessage: '(failure): error sending email to contractor pbg',
-  flow: 'PERFORMANCE_BANK_GUARANTEE',
-});
-const sendEmailBankPbg = createEmailSender({
-  errorMessage: '(failure): error sending email to bank pbg',
-  flow: 'PERFORMANCE_BANK_GUARANTEE',
-});
-const sendEmailContractorApg = createEmailSender({
-  errorMessage: '(failure): error sending email to contractor apg',
-  flow: 'ADVANCED_PAYMENT_GUARANTEE',
-});
-const sendEmailBankApg = createEmailSender({
-  errorMessage: '(failure): error sending email to bank apg',
-  flow: 'ADVANCED_PAYMENT_GUARANTEE',
-});
-
-export {
-  sendSMSContractorEot,
-  sendSMSContractorPbg,
-  sendSMSContractorApg,
-  sendSMSContractorInsurance,
-  sendSMSContractorworkSchedule,
-  sendEmailContractorEot,
-  sendEmailContractorPbg,
-  sendEmailBankPbg,
-  sendEmailContractorApg,
-  sendEmailBankApg,
-};

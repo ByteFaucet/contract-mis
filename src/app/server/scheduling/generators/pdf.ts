@@ -69,6 +69,7 @@ async function createRenderable<
   ) =>
     complier({
       emblem: CONFIG.EMBLEM_URL,
+      officeEmail: office?.officeEmail,
       officeStamp: type === 'contractor' ? office?.officeStamp : undefined,
       province: office?.province ?? '.....................',
       district: office?.district ?? '.....................',
