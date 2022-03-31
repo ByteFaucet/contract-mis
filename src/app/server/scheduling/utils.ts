@@ -70,7 +70,9 @@ function getEmailTemplateProps({
     contractNo: handleEmptyStates(contract?.contractNo),
     no: handleEmptyStates(apg?.no),
     bankName: handleEmptyStates(apg?.bankName),
-    chanaNo: handleEmptyStates(invoiceNo),
+    chanaNo: invoiceNo
+      ? handleEmptyStates(toNepaliNumberString(invoiceNo))
+      : '',
     downloadTitle: emailPdfTitle(),
     insuranceCompanyName: handleEmptyStates(
       contract?.contractInsuranceCompanyName

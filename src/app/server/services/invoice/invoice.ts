@@ -1,6 +1,7 @@
 import { Prisma } from '@prisma/client';
 import NepaliDate from 'nepali-date-converter';
 import { db } from '~/server/db/index.server';
+import { withPagination } from '../contracts/utils';
 import { createInvoiceMutex } from './mutex';
 
 interface CreateInvoiceProps {
@@ -55,7 +56,7 @@ async function createInvoice(props: CreateInvoiceProps) {
       },
     });
 
-    return db.invoice.create({
+    return await db.invoice.create({
       select: {
         id: true,
         trackableId: true,
@@ -118,9 +119,13 @@ async function findManyInvoice(
   try {
     return (
       await db.invoice.findMany({
+        ...withPagination({ total: props?.total, page: props?.page }),
         where: {
           officeId,
           ...(await withFilter(officeId, props)),
+        },
+        orderBy: {
+          createdAt: 'desc',
         },
         select: {
           id: true,

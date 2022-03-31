@@ -56,8 +56,6 @@ export function createEmailSender(emailSenderProps: SenderProps) {
     });
 
     try {
-      // (todo): Add different flow with attachment sending email
-      // also need cc functionality
       await Transport.sendMail({
         from: '<idoalerts@noreplay.io>',
         subject: 'IDO Office Contract Alert',

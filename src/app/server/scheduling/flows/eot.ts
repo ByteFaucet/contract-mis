@@ -18,11 +18,7 @@ const reminderEmailRenderer = createFlowExceutor({
   to: 'contractor',
 });
 const finalDeliverySMSRenderer = reminderSMSRenderer;
-const finalDeliveryEmailRenderer = createFlowExceutor({
-  flow: 'eot',
-  output: 'email',
-  to: 'bank',
-});
+const finalDeliveryEmailRenderer = reminderEmailRenderer;
 
 // (transports)
 const smsTransport = createSMSSender({

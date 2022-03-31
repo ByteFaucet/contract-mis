@@ -40,14 +40,11 @@ type SearchParamsProps = {
   total?: string;
   page?: string;
   search?: string;
-  flow?: Exclude<TFlow, 'eot'>;
-  global?: TContractStatus;
-  status?: TFlowStatus;
 };
 
 export const loader: LoaderFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
-    let { total, page, search, flow, global, status } = Object.fromEntries(
+    let { total, page, search } = Object.fromEntries(
       new URL(request.url).searchParams
     ) as SearchParamsProps;
 
@@ -103,8 +100,6 @@ function InvoiceNoRow({ row }: any) {
 
 export default function ContractsLayout() {
   const { invoices, totalCount } = useLoaderData<LoaderData>();
-
-  console.log({ invoices, totalCount });
 
   const submit = useSubmit();
 

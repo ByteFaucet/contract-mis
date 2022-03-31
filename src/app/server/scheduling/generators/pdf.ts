@@ -20,9 +20,8 @@ async function generatedHtmlToPdf({ html }: { html: string }): Promise<Buffer> {
   }
 
   let page = await browser.newPage();
-
-  await page.goto(`data:text/html,${html}`, {
-    waitUntil: 'networkidle0',
+  await page.setContent(html, {
+    waitUntil: ['domcontentloaded', 'networkidle0', 'load'],
     timeout: 0,
   });
   await page.emulateMediaType('screen');

@@ -24,7 +24,7 @@
     "serve": "cross-env NODE_ENV=production node ./build/index.js",
     "db:staging:push": "dotenv -e .env.staging npx prisma migrate reset",
     "full:reset": "yarn && yarn migrate:reset && yarn build",
-    "run:scheduler": "cross-env MOCK=enabled node -r esbuild-register ./src/server/scheduling/index.ts"
+    "run:scheduler": "cross-env MOCK=enabled node -r esbuild-register ./src/app/server/scheduling/index.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^2.8.5",

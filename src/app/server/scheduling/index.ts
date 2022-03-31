@@ -17,6 +17,7 @@ type OfficeBuckets = {
   settings: Settings;
   buckets: {
     eotContractorBucket: Contract[];
+    eotContractorFinalBucket: Contract[];
     pbgContractorBucket: Contract[];
     insuranceContractorBucket: Contract[];
     workScheduleContractorBucket: Contract[];
@@ -85,6 +86,7 @@ async function fetchContractsWithThresholds(
   let [
     // eot
     eotContractsForContractor,
+    eotContractsForExpiry,
     // pbg
     pbgContractsForContractor,
     pbgContractsForBank,
@@ -109,6 +111,19 @@ async function fetchContractsWithThresholds(
       (contract) => {
         return compareToToday(
           subDays(contract.intendedCompletionDate, reminderThresholds.eot)
+        );
+      }
+    ),
+    findContracts(
+      {
+        intendedCompletionDate: {
+          lte: addDays(new Date(), finalDeliveryThresholds.eot),
+          gte: subDays(new Date(), 1),
+        },
+      },
+      (contract) => {
+        return compareToToday(
+          subDays(contract.intendedCompletionDate, finalDeliveryThresholds.eot)
         );
       }
     ),
@@ -257,6 +272,7 @@ async function fetchContractsWithThresholds(
   return {
     // eot
     eotContractorBucket: eotContractsForContractor,
+    eotContractorFinalBucket: eotContractsForExpiry,
 
     // pbg
     pbgContractorBucket: pbgContractsForContractor,
@@ -344,7 +360,7 @@ let BUCKET_TO_FLOWS: Record<
 > = {
   // eot
   eotContractorBucket: EXEC_FLOW.reminderEotFlow,
-
+  eotContractorFinalBucket: EXEC_FLOW.finalDeliveryEotFlow,
   // pbg
   pbgContractorBucket: EXEC_FLOW.reminderPbgFlow,
   pbgBankBucket: EXEC_FLOW.finalDeliveryPbgFlow,
@@ -389,6 +405,7 @@ async function automaticNofiticationSystem() {
   for (let office of allOfficeWithSettings) {
     let {
       eotContractorBucket,
+      eotContractorFinalBucket,
       insuranceContractorBucket,
       pbgContractorBucket,
       workScheduleContractorBucket,
@@ -415,6 +432,7 @@ async function automaticNofiticationSystem() {
       workScheduleBankBucket,
       apgForBankBucket,
       apgForContractorBucket,
+      eotContractorFinalBucket,
     ].reduce((acc, total) => acc + total.length, 0);
 
     // we can skip add these data in memory because these office don't have anything
@@ -430,6 +448,7 @@ async function automaticNofiticationSystem() {
         settings: office.settings,
         buckets: {
           eotContractorBucket,
+          eotContractorFinalBucket,
           insuranceContractorBucket,
           pbgContractorBucket,
           workScheduleContractorBucket,
