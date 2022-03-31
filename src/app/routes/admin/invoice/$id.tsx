@@ -1,13 +1,23 @@
 import { useNotifications } from '@mantine/notifications';
-import { TelescopeIcon, ArrowLeftIcon } from '@primer/octicons-react';
+import {
+  TelescopeIcon,
+  ArrowLeftIcon,
+  DuplicateIcon,
+  EyeIcon,
+} from '@primer/octicons-react';
 import { CatchBoundaryComponent } from '@remix-run/react/routeModules';
-import { useEffect } from 'react';
+import clsx from 'clsx';
+import NepaliDate from 'nepali-date-converter';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   json,
   LoaderFunction,
   useCatch,
   useLoaderData,
+  useLocation,
   useNavigate,
+  useSearchParams,
+  useSubmit,
 } from 'remix';
 import { notFound } from 'remix-utils';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
@@ -15,10 +25,24 @@ import { Link } from '~/client/components/common/remix';
 import { generateEtag, notModified } from '~/client/shared/utils/etag.server';
 import { requireUser } from '~/client/shared/utils/requireUser.server';
 import { getInvoiceForId } from '~/server/services/invoice';
+import { useTable } from 'react-table';
+import { Button, Modal, Text } from '@mantine/core';
 
 export let handle = {
   title: 'चलानी नम्बेर details',
   showBack: true,
+};
+
+type Invoice = NonNullable<Awaited<ReturnType<typeof getInvoiceForId>>>;
+
+type LoaderData = {
+  invoice: Invoice;
+};
+
+type TableCell = {
+  row: {
+    original: Invoice['events'][number];
+  };
 };
 export const loader: LoaderFunction = async ({ request, params }) => {
   return requireUser(request, async ({ user }) => {
@@ -43,10 +67,208 @@ export const loader: LoaderFunction = async ({ request, params }) => {
   });
 };
 
-export default function InvoiceDetails() {
-  let loaderData = useLoaderData();
+function EventsRow({ row }: any) {
+  return (
+    <tr {...row.getRowProps()} className={clsx('px-6 py-4 text-sm ')}>
+      {row.cells.map((cell: any) => {
+        return (
+          <td {...cell.getCellProps()} className='px-3 py-4 w-48'>
+            <section className='line-clamp-2 w-full'>
+              {cell.render('Cell')}
+            </section>
+          </td>
+        );
+      })}
+    </tr>
+  );
+}
 
-  return <pre>{JSON.stringify(loaderData, null, 2)}</pre>;
+function EmailTemplateViewer({ html }: { html: string }) {
+  let iframeRef = useRef<HTMLIFrameElement | null>(null);
+  let [isViewerSeen, setViewerSeen] = useState(false);
+  let location = useLocation();
+
+  let printTemplate = () => {
+    if (!iframeRef.current) return;
+    iframeRef.current.contentWindow?.print();
+  };
+
+  return (
+    <>
+      <Button color='indigo' onClick={() => setViewerSeen(true)}>
+        View Template
+      </Button>
+
+      <Modal
+        size='xl'
+        centered={false}
+        opened={isViewerSeen}
+        className='min-h-screen'
+        onClose={() => setViewerSeen(false)}
+      >
+        <section className='grid justify-end w-full'>
+          <Button
+            leftIcon={<DuplicateIcon size={14} />}
+            className='mb-4'
+            color='indigo'
+            onClick={printTemplate}
+          >
+            Print Template
+          </Button>
+        </section>
+        <iframe
+          ref={iframeRef}
+          key={location.key}
+          srcDoc={html}
+          className='min-h-screen w-full'
+        ></iframe>
+      </Modal>
+    </>
+  );
+}
+
+function SMSTemplateViewer({ sms }: { sms: string }) {
+  let [isViewerSeen, setViewerSeen] = useState(false);
+
+  return (
+    <>
+      <Button color='indigo' onClick={() => setViewerSeen(true)}>
+        View Template
+      </Button>
+
+      <Modal
+        size='sm'
+        centered={false}
+        opened={isViewerSeen}
+        className='min-h-screen'
+        onClose={() => setViewerSeen(false)}
+      >
+        <section className='text-gray-800 font-semibold'>
+          {sms.split('\n').map((content, idex) => (
+            <p key={`${idex}-#${idex}`}>{content}</p>
+          ))}
+        </section>
+      </Modal>
+    </>
+  );
+}
+
+export default function InvoiceDetails() {
+  const { invoice } = useLoaderData<LoaderData>();
+
+  const [searchParams] = useSearchParams({
+    total: '10',
+    page: '1',
+  });
+
+  const { total, page, search } = Object.fromEntries(searchParams) as {
+    total: string;
+    page: string;
+    search?: string;
+  };
+
+  const columns = useMemo(() => {
+    let cols = [
+      {
+        Header: 'Created At',
+        id: 'createdAt',
+        Cell: ({ row }: TableCell) => {
+          const { original } = row;
+          return (
+            <p className='text-lg font-noto'>
+              {new NepaliDate(new Date(original.createdAt)).format(
+                'ddd DD, MMMM YYYY',
+                'np'
+              )}
+            </p>
+          );
+        },
+      },
+      {
+        Header: 'Delivery Method',
+        accessor: 'templateType',
+      },
+      {
+        Header: 'Type',
+        accessor: 'type',
+      },
+      {
+        Header: 'Status',
+        accessor: 'status',
+      },
+      {
+        Headers: 'Template',
+        id: 'actions',
+        Cell: ({ row }: TableCell) => {
+          let { original } = row;
+
+          switch (original.templateType) {
+            case 'EMAIL':
+              return <EmailTemplateViewer html={original.sentTemplate} />;
+            case 'SMS':
+              return <SMSTemplateViewer sms={original.sentTemplate} />;
+          }
+        },
+      },
+    ];
+
+    return cols;
+  }, [search]);
+
+  let events = invoice.events;
+
+  const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
+    // @ts-ignore
+    useTable({ columns, data: events });
+
+  return (
+    <>
+      <section></section>
+      <section>
+        <h2 className='text-lg text-center font-bold my-2'>Events</h2>
+        <section>
+          <section className='grid gap-y-4 mt-8 min-w-full'>
+            <table
+              {...getTableProps()}
+              className='w-full  divide-y divide-gray-200 border rounded border-gray-200 shadow '
+            >
+              <thead className='bg-gray-100 '>
+                {headerGroups.map((headerGroup) => (
+                  <tr {...headerGroup.getHeaderGroupProps()}>
+                    {headerGroup.headers.map((column) => (
+                      <th
+                        {...column.getHeaderProps()}
+                        className='px-4 py-4 text-left font-noto font-bold text-gray-800 capitalize m-0'
+                      >
+                        {column.render('Header')}
+                      </th>
+                    ))}
+                  </tr>
+                ))}
+              </thead>
+              <tbody
+                {...getTableBodyProps()}
+                className=' divide-y divide-gray-800'
+              >
+                {events.length ? (
+                  rows.map((row, i) => {
+                    prepareRow(row);
+                    return <EventsRow key={row.original.id} row={row} />;
+                  })
+                ) : (
+                  <tr className='w-full text-center h-48'>
+                    <td colSpan={columns.length}>
+                      <Text size='md'>No entry yet!</Text>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </section>
+        </section>
+      </section>
+    </>
+  );
 }
 
 // catch-boundary

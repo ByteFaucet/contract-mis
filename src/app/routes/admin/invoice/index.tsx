@@ -31,27 +31,17 @@ import { countInvoice, findManyInvoice } from '~/server/services/index.server';
 import { generateEtag } from '~/shared/utils/etag.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
-type Invoice = Awaited<ReturnType<typeof findManyInvoice>>;
+type Invoice = NonNullable<Awaited<ReturnType<typeof findManyInvoice>>>[number];
 
 type LoaderData = {
-  invoices: Invoice;
+  invoices: Invoice[];
   count: number;
   totalCount: number;
 };
 
 type TableCell = {
   row: {
-    original: {
-      fiscalYear: string;
-      flow: BusinessFlow;
-      id: string;
-      createdAt: Date;
-      trackableId: number;
-      contract: {
-        id: string;
-        contractNo: string;
-      };
-    };
+    original: Invoice;
   };
 };
 
