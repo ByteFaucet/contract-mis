@@ -1,15 +1,15 @@
 import { Mutex } from 'async-mutex';
 
-let refNoMutex: Mutex;
+let createInvoiceMutex: Mutex;
 
 declare global {
-  var __refMutex: Mutex | undefined;
+  var __createInvoiceMutex: Mutex | undefined;
 }
 
-if (!global.__refMutex) {
-  global.__refMutex = new Mutex();
+if (!global.__createInvoiceMutex) {
+  global.__createInvoiceMutex = new Mutex();
 }
 
-refNoMutex = global.__refMutex;
+createInvoiceMutex = global.__createInvoiceMutex;
 
-export { refNoMutex };
+export { createInvoiceMutex };

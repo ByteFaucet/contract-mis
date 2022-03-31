@@ -1,9 +1,9 @@
 import { Prisma } from '@prisma/client';
 import NepaliDate from 'nepali-date-converter';
 import { db } from '~/server/db/index.server';
-import { refNoMutex } from './mutex';
+import { createInvoiceMutex } from './mutex';
 
-interface CreateRefNoProps {
+interface CreateInvoiceProps {
   contractId: string;
   officeId: string;
 }
@@ -35,8 +35,8 @@ function getCurrentFiscalYear(date = new Date()) {
  *
  */
 
-async function createRefNo(props: CreateRefNoProps) {
-  let release = await refNoMutex.acquire();
+async function createInvoice(props: CreateInvoiceProps) {
+  let release = await createInvoiceMutex.acquire();
   try {
     let { start, end } = getCurrentFiscalYear();
     let latestTrackableId = await db.invoice.findFirst({
@@ -128,4 +128,4 @@ async function findManyInvoice(
   }
 }
 
-export { createRefNo, findManyInvoice, countInvoice };
+export { createInvoice, findManyInvoice, countInvoice };
