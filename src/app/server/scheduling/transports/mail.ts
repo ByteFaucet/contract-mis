@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import smtpTransport from 'nodemailer-smtp-transport';
+import type Mail from 'nodemailer/lib/mailer';
 import { CONFIG } from '~/shared/config';
 
 const transporter = nodemailer.createTransport(
@@ -18,21 +19,22 @@ type SendMailProps = {
   to: string;
   subject: string;
   text: string;
-  cc?: string;
+  cc?: string | null;
+  attachments: Mail.Attachment[];
 };
 
 export async function sendMail(props: SendMailProps) {
-  const { from, to, subject, text } = props;
+  const { from, to, subject, attachments } = props;
   await transporter.sendMail({
     from,
     to,
     subject,
-    attachments: [
-      {
-        filename: 'IDO_Notice.pdf',
+    cc: props?.cc?.split(',') ?? [],
+    attachments: attachments.map((attachment) => {
+      return {
         contentType: 'application/pdf',
-        content: Buffer.from(''),
-      },
-    ],
+        ...attachment,
+      };
+    }),
   });
 }

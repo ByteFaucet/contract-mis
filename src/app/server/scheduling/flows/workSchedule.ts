@@ -2,6 +2,7 @@ import { Contract, Office, Settings } from '@prisma/client';
 import { differenceInDays } from 'date-fns';
 import { createInvoice } from '~/server/services/invoice';
 import { createFlowExceutor } from '../core';
+import { generatedHtmlToPdf } from '../generators/pdf';
 import { createEmailSender, createSMSSender } from '../sender';
 import { getEmailTemplateProps } from '../utils';
 
@@ -62,6 +63,30 @@ async function reminderWorkScheduleFlow(
   ]);
 
   // 3. transport the notifications through sms and email
+
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (contract.contractorEmail) {
+    await emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: contract.contractorEmail,
+      cc: office.keyPersonEmails,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
 }
 async function finalDeliveryWorkScheduleFlow(
   contract: Contract,
@@ -92,6 +117,32 @@ async function finalDeliveryWorkScheduleFlow(
   ]);
 
   // 3. transport the notifications through sms and email
+
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (contract.workScheduleBankEmail) {
+    await emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: contract.workScheduleBankEmail,
+      cc: contract.contractorEmail
+        ? `${contract.contractorEmail},${office.keyPersonEmails}`
+        : '',
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
 }
 
 export { reminderWorkScheduleFlow, finalDeliveryWorkScheduleFlow };

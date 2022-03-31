@@ -78,7 +78,7 @@ async function reminderEotFlow(
   }
 
   if (contract.contractorEmail) {
-    emailTransport({
+    await emailTransport({
       officeId: office.id,
       raw: emailTemplate,
       template: await generatedHtmlToPdf({ html: emailTemplate }),
@@ -119,6 +119,30 @@ async function finalDeliveryEotFlow(
   ]);
 
   // 3. transport the notifications through sms and email
+
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (contract.contractorEmail) {
+    await emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: contract.contractorEmail,
+      cc: office.keyPersonEmails,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
 }
 
 export { reminderEotFlow, finalDeliveryEotFlow };

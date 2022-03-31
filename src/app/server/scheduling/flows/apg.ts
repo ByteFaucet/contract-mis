@@ -8,6 +8,7 @@ import { differenceInDays } from 'date-fns';
 import invariant from 'tiny-invariant';
 import { createInvoice } from '~/server/services/invoice';
 import { createFlowExceutor } from '../core';
+import { generatedHtmlToPdf } from '../generators/pdf';
 import { createEmailSender, createSMSSender } from '../sender';
 import { getEmailTemplateProps } from '../utils';
 
@@ -72,6 +73,29 @@ async function reminderApgFlow(
   ]);
 
   // 3. transport the notifications through sms and email
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (contract.contractorEmail) {
+    await emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: contract.contractorEmail,
+      cc: office.keyPersonEmails,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
 }
 async function finalDeliveryApgFlow(
   contract: Contract,
@@ -105,6 +129,31 @@ async function finalDeliveryApgFlow(
   ]);
 
   // 3. transport the notifications through sms and email
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (apg.bankEmail) {
+    await emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: apg.bankEmail,
+      cc: contract.contractorEmail
+        ? `${contract.contractorEmail},${office.keyPersonEmails}`
+        : '',
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
 }
 
 export { reminderApgFlow, finalDeliveryApgFlow };

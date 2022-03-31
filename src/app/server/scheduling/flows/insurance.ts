@@ -2,6 +2,7 @@ import { Contract, Office, Settings } from '@prisma/client';
 import { differenceInDays } from 'date-fns';
 import { createInvoice } from '~/server/services/invoice';
 import { createFlowExceutor } from '../core';
+import { generatedHtmlToPdf } from '../generators/pdf';
 import { createEmailSender, createSMSSender } from '../sender';
 import { getEmailTemplateProps } from '../utils';
 
@@ -76,6 +77,30 @@ async function reminderInsuranceFlow(
   ]);
 
   // 3. transport the notifications through sms and email
+
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (contract.contractorEmail) {
+    await emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: contract.contractorEmail,
+      cc: office.keyPersonEmails,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
 }
 async function finalDeliveryInsuranceFlow(
   contract: Contract,
@@ -108,6 +133,32 @@ async function finalDeliveryInsuranceFlow(
   ]);
 
   // 3. transport the notifications through sms and email
+
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (contract.contractInsuranceCompanyEmail) {
+    await emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: contract.contractInsuranceCompanyEmail,
+      cc: contract.contractorEmail
+        ? `${contract.contractorEmail},${office.keyPersonEmails}`
+        : '',
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
 }
 
 // (labor: insurance)
@@ -142,6 +193,30 @@ async function reminderLaborInsuranceFlow(
   ]);
 
   // 3. transport the notifications through sms and email
+
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (contract.contractorEmail) {
+    await emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: contract.contractorEmail,
+      cc: office.keyPersonEmails,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
 }
 async function finalDeliveryLaborInsuranceFlow(
   contract: Contract,
@@ -174,6 +249,32 @@ async function finalDeliveryLaborInsuranceFlow(
   ]);
 
   // 3. transport the notifications through sms and email
+
+  if (contract.contractorPhone) {
+    await smsTransport({
+      officeId: office.id,
+      raw: smsTemplate,
+      template: Buffer.from(smsTemplate),
+      to: contract.contractorPhone,
+      cc: office.keyPersonPhoneNumbers,
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
+
+  if (contract.laborInsuranceCompanyEmail) {
+    await emailTransport({
+      officeId: office.id,
+      raw: emailTemplate,
+      template: await generatedHtmlToPdf({ html: emailTemplate }),
+      to: contract.laborInsuranceCompanyEmail,
+      cc: contract.contractorEmail
+        ? `${contract.contractorEmail},${office.keyPersonEmails}`
+        : '',
+      eventType: 'AUTOMATIC',
+      invoiceId: invoice.id,
+    });
+  }
 }
 
 export {
