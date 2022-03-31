@@ -1,5 +1,5 @@
 import { addDays, subDays } from 'date-fns';
-import type { Prisma } from '@prisma/client';
+import type { Prisma, ProjectLife } from '@prisma/client';
 import { db } from '~/server/db/index.server';
 import { isNumber } from 'lodash';
 
@@ -17,6 +17,7 @@ type FindContractProps = {
   global?: TContractStatus;
   flow?: TFlow;
   status?: TFlowStatus;
+  projectLife?: ProjectLife;
 };
 
 function clamp(value: number | undefined, min: number, max: number) {
@@ -273,7 +274,8 @@ async function withFilter(
     eot: queries.contractsReportsQuery,
   };
   const flow = props?.flow
-    ? FLOW_TO_QUERY_MAP?.[props?.flow] ?? undefined
+    ? // @ts-ignore
+      FLOW_TO_QUERY_MAP?.[props?.flow] ?? undefined
     : undefined;
   const query = flow && props?.status ? flow?.[props?.status] ?? {} : {};
 
@@ -296,6 +298,7 @@ async function withFilter(
   return {
     ...searchParty,
     ...whereInput,
+    projectLife: props?.projectLife,
   };
 }
 

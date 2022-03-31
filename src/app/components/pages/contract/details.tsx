@@ -120,7 +120,7 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
               {advancedPaymentGuarantees?.map((apg) => {
                 let status = mapDateToStatus(
                   apg.completionDate,
-                  settings.contractorThreshold
+                  settings.reminderApgThreshold
                 );
                 return (
                   <AccordionItem

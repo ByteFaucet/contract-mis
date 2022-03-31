@@ -59,6 +59,29 @@ export function ContractCreateForm({
               type='text'
             />
             <ContentEditSection
+              name='projectLife'
+              description='Project Life'
+              errorMessage={formErrors?.projectLife}
+              control={control}
+              required
+              label='Project Life'
+              type='select'
+              selectOptions={[
+                {
+                  label: 'Undetermined',
+                  value: 'UNDETERMINED',
+                },
+                {
+                  label: 'Single Year Project',
+                  value: 'SINGLE_YEAR',
+                },
+                {
+                  label: 'Multi Year Project',
+                  value: 'MULTI_YEAR',
+                },
+              ]}
+            />
+            <ContentEditSection
               name='projectLocation'
               description='Project Location for the contract'
               errorMessage={formErrors?.projectLocation}

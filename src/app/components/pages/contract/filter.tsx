@@ -1,4 +1,5 @@
 import { Badge, Button, Modal, Select } from '@mantine/core';
+import { ProjectLife } from '@prisma/client';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { LoaderFunction, useSearchParams, useSubmit } from 'remix';
 import { filterSchema } from '~/shared/schema/contract';
@@ -34,6 +35,14 @@ type ItemProps = {
 const Item = forwardRef<HTMLDivElement, ItemProps>((props, ref) => {
   let { label, value, ...others } = props;
 
+  if (!STATUS_COLOR_MAP?.[value]) {
+    return (
+      <div ref={ref} {...others}>
+        {label}
+      </div>
+    );
+  }
+
   let { color, label: badgeLabel } = STATUS_COLOR_MAP[value];
   return (
     <div ref={ref} {...others}>
@@ -49,6 +58,7 @@ type FilterStateProps = {
   flow?: TFlow;
   status?: TFlowStatus;
   order?: TOrder;
+  projectLife?: ProjectLife;
 };
 
 export let loader: LoaderFunction = async ({ request }) => {
@@ -57,7 +67,7 @@ export let loader: LoaderFunction = async ({ request }) => {
 };
 
 function parseParamsIntoDefaults(params: URLSearchParams): FilterStateProps {
-  let { global, order, flow, status } = Object.fromEntries(
+  let { global, order, flow, status, projectLife } = Object.fromEntries(
     params
   ) as FilterStateProps;
 
@@ -76,11 +86,15 @@ function parseParamsIntoDefaults(params: URLSearchParams): FilterStateProps {
   if (!isValid(status, ['on time', 'about to expire', 'expired']))
     status = undefined;
 
+  if (!isValid(projectLife, ['MULTI_YEAR', 'UNDETERMINED', 'SINGLE_YEAR']))
+    projectLife = undefined;
+
   return {
     global,
     order,
     flow,
     status,
+    projectLife,
   } as FilterStateProps;
 }
 
@@ -177,6 +191,36 @@ export default function ContractFilterButton() {
             ]}
             label='Project Status'
             description='Select a status to filter by'
+          />
+          <Select
+            value={filterState.projectLife}
+            itemComponent={Item}
+            onChange={(value: ProjectLife) => {
+              setFilterState({
+                ...filterState,
+                projectLife: value,
+              });
+            }}
+            data={[
+              {
+                label: 'All',
+                value: '',
+              },
+              {
+                label: 'Undetermined Projects',
+                value: 'UNDETERMINED',
+              },
+              {
+                label: 'Single Year Projects',
+                value: 'SINGLE_YEAR',
+              },
+              {
+                label: 'Multi Year Projects',
+                value: 'MULTI_YEAR',
+              },
+            ]}
+            label='Project Life'
+            description='Select a project life to filter by'
           />
           {filterState.global === 'project opened' ||
           filterState.global === undefined ? (

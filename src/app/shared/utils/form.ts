@@ -69,6 +69,7 @@ function groupContractForUi({ contract }: { contract: TContractDetails }) {
     workFineAmount,
     workScheduleImage,
     contractInsuranceNo,
+    projectLife,
   } = Object.fromEntries(
     Object.entries(contract).map(([key, value]) => {
       if (value === null) return [key, undefined];
@@ -97,6 +98,7 @@ function groupContractForUi({ contract }: { contract: TContractDetails }) {
       isContractClosed,
       projectLocation,
       projectName,
+      projectLife,
     },
     insuranceAndWorkSchedule: {
       contractInsuranceAmount,

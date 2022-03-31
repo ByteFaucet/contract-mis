@@ -24,6 +24,12 @@ enum TemplateType {
   EMAIL
 }
 
+enum ProjectLife {
+  UNDETERMINED
+  MULTI_YEAR
+  SINGLE_YEAR
+}
+
 enum BusinessFlow {
   INSURANCE
   END_OF_TIME
@@ -131,11 +137,12 @@ model Contract {
   // contracts according to the excel sheet
   // contract consist of all the details surrounding
   // ABG and PBG details for now
-  contractNo             String   @unique
+  contractNo             String      @unique
   intendedCompletionDate DateTime
   amount                 Float
   projectName            String
   projectLocation        String
+  projectLife            ProjectLife @default(UNDETERMINED)
 
   // contractor details
   contractorName    String

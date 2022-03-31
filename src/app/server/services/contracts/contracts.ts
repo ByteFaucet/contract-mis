@@ -3,7 +3,7 @@ import { db } from '~/server/db/index.server';
 import { withFilter, withPagination } from './utils';
 import { getNotifySession } from '~/shared/utils/notification.server';
 import { json, redirect } from 'remix';
-import type { Prisma } from '@prisma/client';
+import type { Prisma, ProjectLife } from '@prisma/client';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime';
 
 type FindContractProps = {
@@ -13,6 +13,7 @@ type FindContractProps = {
   global?: TContractStatus;
   flow?: TFlow;
   status?: TFlowStatus;
+  projectLife?: ProjectLife;
 };
 
 async function countContracts(

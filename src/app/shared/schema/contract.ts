@@ -23,6 +23,7 @@ const CONTRACT_SCHEMA = {
   contractorAddress: z.string({
     required_error: 'Contractor Address is required',
   }),
+  projectLife: z.enum(['MULTI_YEAR', 'SINGLE_YEAR', 'UNDETERMINED']),
   contractorPhone: zContract.mobile({
     message: 'Contractor phone number is required',
   }),
@@ -202,6 +203,7 @@ const filterSchema = z.object({
   global: z.enum(['project closed', 'project opened']).optional(),
   flow: z.enum(['apg', 'pbg', 'eot', 'insurance', 'workSchedule']).optional(),
   status: z.enum(['on time', 'about to expire', 'expired']).optional(),
+  projectLife: z.enum(['MULTI_YEAR', 'SINGLE_YEAR', 'UNDETERMINED']).optional(),
 });
 
 // types

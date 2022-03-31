@@ -19,6 +19,7 @@ function BasicDetails(
     | 'isContractClosed'
     | 'projectName'
     | 'projectLocation'
+    | 'projectLife'
   > & { contractorEotTemplate?: string }
 ) {
   let {
@@ -33,6 +34,7 @@ function BasicDetails(
     projectLocation,
     projectName,
     contractorEotTemplate,
+    projectLife,
   } = basic;
 
   let user = useUser();
@@ -41,6 +43,12 @@ function BasicDetails(
   let completionStatus = isContractClosed
     ? { label: 'project closed', color: 'red' }
     : mapDateToStatus(intendedCompletionDate, settings.reminderEotThreshold);
+
+  let humanizeProjectLife = {
+    MULTI_YEAR: 'Multi Year Project',
+    SINGLE_YEAR: 'Single Year Project',
+    UNDETERMINED: 'Undetermined Project',
+  }[projectLife];
 
   return (
     <section className='w-full border rounded p-4 relative'>
@@ -71,6 +79,11 @@ function BasicDetails(
         <ContentSection
           title='Project Location'
           content={projectLocation}
+          type='text'
+        />
+        <ContentSection
+          title='Project Life'
+          content={humanizeProjectLife}
           type='text'
         />
 

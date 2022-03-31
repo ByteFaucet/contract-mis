@@ -52,6 +52,7 @@ import { requireUser } from '~/shared/utils/requireUser.server';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 import invariant from 'tiny-invariant';
 import { filterSchema } from '~/shared/schema/contract';
+import { ProjectLife } from '@prisma/client';
 
 type Contract = {
   id: string;
@@ -79,6 +80,7 @@ type SearchParamsProps = {
   flow?: Exclude<TFlow, 'eot'>;
   global?: TContractStatus;
   status?: TFlowStatus;
+  projectLife?: ProjectLife;
 };
 
 const STATUS_COLOR_MAP = {
@@ -106,9 +108,10 @@ const STATUS_COLOR_MAP = {
 
 export const loader: LoaderFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
-    let { total, page, search, flow, global, status } = Object.fromEntries(
-      new URL(request.url).searchParams
-    ) as SearchParamsProps;
+    let { total, page, search, flow, global, status, projectLife } =
+      Object.fromEntries(
+        new URL(request.url).searchParams
+      ) as SearchParamsProps;
 
     let contracts = await findManyContracts(user.office.id, {
       total: parseInt(total ?? '10'),
@@ -117,12 +120,14 @@ export const loader: LoaderFunction = async ({ request }) => {
       flow,
       global,
       status,
+      projectLife,
     });
     let count = await countContracts(user.office.id, {
       search,
       flow,
       global,
       status,
+      projectLife,
     });
 
     let etag = generateEtag(
@@ -222,14 +227,11 @@ function ContractRow({ row }: any) {
 function ActiveFilters() {
   const [searchParams] = useSearchParams();
 
-  let { global, flow, status, search } = Object.fromEntries(searchParams) as {
-    global?: TContractStatus;
-    flow?: TFlow;
-    status?: TFlowStatus;
-    search?: string;
-  };
+  let { global, flow, status, search, projectLife } = Object.fromEntries(
+    searchParams
+  ) as SearchParamsProps;
 
-  let filters = [global, flow, status, search].filter(Boolean);
+  let filters = [global, flow, status, search, projectLife].filter(Boolean);
 
   if (filters.length === 0) return null;
 
@@ -237,6 +239,7 @@ function ActiveFilters() {
     global,
     flow,
     status,
+    projectLife,
   });
 
   if (!parsed.success) return null;
@@ -269,13 +272,25 @@ function ActiveFilters() {
           </span>
         </p>
       )}
+      {projectLife && (
+        <p>
+          Project Life
+          <span
+            className={clsx(
+              'uppercase text-xs px-4 rounded-full font-bold text-white bg-gray-700'
+            )}
+          >
+            {projectLife === 'MULTI_YEAR' && 'Multi Year Projects'}
+            {projectLife === 'SINGLE_YEAR' && 'Single Year Projects'}
+            {projectLife === 'UNDETERMINED' && 'Undetermined Projects'}
+          </span>
+        </p>
+      )}
 
       {flow && (
         <p>
           Contract Flow:{' '}
-          <strong className='text-gray-800  uppercase'>
-            {flow === 'eot' ? 'Contract Completion' : flow}
-          </strong>
+          <strong className='text-gray-800 uppercase'>{flow}</strong>
         </p>
       )}
 
