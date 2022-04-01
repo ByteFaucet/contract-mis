@@ -47,6 +47,7 @@ async function reminderWorkScheduleFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     reminderSMSRenderer({
+      contractNo: contract.contractNo,
       projectName: contract.projectName,
       remainingDays: differenceInDays(
         new Date(contract.workScheduleEnd!),
@@ -101,6 +102,7 @@ async function finalDeliveryWorkScheduleFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     finalDeliverySMSRenderer({
+      contractNo: contract.contractNo,
       projectName: contract.projectName,
       remainingDays: differenceInDays(
         new Date(contract.workScheduleEnd!),

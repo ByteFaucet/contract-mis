@@ -43,6 +43,7 @@ async function reminderEotFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     reminderSMSRenderer({
+      contractNo: contract.contractNo,
       projectName: contract.projectName,
       contractNo: contract.contractNo,
       remainingDays: differenceInDays(
@@ -98,6 +99,7 @@ async function finalDeliveryEotFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     finalDeliverySMSRenderer({
+      contractNo: contract.contractNo,
       projectName: contract.projectName,
       contractNo: contract.contractNo,
       remainingDays: differenceInDays(

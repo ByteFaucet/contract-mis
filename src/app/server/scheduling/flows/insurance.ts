@@ -59,6 +59,7 @@ async function reminderInsuranceFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     reminderSMSRenderer({
+      contractNo: contract.contractNo,
       for: 'Equipment',
       projectName: contract.projectName,
       insuranceNo: contract.contractInsuranceNo,
@@ -115,6 +116,7 @@ async function finalDeliveryInsuranceFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     finalDeliverySMSRenderer({
+      contractNo: contract.contractNo,
       for: 'Equipment',
       projectName: contract.projectName,
       insuranceNo: contract.contractInsuranceNo,
@@ -175,6 +177,7 @@ async function reminderLaborInsuranceFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     reminderSMSRenderer({
+      contractNo: contract.contractNo,
       for: 'Labor',
       projectName: contract.projectName,
       insuranceNo: contract.contractInsuranceNo,
@@ -231,6 +234,7 @@ async function finalDeliveryLaborInsuranceFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     finalDeliverySMSRenderer({
+      contractNo: contract.contractNo,
       for: 'Labor',
       projectName: contract.projectName,
       insuranceNo: contract.contractInsuranceNo,

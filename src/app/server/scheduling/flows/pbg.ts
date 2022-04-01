@@ -47,6 +47,7 @@ async function reminderPbgFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     reminderSMSRenderer({
+      contractNo: contract.contractNo,
       projectName: contract.projectName,
       pbgNo: contract.pbgNo,
       remainingDays: differenceInDays(
@@ -101,6 +102,7 @@ async function finalDeliveryPbgFlow(
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     finalDeliverySMSRenderer({
+      contractNo: contract.contractNo,
       projectName: contract.projectName,
       pbgNo: contract.pbgNo,
       remainingDays: differenceInDays(
