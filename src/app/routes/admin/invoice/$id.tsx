@@ -4,6 +4,7 @@ import {
   ArrowLeftIcon,
   DuplicateIcon,
   EyeIcon,
+  FileSymlinkFileIcon,
 } from '@primer/octicons-react';
 import { CatchBoundaryComponent } from '@remix-run/react/routeModules';
 import clsx from 'clsx';
@@ -26,10 +27,11 @@ import { generateEtag, notModified } from '~/client/shared/utils/etag.server';
 import { requireUser } from '~/client/shared/utils/requireUser.server';
 import { getInvoiceForId } from '~/server/services/invoice';
 import { useTable } from 'react-table';
-import { Button, Modal, Text } from '@mantine/core';
+import { Anchor, Button, Modal, Text } from '@mantine/core';
+import { getCurrentFiscalYear } from '~/client/shared/utils/date';
 
 export let handle = {
-  title: 'चलानी नम्बेर details',
+  title: 'चलानी नम्बर details',
   showBack: true,
 };
 
@@ -156,17 +158,6 @@ function SMSTemplateViewer({ sms }: { sms: string }) {
 export default function InvoiceDetails() {
   const { invoice } = useLoaderData<LoaderData>();
 
-  const [searchParams] = useSearchParams({
-    total: '10',
-    page: '1',
-  });
-
-  const { total, page, search } = Object.fromEntries(searchParams) as {
-    total: string;
-    page: string;
-    search?: string;
-  };
-
   const columns = useMemo(() => {
     let cols = [
       {
@@ -189,12 +180,52 @@ export default function InvoiceDetails() {
         accessor: 'templateType',
       },
       {
+        Header: 'Flow',
+        accessor: 'flow',
+      },
+      {
         Header: 'Type',
         accessor: 'type',
       },
       {
+        Header: 'Receivers',
+        id: 'receivers',
+        Cell: ({ row }: TableCell) => {
+          return (
+            <section>
+              {Array.from(new Set(row.original.to.split(';'))).map(
+                (content, idex) => (
+                  <p key={`${content}-${idex}`}>{content}</p>
+                )
+              )}
+            </section>
+          );
+        },
+      },
+      {
         Header: 'Status',
-        accessor: 'status',
+        id: 'status',
+        Cell: ({ row }: TableCell) => {
+          let { original } = row;
+
+          return (
+            <section>
+              <p
+                className={clsx(
+                  'py-2 px-4 rounded text-sm uppercase font-semibold text-center',
+                  {
+                    'bg-green-200 text-green-700':
+                      original.status === 'DELIVERED',
+                    'bg-red-200 text-red-700': original.status === 'FAILED',
+                    'bg-gray-200 text-gray-700': original.status === 'PENDING',
+                  }
+                )}
+              >
+                {original.status}
+              </p>
+            </section>
+          );
+        },
       },
       {
         Headers: 'Template',
@@ -213,7 +244,7 @@ export default function InvoiceDetails() {
     ];
 
     return cols;
-  }, [search]);
+  }, []);
 
   let events = invoice.events;
 
@@ -223,9 +254,53 @@ export default function InvoiceDetails() {
 
   return (
     <>
-      <section></section>
+      <section className='flex justify-between mb-4'>
+        <section className='text-lg font-noto grid gap-2'>
+          <p>चलानी नम्बर: {invoice.trackableId}</p>
+          <p>
+            Fiscal Year: {getCurrentFiscalYear(invoice.fiscalYear).fiscalYear}
+          </p>
+          <p>
+            Created At:{' '}
+            <span>
+              {new NepaliDate(new Date(invoice.createdAt)).format(
+                'ddd DD, MMMM YYYY',
+                'np'
+              )}
+            </span>
+          </p>
+        </section>
+        <section>
+          <section className='font-noto grid gap-2'>
+            <Anchor
+              component={Link}
+              to={`/admin/contracts/${invoice.contract.id}`}
+              weight={'bold'}
+              prefetch='intent'
+            >
+              <section className='text-lg text-ellipsis hover:underline underline-offset-2'>
+                <p className='font-noto'>{invoice.contract.contractNo}</p>
+                <p className='text-xs text-gray-600 italic'>
+                  Click to view contract
+                </p>
+              </section>
+            </Anchor>
+            <p>
+              Last Updated:{' '}
+              <span>
+                {new NepaliDate(new Date(invoice.contract.updatedAt)).format(
+                  'ddd DD, MMMM YYYY',
+                  'np'
+                )}
+              </span>
+            </p>
+          </section>
+        </section>
+      </section>
       <section>
-        <h2 className='text-lg text-center font-bold my-2'>Events</h2>
+        <h2 className='text-lg pb-2 border-b-2 border-gray-700 font-bold my-2'>
+          Events
+        </h2>
         <section>
           <section className='grid gap-y-4 mt-8 min-w-full'>
             <table
@@ -274,7 +349,6 @@ export default function InvoiceDetails() {
 // catch-boundary
 export const CatchBoundary: CatchBoundaryComponent = () => {
   const caught = useCatch();
-  const navigate = useNavigate();
   const notifications = useNotifications();
 
   useEffect(() => {

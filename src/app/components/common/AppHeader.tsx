@@ -31,7 +31,7 @@ export function AppHeader({
               <span className='ml-2 text-sm flex-shrink-0'>Go back</span>
             </Link>
           )}
-          <h2 className='text-2xl'>{title}</h2>
+          <h2 className='text-2xl font-noto'>{title}</h2>
         </section>
 
         {showRefresh && <RefreshButton refreshPath={location.pathname} />}

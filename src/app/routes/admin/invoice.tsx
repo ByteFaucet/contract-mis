@@ -15,7 +15,7 @@ export default function ReferenceNumberLayout() {
     showBack: boolean;
     showRefresh: boolean;
   } = matches.map((match) => match.handle).filter(Boolean)?.[0] ?? {
-    title: 'चलानी नम्बेर',
+    title: 'चलानी नम्बर',
     showBack: false,
     showRefresh: true,
   };

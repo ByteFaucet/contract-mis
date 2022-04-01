@@ -126,7 +126,7 @@ export default function ContractsLayout() {
   const columns = useMemo(() => {
     let cols = [
       {
-        Header: 'चलानी नम्बेर',
+        Header: 'चलानी नम्बर',
         id: 'trackableId',
         Cell: ({ row }: TableCell) => {
           const { original } = row;
@@ -139,9 +139,7 @@ export default function ContractsLayout() {
               preserveParams
             >
               <section className='text-sm text-ellipsis hover:underline underline-offset-2'>
-                <p className='font-noto'>
-                  चलानी नम्बेर: {original.trackableId}
-                </p>
+                <p className='font-noto'>चलानी नम्बर: {original.trackableId}</p>
                 <p>Fiscal Year {original.fiscalYear}</p>
               </section>
             </Anchor>
@@ -209,7 +207,7 @@ export default function ContractsLayout() {
             icon={<SearchIcon />}
             label={<span className='text-lg'>Search</span>}
             defaultValue={(searchParams.get('search') as string) ?? ''}
-            description='Search by चलानी नम्बेर'
+            description='Search by चलानी नम्बर'
           />
 
           <Button

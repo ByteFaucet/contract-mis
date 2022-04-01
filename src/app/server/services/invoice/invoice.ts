@@ -178,6 +178,7 @@ async function getInvoiceForId(id: string, officeId: string) {
       officeId,
     },
     include: {
+      contract: true,
       events: {
         orderBy: {
           createdAt: 'desc',
