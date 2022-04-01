@@ -34,6 +34,7 @@ import TypicalNepali from '~/assets/nepali-back.png';
 import { notificationSession } from '~/server/services/index.server';
 import { Emblem } from '~/client/components/common';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
+import HelperWidget from './components/Widget';
 
 export const links: LinksFunction = () => {
   return [
@@ -91,10 +92,12 @@ export default function App() {
         <Links />
       </head>
       <body
+        className='isolate'
         style={{
           backgroundImage: isAuth ? `url(${TypicalNepali})` : 'none',
         }}
       >
+        {!isAuth && <HelperWidget />}
         <MantineProvider withGlobalStyles withNormalizeCSS>
           <NotificationsProvider position='top-center' limit={3}>
             <FlashNotificationProvider notification={notification} />
