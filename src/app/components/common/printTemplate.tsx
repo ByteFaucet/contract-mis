@@ -1,5 +1,5 @@
-import { Button, Modal, TextInput } from '@mantine/core';
-import { DuplicateIcon } from '@primer/octicons-react';
+import { Alert, Button, Modal, TextInput } from '@mantine/core';
+import { AlertFillIcon, DuplicateIcon } from '@primer/octicons-react';
 import { useRef, useState } from 'react';
 import hbs from 'handlebars';
 import { Form } from 'remix';
@@ -87,6 +87,18 @@ function PrintTemplateWithDataButton({
             printTemplate();
           })}
         >
+          <Alert
+            color='yellow'
+            className='my-4'
+            title='Warning!'
+            variant='light'
+          >
+            <div className='text-yellow-600 font-bold'>
+              Manual <span className='font-noto'>चलानी नम्बर</span> will not be
+              tracked by the system. Only use with office administration{' '}
+              <span className='font-noto'>चलानी नम्बर</span>
+            </div>
+          </Alert>
           <TextInput
             label={'च. नं'}
             data-autofocus
