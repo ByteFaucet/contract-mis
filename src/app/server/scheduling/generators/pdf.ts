@@ -9,15 +9,10 @@ import { CONFIG } from '~/shared/config';
 
 import { RendererContenxt } from './types';
 import { Office, Settings } from '@prisma/client';
+import { browserUtils } from './browser';
 
-let browser: Browser;
 async function generatedHtmlToPdf({ html }: { html: string }): Promise<Buffer> {
-  if (!browser) {
-    browser = await puppet.launch({
-      args: ['--no-sandbox'],
-      headless: true,
-    });
-  }
+  let browser = await browserUtils.getBrowser();
 
   let page = await browser.newPage();
   await page.setContent(html, {

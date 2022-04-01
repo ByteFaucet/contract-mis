@@ -28,14 +28,10 @@ export function createSMSSender(smsSenderProps: SenderProps) {
 
     try {
       let to = props?.cc
-        ? `${props.to},${props.cc.split('\n').join(',')}`
-        : `${props.to}`;
+        ? `${props.to.split('\n').join(',')},${props.cc.split('\n').join(',')}`
+        : `${props.to.split('\n').join(',')}`;
 
       await Transport.sendSMS({
-        text: props.template.toString(),
-        to,
-      });
-      console.log('[Transporting SMS]', {
         text: props.template.toString(),
         to,
       });

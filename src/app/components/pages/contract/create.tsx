@@ -119,20 +119,20 @@ export function ContractCreateForm({
                 />
                 <ContentEditSection
                   name='contractorEmail'
-                  description='The address of the contractor'
+                  description='The address of the contractor. Multiple emails must be separated by pressing Enter'
                   errorMessage={formErrors?.contractorEmail}
                   control={control}
                   label='Contractor Email'
-                  type='text'
+                  type='description'
                 />
                 <ContentEditSection
                   name='contractorPhone'
-                  description='The phone number of the contractor'
+                  description='The phone number of the contractor. Multiple phone number must be separated by pressing Enter'
                   errorMessage={formErrors?.contractorPhone}
                   control={control}
                   required
                   label='Contractor Phone number'
-                  type='text'
+                  type='description'
                 />
                 <ContentEditSection
                   name='contractorAddress'

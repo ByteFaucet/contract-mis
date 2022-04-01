@@ -139,7 +139,7 @@ async function finalDeliveryWorkScheduleFlow(
       template: await generatedHtmlToPdf({ html: emailTemplate }),
       to: contract.workScheduleBankEmail,
       cc: contract.contractorEmail
-        ? `${contract.contractorEmail},${office.keyPersonEmails}`
+        ? `${contract.contractorEmail}\n${office.keyPersonEmails}`
         : '',
       eventType: 'AUTOMATIC',
       invoiceId: invoice.id,

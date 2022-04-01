@@ -27,7 +27,7 @@ import { generateEtag, notModified } from '~/client/shared/utils/etag.server';
 import { requireUser } from '~/client/shared/utils/requireUser.server';
 import { getInvoiceForId } from '~/server/services/invoice';
 import { useTable } from 'react-table';
-import { Anchor, Button, Modal, Text } from '@mantine/core';
+import { Anchor, Button, Modal, ScrollArea, Text } from '@mantine/core';
 import { getCurrentFiscalYear } from '~/client/shared/utils/date';
 
 export let handle = {
@@ -192,13 +192,16 @@ export default function InvoiceDetails() {
         id: 'receivers',
         Cell: ({ row }: TableCell) => {
           return (
-            <section>
-              {Array.from(new Set(row.original.to.split(';'))).map(
-                (content, idex) => (
-                  <p key={`${content}-${idex}`}>{content}</p>
-                )
-              )}
-            </section>
+            <ScrollArea style={{ height: 98 }} offsetScrollbars type='always'>
+              <>
+                {row.original.to
+                  .toString()
+                  .split(';')
+                  .map((line, index) => {
+                    return <p key={`${index}-${line}`}>{line}</p>;
+                  })}
+              </>
+            </ScrollArea>
           );
         },
       },

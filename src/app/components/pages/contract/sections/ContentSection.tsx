@@ -1,4 +1,5 @@
 // third-party
+import { ScrollArea } from '@mantine/core';
 import { differenceInDays, format } from 'date-fns';
 import NepaliDate from 'nepali-date-converter';
 import { ImageViewer } from '~/client/components/common/ImageViewer';
@@ -33,12 +34,19 @@ type EmailSection = {
   content: string | null;
   type: 'email';
 };
+
+type DescriptionSection = {
+  title: string;
+  content: string | null;
+  type: 'description';
+};
 type ContentSectionProps =
   | DateSection
   | AmountSection
   | TextSection
   | ImageSection
-  | EmailSection;
+  | EmailSection
+  | DescriptionSection;
 
 function ContentSection({
   title,
@@ -52,13 +60,29 @@ function ContentSection({
     return (
       <section className='my-4'>
         <p className='text-sm text-gray-500 font-semibold'>{title}</p>
-        <section className='text-md text-gray-800 italic text-lg font-bold'>-</section>
+        <section className='text-md text-gray-800 italic text-lg font-bold'>
+          -
+        </section>
       </section>
     );
 
   let transformedContent = <span>{content}</span>;
   try {
     switch (type) {
+      case 'description':
+        transformedContent = (
+          <ScrollArea style={{ height: 98 }} offsetScrollbars type='always'>
+            <>
+              {content
+                .toString()
+                .split('\n')
+                .map((line, index) => {
+                  return <p key={`${index}-${line}`}>{line}</p>;
+                })}
+            </>
+          </ScrollArea>
+        );
+        break;
       case 'amount':
         transformedContent = (
           <span className='font-noto flex items-baseline '>

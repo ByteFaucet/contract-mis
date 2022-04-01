@@ -24,10 +24,46 @@ const CONTRACT_SCHEMA = {
     required_error: 'Contractor Address is required',
   }),
   projectLife: z.enum(['MULTI_YEAR', 'SINGLE_YEAR', 'UNDETERMINED']),
-  contractorPhone: zContract.mobile({
-    message: 'Contractor phone number is required',
-  }),
-  contractorEmail: zContract.email({ message: 'Must be an email' }).optional(),
+
+  contractorPhone: z.string().refine(
+    (data) => {
+      if (typeof data === 'string') {
+        try {
+          let parsed = data.split('\n').filter((phone) => phone.length !== 0);
+
+          parsed.forEach((phone) => {
+            zContract.mobile({ message: 'Required' }).parse(phone);
+          });
+          return parsed.join('\n');
+        } catch (error) {}
+      }
+    },
+    {
+      message: 'All data must be an valid nepali mobile number',
+    }
+  ),
+
+  contractorEmail: z
+    .string()
+    .refine(
+      (data) => {
+        if (data === '') return true;
+        if (typeof data === 'string') {
+          try {
+            let parsed = data
+              .split('\n')
+              .filter((email) => email.trim().length);
+
+            parsed.forEach((email) => z.string().email().parse(email));
+            return parsed.join('\n');
+          } catch (error) {}
+        }
+      },
+      {
+        message: 'All data must be an email',
+      }
+    )
+    .optional(),
 
   // pbg Information
   pbgNo: z

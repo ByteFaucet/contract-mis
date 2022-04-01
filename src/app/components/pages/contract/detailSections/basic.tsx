@@ -108,12 +108,12 @@ function BasicDetails(
             <ContentSection
               title='Contractor Email'
               content={contractorEmail}
-              type='email'
+              type='description'
             />
             <ContentSection
               title='Contractor Phone number'
               content={contractorPhone}
-              type='text'
+              type='description'
             />
             <ContentSection
               title='Contract Address'

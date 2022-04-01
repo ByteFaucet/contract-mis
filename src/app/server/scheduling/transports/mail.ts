@@ -27,9 +27,9 @@ export async function sendMail(props: SendMailProps) {
   const { from, to, subject, attachments } = props;
   await transporter.sendMail({
     from,
-    to,
+    to: to.split('\n'),
     subject,
-    cc: props?.cc?.split(',') ?? [],
+    cc: props?.cc?.split('\n') ?? [],
     attachments: attachments.map((attachment) => {
       return {
         contentType: 'application/pdf',

@@ -150,7 +150,7 @@ async function finalDeliveryApgFlow(
       template: await generatedHtmlToPdf({ html: emailTemplate }),
       to: apg.bankEmail,
       cc: contract.contractorEmail
-        ? `${contract.contractorEmail},${office.keyPersonEmails}`
+        ? `${contract.contractorEmail}\n${office.keyPersonEmails}`
         : '',
       eventType: 'AUTOMATIC',
       invoiceId: invoice.id,

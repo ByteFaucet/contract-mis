@@ -45,7 +45,6 @@ async function reminderEotFlow(
     reminderSMSRenderer({
       contractNo: contract.contractNo,
       projectName: contract.projectName,
-      contractNo: contract.contractNo,
       remainingDays: differenceInDays(
         new Date(contract.intendedCompletionDate),
         new Date()
@@ -101,7 +100,6 @@ async function finalDeliveryEotFlow(
     finalDeliverySMSRenderer({
       contractNo: contract.contractNo,
       projectName: contract.projectName,
-      contractNo: contract.contractNo,
       remainingDays: differenceInDays(
         new Date(contract.intendedCompletionDate),
         new Date()

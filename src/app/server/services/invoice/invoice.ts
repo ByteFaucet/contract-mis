@@ -87,7 +87,9 @@ async function withFilter(officeId: string, props?: Partial<FindInvoiceProps>) {
           {
             trackableId: {
               equals:
-                parseInt(props.search) !== NaN ? parseInt(props.search) : 0,
+                String(parseInt(props.search)) !== 'NaN'
+                  ? parseInt(props.search)
+                  : 0,
             },
           },
           // (note): Breaks react-table

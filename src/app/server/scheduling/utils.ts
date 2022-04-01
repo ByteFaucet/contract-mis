@@ -190,7 +190,7 @@ async function withEvent(
       },
       flow: props.flow,
       sentTemplate: props.raw,
-      to: [props.to, ...(props?.cc?.split(',') ?? [])].join(';'),
+      to: [...props.to.split('\n'), ...(props?.cc?.split(',') ?? [])].join(';'),
       templateType: props.templateType,
       status: 'PENDING',
       type: eventType,

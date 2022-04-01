@@ -155,7 +155,7 @@ async function finalDeliveryInsuranceFlow(
       template: await generatedHtmlToPdf({ html: emailTemplate }),
       to: contract.contractInsuranceCompanyEmail,
       cc: contract.contractorEmail
-        ? `${contract.contractorEmail},${office.keyPersonEmails}`
+        ? `${contract.contractorEmail}\n${office.keyPersonEmails}`
         : '',
       eventType: 'AUTOMATIC',
       invoiceId: invoice.id,
@@ -273,7 +273,7 @@ async function finalDeliveryLaborInsuranceFlow(
       template: await generatedHtmlToPdf({ html: emailTemplate }),
       to: contract.laborInsuranceCompanyEmail,
       cc: contract.contractorEmail
-        ? `${contract.contractorEmail},${office.keyPersonEmails}`
+        ? `${contract.contractorEmail}\n${office.keyPersonEmails}`
         : '',
       eventType: 'AUTOMATIC',
       invoiceId: invoice.id,
