@@ -10,7 +10,6 @@ import { db } from '~/server/db/index.server';
 import { chunk } from 'lodash';
 import * as EXEC_FLOW from './flows';
 import { withServerEvent } from './utils';
-import { browserUtils } from './generators/browser';
 
 type OfficeBuckets = {
   id: string;
@@ -530,7 +529,6 @@ async function startScheduler(fireDate: Date) {
   console.log(`[Starting Scheduler for ${fireDate}]`);
   await automaticNofiticationSystem();
   console.log(`[Ending Scheduler for ${fireDate}]`);
-  await browserUtils.freeBrowser();
 }
 
 if (process.env.MOCK === 'enabled') startScheduler(new Date());

@@ -9,10 +9,12 @@ import { CONFIG } from '~/shared/config';
 
 import { RendererContenxt } from './types';
 import { Office, Settings } from '@prisma/client';
-import { browserUtils } from './browser';
 
 async function generatedHtmlToPdf({ html }: { html: string }): Promise<Buffer> {
-  let browser = await browserUtils.getBrowser();
+  let browser = await puppet.launch({
+    args: ['--no-sandbox'],
+    headless: true,
+  });
 
   let page = await browser.newPage();
   await page.setContent(html, {
@@ -21,7 +23,7 @@ async function generatedHtmlToPdf({ html }: { html: string }): Promise<Buffer> {
   });
   await page.emulateMediaType('screen');
 
-  return await page.pdf({
+  let pdf = await page.pdf({
     displayHeaderFooter: false,
     margin: {
       top: '0.4in',
@@ -32,6 +34,9 @@ async function generatedHtmlToPdf({ html }: { html: string }): Promise<Buffer> {
     format: 'a4',
     printBackground: true,
   });
+
+  await browser.close();
+  return pdf;
 }
 
 async function createRenderable<
