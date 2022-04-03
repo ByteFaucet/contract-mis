@@ -180,9 +180,9 @@ async function reminderLaborInsuranceFlow(
       contractNo: contract.contractNo,
       for: 'Labor',
       projectName: contract.projectName,
-      insuranceNo: contract.contractInsuranceNo,
+      insuranceNo: contract.laborInsuranceNo,
       remainingDays: differenceInDays(
-        new Date(contract.contractInsuranceCompletionDate!),
+        new Date(contract.laborInsuranceCompletionDate!),
         new Date()
       ),
     }),
@@ -237,9 +237,9 @@ async function finalDeliveryLaborInsuranceFlow(
       contractNo: contract.contractNo,
       for: 'Labor',
       projectName: contract.projectName,
-      insuranceNo: contract.contractInsuranceNo,
+      insuranceNo: contract.laborInsuranceNo,
       remainingDays: differenceInDays(
-        new Date(contract.contractInsuranceCompletionDate!),
+        new Date(contract.laborInsuranceCompletionDate!),
         new Date()
       ),
     }),
