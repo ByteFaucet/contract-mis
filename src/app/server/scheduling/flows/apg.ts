@@ -5,7 +5,6 @@ import {
   Settings,
 } from '@prisma/client';
 import { differenceInDays } from 'date-fns';
-import invariant from 'tiny-invariant';
 import { createInvoice } from '~/server/services/invoice';
 import { createFlowExceutor } from '../core';
 import { generatedHtmlToPdf } from '../generators/pdf';
@@ -33,11 +32,11 @@ const finalDeliveryEmailRenderer = createFlowExceutor({
 // (transports)
 const smsTransport = createSMSSender({
   errorMessage: '(failure): error sending contractor sms apg',
-  flow: 'END_OF_TIME',
+  flow: 'ADVANCED_PAYMENT_GUARANTEE',
 });
 const emailTransport = createEmailSender({
   errorMessage: '(failure): error sending email to contractor apg',
-  flow: 'END_OF_TIME',
+  flow: 'ADVANCED_PAYMENT_GUARANTEE',
 });
 
 async function reminderApgFlow(
@@ -69,6 +68,7 @@ async function reminderApgFlow(
         invoiceNo: String(invoice.trackableId),
         office,
         contract,
+        apg,
       })
     ),
   ]);
@@ -126,6 +126,7 @@ async function finalDeliveryApgFlow(
         invoiceNo: String(invoice.trackableId),
         office,
         contract,
+        apg,
       })
     ),
   ]);
