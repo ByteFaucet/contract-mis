@@ -11,6 +11,7 @@ import clsx from 'clsx';
 import NepaliDate from 'nepali-date-converter';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ActionFunction,
   json,
   LoaderFunction,
   useCatch,
@@ -25,10 +26,15 @@ import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBou
 import { Link } from '~/client/components/common/remix';
 import { generateEtag, notModified } from '~/client/shared/utils/etag.server';
 import { requireUser } from '~/client/shared/utils/requireUser.server';
-import { getInvoiceForId } from '~/server/services/invoice';
+import {
+  getInvoiceForId,
+  handleRetryFailedEvent,
+} from '~/server/services/index.server';
 import { useTable } from 'react-table';
 import { Anchor, Button, Modal, ScrollArea, Text } from '@mantine/core';
 import { getCurrentFiscalYear } from '~/client/shared/utils/date';
+import { ConfirmRetryEvent } from '~/client/components/pages/retry/confirmRetry';
+import invariant from 'tiny-invariant';
 
 export let handle = {
   title: 'चलानी नम्बर details',
@@ -66,6 +72,29 @@ export const loader: LoaderFunction = async ({ request, params }) => {
         }
       )
     );
+  });
+};
+
+export const action: ActionFunction = async ({ request }) => {
+  return requireUser(request, async ({ user }) => {
+    let form = await request.formData();
+    let action = form.get('_action') as Extract<TActions, 'retryFailedEvent'>;
+
+    invariant(
+      ['retryFailedEvent'].includes(action),
+      `Invalid Dispatch for action: ${action}`
+    );
+
+    switch (action) {
+      case 'retryFailedEvent':
+        let toggleProjectClosing = Object.fromEntries(
+          form.entries()
+        ) as unknown as {
+          id: string;
+          officeId: string;
+        };
+        return await handleRetryFailedEvent(request, toggleProjectClosing);
+    }
   });
 };
 
@@ -212,7 +241,7 @@ export default function InvoiceDetails() {
           let { original } = row;
 
           return (
-            <section>
+            <section className='grid gap-2'>
               <p
                 className={clsx(
                   'py-2 px-4 rounded text-sm uppercase font-semibold text-center',
@@ -226,13 +255,18 @@ export default function InvoiceDetails() {
               >
                 {original.status}
               </p>
+              <ConfirmRetryEvent
+                isRetryable={original.status === 'FAILED'}
+                invoiceId={original.invoiceId}
+                id={original.id}
+              />
             </section>
           );
         },
       },
       {
         Headers: 'Template',
-        id: 'actions',
+        id: 'templates',
         Cell: ({ row }: TableCell) => {
           let { original } = row;
 
@@ -247,7 +281,7 @@ export default function InvoiceDetails() {
     ];
 
     return cols;
-  }, []);
+  }, [invoice]);
 
   let events = invoice.events;
 

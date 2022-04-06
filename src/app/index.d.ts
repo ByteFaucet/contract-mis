@@ -83,4 +83,5 @@ type TActions =
   | 'createContract'
   | 'editContract'
   | 'resetPassword'
-  | 'initiateResetPassword';
+  | 'initiateResetPassword'
+  | 'retryFailedEvent';

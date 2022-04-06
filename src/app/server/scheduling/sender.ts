@@ -53,7 +53,7 @@ export function createEmailSender(emailSenderProps: SenderProps) {
 
     try {
       await Transport.sendMail({
-        from: '<idoalerts@noreplay.io>',
+        from: 'noreply.ido.alerts@gmail.com',
         subject: 'IDO Office Contract Alert',
         text: '',
         to: props.to,
