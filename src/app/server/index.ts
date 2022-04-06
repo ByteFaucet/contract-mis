@@ -71,8 +71,10 @@ app.all(
     mode: MODE,
     getLoadContext(req, res) {
       let officeId = req.header('contract-mis-office') ?? undefined;
+
       return {
         officeId,
+        origin: req.get('origin') ?? `http://localhost:3000`,
       };
     },
   })

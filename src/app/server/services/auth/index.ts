@@ -92,10 +92,6 @@ export async function register(registrationData: RegisterSchema) {
   });
 }
 
-export async function resetPassword({}: ResetPasswordProps) {
-  return;
-}
-
 export const authenticator = new Authenticator(sessionStorage);
 
 export async function getAuthUser(request: Request) {
@@ -121,3 +117,6 @@ authenticator.use(
   }),
   'form-based'
 );
+
+// reset password
+export * from './reset';

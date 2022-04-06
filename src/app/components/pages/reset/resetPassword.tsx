@@ -4,19 +4,12 @@ import { LockClosedIcon } from '@radix-ui/react-icons';
 import { useForm } from 'react-hook-form';
 import { useActionData, useSubmit, useTransition } from 'remix';
 import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
-import * as z from 'zod';
 import { Form } from '~/client/components/common/remix';
-
-// form validation resolver:
-export const schema = z.object({
-  password: z.string().nonempty({ message: 'Password is required' }).min(8),
-  confirmPassword: z
-    .string()
-    .nonempty({ message: 'Confirm Password is required' })
-    .min(8),
-  __type: z.string(),
-  token: z.string(),
-});
+import { HiddenInputFieldset } from '../../common';
+import {
+  resetPaswordSchema,
+  ResetPasswordSchema,
+} from '~/client/shared/schema/auth';
 
 export default function InitiateResetForm({ token }: { token: string }) {
   const submit = useSubmit();
@@ -27,8 +20,13 @@ export default function InitiateResetForm({ token }: { token: string }) {
     register,
     handleSubmit,
     formState: { errors: formErrors },
-  } = useForm({
-    resolver: zodResolver(schema),
+  } = useForm<ResetPasswordSchema>({
+    defaultValues: {
+      _action: 'resetPassword',
+      token,
+    },
+
+    resolver: zodResolver(resetPaswordSchema),
   });
 
   const isBusy = transition.state === 'submitting';
@@ -40,23 +38,18 @@ export default function InitiateResetForm({ token }: { token: string }) {
       preserveParams
       method='post'
       onSubmit={handleSubmit((values: { email: string; password: string }) => {
-        submit(toFormData(values), { method: 'post' });
+        submit(toFormData({ ...values, _action: 'resetPassword', token }), {
+          method: 'post',
+        });
       })}
     >
       {/* Just for knowing what type of reset request is this */}
-      <input
-        className='hidden'
-        type='hidden'
-        value='RESET'
-        {...register('__type')}
+      <HiddenInputFieldset
+        values={{
+          _action: 'resetPassword',
+          token,
+        }}
       />
-      <input
-        className='hidden'
-        type='hidden'
-        value={token}
-        {...register('token')}
-      />
-
       <Group direction='column' grow spacing='xl'>
         <PasswordInput
           required

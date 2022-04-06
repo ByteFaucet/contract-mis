@@ -6,26 +6,32 @@ import {
   ActionFunction,
   LoaderFunction,
 } from 'remix';
+import invariant from 'tiny-invariant';
 
 // components
-import InitiateResetForm, {
-  schema as InitiateFormSchema,
-} from '~/client/components/pages/reset/initiateForm';
-import ResetForm, {
-  schema as ResetFormSchema,
-} from '~/client/components/pages/reset/resetPassword';
+import InitiateResetForm from '~/client/components/pages/reset/initiateForm';
+import ResetForm from '~/client/components/pages/reset/resetPassword';
+import {
+  ResetPasswordSchema,
+  InitiatePasswordSchema,
+} from '~/client/shared/schema/auth';
 
 // services
 import { verify } from '~/server/services/index.server';
 
 // sessions
-import { notificationSession } from '~/server/services/index.server';
+import {
+  notificationSession,
+  resetPassword,
+  initiateResetPassword,
+  validateToken,
+} from '~/server/services/index.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
 import { getNotifySession } from '~/shared/utils/notification.server';
 
-export const action: ActionFunction = async ({ request }) => {
+export const action: ActionFunction = async ({ request, context }) => {
   // (todo): handle ?next query for redirect
   // (todo): handle stupid auth api from remix-auth
   const formData = await request.formData();
@@ -35,36 +41,60 @@ export const action: ActionFunction = async ({ request }) => {
     'initiateResetPassword' | 'resetPassword'
   >;
 
-  switch (action) {
-    // (todo): Do after connecting mail service with the application
-    case 'resetPassword':
-      return redirect('/auth/login');
-    case 'initiateResetPassword':
-      return redirect('/auth/login');
+  invariant(
+    ['initiateResetPassword', 'resetPassword'].includes(action),
+    `Invalid Dispatch for action: ${action}`
+  );
 
-    default:
-      throw new Error(`[Unhandled action]: ${action}`);
+  switch (action) {
+    case 'resetPassword':
+      let resetForm = Object.fromEntries(
+        formData
+      ) as unknown as ResetPasswordSchema;
+      return resetPassword(request, {
+        password: resetForm.password,
+        token: resetForm.token,
+      });
+    case 'initiateResetPassword':
+      let initiateForm = Object.fromEntries(
+        formData
+      ) as unknown as InitiatePasswordSchema;
+
+      console.log({ initiateForm });
+      return initiateResetPassword(
+        request,
+        {
+          email: initiateForm.email,
+        },
+        context.origin
+      );
   }
 };
 
 export const loader: LoaderFunction = async ({ request }) => {
   const encodedToken = new URL(request.url).searchParams.get('token') ?? '';
+  let notification = await getNotifySession(request);
 
   try {
-    // (todo): add validation after email service is built
-    // const token = verify(encodedToken);
-    if (!encodedToken) throw new Error('Invalid token');
-    return {
-      token: {
-        valid: true,
-        content: '',
-      },
-    };
-  } catch (error) {
+    if (!encodedToken) return json({ jwt: { valid: false, content: '' } });
+    verify(encodedToken);
+
     return json({
-      token: {
-        valid: false,
-        content: '',
+      jwt: {
+        valid: true,
+        token: encodedToken,
+      },
+    });
+  } catch (error) {
+    notification.notify({
+      title: 'Invalid Reset Request',
+      type: 'error',
+      message: 'Request is either expired or invalid. Please try again',
+    });
+
+    return redirect('/auth/reset', {
+      headers: {
+        'Set-Cookie': await notification.commit(),
       },
     });
   }
@@ -72,12 +102,10 @@ export const loader: LoaderFunction = async ({ request }) => {
 
 export default function ResetRoute() {
   const {
-    token: { valid, content },
-  } = useLoaderData<{ token: { valid: boolean; content: string } }>();
+    jwt: { valid, token },
+  } = useLoaderData<{ jwt: { valid: boolean; token: string } }>();
 
-  if (valid) {
-    return <ResetForm token={content} />;
-  }
+  if (!valid) return <InitiateResetForm />;
 
-  return <InitiateResetForm />;
+  return <ResetForm token={token} />;
 }

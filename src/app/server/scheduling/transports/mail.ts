@@ -19,16 +19,19 @@ type SendMailProps = {
   to: string;
   subject: string;
   text: string;
+  html?: string;
   cc?: string | null;
   attachments: Mail.Attachment[];
 };
 
 export async function sendMail(props: SendMailProps) {
-  const { from, to, subject, attachments } = props;
+  const { from, to, subject, attachments, html, text } = props;
   await transporter.sendMail({
     from,
     to: to.split('\n'),
     subject,
+    html,
+    text,
     cc: props?.cc?.split('\n') ?? [],
     attachments: attachments.map((attachment) => {
       return {

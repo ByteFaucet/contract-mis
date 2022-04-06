@@ -58,7 +58,40 @@ const loginSchema = zfd.formData({
   password: z.string().nonempty({ message: 'Password is required' }),
 });
 
+const initiateResetPasswordSchema = zfd.formData({
+  email: z
+    .string()
+    .nonempty({ message: 'Email is required' })
+    .email({ message: 'Please provide proper email' }),
+
+  _action: z.literal('initiateResetPassword'),
+});
+
+const resetPaswordSchema = zfd
+  .formData({
+    token: z.string().nonempty({ message: 'Invalid Token Request' }),
+    password: z.string().nonempty({ message: 'Password is required' }).min(8),
+    confirmPassword: z
+      .string()
+      .nonempty({ message: 'Confirm Password is required' })
+      .min(8),
+    _action: z.literal('resetPassword'),
+  })
+  .refine((data) => data.confirmPassword === data.password, {
+    message: 'Password and confirm password do not match',
+    path: ['confirmPassword'],
+  });
+
 export type RegisterSchema = z.infer<typeof registerSchema>;
 export type LoginSchema = z.infer<typeof loginSchema>;
+export type InitiatePasswordSchema = z.infer<
+  typeof initiateResetPasswordSchema
+>;
+export type ResetPasswordSchema = z.infer<typeof resetPaswordSchema>;
 
-export { registerSchema, loginSchema };
+export {
+  registerSchema,
+  loginSchema,
+  initiateResetPasswordSchema,
+  resetPaswordSchema,
+};

@@ -5,15 +5,11 @@ import { useForm } from 'react-hook-form';
 import { Form, useActionData, useSubmit, useTransition } from 'remix';
 import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
 import * as z from 'zod';
-
-// form validation resolver:
-export const schema = z.object({
-  email: z
-    .string()
-    .nonempty({ message: 'Email is required' })
-    .email({ message: 'Please provide proper email' }),
-  __type: z.string(),
-});
+import {
+  initiateResetPasswordSchema,
+  InitiatePasswordSchema,
+} from '~/client/shared/schema/auth';
+import { HiddenInputFieldset } from '../../common';
 
 export default function InitiateResetForm() {
   const submit = useSubmit();
@@ -24,8 +20,11 @@ export default function InitiateResetForm() {
     register,
     handleSubmit,
     formState: { errors: formErrors },
-  } = useForm<{ email: string; __type: string }>({
-    resolver: zodResolver(schema),
+  } = useForm<InitiatePasswordSchema>({
+    defaultValues: {
+      _action: 'initiateResetPassword',
+    },
+    resolver: zodResolver(initiateResetPasswordSchema),
   });
 
   const isBusy = transition.state === 'submitting';
@@ -36,11 +35,17 @@ export default function InitiateResetForm() {
     <Form
       method='post'
       onSubmit={handleSubmit((values: { email: string; password: string }) => {
-        submit(toFormData(values), { method: 'post' });
+        submit(toFormData({ ...values, _action: 'initiateResetPassword' }), {
+          method: 'post',
+        });
       })}
     >
-      {/* Just for knowing what type of reset request is this */}
-      <input type='hidden' value='INITIATE' {...register('__type')} />
+      <HiddenInputFieldset
+        values={{
+          _action: 'initiateResetPassword',
+        }}
+      />
+
       <Group direction='column' grow spacing='xl'>
         <TextInput
           required
