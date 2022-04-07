@@ -31,7 +31,7 @@
             src='{{officeStamp}}'
           />
         {{/if}}
-        <p class='text-xs text-[red] font-semibold mb-2'>प्रदेश सरकार</p>
+        <p class='text-xs text-[red] font-semibold mb-2'>{{province}} सरकार</p>
         <p class='text-md text-[red]'>भौतिक पूर्वाधार विकास मन्त्रालय</p>
         <p class='text-md text-[red] mb-2'>यातायात पूर्वाधार निर्देशनालय</p>
         <p class='text-2xl text-[red] font-bold mb-2'>
@@ -41,15 +41,15 @@
       </section>
 
       <section>
-        <span class='text-[red] mr-2'>फोन नं.:</span>
+        <!--<span class='text-[red] mr-2'>फोन नं.:</span>
         {{officePhoneNumber}}
-      </section>
+      </section>-->
     </section>
     <!-- pasa chana -->
     <section class='flex justify-between mt-12'>
       <div>
-        <p class='text-[red]'>प.सं. {{officePaSha}}</p>
-        <p class='text-[red]'>च.नं. {{chanaNo}}</p>
+        <p class='text-[red]'>पत्र सङ्ख्या: {{officePaSha}}</p>
+        <p class='text-[red]'>चलानी नम्बर: {{chanaNo}}</p>
       </div>
       <div class='flex'>
         <p class='text-[red]'>मिति:</p>
@@ -77,9 +77,7 @@
         {{projectName}},Contract ID:
         {{contractNo}}
         को Work Schedule को म्याद मिति:{{workScheduleEndDate}}
-        मा सकिन लागेकोले Revised Work Schedule पेश गर्नुहोला अन्यथा म्याद सकिन
-        एक दिन अगाडी तपाइको बैंकबाट यस कार्यलयले सम्झौता वमोजिम Work Schedule
-        पेश नगरेकोमा हर्जाना रकम फिर्तालिने व्येहोरा जानकारी गराइन्छ ।
+        मा सकिन लागेकोले Revised Work Schedule म्याद भित्रै पेश गर्नुहुन जानकारी गराइन्छ ।
       </p>
     </section>
     <!-- Information Table Section -->

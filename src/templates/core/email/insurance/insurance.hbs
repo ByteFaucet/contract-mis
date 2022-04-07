@@ -34,7 +34,7 @@
             src='{{officeStamp}}'
           />
         {{/if}}
-        <p class='text-xs text-[red] font-semibold mb-2'>प्रदेश सरकार</p>
+        <p class='text-xs text-[red] font-semibold mb-2'>{{province}} सरकार</p>
         <p class='text-md text-[red]'>भौतिक पूर्वाधार विकास मन्त्रालय</p>
         <p class='text-md text-[red] mb-2'>यातायात पूर्वाधार निर्देशनालय</p>
         <p class='text-2xl text-[red] font-bold mb-2'>
@@ -43,16 +43,16 @@
         <p class='text-sm text-[red]'>{{province}}, {{district}}</p>
       </section>
 
-      <section>
+     <!-- <section>
         <span class='text-[red] mr-2'>फोन नं.:</span>
         {{officePhoneNumber}}
-      </section>
+      </section>-->
     </section>
     <!-- pasa chana -->
     <section class='flex justify-between mt-12'>
       <div>
-        <p class='text-[red]'>प.सं. {{officePaSha}}</p>
-        <p class='text-[red]'>च.नं. {{chanaNo}}</p>
+        <p class='text-[red]'>पत्र सङ्ख्या: {{officePaSha}}</p>
+        <p class='text-[red]'>चलानी नम्बर: {{chanaNo}}</p>
       </div>
       <div class='flex'>
         <p class='text-[red]'>मिति:</p>
@@ -74,16 +74,15 @@
 
     <section class='flex justify-between mt-8'>
       <p class='first-letter:ml-32 leading-loose text-justify'>
-        यस Insurance Company मा जारी नं
-        {{insuranceNo}}
-        भएको Insurance को म्याद मिति
+        यस कार्यलयसंग तपाई
+        {{contractorName}}
+        को भएको योजना
+        {{projectName}}
+        (Contract ID:
+        {{contractNo}}
+        ) को Insurance(Insurance No:{{insuranceNo}}) को म्याद मिति:
         {{insuranceEndDate}}
-        मा सकिने भएकोले, म्याद थपको लागि सम्बन्धित कम्पनीसँग अनुरोध गरिएकोमा
-        निजले हालसम्म पनि नविकरण गरि नल्याएको कारणले भोलि म्याद सकिनु अगाडी यस
-        वीमा कम्पनीबाट Claim गरि पाइने Insurance बापतको रकम यस कार्यालयको को.
-        ले. नि. का. मा रहेको खाता नं
-        {{bankAccountNumber}}
-        मा रकम जम्मा गरि जानकारी दिनुहुन अनुरोध गरिन्छ ।
+        मा सकिन लागेकोले अबिलम्ब म्याद थप गरि पेश गर्नुहोला ।
       </p>
     </section>
      <!-- Information Table Section -->

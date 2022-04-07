@@ -31,7 +31,7 @@
             src='{{officeStamp}}'
           />
         {{/if}}
-        <p class='text-xs text-[red] font-semibold mb-2'>प्रदेश सरकार</p>
+        <p class='text-xs text-[red] font-semibold mb-2'>{{province}} सरकार</p>
         <p class='text-md text-[red]'>भौतिक पूर्वाधार विकास मन्त्रालय</p>
         <p class='text-md text-[red] mb-2'>यातायात पूर्वाधार निर्देशनालय</p>
         <p class='text-2xl text-[red] font-bold mb-2'>
@@ -40,16 +40,16 @@
         <p class='text-sm text-[red]'>{{province}}, {{district}}</p>
       </section>
 
-      <section>
+      <!--<section>
         <span class='text-[red] mr-2'>फोन नं.:</span>
         {{officePhoneNumber}}
-      </section>
+      </section>-->
     </section>
     <!-- pasa chana -->
     <section class='flex justify-between mt-12'>
       <div>
-        <p class='text-[red]'>प.सं. {{officePaSha}}</p>
-        <p class='text-[red]'>च.नं. {{chanaNo}}</p>
+        <p class='text-[red]'>पत्र सङ्ख्या: {{officePaSha}}</p>
+        <p class='text-[red]'>चलानी नम्बर: {{chanaNo}}</p>
       </div>
       <div class='flex'>
         <p class='text-[red]'>मिति:</p>
@@ -63,7 +63,7 @@
     <section class='text-center flex justify-center mt-4'>
       <p>विषय :–</p>
       <p>
-        <class class='ml-2'>Contract को म्याद थपको बारेमा । </class>
+        <class class='ml-2'>Project को म्याद थप सम्बन्धमा । </class>
       </p>
     </section>
 
@@ -73,7 +73,7 @@
 
     <section class='flex justify-between mt-8'>
       <p class='first-letter:ml-32 leading-loose text-justify'>
-        यस कार्यलयसंग भएको योजना
+      यस कार्यलयसंग भएको योजना
         {{projectName}}
         (Contract ID:
         {{contractNo}}
