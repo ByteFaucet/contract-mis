@@ -19,7 +19,7 @@
 </head>
 
 <body>
-  <main class='container min-h-screen p-4 mx-auto font-noto'>
+  <main class='container p-4 mx-auto min-h-screen font-noto relative'>
     <section class='flex items-center justify-between'>
       <img class='w-32 h-full' src='{{emblem}}' />
       <section class='relative grid text-center'>
@@ -123,7 +123,7 @@
       {{/each}}
     </section>
     <footer
-      class="container absolute bottom-0 flex justify-between w-full pt-2 mx-auto mt-2 bg-white border-t-2 border-gray-800">
+      class="absolute -ml-4 bg-white bottom-0 mx-auto w-full container border-t-2 border-gray-800 pt-2 mt-2 flex justify-between">
       <section class='font-noto'>
         <span>फोन नं.:</span>
         {{officePhoneNumber}}
