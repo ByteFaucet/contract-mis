@@ -44,6 +44,11 @@ enum EventStatus {
   FAILED
 }
 
+enum AssociatedPaymentsType {
+  CONTRACT
+  ADVANCED_PAYMENT_GUARANTEE
+}
+
 // this might be changed
 // and different office might have different contract category
 // for mvp, we will just give these default categories
@@ -93,9 +98,10 @@ model Office {
   settings                  Settings                   @relation(fields: [settingsId], references: [id])
 
   // references
-  settingsId String    @unique
-  events     Events[]
-  invoices   Invoice[]
+  settingsId         String               @unique
+  events             Events[]
+  invoices           Invoice[]
+  associatedPayments AssociatedPayments[]
 }
 
 model User {
@@ -139,6 +145,7 @@ model Contract {
   // ABG and PBG details for now
   contractNo             String      @unique
   intendedCompletionDate DateTime
+  bidAmount              Float?
   amount                 Float
   projectName            String
   projectLocation        String
@@ -190,8 +197,8 @@ model Contract {
   officeId String?
   userId   String?
 
-
-  ReferenceNumber Invoice[]
+  associatedPayments AssociatedPayments[]
+  invoices           Invoice[]
   @@unique([id, officeId])
 }
 
@@ -208,13 +215,33 @@ model AdvancedPaymentGuarantee {
   bankName       String
   bankEmail      String
 
+  associatedPayments AssociatedPayments[]
+
   contract   Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
   contractId String
 
   office   Office @relation(fields: [officeId], references: [id], onDelete: Cascade)
   officeId String
 
+
   @@unique([id, contractId, officeId])
+}
+
+model AssociatedPayments {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  type   AssociatedPaymentsType
+  amount Float
+
+  office   Office @relation(fields: [officeId], references: [id], onDelete: Cascade)
+  officeId String
+
+  apg        AdvancedPaymentGuarantee? @relation(fields: [apgId], references: [id])
+  apgId      String?
+  contract   Contract?                 @relation(fields: [contractId], references: [id])
+  contractId String?
 }
 
 model Settings {
