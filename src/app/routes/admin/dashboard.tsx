@@ -115,6 +115,17 @@ export default function DashboardLayout() {
       <AppHeader title='Dashboard' />
       <section className='grid place-content-end'>
         <DownloadReportsButton fiscalYears={fiscalYears} key={location.key} />
+        <a href={`/admin/reports-apg.xlsx?`} download>
+          <Button
+            fullWidth
+            leftIcon={<DownloadIcon />}
+            className='my-2'
+            variant='filled'
+            color='indigo'
+          >
+            Download APG Report
+          </Button>
+        </a>
       </section>
       <section className='mb-8'>
         <h2 className='font-bold text-gray-700 text-2xl mb-2'>Quick Links</h2>
