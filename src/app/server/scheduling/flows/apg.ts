@@ -10,6 +10,7 @@ import { createFlowExceutor } from '../core';
 import { generatedHtmlToPdf } from '../generators/pdf';
 import { createEmailSender, createSMSSender } from '../sender';
 import { getEmailTemplateProps } from '../utils';
+import { MAIL_TO_SUBJECTS } from './common/subjects';
 
 // (renderers)
 const reminderSMSRenderer = createFlowExceutor({
@@ -95,6 +96,7 @@ async function reminderApgFlow(
       cc: office.keyPersonEmails,
       eventType: 'AUTOMATIC',
       invoiceId: invoice.id,
+      subject: MAIL_TO_SUBJECTS['email/contractor/apg'],
     });
   }
 }
@@ -155,6 +157,7 @@ async function finalDeliveryApgFlow(
         : '',
       eventType: 'AUTOMATIC',
       invoiceId: invoice.id,
+      subject: MAIL_TO_SUBJECTS['email/bank/apg'],
     });
   }
 }

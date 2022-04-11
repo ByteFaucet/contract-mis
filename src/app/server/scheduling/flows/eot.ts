@@ -5,6 +5,7 @@ import { createFlowExceutor } from '../core';
 import { generatedHtmlToPdf } from '../generators/pdf';
 import { createEmailSender, createSMSSender } from '../sender';
 import { getEmailTemplateProps } from '../utils';
+import { MAIL_TO_SUBJECTS } from './common/subjects';
 
 // (renderers)
 const reminderSMSRenderer = createFlowExceutor({
@@ -75,6 +76,7 @@ async function reminderEotFlow(
 
   if (contract.contractorEmail) {
     await emailTransport({
+      subject: MAIL_TO_SUBJECTS['email/contractor/eot'],
       officeId: office.id,
       raw: emailTemplate,
       template: await generatedHtmlToPdf({ html: emailTemplate }),
@@ -130,6 +132,7 @@ async function finalDeliveryEotFlow(
 
   if (contract.contractorEmail) {
     await emailTransport({
+      subject: MAIL_TO_SUBJECTS['email/contractor/eot'],
       officeId: office.id,
       raw: emailTemplate,
       template: await generatedHtmlToPdf({ html: emailTemplate }),
