@@ -7,122 +7,34 @@ import startCase from 'lodash/startCase';
 
 import { LoaderFunction } from 'remix';
 import { db } from '~/server/db/index.server';
-import { AdvancedPaymentGuarantee, Contract } from '@prisma/client';
-import { toNepaliNumberString } from '~/shared/utils/form';
 import { requireUser } from '~/shared/utils/requireUser.server';
-import { getAllFiscalYears } from '~/shared/utils/reports.server';
 
-const DEFAULT_SELECTIONS = {
-  contractNo: true,
-  intendedCompletionDate: true,
-  amount: true,
-  projectName: true,
-  projectLocation: true,
-  contractorName: true,
-  contractorAddress: true,
-  contractorPhone: true,
-  contractorEmail: true,
-  pbgNo: true,
-  pbgAmount: true,
-  pbgCompletionDate: true,
-  pbgIssuedDate: true,
-  pbgBankName: true,
-  contractInsuranceNo: true,
-  contractInsuranceCompanyName: true,
-  contractInsuranceAmount: true,
-  contractInsuranceIssuedDate: true,
-  contractInsuranceCompletionDate: true,
-  workScheduleStart: true,
-  workScheduleEnd: true,
-  workFineAmount: true,
-  workScheduleBankName: true,
-  isContractClosed: true,
-};
-
-function parseContractToExcel(
-  apgWithContract: any,
-  index: number
-): Record<string, any> {
+function parseAPGToExcel(apgWithContract: any): Record<string, any> {
   let parsedApg = { ...apgWithContract.contract, ...apgWithContract };
   delete parsedApg['contract'];
 
   return Object.fromEntries(
     Object.entries(parsedApg).map(([key, value]) => {
-      // better keys
+      let isDate = key.toLowerCase().includes('date');
 
       key = startCase(key);
-
-      //   if (isAmount) {
-      //     return [
-      //       key,
-      //       `Rs. ${toNepaliNumberString(
-      //         new Intl.NumberFormat('hi').format(value as number)
-      //       )}`,
-      //     ];
-      //   }
-
-      //   if (isDate) {
-      //     return [
-      //       key,
-      //       new NepaliDate(new Date(value as Date)).format(
-      //         'ddd DD, MMMM YYYY',
-      //         'np'
-      //       ),
-      //     ];
-      //   }
+      if (isDate) {
+        return [
+          key,
+          new NepaliDate(new Date(value as Date)).format(
+            'ddd DD, MMMM YYYY',
+            'np'
+          ),
+        ];
+      }
 
       return [key, value];
     })
   );
 }
 
-function parseSelections(selections?: string) {
-  if (!selections) return DEFAULT_SELECTIONS;
-
-  // clean up
-  let selectedFilters = selections.split('::');
-
-  let parsedSelections = selectedFilters
-    .filter((select) => {
-      return Object.keys(DEFAULT_SELECTIONS).includes(select);
-    })
-    .map((select) => [select, true]);
-
-  return parsedSelections.length === 0
-    ? DEFAULT_SELECTIONS
-    : Object.fromEntries(parsedSelections);
-}
-
-function parseFiscal(fiscal?: string) {
-  if (!fiscal) return {};
-
-  let fiscalYears = getAllFiscalYears();
-  let validFiscalYears = Object.keys(fiscalYears);
-
-  let selectedFiscalYears = fiscal.split('::');
-
-  let parsedFiscals = selectedFiscalYears
-    .filter((select) => {
-      return validFiscalYears.includes(select);
-    })
-    .map((select) => {
-      let [start, end] = fiscalYears[select];
-
-      return {
-        pbgIssuedDate: {
-          gte: new Date(start),
-          lte: new Date(end),
-        },
-      };
-    });
-
-  return parsedFiscals.length === 0 ? {} : { OR: parsedFiscals };
-}
-
 export let loader: LoaderFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
-    let url = new URL(request.url);
-
     let apgWithContract = await db.advancedPaymentGuarantee.findMany({
       where: {
         officeId: user?.office.id,
@@ -132,20 +44,19 @@ export let loader: LoaderFunction = async ({ request }) => {
         amount: true,
         issuedDate: true,
         completionDate: true,
-        id: true,
+        bankEmail: true,
+        bankName: true,
         contract: {
           select: {
-            projectName: true,
             contractNo: true,
+            contractorName: true,
           },
         },
       },
     });
 
     let book = XLSX.utils.book_new();
-    let sheet = XLSX.utils.json_to_sheet(
-      apgWithContract.map(parseContractToExcel)
-    );
+    let sheet = XLSX.utils.json_to_sheet(apgWithContract.map(parseAPGToExcel));
     sheet['!cols'] = Array.from({
       length: Object.keys(apgWithContract?.[0] ?? []).length,
     }).map(() => ({
