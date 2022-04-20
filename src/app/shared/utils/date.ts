@@ -1,8 +1,5 @@
 import NepaliDate from 'nepali-date-converter';
 
-// 79 baishak -> 78/79 ->
-// 79 bhadra -> 79/80 -> fiscal
-
 function getFiscalYear(date = new Date()) {
   let baseNepaliDate = new NepaliDate(date);
 
@@ -13,29 +10,20 @@ function getFiscalYear(date = new Date()) {
 
   const hasNewFiscalYearStarted = fiscalYearStart < date;
 
-  if (hasNewFiscalYearStarted) {
-    let [thisYear, nextYear] = [
-      baseNepaliDate.getYear(),
-      baseNepaliDate.getYear() + 1,
-    ];
+  let [thisYear, nextYear] = [
+    hasNewFiscalYearStarted
+      ? baseNepaliDate.getYear()
+      : baseNepaliDate.getYear() - 1,
+    hasNewFiscalYearStarted
+      ? baseNepaliDate.getYear() + 1
+      : baseNepaliDate.getYear(),
+  ];
 
-    return {
-      start: new NepaliDate(`${thisYear} 04 01`).toJsDate(),
-      end: new NepaliDate(`${nextYear} 03 31`).toJsDate(),
-      fiscalYear: `${thisYear % 100}/${nextYear % 100}`,
-    };
-  } else {
-    let [thisYear, nextYear] = [
-      baseNepaliDate.getYear() - 1,
-      baseNepaliDate.getYear(),
-    ];
-
-    return {
-      start: new NepaliDate(`${thisYear} 04 01`).toJsDate(),
-      end: new NepaliDate(`${nextYear} 03 31`).toJsDate(),
-      fiscalYear: `${thisYear % 100}/${nextYear % 100}`,
-    };
-  }
+  return {
+    start: new NepaliDate(`${thisYear} 04 01`).toJsDate(),
+    end: new NepaliDate(`${nextYear} 03 31`).toJsDate(),
+    fiscalYear: `${thisYear % 100}/${nextYear % 100}`,
+  };
 }
 
 export { getFiscalYear as getCurrentFiscalYear };
