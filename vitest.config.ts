@@ -5,15 +5,28 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
-    threads: false,
+    threads: true,
+    silent: false,
   },
 
   resolve: {
-    alias: {
-      '~/server/*': path.resolve(__dirname, 'src', 'server'),
-      '~/client/*': path.resolve(__dirname, 'src', 'client'),
-      '~/shared/*': path.resolve(__dirname, 'src', 'shared'),
-      '~/assets/*': path.resolve(__dirname, 'public', 'assets'),
-    },
+    alias: [
+      {
+        find: '~/server',
+        replacement: path.resolve(__dirname, 'src', 'app', 'server'),
+      },
+      {
+        find: '~/client',
+        replacement: path.resolve(__dirname, 'src', 'app'),
+      },
+      {
+        find: '~/shared',
+        replacement: path.resolve(__dirname, 'src', 'app', 'shared'),
+      },
+      {
+        find: '~/assets',
+        replacement: path.resolve(__dirname, 'public', 'assets'),
+      },
+    ],
   },
 });
