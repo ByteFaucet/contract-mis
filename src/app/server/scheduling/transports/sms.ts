@@ -13,6 +13,15 @@ type SparrowSMS = {
 
 export async function sendSMS(props: SMSProps) {
   const { to, text } = props;
+
+  if (process.env.MOCK === 'enabled') {
+    console.log({
+      type: 'SMS',
+      ...props,
+    });
+    return;
+  }
+
   const { BASE_URL, SPARROW_TOKEN } = CONFIG.SMS;
   const smsBaseUrl = `${BASE_URL}/sms`;
 

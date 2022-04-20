@@ -350,7 +350,19 @@ async function fetchAPGWithThresholds(office: Office, settings: Settings) {
   };
 }
 
-let BUCKET_TO_FLOWS: Record<
+async function chunkAndExecute<T>(
+  items: T[],
+  proccessor: (entity: T) => void | Promise<void>,
+  options: { chunkWidth: number } = { chunkWidth: 3 }
+) {
+  let chunks = chunk(items, options.chunkWidth);
+
+  for (let chunk of chunks) {
+    await Promise.all(chunk.map(proccessor));
+  }
+}
+
+const BUCKET_TO_FLOWS: Record<
   string,
   (
     contract: Contract,
@@ -468,61 +480,76 @@ async function automaticNofiticationSystem() {
   await serverEvent.setOfficeEvents(officeGroupingBuckets.length);
   await serverEvent.setContractEvents(totalContractEvents);
 
-  let officeChunks = chunk(officeGroupingBuckets, 3);
+  // (note): Now, we chunk the office into multiple execution sequences
+  // such that we don't do everything in parallel. We can chunk according to our
+  // server capacity
+  await chunkAndExecute(
+    officeGroupingBuckets,
+    async (officeChunk) => {
+      console.log('Processing office chunk', officeChunk.id);
 
-  for (let officeChunk of officeChunks) {
-    await Promise.all(
-      officeChunk.map(async (chunk) => {
-        console.log('Processing office chunk', chunk.id);
+      // 1. Ones with Contract
+      let allContractBuckets = Object.entries(officeChunk.buckets);
+      await chunkAndExecute(
+        allContractBuckets,
+        async ([bucketName, contracts]) => {
+          if (!contracts || contracts.length === 0) return;
 
-        // 1. Ones with the contracts
-        await Promise.all(
-          Object.entries(chunk.buckets).map(async ([bucketName, contracts]) => {
-            if (!contracts || contracts.length === 0) return;
+          let flowExecutor = BUCKET_TO_FLOWS?.[bucketName as Buckets];
+          if (!flowExecutor) return;
 
-            let flowExecutor = BUCKET_TO_FLOWS?.[bucketName as Buckets];
-            if (!flowExecutor) return;
-            await Promise.all(
-              contracts.map(
-                async (contract) =>
-                  await flowExecutor(
-                    contract,
-                    {
-                      ...chunk.office,
-                      settings: chunk.settings,
-                    },
-                    null
-                  )
-              )
-            );
-          })
-        );
+          await chunkAndExecute(
+            contracts,
+            async (contract) => {
+              await flowExecutor(
+                contract,
+                {
+                  ...officeChunk.office,
+                  settings: officeChunk.settings,
+                },
+                null
+              );
+            },
+            {
+              chunkWidth: 10,
+            }
+          );
+        },
+        { chunkWidth: 10 }
+      );
 
-        // 2. Ones with the advanced payment guarentee
-        await Promise.all(
-          Object.entries(chunk.apgBuckets).map(async ([bucketName, apgs]) => {
-            if (!apgs || apgs.length === 0) return;
+      // 2. Ones with APG
+      let allAPGBuckets = Object.entries(officeChunk.apgBuckets);
+      await chunkAndExecute(
+        allAPGBuckets,
+        async ([bucketName, apgs]) => {
+          if (!apgs || apgs.length === 0) return;
 
-            let flowExecutor = BUCKET_TO_FLOWS?.[bucketName as Buckets];
-            if (!flowExecutor) return;
-            await Promise.all(
-              apgs.map(
-                async (apg) =>
-                  await flowExecutor(
-                    apg.contract,
-                    {
-                      ...chunk.office,
-                      settings: chunk.settings,
-                    },
-                    apg
-                  )
-              )
-            );
-          })
-        );
-      })
-    );
-  }
+          let flowExecutor = BUCKET_TO_FLOWS?.[bucketName as Buckets];
+          if (!flowExecutor) return;
+
+          await chunkAndExecute(
+            apgs,
+            async (apg) => {
+              await flowExecutor(
+                apg.contract,
+                {
+                  ...officeChunk.office,
+                  settings: officeChunk.settings,
+                },
+                apg
+              );
+            },
+            { chunkWidth: 10 }
+          );
+        },
+        {
+          chunkWidth: 2,
+        }
+      );
+    },
+    { chunkWidth: 5 }
+  );
 }
 
 async function startScheduler(fireDate: Date) {

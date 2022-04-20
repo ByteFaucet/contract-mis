@@ -179,6 +179,12 @@ type SenderProps = {
 async function withEvent(
   props: TransportFlowProps & { flow: BusinessFlow; templateType: TemplateType }
 ) {
+  if (process.env.MOCK === 'enabled')
+    return {
+      delivered: () => {},
+      failed: () => {},
+    };
+
   let eventType = props.eventType ?? 'AUTOMATIC';
 
   let { id } = await db.events.create({

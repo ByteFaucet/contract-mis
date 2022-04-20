@@ -150,4 +150,8 @@ async function finalDeliveryWorkScheduleFlow(
   }
 }
 
-export { reminderWorkScheduleFlow, finalDeliveryWorkScheduleFlow };
+export {
+  reminderWorkScheduleFlow,
+  // (note): such that both reminder and final delivery for workSchedule is the same flow.
+  reminderWorkScheduleFlow as finalDeliveryWorkScheduleFlow,
+};

@@ -23,6 +23,12 @@ interface FindInvoiceProps {
  */
 
 async function createInvoice(props: CreateInvoiceProps) {
+  if (process.env.MOCK === 'enabled')
+    return {
+      id: '<mocked-id>',
+      trackableId: 1,
+    };
+
   let release = await createInvoiceMutex.acquire();
   try {
     let { start, end, fiscalYear } = getCurrentFiscalYear();
@@ -36,7 +42,6 @@ async function createInvoice(props: CreateInvoiceProps) {
       },
       orderBy: {
         trackableId: 'desc',
-        createdAt: 'desc',
       },
       select: {
         trackableId: true,
