@@ -45,6 +45,7 @@ type Invoice = NonNullable<Awaited<ReturnType<typeof getInvoiceForId>>>;
 
 type LoaderData = {
   invoice: Invoice;
+  humanizedFiscalYear: string;
 };
 
 type TableCell = {
@@ -63,7 +64,11 @@ export const loader: LoaderFunction = async ({ request, params }) => {
     return (
       notModifiedResponse ??
       json(
-        { invoice },
+        {
+          invoice,
+          humanizedFiscalYear: getCurrentFiscalYear(invoice.fiscalYear)
+            .fiscalYear,
+        } as LoaderData,
         {
           headers: {
             ETag: etag,
@@ -185,7 +190,7 @@ function SMSTemplateViewer({ sms }: { sms: string }) {
 }
 
 export default function InvoiceDetails() {
-  const { invoice } = useLoaderData<LoaderData>();
+  const { invoice, humanizedFiscalYear } = useLoaderData<LoaderData>();
 
   const columns = useMemo(() => {
     let cols = [
@@ -294,9 +299,7 @@ export default function InvoiceDetails() {
       <section className='flex justify-between mb-4'>
         <section className='text-lg font-noto grid gap-2'>
           <p>चलानी नम्बर: {invoice.trackableId}</p>
-          <p>
-            Fiscal Year: {getCurrentFiscalYear(invoice.fiscalYear).fiscalYear}
-          </p>
+          <p>Fiscal Year: {humanizedFiscalYear}</p>
           <p>
             Created At:{' '}
             <span>
