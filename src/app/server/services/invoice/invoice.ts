@@ -1,5 +1,5 @@
 import { Prisma } from '@prisma/client';
-import NepaliDate from 'nepali-date-converter';
+import { getCurrentFiscalYear } from '~/client/shared/utils/date';
 import { db } from '~/server/db/index.server';
 import { withPagination } from '../contracts/utils';
 import { createInvoiceMutex } from './mutex';
@@ -13,20 +13,6 @@ interface FindInvoiceProps {
   total: number;
   page: number;
   search: string;
-}
-
-function getCurrentFiscalYear(date = new Date()) {
-  let baseNepaliDate = new NepaliDate(date);
-  let [thisYear, nextYear] = [
-    baseNepaliDate.getYear(),
-    baseNepaliDate.getYear() + 1,
-  ];
-
-  return {
-    start: new NepaliDate(`${thisYear} 04 01`).toJsDate(),
-    end: new NepaliDate(`${nextYear} 03 31`).toJsDate(),
-    fiscalYear: `${thisYear % 100}/${nextYear % 100}`,
-  };
 }
 
 /**
