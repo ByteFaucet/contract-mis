@@ -25,7 +25,7 @@ interface FindInvoiceProps {
 async function createInvoice(props: CreateInvoiceProps) {
   let release = await createInvoiceMutex.acquire();
   try {
-    let { start, end } = getCurrentFiscalYear();
+    let { start, end, fiscalYear } = getCurrentFiscalYear();
     let latestTrackableId = await db.invoice.findFirst({
       where: {
         officeId: props.officeId,
@@ -43,13 +43,30 @@ async function createInvoice(props: CreateInvoiceProps) {
       },
     });
 
+    let newTrackableId = latestTrackableId
+      ? latestTrackableId.trackableId + 1
+      : 1;
+
+    // (note): Just because to fix the mistake when we were using the production system
+    // for testing
+    // we generated 25,26,27 cha.no. for lalitpur office for 78/79 fiscal year
+    // we can skip them for this particular fiscal year
+    // (remove): this should be removed after it lalitpur's 28th cha.no is issued.
+    if (
+      props.officeId === 'cl0huxmy00531o2zvcn196rjg' &&
+      fiscalYear === '78/79' &&
+      latestTrackableId?.trackableId === 24
+    ) {
+      newTrackableId = 28; // just skipping 25,26,27
+    }
+
     return await db.invoice.create({
       select: {
         id: true,
         trackableId: true,
       },
       data: {
-        trackableId: latestTrackableId ? latestTrackableId.trackableId + 1 : 1,
+        trackableId: newTrackableId,
         contract: {
           connect: {
             id: props.contractId,
