@@ -49,6 +49,7 @@ async function createInvoice(props: CreateInvoiceProps) {
         },
       },
       orderBy: {
+        trackableId: 'desc',
         createdAt: 'desc',
       },
       select: {
