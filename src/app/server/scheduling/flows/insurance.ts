@@ -4,7 +4,7 @@ import { createInvoice } from '~/server/services/invoice';
 import { createFlowExceutor } from '../core';
 import { generatedHtmlToPdf } from '../generators/pdf';
 import { createEmailSender, createSMSSender } from '../sender';
-import { getEmailTemplateProps } from '../utils';
+import { generateEmailRegards, getEmailTemplateProps } from '../utils';
 import { MAIL_TO_SUBJECTS } from './common/subjects';
 
 // (renderers)
@@ -94,6 +94,7 @@ async function reminderInsuranceFlow(
 
   if (contract.contractorEmail) {
     await emailTransport({
+      text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/insurance'],
       officeId: office.id,
       raw: emailTemplate,
@@ -152,6 +153,7 @@ async function finalDeliveryInsuranceFlow(
 
   if (contract.contractInsuranceCompanyEmail) {
     await emailTransport({
+      text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/insurance/insurance'],
       officeId: office.id,
       raw: emailTemplate,
@@ -214,6 +216,7 @@ async function reminderLaborInsuranceFlow(
 
   if (contract.contractorEmail) {
     await emailTransport({
+      text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/laborInsurance'],
       officeId: office.id,
       raw: emailTemplate,
@@ -272,6 +275,7 @@ async function finalDeliveryLaborInsuranceFlow(
 
   if (contract.laborInsuranceCompanyEmail) {
     await emailTransport({
+      text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/insurance/laborInsurance'],
       officeId: office.id,
       raw: emailTemplate,

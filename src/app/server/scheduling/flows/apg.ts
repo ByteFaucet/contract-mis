@@ -9,7 +9,7 @@ import { createInvoice } from '~/server/services/invoice';
 import { createFlowExceutor } from '../core';
 import { generatedHtmlToPdf } from '../generators/pdf';
 import { createEmailSender, createSMSSender } from '../sender';
-import { getEmailTemplateProps } from '../utils';
+import { generateEmailRegards, getEmailTemplateProps } from '../utils';
 import { MAIL_TO_SUBJECTS } from './common/subjects';
 
 // (renderers)
@@ -89,6 +89,7 @@ async function reminderApgFlow(
 
   if (contract.contractorEmail) {
     await emailTransport({
+      text: generateEmailRegards(office),
       officeId: office.id,
       raw: emailTemplate,
       template: await generatedHtmlToPdf({ html: emailTemplate }),
@@ -148,6 +149,7 @@ async function finalDeliveryApgFlow(
 
   if (apg.bankEmail) {
     await emailTransport({
+      text: generateEmailRegards(office),
       officeId: office.id,
       raw: emailTemplate,
       template: await generatedHtmlToPdf({ html: emailTemplate }),

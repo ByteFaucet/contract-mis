@@ -11,6 +11,7 @@ type TransportFlowProps = {
   eventType?: EventType;
   invoiceId?: string;
   subject?: string;
+  text?: string;
 };
 
 type SenderProps = {
@@ -56,7 +57,7 @@ export function createEmailSender(emailSenderProps: SenderProps) {
       await Transport.sendMail({
         from: 'noreply.ido.alerts@gmail.com',
         subject: props?.subject ?? 'IDO Office Contract Alert',
-        text: '',
+        text: props.text ?? '',
         to: props.to,
         cc: props.cc,
         attachments: [

@@ -5,6 +5,7 @@ import {
   EventType,
   Office,
   Prisma,
+  Settings,
   TemplateType,
 } from '@prisma/client';
 import NepaliDate from 'nepali-date-converter';
@@ -181,8 +182,8 @@ async function withEvent(
 ) {
   if (process.env.MOCK === 'enabled')
     return {
-      delivered: () => {},
-      failed: () => {},
+      delivered: async () => {},
+      failed: async () => {},
     };
 
   let eventType = props.eventType ?? 'AUTOMATIC';
@@ -231,4 +232,18 @@ async function withEvent(
     },
   };
 }
-export { withServerEvent, withEvent, getEmailTemplateProps };
+
+function generateEmailRegards(office: Office & { settings: Settings }) {
+  return `
+  Regards,
+  ${office.officeHead}
+  Office Chief
+  Infrastructure Development Office, ${office.district}
+  `.trim();
+}
+export {
+  withServerEvent,
+  withEvent,
+  getEmailTemplateProps,
+  generateEmailRegards,
+};

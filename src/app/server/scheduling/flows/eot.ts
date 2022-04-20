@@ -4,7 +4,7 @@ import { createInvoice } from '~/server/services/invoice';
 import { createFlowExceutor } from '../core';
 import { generatedHtmlToPdf } from '../generators/pdf';
 import { createEmailSender, createSMSSender } from '../sender';
-import { getEmailTemplateProps } from '../utils';
+import { generateEmailRegards, getEmailTemplateProps } from '../utils';
 import { MAIL_TO_SUBJECTS } from './common/subjects';
 
 // (renderers)
@@ -76,6 +76,7 @@ async function reminderEotFlow(
 
   if (contract.contractorEmail) {
     await emailTransport({
+      text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/eot'],
       officeId: office.id,
       raw: emailTemplate,
@@ -132,6 +133,7 @@ async function finalDeliveryEotFlow(
 
   if (contract.contractorEmail) {
     await emailTransport({
+      text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/eot'],
       officeId: office.id,
       raw: emailTemplate,
