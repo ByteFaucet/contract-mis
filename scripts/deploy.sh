@@ -4,6 +4,10 @@ echo "[Deploying Application]"
 
 git pull
 
+yarn
+
+yarn build
+
 pm2 delete ecosystem.config.js
 
 if [[ "$1" == "--migrate" ]]; then
@@ -11,10 +15,6 @@ if [[ "$1" == "--migrate" ]]; then
     npx prisma migrate deploy
     npx prisma generate
 fi
-
-yarn
-
-yarn build
 
 pm2 start
 
