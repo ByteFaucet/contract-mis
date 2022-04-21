@@ -363,11 +363,16 @@ async function fetchAPGWithThresholds(office: Office, settings: Settings) {
 
   const findAPG = async (
     where: Prisma.AdvancedPaymentGuaranteeWhereInput = {},
-    filter: (apg: AdvancedPaymentGuarantee) => boolean = () => true
+    filter: (
+      apg: AdvancedPaymentGuarantee & {
+        contract: TContract;
+        associatedPayments: { amount: number }[];
+      }
+    ) => boolean = () => true
   ) => {
     // auto filtering in the js land because
     // cannot figure out a way to do it in postgresql
-    let apg = await db.advancedPaymentGuarantee.findMany({
+    let allApgs = await db.advancedPaymentGuarantee.findMany({
       where: {
         ...where,
         officeId: office.id,
@@ -377,10 +382,31 @@ async function fetchAPGWithThresholds(office: Office, settings: Settings) {
       },
       include: {
         contract: true,
+        associatedPayments: {
+          select: {
+            amount: true,
+          },
+        },
       },
     });
 
-    return apg.filter(filter);
+    return (
+      allApgs
+        // (note): Check if the associated payments amount are more than the apg payment
+        .filter((apg) => {
+          let totalAssociatedAmounts = apg.associatedPayments.reduce(
+            (acc, ap) => acc + ap.amount,
+            0
+          );
+
+          // (note): For Handling Associated Payments for APG
+          // 10,000 > 10,000 -> false
+          // 10,000 > 10 -> true
+          // 10,000 > 20,000 -> false
+          return apg.amount > totalAssociatedAmounts;
+        })
+        .filter(filter)
+    );
   };
 
   let [apgForContractorBucket, apgForBankBucket] = await Promise.all([
