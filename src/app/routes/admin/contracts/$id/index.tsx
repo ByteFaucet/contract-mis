@@ -2,7 +2,7 @@
 import { Anchor, Button, Group } from '@mantine/core';
 import { PencilIcon } from '@primer/octicons-react';
 import { useEffect } from 'react';
-import { json, LoaderFunction, useLoaderData } from 'remix';
+import { ActionFunction, json, LoaderFunction, useLoaderData } from 'remix';
 import { notFound } from 'remix-utils';
 import { Link } from '~/client/components/common/remix';
 // components
@@ -14,6 +14,7 @@ import { ToggleProjectActionButton } from '~/client/components/pages/contract/to
 import {
   getContractForId,
   getEmailTemplatesForContract,
+  handleApplicationAction,
 } from '~/server/services/index.server';
 import { generateEtag, notModified } from '~/shared/utils/etag.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
@@ -32,6 +33,8 @@ export let handle = {
   title: 'Contract Details',
   showBack: true,
 };
+
+export const action: ActionFunction = handleApplicationAction;
 
 // (todo): add the loader her to fetch the contract here
 // rather than fetching data in the layout route.

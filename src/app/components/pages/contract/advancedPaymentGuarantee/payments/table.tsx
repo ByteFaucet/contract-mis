@@ -10,6 +10,7 @@ import { EditPayment } from './actions/edit';
 type APGAssociatedPaymentsProps = {
   payments: TAssociatedPayments[];
   apgId: string;
+  contractId: string;
 };
 
 type TableCell = {
@@ -21,6 +22,7 @@ type TableCell = {
 export default function PaymentTable({
   payments,
   apgId,
+  contractId,
 }: APGAssociatedPaymentsProps) {
   const columns = useMemo(() => {
     return [
@@ -92,7 +94,7 @@ export default function PaymentTable({
   return (
     <section className='mt-2'>
       <div className='mb-2'>
-        <CreatePayment size='large' apgId={apgId} action='/admin/payments' />
+        <CreatePayment size='large' apgId={apgId} contractId={contractId} />
       </div>
       <table
         {...getTableProps()}

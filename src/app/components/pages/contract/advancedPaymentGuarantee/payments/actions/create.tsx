@@ -1,33 +1,47 @@
-import { ActionIcon, Button, Modal, TextInput } from '@mantine/core';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ActionIcon, Button, Modal } from '@mantine/core';
 import { useDidUpdate } from '@mantine/hooks';
 import { PlusIcon } from '@primer/octicons-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSubmit, useTransition } from 'remix';
+import { HiddenInputFieldset } from '~/client/components/common';
 import { Form } from '~/client/components/common/remix';
-import { useUser } from '~/client/helpers/hooks';
+import {
+  newPaymentSchema,
+  CreatePaymentSchema,
+} from '~/client/shared/schema/payment';
 import { toFormData } from '~/client/shared/utils/form';
+import { ContentEditSection } from '../../../sections/ContentEditForm';
 
-type EditPaymentProps = {
+type CreatePaymentProps = {
   apgId: string;
+  contractId: string;
+
   action?: string;
   size?: 'small' | 'large';
 };
 
 export function CreatePayment({
   apgId,
+  contractId,
   action = '?index',
   size = 'small',
-}: EditPaymentProps) {
-  let { office } = useUser();
-
+}: CreatePaymentProps) {
   let [isCreateModalOpen, setCreateModalOpen] = useState(false);
   let submit = useSubmit();
   let {
-    register,
+    control,
     handleSubmit,
     formState: { errors },
-  } = useForm();
+  } = useForm<CreatePaymentSchema>({
+    defaultValues: {
+      _action: 'createPayment',
+      apgId,
+      contractId,
+    },
+    resolver: zodResolver(newPaymentSchema),
+  });
 
   let transition = useTransition();
 
@@ -78,23 +92,37 @@ export function CreatePayment({
           <div className='px-4 py-3'>
             <Form
               method='post'
-              action={action}
               onSubmit={handleSubmit((values) => {
-                console.log({ values, errors });
-                submit(toFormData(values), { method: 'post', action });
+                submit(
+                  toFormData({
+                    ...values,
+                    apgId,
+                    contractId,
+                    _action: 'createPayment',
+                  }),
+                  {
+                    method: 'post',
+                  }
+                );
               })}
             >
-              <input hidden name='officeId' value={office.id} />
-              <input hidden name='apgId' value={apgId} />
-              <TextInput
-                label={'Payment Amount'}
-                data-autofocus
-                description={'Amount for received for the payment'}
-                {...register('amount', {
-                  required: 'Amount is Required',
-                })}
-                error={errors?.amount}
+              <HiddenInputFieldset
+                values={{
+                  apgId,
+                  contractId,
+                  _action: 'createPayment',
+                }}
               />
+
+              <ContentEditSection
+                label={'Payment Amount'}
+                description={'Amount for received for the payment'}
+                errorMessage={errors?.amount?.message}
+                type='amount'
+                control={control}
+                name='amount'
+              />
+
               <section className='mt-4 sm:flex sm:flex-row-reverse '>
                 <Button
                   variant='filled'

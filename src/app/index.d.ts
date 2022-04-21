@@ -88,4 +88,7 @@ type TActions =
   | 'resetPassword'
   | 'initiateResetPassword'
   | 'retryFailedEvent'
+  | 'createPayment'
+  | 'updatePayment'
+  | 'deletePayment'
   | '__testAction__';

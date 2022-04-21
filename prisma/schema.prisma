@@ -242,6 +242,8 @@ model AssociatedPayments {
   apgId      String?
   contract   Contract?                 @relation(fields: [contractId], references: [id])
   contractId String?
+
+  @@unique([id, officeId])
 }
 
 model Settings {

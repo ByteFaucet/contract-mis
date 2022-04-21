@@ -8,6 +8,7 @@ import type {
 } from './types';
 
 // (action dispatchers)
+import paymentDispatchers from './payments';
 import contractDispatchers from './contracts';
 import invoiceActionDispatchers from './invoice';
 import settingsActionDispatchers from './settings';
@@ -24,6 +25,9 @@ const ACTION_TYPES: TActions[] = [
   'resetPassword',
   'initiateResetPassword',
   'retryFailedEvent',
+  'createPayment',
+  'updatePayment',
+  'deletePayment',
   '__testAction__',
 ];
 
@@ -34,6 +38,7 @@ const ACTION_TO_DISPATCHERS: Record<
 > = {
   ...contractDispatchers,
   ...invoiceActionDispatchers,
+  ...paymentDispatchers,
   ...settingsActionDispatchers,
 };
 
@@ -46,6 +51,7 @@ const handleApplicationAction: ActionFunction = async ({
   params,
   context,
 }) => {
+  console.log({ params });
   // (todo): Later on handle un-authenticated actions too
   // for now, we just migrated all the authenticated actions
   return requireUser(request, async ({ user }) => {

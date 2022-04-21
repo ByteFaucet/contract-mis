@@ -1,6 +1,5 @@
 import * as z from 'zod';
 import { zfd } from 'zod-form-data';
-import { zContract } from '~/shared/utils/zod-contract';
 
 const registerSchema = zfd
   .formData({

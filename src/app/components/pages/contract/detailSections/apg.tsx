@@ -27,6 +27,7 @@ function APGDetails(
     amount,
     bankApgEmailTemplate,
     contractorApgEmailTemplate,
+    contractId,
   } = apg;
 
   let user = useUser();
@@ -109,7 +110,11 @@ function APGDetails(
       <section className='my-4 grid grid-cols-1 lg:grid-cols-2 gap-4'>
         <section>
           <h2 className='text-gray-800 text-lg font-semibold'>Payments</h2>
-          <PaymentTable payments={apg.associatedPayments} apgId={id} />
+          <PaymentTable
+            payments={apg.associatedPayments}
+            apgId={id}
+            contractId={contractId}
+          />
         </section>
         <section>
           <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
