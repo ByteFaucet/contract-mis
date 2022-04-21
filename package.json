@@ -65,6 +65,7 @@
     "lodash": "^4.17.21",
     "morgan": "^1.10.0",
     "nepali-date-converter": "^3.3.1",
+    "node-html-parser": "^5.3.3",
     "node-schedule": "^2.1.0",
     "nodemailer": "^6.7.2",
     "nodemailer-smtp-transport": "^2.7.4",
