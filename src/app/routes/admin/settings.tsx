@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Badge, Button, Group, Modal } from '@mantine/core';
 import { useDidUpdate } from '@mantine/hooks';
 import { PencilIcon } from '@primer/octicons-react';
+import { TransportControlType } from '@prisma/client';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { ActionFunction, Form, useSubmit, useTransition } from 'remix';
@@ -28,6 +29,7 @@ type ThresholdItemProps = {
   description: string;
   content: (string | number) | React.ReactNode;
   enabled: boolean;
+  transport: TransportControlType;
 };
 
 function SettingContentSection(props: SettingContentSectionProps) {
@@ -46,18 +48,29 @@ function SettingContentSection(props: SettingContentSectionProps) {
 
 function ThresholdItem(props: ThresholdItemProps) {
   return (
-    <section className='mb-4'>
-      <h3 className='text-md font-bold text-gray-700 flex justify-between'>
-        <div> {props.label}</div>
-        <Badge variant='filled' color={props.enabled ? 'green' : 'red'}>
+    <section className='mb-4 flex justify-between items-center'>
+      <section>
+        <h3 className='text-md font-bold text-gray-700 flex justify-between'>
+          <div> {props.label}</div>
+        </h3>
+        <h4 className='text-sm font-semibold text-gray-400'>
+          {props.description}
+        </h4>
+        <section className='font-semibold text-gray-800 font-noto'>
+          {props.content}
+        </section>
+      </section>
+      <section className='flex flex-col gap-2 max-w-xs'>
+        <Badge
+          fullWidth
+          variant='filled'
+          color={props.enabled ? 'green' : 'red'}
+        >
           {props.enabled ? 'Enabled' : 'Disabled'}
         </Badge>
-      </h3>
-      <h4 className='text-sm font-semibold text-gray-400'>
-        {props.description}
-      </h4>
-      <section className='font-semibold text-gray-800 font-noto'>
-        {props.content}
+        <Badge fullWidth variant='outline'>
+          {props.transport === 'ALL' ? 'Email/SMS' : props.transport}
+        </Badge>
       </section>
     </section>
   );
@@ -237,6 +250,7 @@ export default function SettingsLayout() {
                 thier contract expiring soon.
               </p>
               <ThresholdItem
+                transport={office.settings.transportEot}
                 enabled={
                   office.settings.sendEot === 'ALL' ||
                   office.settings.sendEot === 'REMINDER'
@@ -246,6 +260,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.reminderEotThreshold} days`}
               />
               <ThresholdItem
+                transport={office.settings.transportPbg}
                 enabled={
                   office.settings.sendPbg === 'ALL' ||
                   office.settings.sendPbg === 'REMINDER'
@@ -255,6 +270,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.reminderPbgThreshold} days`}
               />
               <ThresholdItem
+                transport={office.settings.transportApg}
                 enabled={
                   office.settings.sendApg === 'ALL' ||
                   office.settings.sendApg === 'REMINDER'
@@ -264,6 +280,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.reminderApgThreshold} days`}
               />
               <ThresholdItem
+                transport={office.settings.transportWorkSchedule}
                 enabled={
                   office.settings.sendWorkSchedule === 'ALL' ||
                   office.settings.sendWorkSchedule === 'REMINDER'
@@ -273,6 +290,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.reminderWorkScheduleThreshold} days`}
               />
               <ThresholdItem
+                transport={office.settings.transportWorkSchedule}
                 enabled={
                   office.settings.sendInsurance === 'ALL' ||
                   office.settings.sendInsurance === 'REMINDER'
@@ -292,6 +310,7 @@ export default function SettingsLayout() {
                 their new information
               </p>
               <ThresholdItem
+                transport={office.settings.transportEot}
                 enabled={
                   office.settings.sendEot === 'ALL' ||
                   office.settings.sendEot === 'FINAL'
@@ -301,6 +320,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.finalDeliveryEotThreshold} days`}
               />
               <ThresholdItem
+                transport={office.settings.transportPbg}
                 enabled={
                   office.settings.sendPbg === 'ALL' ||
                   office.settings.sendPbg === 'FINAL'
@@ -310,6 +330,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.finalDeliveryPbgThreshold} days`}
               />
               <ThresholdItem
+                transport={office.settings.transportApg}
                 enabled={
                   office.settings.sendApg === 'ALL' ||
                   office.settings.sendApg === 'FINAL'
@@ -319,6 +340,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.finalDeliveryApgThreshold} days`}
               />
               <ThresholdItem
+                transport={office.settings.transportWorkSchedule}
                 enabled={
                   office.settings.sendWorkSchedule === 'ALL' ||
                   office.settings.sendWorkSchedule === 'FINAL'
@@ -328,6 +350,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.finalDeliveryWorkScheduleThreshold} days`}
               />
               <ThresholdItem
+                transport={office.settings.transportInsurance}
                 enabled={
                   office.settings.sendInsurance === 'ALL' ||
                   office.settings.sendInsurance === 'FINAL'
