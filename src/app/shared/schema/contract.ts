@@ -192,7 +192,7 @@ const editContractSchema = zfd.formData({
   ...CONTRACT_SCHEMA,
 
   // hidden inputs
-  id: z.string().optional(),
+  id: z.string(),
   userId: z.string().optional(),
   officeId: z.string().optional(),
 
@@ -217,8 +217,8 @@ const newAPGSchema = zfd.formData({
   ...APG_SCHEMA,
 
   // hidden fields
-  contractId: z.string().optional(),
-  officeId: z.string().optional(),
+  contractId: z.string(),
+  officeId: z.string(),
 
   // for the form work properly
   _action: z.literal('createAPG'),
@@ -227,9 +227,9 @@ const editAPGSchema = zfd.formData({
   ...APG_SCHEMA,
 
   // hidden fields
-  id: z.string().optional(),
-  contractId: z.string().optional(),
-  officeId: z.string().optional(),
+  id: z.string(),
+  contractId: z.string(),
+  officeId: z.string(),
 
   // for the form work properly
   _action: z.literal('editAPG'),

@@ -3,100 +3,13 @@ import { useNotifications } from '@mantine/notifications';
 import { ArrowLeftIcon, TelescopeIcon } from '@primer/octicons-react';
 import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useEffect } from 'react';
-import { ActionFunction, Outlet, redirect, useCatch, useNavigate } from 'remix';
-import invariant from 'tiny-invariant';
+import { ActionFunction, Outlet, useCatch, useNavigate } from 'remix';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 // components
 import { Link } from '~/client/components/common/remix';
-import {
-  createApg,
-  deleteApg,
-  updateApg,
-} from '~/server/services/index.server';
-import { editAPGSchema, newAPGSchema } from '~/shared/schema/contract';
-import { requireUser } from '~/shared/utils/requireUser.server';
+import { handleApplicationAction } from '~/server/services/index.server';
 
-export let action: ActionFunction = async ({ request, params }) => {
-  return requireUser(request, async ({ user }) => {
-    let form = await request.formData();
-    let _action = form.get('_action') as Extract<
-      TActions,
-      'editAPG' | 'createAPG' | 'deleteAPG'
-    >;
-
-    invariant(
-      ['editAPG', 'createAPG', 'deleteAPG'].includes(_action),
-      'Invalid APG Action'
-    );
-
-    try {
-      switch (_action) {
-        case 'createAPG':
-          let {
-            _action: newAction,
-            contractId: createContractId,
-            // (todo): remove this
-            officeId: createOfficeId,
-            ...createAPGData
-          } = newAPGSchema.parse(form);
-
-          return await createApg(
-            request,
-            {
-              contractId: createContractId as string,
-              officeId: user.office.id,
-              createAPGData: {
-                ...createAPGData,
-                office: {
-                  connect: {
-                    id: user.office.id,
-                  },
-                },
-                contract: {
-                  connect: {
-                    id: createContractId as string,
-                  },
-                },
-              },
-            },
-            request.url
-          );
-        case 'editAPG':
-          let {
-            _action: editAction,
-            id,
-            // (todo): remove this
-            officeId: editOfficeId,
-            contractId: updateContractId,
-            ...updateAPGData
-          } = editAPGSchema.parse(form);
-
-          return await updateApg(request, {
-            id: id!,
-            contractId: updateContractId!,
-            officeId: user.office.id,
-            updateAPGData,
-          });
-        case 'deleteAPG':
-          let {
-            _action: deleteAction,
-            id: deleteAPGId,
-            contractId: deleteAPGContractId,
-            officeId: deleteAPGOfficeId,
-          } = Object.fromEntries(form);
-          return await deleteApg(request, {
-            id: deleteAPGId as string,
-            contractId: deleteAPGContractId as string,
-            officeId: user.office.id,
-          });
-      }
-    } catch (error) {
-      console.log(`Handling ${_action} error: `, { error });
-    } finally {
-      return redirect(`/admin/contracts/${params.id}`);
-    }
-  });
-};
+export let action: ActionFunction = handleApplicationAction;
 
 export default function ContractDetails() {
   return (

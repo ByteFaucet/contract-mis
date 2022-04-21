@@ -1,24 +1,21 @@
 // components
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Group, Modal, Image } from '@mantine/core';
+import { Button, Group, Modal } from '@mantine/core';
+import { useDidUpdate } from '@mantine/hooks';
 import { PencilIcon } from '@primer/octicons-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { ActionFunction, Form, json, useSubmit, useTransition } from 'remix';
+import { ActionFunction, Form, useSubmit, useTransition } from 'remix';
 import { AppHeader } from '~/client/components/common';
+import { ImageViewer } from '~/client/components/common/ImageViewer';
 import { ContentEditSection } from '~/client/components/pages/contract/sections/ContentEditForm';
 import { useUser } from '~/client/helpers/hooks';
+import { handleApplicationAction } from '~/server/services/index.server';
 import {
   officeUpdateSchema,
   OfficeUpdateSchemaProps,
 } from '~/shared/schema/settings';
 import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
-import invariant from 'tiny-invariant';
-import { useDidUpdate } from '@mantine/hooks';
-import { db } from '~/server/db/index.server';
-import { getNotifySession } from '~/shared/utils/notification.server';
-import { requireUser } from '~/shared/utils/requireUser.server';
-import { ImageViewer } from '~/client/components/common/ImageViewer';
 
 type SettingContentSectionProps = {
   label: string;
@@ -60,48 +57,7 @@ function ThresholdItem(props: ThresholdItemProps) {
   );
 }
 
-export let action: ActionFunction = async ({ request }) => {
-  return requireUser(request, async () => {
-    let form = await request.formData();
-    let _action = form.get('_action') as Extract<
-      TActions,
-      'updateOfficeInformation'
-    >;
-    let notification = await getNotifySession(request);
-
-    invariant(_action === 'updateOfficeInformation', 'Invalid Action Provided');
-
-    try {
-      let { _action, id, ...updateData } = officeUpdateSchema.parse(form);
-
-      await db.office.update({
-        where: {
-          id,
-        },
-        data: { ...updateData },
-      });
-      notification.notify({
-        type: 'success',
-        title: 'Office Information Updated',
-      });
-    } catch (error) {
-      console.log('Office Information Update Failed: ', error);
-      notification.notify({
-        type: 'error',
-        title: 'Office Information Update Failed',
-      });
-    } finally {
-      return json(
-        {},
-        {
-          headers: {
-            'Set-Cookie': await notification.commit(),
-          },
-        }
-      );
-    }
-  });
-};
+export let action: ActionFunction = handleApplicationAction;
 
 export default function SettingsLayout() {
   let office = useUser().office;

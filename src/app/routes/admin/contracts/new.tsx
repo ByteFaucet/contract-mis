@@ -1,32 +1,23 @@
 // utils
-import { getNotifySession } from '~/shared/utils/notification.server';
-
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, Group } from '@mantine/core';
+import { FileDiffIcon } from '@primer/octicons-react';
+import { useForm } from 'react-hook-form';
 // types
 import {
   ActionFunction,
   Form,
-  json,
-  redirect,
   useActionData,
   useSubmit,
   useTransition,
 } from 'remix';
-import { useForm } from 'react-hook-form';
-import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
-import { ContractCreateForm } from '~/client/components/pages/contract/create';
-import { Group, Button } from '@mantine/core';
-import { FileDiffIcon } from '@primer/octicons-react';
+import { z } from 'zod';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { newContractSchema } from '~/shared/schema/contract';
-import { z, ZodError } from 'zod';
-import invariant from 'tiny-invariant';
+import { ContractCreateForm } from '~/client/components/pages/contract/create';
 import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
-import {
-  checkForUniqueContract,
-  createContract,
-} from '~/server/services/index.server';
-import { requireUser } from '~/shared/utils/requireUser.server';
+import { handleApplicationAction } from '~/server/services/index.server';
+import { newContractSchema } from '~/shared/schema/contract';
+import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
 
 export const handle = {
   title: 'Create a new contract',
@@ -36,74 +27,6 @@ export const handle = {
 
 // (todo): Add action for creation within this ui
 // no need to transfer into upsert
-export let action: ActionFunction = async ({ request }) => {
-  return requireUser(request, async ({ user }) => {
-    let notification = await getNotifySession(request);
-
-    // handle form data with multipart form input
-    let form = await request.formData();
-
-    try {
-      let { _action, ...createData } = newContractSchema.parse(form);
-
-      invariant(_action === 'createContract', 'Invalid Action for this route.');
-
-      let alreadyExist = await checkForUniqueContract({
-        where: {
-          contractNo: createData.contractNo,
-        },
-      });
-
-      if (alreadyExist) {
-        notification.notify({
-          type: 'error',
-          title: 'Duplicate Contract No',
-          message: 'Please use different contract no',
-        });
-
-        return json(
-          {
-            errors: {
-              contractNo: 'ContractNo already in use.',
-            },
-          },
-          {
-            headers: {
-              'Set-Cookie': await notification.commit(),
-            },
-          }
-        );
-      }
-
-      // @ts-ignore: Because of date being undefined.
-      // check and make it work
-      let { id } = await createContract(createData);
-
-      notification.notify({
-        type: 'success',
-        title: 'Contract Created',
-        message: 'Contract Successfuly Created',
-      });
-
-      return redirect(`/admin/contracts/${id}`, {
-        headers: {
-          'Set-Cookie': await notification.commit(),
-        },
-      });
-    } catch (error) {
-      if (error instanceof ZodError) {
-        return {
-          errors: Object.entries(error.flatten().fieldErrors).map(
-            ([key, errors]) => ({ [key]: errors?.[0] })
-          ),
-        };
-      }
-
-      return {};
-    }
-  });
-};
-
 type CreateContractSchema = z.infer<typeof newContractSchema>;
 
 export default function ContractNew() {
@@ -173,5 +96,7 @@ export default function ContractNew() {
     </section>
   );
 }
+
+export let action: ActionFunction = handleApplicationAction;
 
 export let ErrorBoundary = DefaultErrorBoundary;

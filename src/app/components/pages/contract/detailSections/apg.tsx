@@ -5,15 +5,19 @@ import NepaliDate from 'nepali-date-converter';
 import { PrintTemplateWithDataButton } from '~/client/components/common';
 import { useUser } from '~/client/helpers/hooks';
 import { mapDateToStatus } from '~/shared/utils/status';
+import { PaymentTable } from '../advancedPaymentGuarantee/payments';
 import { ContentSection } from '../sections/ContentSection';
 
 function APGDetails(
-  apg: AdvancedPaymentGuarantee & {
+  apg: TAdvancedPaymentGuarantee & {
+    associatedPayments: TAssociatedPayments[];
+  } & {
     contractorApgEmailTemplate?: string;
     bankApgEmailTemplate?: string;
   }
 ) {
   let {
+    id,
     no,
     bankEmail,
     bankName,
@@ -102,27 +106,33 @@ function APGDetails(
           type='date'
         />
       </section>
-      <section className='my-4'>
-        <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
-        <section className='grid grid-cols-2 gap-2 py-2'>
-          {contractorAPGEmailTemplate && (
-            <PrintTemplateWithDataButton
-              template={contractorAPGEmailTemplate}
-              label='Print Contractor APG Email'
-              pdfTitle={`Contractor APG [${no}]-[${new NepaliDate(
-                new Date()
-              ).format('ddd DD, MMMM YYYY', 'np')}]`}
-            />
-          )}
-          {bankAPGEmailTemplate && (
-            <PrintTemplateWithDataButton
-              template={bankAPGEmailTemplate}
-              label='Print Bank APG Email'
-              pdfTitle={`Contract Bank APG [${no}]-[${new NepaliDate(
-                new Date()
-              ).format('ddd DD, MMMM YYYY', 'np')}]`}
-            />
-          )}
+      <section className='my-4 grid grid-cols-1 lg:grid-cols-2 gap-4'>
+        <section>
+          <h2 className='text-gray-800 text-lg font-semibold'>Payments</h2>
+          <PaymentTable payments={apg.associatedPayments} apgId={id} />
+        </section>
+        <section>
+          <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
+          <section className='grid grid-cols-2 gap-2 py-2'>
+            {contractorAPGEmailTemplate && (
+              <PrintTemplateWithDataButton
+                template={contractorAPGEmailTemplate}
+                label='Print Contractor APG Email'
+                pdfTitle={`Contractor APG [${no}]-[${new NepaliDate(
+                  new Date()
+                ).format('ddd DD, MMMM YYYY', 'np')}]`}
+              />
+            )}
+            {bankAPGEmailTemplate && (
+              <PrintTemplateWithDataButton
+                template={bankAPGEmailTemplate}
+                label='Print Bank APG Email'
+                pdfTitle={`Contract Bank APG [${no}]-[${new NepaliDate(
+                  new Date()
+                ).format('ddd DD, MMMM YYYY', 'np')}]`}
+              />
+            )}
+          </section>
         </section>
       </section>
     </section>

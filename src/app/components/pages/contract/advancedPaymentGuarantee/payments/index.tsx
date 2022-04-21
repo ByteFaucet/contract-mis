@@ -1,0 +1,1 @@
+export { PaymentTable } from './table';

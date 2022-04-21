@@ -1,58 +1,49 @@
 // react
-import { useMemo } from 'react';
-
-// remix
-import {
-  json,
-  useSubmit,
-  useLoaderData,
-  LoaderFunction,
-  useSearchParams,
-  ActionFunction,
-  useTransition,
-} from 'remix';
-
 // design-system
 import {
-  Text,
-  Anchor,
-  Button,
-  Select,
-  Pagination,
   ActionIcon,
+  Anchor,
   Badge,
+  Button,
+  Pagination,
+  Select,
+  Text,
   TextInput,
 } from '@mantine/core';
-
-// components
-import { Form, Link } from '~/client/components/common/remix';
-
-// prisma
-
-// services
-import {
-  findManyContracts,
-  countContracts,
-  toggleProjectCloseStatus,
-  deleteContract,
-} from '~/server/services/index.server';
-
+import { PencilIcon, PlusIcon, SearchIcon } from '@primer/octicons-react';
+import { ProjectLife } from '@prisma/client';
+import clsx from 'clsx';
+import { useMemo } from 'react';
 // third-party
 import { useTable } from 'react-table';
-import { PlusIcon, PencilIcon, SearchIcon } from '@primer/octicons-react';
-import clsx from 'clsx';
-import { ConfirmContractDelete } from '~/client/components/pages/contract';
-
-import { mapDateToStatus } from '~/shared/utils/status';
-import { useUser } from '~/client/helpers/hooks';
-import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
-import { generateEtag } from '~/shared/utils/etag.server';
-import ContractFilterButton from '~/client/components/pages/contract/filter';
-import { requireUser } from '~/shared/utils/requireUser.server';
+// remix
+import {
+  ActionFunction,
+  json,
+  LoaderFunction,
+  useLoaderData,
+  useSearchParams,
+  useSubmit,
+  useTransition,
+} from 'remix';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
-import invariant from 'tiny-invariant';
+// components
+import { Form, Link } from '~/client/components/common/remix';
+import { ConfirmContractDelete } from '~/client/components/pages/contract';
+import ContractFilterButton from '~/client/components/pages/contract/filter';
+import { ToggleProjectActionButton } from '~/client/components/pages/contract/toggleClosed';
+import { useUser } from '~/client/helpers/hooks';
+// prisma
+// services
+import {
+  countContracts,
+  findManyContracts,
+  handleApplicationAction,
+} from '~/server/services/index.server';
 import { filterSchema } from '~/shared/schema/contract';
-import { ProjectLife } from '@prisma/client';
+import { generateEtag } from '~/shared/utils/etag.server';
+import { requireUser } from '~/shared/utils/requireUser.server';
+import { mapDateToStatus } from '~/shared/utils/status';
 
 type Contract = {
   id: string;
@@ -152,47 +143,6 @@ export const loader: LoaderFunction = async ({ request }) => {
         }
       )
     );
-  });
-};
-
-export let action: ActionFunction = async ({ request }) => {
-  return requireUser(request, async ({ user }) => {
-    let form = await request.formData();
-    let action = form.get('_action') as Extract<
-      TActions,
-      'deleteContract' | 'toggleProjectClosing'
-    >;
-
-    invariant(
-      ['deleteContract', 'toggleProjectClosing'].includes(action),
-      `Invalid Dispatch for action: ${action}`
-    );
-
-    switch (action) {
-      case 'deleteContract':
-        let deletContract = Object.fromEntries(form.entries()) as {
-          id: string;
-          officeId: string;
-        };
-        return await deleteContract(request, {
-          id: deletContract.id,
-          officeId: user.office.id,
-        });
-
-      case 'toggleProjectClosing':
-        let toggleProjectClosing = Object.fromEntries(
-          form.entries()
-        ) as unknown as {
-          id: string;
-          officeId: string;
-          isClosed: 'true' | 'false';
-        };
-        return await toggleProjectCloseStatus(request, {
-          id: toggleProjectClosing.id,
-          officeId: user.office.id,
-          currentStatus: toggleProjectClosing.isClosed === 'true',
-        });
-    }
   });
 };
 
@@ -619,5 +569,7 @@ export default function ContractsLayout() {
 function totalForPage(perPage: number, total: number, showing?: number) {
   return showing ? Math.ceil(total / perPage) : 0;
 }
+
+export let action: ActionFunction = handleApplicationAction;
 
 export const ErrorBoundary = DefaultErrorBoundary;

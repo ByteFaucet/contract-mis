@@ -12,3 +12,6 @@ export * from './crypto';
 export * from './jwt';
 export * from './session';
 export * from './templates';
+
+// (actions): Core Actions
+export { handleApplicationAction } from './actions';

@@ -1,15 +1,15 @@
+import { Anchor, Button, Modal, ScrollArea, Text } from '@mantine/core';
 import { useNotifications } from '@mantine/notifications';
 import {
-  TelescopeIcon,
   ArrowLeftIcon,
   DuplicateIcon,
-  EyeIcon,
-  FileSymlinkFileIcon,
+  TelescopeIcon,
 } from '@primer/octicons-react';
 import { CatchBoundaryComponent } from '@remix-run/react/routeModules';
 import clsx from 'clsx';
 import NepaliDate from 'nepali-date-converter';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTable } from 'react-table';
 import {
   ActionFunction,
   json,
@@ -17,24 +17,18 @@ import {
   useCatch,
   useLoaderData,
   useLocation,
-  useNavigate,
-  useSearchParams,
-  useSubmit,
 } from 'remix';
 import { notFound } from 'remix-utils';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 import { Link } from '~/client/components/common/remix';
+import { ConfirmRetryEvent } from '~/client/components/pages/retry/confirmRetry';
+import { getCurrentFiscalYear } from '~/client/shared/utils/date';
 import { generateEtag, notModified } from '~/client/shared/utils/etag.server';
 import { requireUser } from '~/client/shared/utils/requireUser.server';
 import {
   getInvoiceForId,
-  handleRetryFailedEvent,
+  handleApplicationAction,
 } from '~/server/services/index.server';
-import { useTable } from 'react-table';
-import { Anchor, Button, Modal, ScrollArea, Text } from '@mantine/core';
-import { getCurrentFiscalYear } from '~/client/shared/utils/date';
-import { ConfirmRetryEvent } from '~/client/components/pages/retry/confirmRetry';
-import invariant from 'tiny-invariant';
 
 export let handle = {
   title: 'चलानी नम्बर details',
@@ -77,29 +71,6 @@ export const loader: LoaderFunction = async ({ request, params }) => {
         }
       )
     );
-  });
-};
-
-export const action: ActionFunction = async ({ request }) => {
-  return requireUser(request, async ({ user }) => {
-    let form = await request.formData();
-    let action = form.get('_action') as Extract<TActions, 'retryFailedEvent'>;
-
-    invariant(
-      ['retryFailedEvent'].includes(action),
-      `Invalid Dispatch for action: ${action}`
-    );
-
-    switch (action) {
-      case 'retryFailedEvent':
-        let toggleProjectClosing = Object.fromEntries(
-          form.entries()
-        ) as unknown as {
-          id: string;
-          officeId: string;
-        };
-        return await handleRetryFailedEvent(request, toggleProjectClosing);
-    }
   });
 };
 
@@ -452,5 +423,7 @@ export const CatchBoundary: CatchBoundaryComponent = () => {
       );
   }
 };
+
+export const action: ActionFunction = handleApplicationAction;
 
 export let ErrorBoundary = DefaultErrorBoundary;

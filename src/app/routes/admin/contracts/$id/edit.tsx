@@ -18,8 +18,6 @@ import {
   useTransition,
 } from 'remix';
 import { notFound } from 'remix-utils';
-import invariant from 'tiny-invariant';
-import { ZodError } from 'zod';
 import { ContractEditForm } from '~/client/components/pages/contract';
 import { ConfirmAPGDelete } from '~/client/components/pages/contract/advancedPaymentGuarantee/confirmAPGDelete';
 import { APGDetails } from '~/client/components/pages/contract/detailSections';
@@ -28,7 +26,7 @@ import { ToggleProjectActionButton } from '~/client/components/pages/contract/to
 import { useMediaUploaderDetector, useUser } from '~/client/helpers/hooks';
 import {
   getContractForId,
-  updateContract,
+  handleApplicationAction,
 } from '~/server/services/index.server';
 import {
   editContractSchema,
@@ -39,7 +37,6 @@ import {
   mapErrorToMessage,
   toFormData,
 } from '~/shared/utils/form';
-import { getNotifySession } from '~/shared/utils/notification.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 
 type LoaderData = {
@@ -52,35 +49,7 @@ export const handle = {
   showRefresh: false,
 };
 
-export let action: ActionFunction = async ({ request }) => {
-  return requireUser(request, async () => {
-    let form = await request.formData();
-    let notification = await getNotifySession(request);
-
-    try {
-      let { _action, id, officeId, ...updateContractData } =
-        editContractSchema.parse(form);
-
-      invariant(_action === 'editContract', 'Must be an edit action');
-
-      return await updateContract(request, {
-        id: id as string,
-        officeId: officeId as string,
-        updatedData: updateContractData,
-      });
-    } catch (error) {
-      if (error instanceof ZodError) {
-        return {
-          error: Object.entries(error.flatten().fieldErrors).map(
-            ([key, errors]) => ({ [key]: errors?.[0] })
-          ),
-        };
-      }
-
-      return {};
-    }
-  });
-};
+export let action: ActionFunction = handleApplicationAction;
 
 export const loader: LoaderFunction = async ({ request, params }) => {
   return requireUser(request, async ({ user }) => {

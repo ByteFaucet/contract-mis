@@ -5,6 +5,7 @@
 type TContract = import('@prisma/client').Contract;
 type TAdvancedPaymentGuarantee =
   import('@prisma/client').AdvancedPaymentGuarantee;
+type TAssociatedPayments = import('@prisma/client').AssociatedPayments;
 type TUserRole = import('@prisma/client').UserRole;
 type TOffice = import('@prisma/client').Office;
 type TSettings = import('@prisma/client').Settings;
@@ -56,7 +57,9 @@ type InitiateResetPasswordProps = {
 
 // #region (Contract)
 type TContractDetails = TContract & {
-  advancedPaymentGuarantees: TAdvancedPaymentGuarantee[];
+  advancedPaymentGuarantees: (TAdvancedPaymentGuarantee & {
+    associatedPayments: TAssociatedPayments[];
+  })[];
 };
 // #endregion
 
@@ -84,4 +87,5 @@ type TActions =
   | 'editContract'
   | 'resetPassword'
   | 'initiateResetPassword'
-  | 'retryFailedEvent';
+  | 'retryFailedEvent'
+  | '__testAction__';
