@@ -3,22 +3,25 @@ import { useDidUpdate } from '@mantine/hooks';
 import { TrashIcon } from '@primer/octicons-react';
 import { useState } from 'react';
 import { useTransition } from 'remix';
+import { HiddenInputFieldset } from '~/client/components/common';
 import { Form } from '~/client/components/common/remix';
 import { useUser } from '~/client/helpers/hooks';
 
 type ConfirmPaymentDeleteProps = {
   id: string;
+  apgId: string;
+  contractId: string;
   action?: string;
   size?: 'small' | 'large';
 };
 
 export function ConfirmPaymentDelete({
   id,
+  apgId,
+  contractId,
   action = '?index',
   size = 'small',
 }: ConfirmPaymentDeleteProps) {
-  let { office } = useUser();
-
   let [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
 
   let transition = useTransition();
@@ -76,9 +79,15 @@ export function ConfirmPaymentDelete({
             </div>
           </div>
           <div className='px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse mt-4'>
-            <Form method='post' action={action} preserveParams>
-              <input hidden name='officeId' value={office.id} />
-              <input hidden name='id' value={id} />
+            <Form method='post'>
+              <HiddenInputFieldset
+                values={{
+                  id,
+                  apgId,
+                  contractId,
+                }}
+              />
+
               <Button
                 variant='filled'
                 className='mr-2'
@@ -86,7 +95,8 @@ export function ConfirmPaymentDelete({
                 leftIcon={<TrashIcon size={12} />}
                 type='submit'
                 name='_action'
-                value='deleteAPG'
+                loading={isDeleting}
+                value='deletePayment'
               >
                 Delete Payment
               </Button>

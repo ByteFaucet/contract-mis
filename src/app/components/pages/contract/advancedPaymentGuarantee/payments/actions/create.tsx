@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ActionIcon, Button, Modal } from '@mantine/core';
 import { useDidUpdate } from '@mantine/hooks';
 import { PlusIcon } from '@primer/octicons-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSubmit, useTransition } from 'remix';
 import { HiddenInputFieldset } from '~/client/components/common';
@@ -33,6 +33,7 @@ export function CreatePayment({
   let {
     control,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<CreatePaymentSchema>({
     defaultValues: {
@@ -51,8 +52,12 @@ export function CreatePayment({
     transition.submission?.formData.get('apgId') === apgId;
 
   useDidUpdate(() => {
-    if (!isCreating) setCreateModalOpen(false);
+    if (!isCreating) {
+      setCreateModalOpen(false);
+    }
   }, [isCreating]);
+
+  useEffect(() => {reset()}, [isCreateModalOpen]);
 
   return (
     <section>
@@ -132,6 +137,7 @@ export function CreatePayment({
                   leftIcon={<PlusIcon size={12} />}
                   type='submit'
                   name='_action'
+                  loading={isCreating}
                   value='createPayment'
                 >
                   Create Payment

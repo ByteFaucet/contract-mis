@@ -73,11 +73,15 @@ export default function PaymentTable({
                 payment={original}
                 action='/admin/payments'
                 id={original.id}
+                apgId={original.apgId!}
+                contractId={contractId}
               />
               <div className='mr-2'>
                 <ConfirmPaymentDelete
                   id={original.id}
                   action='/admin/payments'
+                  apgId={original.apgId!}
+                  contractId={contractId}
                 />
               </div>
             </section>

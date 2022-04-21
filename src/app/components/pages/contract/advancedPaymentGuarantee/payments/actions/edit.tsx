@@ -1,14 +1,24 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { ActionIcon, Button, Modal, TextInput } from '@mantine/core';
 import { useDidUpdate } from '@mantine/hooks';
 import { PencilIcon } from '@primer/octicons-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useTransition } from 'remix';
+import { useSubmit, useTransition } from 'remix';
+import { HiddenInputFieldset } from '~/client/components/common';
 import { Form } from '~/client/components/common/remix';
-import { useUser } from '~/client/helpers/hooks';
+
+import {
+  UpdatePaymentScehma,
+  updatePaymentSchema,
+} from '~/client/shared/schema/payment';
+import { toFormData } from '~/client/shared/utils/form';
+import { ContentEditSection } from '../../../sections/ContentEditForm';
 
 type EditPaymentProps = {
   id: string;
+  apgId: string;
+  contractId: string;
   payment: TAssociatedPayments;
   action?: string;
   size?: 'small' | 'large';
@@ -16,27 +26,35 @@ type EditPaymentProps = {
 
 export function EditPayment({
   id,
+  apgId,
+  contractId,
   payment,
   action = '?index',
   size = 'small',
 }: EditPaymentProps) {
-  let { office } = useUser();
-
   let [isEditModalOpen, setEditModalOpen] = useState(false);
   let {
-    register,
+    control,
+    handleSubmit,
     formState: { errors },
-  } = useForm({
+  } = useForm<UpdatePaymentScehma>({
     defaultValues: {
       amount: payment.amount,
+      id,
+      apgId,
+      contractId,
+      _action: 'updatePayment',
     },
+    resolver: zodResolver(updatePaymentSchema),
   });
 
   let transition = useTransition();
 
+  let submit = useSubmit();
+
   let isUpdating =
     transition.state === 'submitting' &&
-    transition.submission?.formData.get('_action') === 'editPayment' &&
+    transition.submission?.formData.get('_action') === 'updatePayment' &&
     transition.submission?.formData.get('id') === id;
 
   useDidUpdate(() => {
@@ -81,27 +99,51 @@ export function EditPayment({
             </h3>
           </div>
           <div className='px-4 py-3'>
-            <Form method='post' action={action} preserveParams>
-              <input hidden name='officeId' value={office.id} />
-              <input hidden name='id' value={id} />
-
-              <TextInput
-                label={'Payment Amount'}
-                data-autofocus
-                description={'Amount for received for the payment'}
-                {...register('amount', {
-                  required: 'Amount is Required',
-                })}
-                error={errors?.amount}
+            <Form
+              method='post'
+              onSubmit={handleSubmit((values) => {
+                submit(
+                  toFormData({
+                    ...values,
+                    id,
+                    apgId,
+                    contractId,
+                    _action: 'updatePayment',
+                  }),
+                  {
+                    method: 'post',
+                  }
+                );
+              })}
+            >
+              <HiddenInputFieldset
+                values={{
+                  id,
+                  apgId,
+                  contractId,
+                  _action: 'updatePayment',
+                }}
               />
+
+              <ContentEditSection
+                label={'Payment Amount'}
+                description={'Amount for received for the payment'}
+                errorMessage={errors?.amount?.message}
+                type='amount'
+                control={control}
+                name='amount'
+              />
+
               <section className='mt-4 sm:flex sm:flex-row-reverse '>
                 <Button
                   variant='filled'
+                  fullWidth
                   className='mr-2'
                   color='blue'
                   leftIcon={<PencilIcon size={12} />}
                   type='submit'
                   name='_action'
+                  loading={isUpdating}
                   value='updatedPayment'
                 >
                   Update Payment
@@ -109,6 +151,7 @@ export function EditPayment({
                 <Button
                   variant='outline'
                   data-autofocus
+                  fullWidth
                   className='mr-2'
                   onClick={() => setEditModalOpen(false)}
                 >
