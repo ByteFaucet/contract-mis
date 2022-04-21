@@ -41,8 +41,8 @@ async function reminderWorkScheduleFlow(
 ) {
   // 1. ask for the invoice
   let invoice;
-  let { sendWorkSchedule } = office.settings;
-  if (sendWorkSchedule === 'EMAIL' || sendWorkSchedule === 'ALL') {
+  let { transportWorkSchedule } = office.settings;
+  if (transportWorkSchedule === 'EMAIL' || transportWorkSchedule === 'ALL') {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -51,8 +51,8 @@ async function reminderWorkScheduleFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    sendWorkSchedule === 'ALL' || sendWorkSchedule === 'SMS',
-    sendWorkSchedule === 'ALL' || sendWorkSchedule === 'EMAIL',
+    transportWorkSchedule === 'ALL' || transportWorkSchedule === 'SMS',
+    transportWorkSchedule === 'ALL' || transportWorkSchedule === 'EMAIL',
   ];
 
   // 2. create renderers for sms and email
@@ -108,8 +108,8 @@ async function finalDeliveryWorkScheduleFlow(
 ) {
   // 1. ask for the invoice
   let invoice;
-  let { sendWorkSchedule } = office.settings;
-  if (sendWorkSchedule === 'EMAIL' || sendWorkSchedule === 'ALL') {
+  let { transportWorkSchedule } = office.settings;
+  if (transportWorkSchedule === 'EMAIL' || transportWorkSchedule === 'ALL') {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -118,8 +118,8 @@ async function finalDeliveryWorkScheduleFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    sendWorkSchedule === 'ALL' || sendWorkSchedule === 'SMS',
-    sendWorkSchedule === 'ALL' || sendWorkSchedule === 'EMAIL',
+    transportWorkSchedule === 'ALL' || transportWorkSchedule === 'SMS',
+    transportWorkSchedule === 'ALL' || transportWorkSchedule === 'EMAIL',
   ];
 
   // 2. create renderers for sms and email

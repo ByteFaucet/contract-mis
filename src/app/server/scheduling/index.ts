@@ -109,6 +109,9 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!(settings.sendEot === 'ALL' || settings.sendEot === 'REMINDER'))
+          return false;
+
         return compareToToday(
           subDays(contract.intendedCompletionDate, reminderThresholds.eot)
         );
@@ -122,6 +125,9 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!(settings.sendEot === 'ALL' || settings.sendEot === 'REMINDER'))
+          return false;
+
         return compareToToday(
           subDays(contract.intendedCompletionDate, finalDeliveryThresholds.eot)
         );
@@ -136,6 +142,9 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!(settings.sendPbg === 'ALL' || settings.sendPbg === 'REMINDER'))
+          return false;
+
         if (!contract?.pbgCompletionDate) return false;
 
         return compareToToday(
@@ -151,7 +160,11 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (!(settings.sendPbg === 'ALL' || settings.sendPbg === 'REMINDER'))
+          return false;
+
         if (!contract?.pbgCompletionDate) return false;
+
         return compareToToday(
           subDays(contract.pbgCompletionDate, finalDeliveryThresholds.pbg)
         );
@@ -166,6 +179,14 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (
+          !(
+            settings.sendInsurance === 'ALL' ||
+            settings.sendInsurance === 'REMINDER'
+          )
+        )
+          return false;
+
         if (!contract?.contractInsuranceCompletionDate) return false;
 
         return compareToToday(
@@ -184,6 +205,14 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (
+          !(
+            settings.sendInsurance === 'ALL' ||
+            settings.sendInsurance === 'REMINDER'
+          )
+        )
+          return false;
+
         if (!contract?.contractInsuranceCompletionDate) return false;
 
         return compareToToday(
@@ -204,6 +233,14 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (
+          !(
+            settings.sendInsurance === 'ALL' ||
+            settings.sendInsurance === 'REMINDER'
+          )
+        )
+          return false;
+
         if (!contract?.laborInsuranceCompletionDate) return false;
 
         return compareToToday(
@@ -222,6 +259,14 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (
+          !(
+            settings.sendInsurance === 'ALL' ||
+            settings.sendInsurance === 'REMINDER'
+          )
+        )
+          return false;
+
         if (!contract.laborInsuranceCompletionDate) return false;
 
         return compareToToday(
@@ -242,6 +287,14 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (
+          !(
+            settings.sendWorkSchedule === 'ALL' ||
+            settings.sendWorkSchedule === 'REMINDER'
+          )
+        )
+          return false;
+
         if (!contract.workScheduleEnd) return false;
 
         return compareToToday(
@@ -257,6 +310,14 @@ async function fetchContractsWithThresholds(
         },
       },
       (contract) => {
+        if (
+          !(
+            settings.sendWorkSchedule === 'ALL' ||
+            settings.sendWorkSchedule === 'REMINDER'
+          )
+        )
+          return false;
+
         if (!contract.workScheduleEnd) return false;
 
         return compareToToday(
@@ -293,6 +354,13 @@ async function fetchContractsWithThresholds(
 }
 
 async function fetchAPGWithThresholds(office: Office, settings: Settings) {
+  // check settings if the send flow control are active or not
+  if (settings.sendApg === 'OFF')
+    return {
+      apgForContractorBucket: [],
+      apgForBankBucket: [],
+    };
+
   const findAPG = async (
     where: Prisma.AdvancedPaymentGuaranteeWhereInput = {},
     filter: (apg: AdvancedPaymentGuarantee) => boolean = () => true
@@ -324,6 +392,9 @@ async function fetchAPGWithThresholds(office: Office, settings: Settings) {
         },
       },
       (apg) => {
+        if (!(settings.sendApg === 'ALL' || settings.sendApg === 'REMINDER'))
+          return false;
+
         return compareToToday(
           subDays(apg.completionDate, settings.reminderApgThreshold + 1)
         );
@@ -337,6 +408,9 @@ async function fetchAPGWithThresholds(office: Office, settings: Settings) {
         },
       },
       (apg) => {
+        if (!(settings.sendApg === 'ALL' || settings.sendApg === 'FINAL'))
+          return false;
+
         return compareToToday(
           subDays(apg.completionDate, settings.finalDeliveryApgThreshold + 1)
         );

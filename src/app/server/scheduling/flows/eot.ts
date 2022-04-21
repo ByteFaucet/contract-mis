@@ -37,8 +37,8 @@ async function reminderEotFlow(
 ) {
   // 1. ask for the invoice
   let invoice;
-  let { sendEot } = office.settings;
-  if (sendEot === 'EMAIL' || sendEot === 'ALL') {
+  let { transportEot } = office.settings;
+  if (transportEot === 'EMAIL' || transportEot === 'ALL') {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -47,8 +47,8 @@ async function reminderEotFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    sendEot === 'ALL' || sendEot === 'SMS',
-    sendEot === 'ALL' || sendEot === 'EMAIL',
+    transportEot === 'ALL' || transportEot === 'SMS',
+    transportEot === 'ALL' || transportEot === 'EMAIL',
   ];
 
   // 2. create renderers for sms and email
@@ -104,8 +104,8 @@ async function finalDeliveryEotFlow(
 ) {
   // 1. ask for the invoice
   let invoice;
-  let { sendEot } = office.settings;
-  if (sendEot === 'EMAIL' || sendEot === 'ALL') {
+  let { transportEot } = office.settings;
+  if (transportEot === 'EMAIL' || transportEot === 'ALL') {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -114,8 +114,8 @@ async function finalDeliveryEotFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    sendEot === 'ALL' || sendEot === 'SMS',
-    sendEot === 'ALL' || sendEot === 'EMAIL',
+    transportEot === 'ALL' || transportEot === 'SMS',
+    transportEot === 'ALL' || transportEot === 'EMAIL',
   ];
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([

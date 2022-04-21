@@ -1,6 +1,6 @@
 // components
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Group, Modal } from '@mantine/core';
+import { Badge, Button, Group, Modal } from '@mantine/core';
 import { useDidUpdate } from '@mantine/hooks';
 import { PencilIcon } from '@primer/octicons-react';
 import { useState } from 'react';
@@ -27,6 +27,7 @@ type ThresholdItemProps = {
   label: string;
   description: string;
   content: (string | number) | React.ReactNode;
+  enabled: boolean;
 };
 
 function SettingContentSection(props: SettingContentSectionProps) {
@@ -46,7 +47,12 @@ function SettingContentSection(props: SettingContentSectionProps) {
 function ThresholdItem(props: ThresholdItemProps) {
   return (
     <section className='mb-4'>
-      <h3 className='text-md font-bold text-gray-700'>{props.label}</h3>
+      <h3 className='text-md font-bold text-gray-700 flex justify-between'>
+        <div> {props.label}</div>
+        <Badge variant='filled' color={props.enabled ? 'green' : 'red'}>
+          {props.enabled ? 'Enabled' : 'Disabled'}
+        </Badge>
+      </h3>
       <h4 className='text-sm font-semibold text-gray-400'>
         {props.description}
       </h4>
@@ -231,26 +237,46 @@ export default function SettingsLayout() {
                 thier contract expiring soon.
               </p>
               <ThresholdItem
+                enabled={
+                  office.settings.sendEot === 'ALL' ||
+                  office.settings.sendEot === 'REMINDER'
+                }
                 label='End of Time Threshold'
                 description='No. of days before expiration to remind the contractor by Email/SMS'
                 content={`${office.settings.reminderEotThreshold} days`}
               />
               <ThresholdItem
+                enabled={
+                  office.settings.sendPbg === 'ALL' ||
+                  office.settings.sendPbg === 'REMINDER'
+                }
                 label='PBG Threshold'
                 description='No. of days before expiration to remind the contractor by Email/SMS'
                 content={`${office.settings.reminderPbgThreshold} days`}
               />
               <ThresholdItem
+                enabled={
+                  office.settings.sendApg === 'ALL' ||
+                  office.settings.sendApg === 'REMINDER'
+                }
                 label='APG Threshold'
                 description='No. of days before expiration to remind the contractor by Email/SMS'
                 content={`${office.settings.reminderApgThreshold} days`}
               />
               <ThresholdItem
+                enabled={
+                  office.settings.sendWorkSchedule === 'ALL' ||
+                  office.settings.sendWorkSchedule === 'REMINDER'
+                }
                 label='WorkSchedule Threshold'
                 description='No. of days before expiration to remind the contractor by Email/SMS'
                 content={`${office.settings.reminderWorkScheduleThreshold} days`}
               />
               <ThresholdItem
+                enabled={
+                  office.settings.sendInsurance === 'ALL' ||
+                  office.settings.sendInsurance === 'REMINDER'
+                }
                 label='Insurance Email/SMS Threshold'
                 description='No. of days before expiration to remind the contractor by Email/SMS'
                 content={`${office.settings.reminderInsuraceThreshold} days`}
@@ -266,26 +292,46 @@ export default function SettingsLayout() {
                 their new information
               </p>
               <ThresholdItem
+                enabled={
+                  office.settings.sendEot === 'ALL' ||
+                  office.settings.sendEot === 'FINAL'
+                }
                 label='End of Time Threshold'
                 description='No. of days before expiration to send the email/sms to contractor'
                 content={`${office.settings.finalDeliveryEotThreshold} days`}
               />
               <ThresholdItem
+                enabled={
+                  office.settings.sendPbg === 'ALL' ||
+                  office.settings.sendPbg === 'FINAL'
+                }
                 label='PBG Threshold'
                 description='No. of days before expiration to send the email/sms to bank'
                 content={`${office.settings.finalDeliveryPbgThreshold} days`}
               />
               <ThresholdItem
+                enabled={
+                  office.settings.sendApg === 'ALL' ||
+                  office.settings.sendApg === 'FINAL'
+                }
                 label='APG Threshold'
                 description='No. of days before expiration to send the email/sms to bank'
                 content={`${office.settings.finalDeliveryApgThreshold} days`}
               />
               <ThresholdItem
+                enabled={
+                  office.settings.sendWorkSchedule === 'ALL' ||
+                  office.settings.sendWorkSchedule === 'FINAL'
+                }
                 label='WorkSchedule Threshold'
                 description='No. of days before expiration to send the email/sms to bank'
                 content={`${office.settings.finalDeliveryWorkScheduleThreshold} days`}
               />
               <ThresholdItem
+                enabled={
+                  office.settings.sendInsurance === 'ALL' ||
+                  office.settings.sendInsurance === 'FINAL'
+                }
                 label='Insurance Threshold'
                 description='No. of days before expiration to send the email/sms to insurance'
                 content={`${office.settings.finalDeliveryInsuranceThreshold} days`}
