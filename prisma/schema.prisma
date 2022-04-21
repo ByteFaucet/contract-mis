@@ -49,6 +49,12 @@ enum AssociatedPaymentsType {
   ADVANCED_PAYMENT_GUARANTEE
 }
 
+enum TransportControlType {
+  EMAIL
+  SMS
+  ALL
+}
+
 // this might be changed
 // and different office might have different contract category
 // for mvp, we will just give these default categories
@@ -266,6 +272,14 @@ model Settings {
   finalDeliveryApgThreshold          Int @default(1)
   finalDeliveryWorkScheduleThreshold Int @default(1)
   finalDeliveryInsuranceThreshold    Int @default(1)
+
+  // transport control
+  sendApg          TransportControlType @default(ALL)
+  sendPbg          TransportControlType @default(ALL)
+  sendEot          TransportControlType @default(ALL)
+  sendWorkSchedule TransportControlType @default(ALL)
+  sendInsurance    TransportControlType @default(ALL)
+
 
   officeId String? @unique
 }

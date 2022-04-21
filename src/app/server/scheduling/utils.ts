@@ -182,6 +182,7 @@ async function withEvent(
 ) {
   if (process.env.MOCK === 'enabled')
     return {
+      id: '0',
       delivered: async () => {},
       failed: async () => {},
     };
@@ -201,15 +202,24 @@ async function withEvent(
       templateType: props.templateType,
       status: 'PENDING',
       type: eventType,
-      invoice: {
-        connect: {
-          id: props.invoiceId,
-        },
-      },
+
+      // (note): such that invoice mustn't be connected to an event
+      ...(props.invoiceId
+        ? {
+            invoice: {
+              connect: {
+                id: props.invoiceId,
+              },
+            },
+          }
+        : {
+            invoiceId: undefined,
+          }),
     },
   });
 
   return {
+    id,
     delivered: async () => {
       await db.events.update({
         where: {

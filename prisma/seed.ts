@@ -83,43 +83,71 @@ function generateContract() {
 
 // #region (Auth Test)
 (async () => {
-  await db.user.create({
-    data: {
-      id: 'demo-account',
-      email: 'gaurav@bytefaucet.com',
-      password: hashPassword('password'),
-      isFirstPasswordSet: true,
-      name: 'Gaurav Raj Sharma',
-      office: {
-        create: {
-          id: 'demo-office',
-          officeEmail: 'demo@office.gov.np',
-          name: 'Office',
-          district: 'District',
-          municipality: 'Municipality',
-          ward: 'Ward 1',
-          province: 'Province',
-          officeHead: 'Gaurav Raj Sharma',
-          officePaSha: '(123-34)',
-          phoneNumber: '9812121223',
-          bankAccountNumber: '378475346834939403',
-          postOfficeHead: 'something\nsomething\nsomthing',
-          keyPersonEmails: 'me@bytefaucet.com\nok@bytefaucet.com',
-          officeHeadSign:
-            'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1643819792/contract-mis/Screen_Shot_2022-02-02_at_10.21.24_PM_chkuui.png',
-          officeStamp:
-            'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644064737/contract-mis/StampLalitpur_vd2cku.png',
+  // await db.user.create({
+  //   data: {
+  //     id: 'demo-account',
+  //     email: 'gaurav@bytefaucet.com',
+  //     password: hashPassword('password'),
+  //     isFirstPasswordSet: true,
+  //     name: 'Gaurav Raj Sharma',
+  //     office: {
+  //       create: {
+  //         id: 'demo-office',
+  //         officeEmail: 'demo@office.gov.np',
+  //         name: 'Office',
+  //         district: 'District',
+  //         municipality: 'Municipality',
+  //         ward: 'Ward 1',
+  //         province: 'Province',
+  //         officeHead: 'Gaurav Raj Sharma',
+  //         officePaSha: '(123-34)',
+  //         phoneNumber: '9812121223',
+  //         bankAccountNumber: '378475346834939403',
+  //         postOfficeHead: 'something\nsomething\nsomthing',
+  //         keyPersonEmails: 'me@bytefaucet.com\nok@bytefaucet.com',
+  //         officeHeadSign:
+  //           'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1643819792/contract-mis/Screen_Shot_2022-02-02_at_10.21.24_PM_chkuui.png',
+  //         officeStamp:
+  //           'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644064737/contract-mis/StampLalitpur_vd2cku.png',
 
-          settings: {
-            create: {},
-          },
-          contracts: {
-            createMany: {
-              data: Array.from({ length: 18 }).map(() => generateContract()),
-            },
-          },
+  //         settings: {
+  //           create: {},
+  //         },
+  //         contracts: {
+  //           createMany: {
+  //             data: Array.from({ length: 18 }).map(() => generateContract()),
+  //           },
+  //         },
+  //       },
+  //     },
+  //   },
+  // });
+  const id = 'cl277dg320364z3pez57iv63o';
+
+  await db.events.create({
+    data: {
+      office: {
+        connect: {
+          id: 'demo-office',
         },
       },
+      flow: 'ADVANCED_PAYMENT_GUARANTEE',
+      sentTemplate: '',
+      to: '',
+      templateType: 'EMAIL',
+      status: 'PENDING',
+      type: 'MANUAL',
+      ...(id
+        ? {
+            invoice: {
+              connect: {
+                id: id,
+              },
+            },
+          }
+        : {
+            invoiceId: undefined,
+          }),
     },
   });
 

@@ -49,12 +49,21 @@ async function reminderApgFlow(
     console.log("(error): APG wasn't provided for apg flow");
     return;
   }
-
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendApg } = office.settings;
+  if (sendApg === 'EMAIL' || sendApg === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendApg === 'ALL' || sendApg === 'SMS',
+    sendApg === 'ALL' || sendApg === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -66,7 +75,7 @@ async function reminderApgFlow(
     }),
     reminderEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
         apg,
@@ -75,7 +84,7 @@ async function reminderApgFlow(
   ]);
 
   // 3. transport the notifications through sms and email
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -83,11 +92,11 @@ async function reminderApgFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.contractorEmail) {
+  if (canSendEmail && contract.contractorEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       officeId: office.id,
@@ -96,11 +105,12 @@ async function reminderApgFlow(
       to: contract.contractorEmail,
       cc: office.keyPersonEmails,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
       subject: MAIL_TO_SUBJECTS['email/contractor/apg'],
     });
   }
 }
+
 async function finalDeliveryApgFlow(
   contract: Contract,
   office: Office & { settings: Settings },
@@ -110,11 +120,22 @@ async function finalDeliveryApgFlow(
     console.log("(error): APG wasn't provided for apg flow");
     return;
   }
+
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendApg } = office.settings;
+  if (sendApg === 'EMAIL' || sendApg === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendApg === 'ALL' || sendApg === 'SMS',
+    sendApg === 'ALL' || sendApg === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -126,7 +147,7 @@ async function finalDeliveryApgFlow(
     }),
     finalDeliveryEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
         apg,
@@ -135,7 +156,7 @@ async function finalDeliveryApgFlow(
   ]);
 
   // 3. transport the notifications through sms and email
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -143,11 +164,11 @@ async function finalDeliveryApgFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (apg.bankEmail) {
+  if (canSendEmail && apg.bankEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       officeId: office.id,
@@ -158,7 +179,7 @@ async function finalDeliveryApgFlow(
         ? `${contract.contractorEmail}\n${office.keyPersonEmails}`
         : '',
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
       subject: MAIL_TO_SUBJECTS['email/bank/apg'],
     });
   }

@@ -40,10 +40,20 @@ async function reminderWorkScheduleFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendWorkSchedule } = office.settings;
+  if (sendWorkSchedule === 'EMAIL' || sendWorkSchedule === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendWorkSchedule === 'ALL' || sendWorkSchedule === 'SMS',
+    sendWorkSchedule === 'ALL' || sendWorkSchedule === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -57,7 +67,7 @@ async function reminderWorkScheduleFlow(
     }),
     reminderEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -66,7 +76,7 @@ async function reminderWorkScheduleFlow(
 
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -74,11 +84,11 @@ async function reminderWorkScheduleFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.contractorEmail) {
+  if (canSendEmail && contract.contractorEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/workSchedule'],
@@ -88,7 +98,7 @@ async function reminderWorkScheduleFlow(
       to: contract.contractorEmail,
       cc: office.keyPersonEmails,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }
@@ -97,10 +107,20 @@ async function finalDeliveryWorkScheduleFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendWorkSchedule } = office.settings;
+  if (sendWorkSchedule === 'EMAIL' || sendWorkSchedule === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendWorkSchedule === 'ALL' || sendWorkSchedule === 'SMS',
+    sendWorkSchedule === 'ALL' || sendWorkSchedule === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -114,7 +134,7 @@ async function finalDeliveryWorkScheduleFlow(
     }),
     finalDeliveryEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -123,7 +143,7 @@ async function finalDeliveryWorkScheduleFlow(
 
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -131,11 +151,11 @@ async function finalDeliveryWorkScheduleFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.workScheduleBankEmail) {
+  if (canSendEmail && contract.workScheduleBankEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/workSchedule'],
@@ -147,7 +167,7 @@ async function finalDeliveryWorkScheduleFlow(
         ? `${contract.contractorEmail}\n${office.keyPersonEmails}`
         : '',
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }

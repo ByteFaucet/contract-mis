@@ -20,7 +20,6 @@ type SenderProps = {
 };
 
 export function createSMSSender(smsSenderProps: SenderProps) {
-  1;
   return async (props: TransportFlowProps) => {
     let event = await withEvent({
       ...props,
@@ -41,6 +40,8 @@ export function createSMSSender(smsSenderProps: SenderProps) {
     } catch (error) {
       console.log(smsSenderProps.errorMessage, error);
       await event.failed();
+    } finally {
+      return event.id;
     }
   };
 }
@@ -71,6 +72,8 @@ export function createEmailSender(emailSenderProps: SenderProps) {
     } catch (error) {
       console.log(emailSenderProps.errorMessage, error);
       await event.failed();
+    } finally {
+      return event.id;
     }
   };
 }

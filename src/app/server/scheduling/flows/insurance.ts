@@ -52,10 +52,20 @@ async function reminderInsuranceFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendInsurance } = office.settings;
+  if (sendInsurance === 'EMAIL' || sendInsurance === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendInsurance === 'ALL' || sendInsurance === 'SMS',
+    sendInsurance === 'ALL' || sendInsurance === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -71,7 +81,7 @@ async function reminderInsuranceFlow(
     }),
     reminderEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -80,7 +90,7 @@ async function reminderInsuranceFlow(
 
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -88,11 +98,11 @@ async function reminderInsuranceFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.contractorEmail) {
+  if (canSendEmail && contract.contractorEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/insurance'],
@@ -102,7 +112,7 @@ async function reminderInsuranceFlow(
       to: contract.contractorEmail,
       cc: office.keyPersonEmails,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }
@@ -111,10 +121,20 @@ async function finalDeliveryInsuranceFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendInsurance } = office.settings;
+  if (sendInsurance === 'EMAIL' || sendInsurance === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendInsurance === 'ALL' || sendInsurance === 'SMS',
+    sendInsurance === 'ALL' || sendInsurance === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -130,7 +150,7 @@ async function finalDeliveryInsuranceFlow(
     }),
     finalDeliveryEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -139,7 +159,7 @@ async function finalDeliveryInsuranceFlow(
 
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -147,11 +167,11 @@ async function finalDeliveryInsuranceFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.contractInsuranceCompanyEmail) {
+  if (canSendEmail && contract.contractInsuranceCompanyEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/insurance/insurance'],
@@ -163,7 +183,7 @@ async function finalDeliveryInsuranceFlow(
         ? `${contract.contractorEmail}\n${office.keyPersonEmails}`
         : '',
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }
@@ -174,10 +194,20 @@ async function reminderLaborInsuranceFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendInsurance } = office.settings;
+  if (sendInsurance === 'EMAIL' || sendInsurance === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendInsurance === 'ALL' || sendInsurance === 'SMS',
+    sendInsurance === 'ALL' || sendInsurance === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -193,7 +223,7 @@ async function reminderLaborInsuranceFlow(
     }),
     reminderLaborEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -202,7 +232,7 @@ async function reminderLaborInsuranceFlow(
 
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -210,11 +240,11 @@ async function reminderLaborInsuranceFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.contractorEmail) {
+  if (canSendEmail && contract.contractorEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/laborInsurance'],
@@ -224,7 +254,7 @@ async function reminderLaborInsuranceFlow(
       to: contract.contractorEmail,
       cc: office.keyPersonEmails,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }
@@ -233,11 +263,20 @@ async function finalDeliveryLaborInsuranceFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendInsurance } = office.settings;
+  if (sendInsurance === 'EMAIL' || sendInsurance === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
 
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendInsurance === 'ALL' || sendInsurance === 'SMS',
+    sendInsurance === 'ALL' || sendInsurance === 'EMAIL',
+  ];
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     finalDeliverySMSRenderer({
@@ -252,7 +291,7 @@ async function finalDeliveryLaborInsuranceFlow(
     }),
     finalDeliveryLaborEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -261,7 +300,7 @@ async function finalDeliveryLaborInsuranceFlow(
 
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -269,11 +308,11 @@ async function finalDeliveryLaborInsuranceFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.laborInsuranceCompanyEmail) {
+  if (canSendEmail && contract.laborInsuranceCompanyEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/insurance/laborInsurance'],
@@ -285,7 +324,7 @@ async function finalDeliveryLaborInsuranceFlow(
         ? `${contract.contractorEmail}\n${office.keyPersonEmails}`
         : '',
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }

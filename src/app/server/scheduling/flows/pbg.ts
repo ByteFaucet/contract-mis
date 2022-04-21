@@ -40,10 +40,20 @@ async function reminderPbgFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendPbg } = office.settings;
+  if (sendPbg === 'EMAIL' || sendPbg === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendPbg === 'ALL' || sendPbg === 'SMS',
+    sendPbg === 'ALL' || sendPbg === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -58,7 +68,7 @@ async function reminderPbgFlow(
     }),
     reminderEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -66,7 +76,7 @@ async function reminderPbgFlow(
   ]);
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -74,11 +84,11 @@ async function reminderPbgFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.contractorEmail) {
+  if (canSendEmail && contract.contractorEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/pbg'],
@@ -88,7 +98,7 @@ async function reminderPbgFlow(
       to: contract.contractorEmail,
       cc: office.keyPersonEmails,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }
@@ -97,10 +107,20 @@ async function finalDeliveryPbgFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendPbg } = office.settings;
+  if (sendPbg === 'EMAIL' || sendPbg === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendPbg === 'ALL' || sendPbg === 'SMS',
+    sendPbg === 'ALL' || sendPbg === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -115,7 +135,7 @@ async function finalDeliveryPbgFlow(
     }),
     finalDeliveryEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -124,7 +144,7 @@ async function finalDeliveryPbgFlow(
 
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -132,11 +152,11 @@ async function finalDeliveryPbgFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.pbgBankEmail) {
+  if (canSendEmail && contract.pbgBankEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/bank/pbg'],
@@ -148,7 +168,7 @@ async function finalDeliveryPbgFlow(
         ? `${contract.contractorEmail}\n${office.keyPersonEmails}`
         : '',
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }

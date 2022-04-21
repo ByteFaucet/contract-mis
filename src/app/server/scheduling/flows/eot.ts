@@ -36,10 +36,20 @@ async function reminderEotFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendEot } = office.settings;
+  if (sendEot === 'EMAIL' || sendEot === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
+
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendEot === 'ALL' || sendEot === 'SMS',
+    sendEot === 'ALL' || sendEot === 'EMAIL',
+  ];
 
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
@@ -53,7 +63,7 @@ async function reminderEotFlow(
     }),
     reminderEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -62,7 +72,7 @@ async function reminderEotFlow(
 
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -70,11 +80,11 @@ async function reminderEotFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.contractorEmail) {
+  if (canSendEmail && contract.contractorEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/eot'],
@@ -84,7 +94,7 @@ async function reminderEotFlow(
       to: contract.contractorEmail,
       cc: office.keyPersonEmails,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }
@@ -93,11 +103,20 @@ async function finalDeliveryEotFlow(
   office: Office & { settings: Settings }
 ) {
   // 1. ask for the invoice
-  const invoice = await createInvoice({
-    contractId: contract.id,
-    officeId: office.id,
-  });
+  let invoice;
+  let { sendEot } = office.settings;
+  if (sendEot === 'EMAIL' || sendEot === 'ALL') {
+    invoice = await createInvoice({
+      contractId: contract.id,
+      officeId: office.id,
+    });
+  }
 
+  // (intermediate) condition checks
+  const [canSendSMS, canSendEmail] = [
+    sendEot === 'ALL' || sendEot === 'SMS',
+    sendEot === 'ALL' || sendEot === 'EMAIL',
+  ];
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     finalDeliverySMSRenderer({
@@ -110,7 +129,7 @@ async function finalDeliveryEotFlow(
     }),
     finalDeliveryEmailRenderer(
       getEmailTemplateProps({
-        invoiceNo: String(invoice.trackableId),
+        invoiceNo: String(invoice?.trackableId),
         office,
         contract,
       })
@@ -119,7 +138,7 @@ async function finalDeliveryEotFlow(
 
   // 3. transport the notifications through sms and email
 
-  if (contract.contractorPhone) {
+  if (canSendSMS && contract.contractorPhone) {
     await smsTransport({
       officeId: office.id,
       raw: smsTemplate,
@@ -127,11 +146,11 @@ async function finalDeliveryEotFlow(
       to: contract.contractorPhone,
       cc: office.keyPersonPhoneNumbers,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 
-  if (contract.contractorEmail) {
+  if (canSendEmail && contract.contractorEmail) {
     await emailTransport({
       text: generateEmailRegards(office),
       subject: MAIL_TO_SUBJECTS['email/contractor/eot'],
@@ -141,7 +160,7 @@ async function finalDeliveryEotFlow(
       to: contract.contractorEmail,
       cc: office.keyPersonEmails,
       eventType: 'AUTOMATIC',
-      invoiceId: invoice.id,
+      invoiceId: invoice?.id,
     });
   }
 }
