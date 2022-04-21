@@ -5,10 +5,10 @@ import { json, Outlet, LoaderFunction } from 'remix';
 import { Group, Navbar, AppShell, ScrollArea } from '@mantine/core';
 
 // components
-import { motion } from 'framer-motion';
 import { Emblem, NavLink, UserCard } from '~/client/components/common';
 
 // constants
+// import { motion } from 'framer-motion';
 import { NAVLINKS } from '~/client/helpers/constants/navbar';
 
 // types
@@ -73,11 +73,7 @@ export default function AdminLayout() {
               </div>
             </div>
             <div className='h-32 overflow-hidden'>
-              <motion.div
-                variants={marqueeVariants}
-                animate='animate'
-                className='font-noto text-center text-blue-100 text-sm'
-              >
+              <div className='font-noto text-center text-blue-100 text-sm'>
                 <p>प्रदेश सरकार</p>
                 <p>भौतिक पूर्वाधार विकास मन्त्रालय</p>
                 <p>यातायात पूर्वाधार निर्देशनालय</p>
@@ -85,7 +81,7 @@ export default function AdminLayout() {
                 <p className='font-semibold'>
                   {user.office.province}, {user.office.district}
                 </p>
-              </motion.div>
+              </div>
             </div>
           </Navbar.Section>
 

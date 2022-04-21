@@ -1,18 +1,6 @@
 // components
-import {
-  Anchor,
-  Badge,
-  Button,
-  Group,
-  Loader,
-  Paper,
-  Text,
-} from '@mantine/core';
-import {
-  IssueReopenedIcon,
-  LinkIcon,
-  DownloadIcon,
-} from '@primer/octicons-react';
+import { Anchor, Button, Loader } from '@mantine/core';
+import { DownloadIcon, LinkIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
 import {
   json,
