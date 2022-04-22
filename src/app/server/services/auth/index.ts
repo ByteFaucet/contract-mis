@@ -84,7 +84,44 @@ export async function register(registrationData: RegisterSchema) {
           province,
           bankAccountNumber,
           settings: {
-            create: {},
+            create: {
+              sendApg: 'ALL',
+              sendPbg: 'ALL',
+              sendEot: 'ALL',
+              sendInsurance: 'ALL',
+              sendWorkSchedule: 'ALL',
+
+              transportApg: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+              transportEot: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+              transportInsurance: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+              transportPbg: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+              transportWorkSchedule: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+            },
           },
         },
       },
