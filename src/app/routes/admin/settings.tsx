@@ -29,8 +29,26 @@ type ThresholdItemProps = {
   description: string;
   content: (string | number) | React.ReactNode;
   enabled: boolean;
-  transport: TransportControlType;
+  transport: TransportControlType[];
+  type: 'FINAL' | 'REMINDER';
 };
+
+function getActiveTransports(
+  type: 'FINAL' | 'REMINDER',
+  transport: TransportControlType[]
+) {
+  let transports = [];
+
+  const finder = (finderEntity: 'EMAIL' | 'SMS') =>
+    Boolean(transport.find((value) => value === `${finderEntity}_${type}`));
+
+  if (finder('EMAIL')) transports.push('Email');
+  if (finder('SMS')) transports.push('Sms');
+
+  console.log({ type, transports, transport });
+
+  return transports.join('/');
+}
 
 function SettingContentSection(props: SettingContentSectionProps) {
   return (
@@ -47,6 +65,10 @@ function SettingContentSection(props: SettingContentSectionProps) {
 }
 
 function ThresholdItem(props: ThresholdItemProps) {
+  let activeTransport = getActiveTransports(props.type, props.transport);
+
+  let isEnabled = props.enabled && activeTransport.trim() !== '';
+
   return (
     <section className='mb-4 flex justify-between items-center'>
       <section>
@@ -61,16 +83,14 @@ function ThresholdItem(props: ThresholdItemProps) {
         </section>
       </section>
       <section className='flex flex-col gap-2 max-w-xs'>
-        <Badge
-          fullWidth
-          variant='filled'
-          color={props.enabled ? 'green' : 'red'}
-        >
-          {props.enabled ? 'Enabled' : 'Disabled'}
+        <Badge fullWidth variant='filled' color={isEnabled ? 'green' : 'red'}>
+          {isEnabled ? 'Enabled' : 'Disabled'}
         </Badge>
-        <Badge fullWidth variant='outline'>
-          {props.transport === 'ALL' ? 'Email/SMS' : props.transport}
-        </Badge>
+        {isEnabled && (
+          <Badge fullWidth variant='outline'>
+            {getActiveTransports(props.type, props.transport)}
+          </Badge>
+        )}
       </section>
     </section>
   );
@@ -250,6 +270,7 @@ export default function SettingsLayout() {
                 thier contract expiring soon.
               </p>
               <ThresholdItem
+                type='REMINDER'
                 transport={office.settings.transportEot}
                 enabled={
                   office.settings.sendEot === 'ALL' ||
@@ -260,6 +281,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.reminderEotThreshold} days`}
               />
               <ThresholdItem
+                type='REMINDER'
                 transport={office.settings.transportPbg}
                 enabled={
                   office.settings.sendPbg === 'ALL' ||
@@ -270,6 +292,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.reminderPbgThreshold} days`}
               />
               <ThresholdItem
+                type='REMINDER'
                 transport={office.settings.transportApg}
                 enabled={
                   office.settings.sendApg === 'ALL' ||
@@ -280,6 +303,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.reminderApgThreshold} days`}
               />
               <ThresholdItem
+                type='REMINDER'
                 transport={office.settings.transportWorkSchedule}
                 enabled={
                   office.settings.sendWorkSchedule === 'ALL' ||
@@ -290,7 +314,8 @@ export default function SettingsLayout() {
                 content={`${office.settings.reminderWorkScheduleThreshold} days`}
               />
               <ThresholdItem
-                transport={office.settings.transportWorkSchedule}
+                type='REMINDER'
+                transport={office.settings.transportInsurance}
                 enabled={
                   office.settings.sendInsurance === 'ALL' ||
                   office.settings.sendInsurance === 'REMINDER'
@@ -310,6 +335,7 @@ export default function SettingsLayout() {
                 their new information
               </p>
               <ThresholdItem
+                type='FINAL'
                 transport={office.settings.transportEot}
                 enabled={
                   office.settings.sendEot === 'ALL' ||
@@ -320,6 +346,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.finalDeliveryEotThreshold} days`}
               />
               <ThresholdItem
+                type='FINAL'
                 transport={office.settings.transportPbg}
                 enabled={
                   office.settings.sendPbg === 'ALL' ||
@@ -330,6 +357,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.finalDeliveryPbgThreshold} days`}
               />
               <ThresholdItem
+                type='FINAL'
                 transport={office.settings.transportApg}
                 enabled={
                   office.settings.sendApg === 'ALL' ||
@@ -340,6 +368,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.finalDeliveryApgThreshold} days`}
               />
               <ThresholdItem
+                type='FINAL'
                 transport={office.settings.transportWorkSchedule}
                 enabled={
                   office.settings.sendWorkSchedule === 'ALL' ||
@@ -350,6 +379,7 @@ export default function SettingsLayout() {
                 content={`${office.settings.finalDeliveryWorkScheduleThreshold} days`}
               />
               <ThresholdItem
+                type='FINAL'
                 transport={office.settings.transportInsurance}
                 enabled={
                   office.settings.sendInsurance === 'ALL' ||

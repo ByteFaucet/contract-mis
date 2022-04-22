@@ -111,7 +111,44 @@ function generateContract() {
             'https://res.cloudinary.com/bytefacut-pvt-ltd/image/upload/v1644064737/contract-mis/StampLalitpur_vd2cku.png',
 
           settings: {
-            create: {},
+            create: {
+              sendApg: 'ALL',
+              sendPbg: 'ALL',
+              sendEot: 'ALL',
+              sendInsurance: 'ALL',
+              sendWorkSchedule: 'ALL',
+
+              transportApg: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+              transportEot: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+              transportInsurance: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+              transportPbg: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+              transportWorkSchedule: [
+                'EMAIL_REMINDER',
+                'EMAIL_FINAL',
+                'SMS_REMINDER',
+                'SMS_FINAL',
+              ],
+            },
           },
           contracts: {
             createMany: {
