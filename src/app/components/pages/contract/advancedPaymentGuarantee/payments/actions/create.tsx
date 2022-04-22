@@ -57,13 +57,15 @@ export function CreatePayment({
     }
   }, [isCreating]);
 
-  useEffect(() => {reset()}, [isCreateModalOpen]);
+  useEffect(() => {
+    reset();
+  }, [isCreateModalOpen]);
 
   return (
     <section>
       {size === 'small' ? (
         <ActionIcon
-          color='blue'
+          color='indigo'
           variant='filled'
           onClick={() => setCreateModalOpen(true)}
         >
@@ -72,29 +74,22 @@ export function CreatePayment({
       ) : (
         <Button
           variant='filled'
-          color='blue'
+          color='indigo'
           onClick={() => setCreateModalOpen(true)}
           leftIcon={<PlusIcon size={12} />}
         >
-          <span>Create Payment</span>
+          <span>New Payment</span>
         </Button>
       )}
 
       <Modal
         opened={isCreateModalOpen}
         size='sm'
+        title='New Payment'
         onClose={() => setCreateModalOpen(false)}
       >
         <section>
-          <div className='mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left'>
-            <h3
-              className='text-lg leading-6 font-medium text-gray-900'
-              id='modal-title'
-            >
-              Create Payment
-            </h3>
-          </div>
-          <div className='px-4 py-3'>
+          <div className='py-3'>
             <Form
               method='post'
               onSubmit={handleSubmit((values) => {
@@ -133,7 +128,7 @@ export function CreatePayment({
                   variant='filled'
                   fullWidth
                   className='mr-2'
-                  color='blue'
+                  color='indigo'
                   leftIcon={<PlusIcon size={12} />}
                   type='submit'
                   name='_action'

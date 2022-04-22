@@ -64,6 +64,11 @@ function APGDetails(
       })
     : undefined;
 
+  let paidAmount = apg.associatedPayments.reduce(
+    (acc, ap) => acc + ap.amount,
+    0
+  );
+
   return (
     <section className='w-full border rounded p-4'>
       <Group position='apart' style={{ marginBottom: 5 }}>
@@ -76,6 +81,17 @@ function APGDetails(
         {/* abgNo. */}
         <ContentSection title='APG Number' content={no} type='text' />
         <ContentSection title='APG Amount' content={amount} type='amount' />
+
+        <ContentSection
+          title='Paid Amount'
+          content={paidAmount}
+          type='amount'
+        />
+        <ContentSection
+          title='Remaining Amount'
+          content={amount - paidAmount}
+          type='amount'
+        />
 
         {/* apgDescription */}
         <section className='col-span-2'>

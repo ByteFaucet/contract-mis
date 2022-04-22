@@ -50,16 +50,17 @@ export default function PaymentTable({
         Cell: ({ row }: TableCell) => {
           let { original } = row;
           return (
-            <span className='font-noto flex items-baseline '>
-              <p>Rs. {new Intl.NumberFormat('hi').format(original.amount)}</p>
-              <p className='ml-2'>|</p>
-              <p className='ml-2 font-bold'>
-                <span className='text-lg'>रु. </span>
+            <section className='font-noto'>
+              <p className='text-md'>
+                Rs. {new Intl.NumberFormat('hi').format(original.amount)}
+              </p>
+              <p className='font-bold text-lg'>
+                रु.
                 {toNepaliNumberString(
                   new Intl.NumberFormat('hi').format(original.amount)
                 )}
               </p>
-            </span>
+            </section>
           );
         },
       },
