@@ -13,6 +13,15 @@ type FindContractProps = {
   projectLife?: ProjectLife;
 };
 
+type FindContractsForReportProps = Pick<
+  FindContractProps,
+  'global' | 'flow' | 'status' | 'projectLife' | 'search'
+> & {
+  where?: Prisma.ContractWhereInput;
+  select?: Prisma.ContractSelect;
+  orderBy?: Prisma.ContractOrderByRelevanceInput;
+};
+
 async function countContracts(
   officeId: string,
   props?: Partial<FindContractProps>
@@ -62,6 +71,25 @@ async function findManyContracts(
           { addSuffix: true }
         ),
       };
+    });
+  } catch (error) {
+    return [];
+  }
+}
+
+async function findContractsForReport(
+  officeId: string,
+  props?: Partial<FindContractsForReportProps>
+) {
+  try {
+    return await db.contract.findMany({
+      where: {
+        officeId,
+        ...(props?.where ?? {}),
+      },
+      ...(props?.select ? { select: props.select } : {}),
+      // (todo): Later add on
+      // ...(props?.orderBy ? { orderBy: props.orderBy } : {}),
     });
   } catch (error) {
     return [];
@@ -172,4 +200,5 @@ export {
   createContract,
   updateContract,
   checkForUniqueContract,
+  findContractsForReport,
 };

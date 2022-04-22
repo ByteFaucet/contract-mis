@@ -10,7 +10,12 @@ import {
   Text,
   TextInput,
 } from '@mantine/core';
-import { PencilIcon, PlusIcon, SearchIcon } from '@primer/octicons-react';
+import {
+  DownloadIcon,
+  PencilIcon,
+  PlusIcon,
+  SearchIcon,
+} from '@primer/octicons-react';
 import { ProjectLife } from '@prisma/client';
 import clsx from 'clsx';
 import { useMemo } from 'react';
@@ -261,6 +266,16 @@ function ActiveFilters() {
           </span>
         </p>
       )}
+      <a href={`/admin/reports.xlsx?${searchParams}`} download>
+        <Button
+          leftIcon={<DownloadIcon />}
+          className='my-2'
+          variant='outline'
+          color='indigo'
+        >
+          Download (filtered) Report
+        </Button>
+      </a>
     </section>
   );
 }

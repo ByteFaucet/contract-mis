@@ -9,6 +9,7 @@ type TAssociatedPayments = import('@prisma/client').AssociatedPayments;
 type TUserRole = import('@prisma/client').UserRole;
 type TOffice = import('@prisma/client').Office;
 type TSettings = import('@prisma/client').Settings;
+type TProjectLife = import('@prisma/client').ProjectLife;
 // #endregion
 
 // #region (Auth)
@@ -92,3 +93,13 @@ type TActions =
   | 'updatePayment'
   | 'deletePayment'
   | '__testAction__';
+
+type TSearchParamsProps = {
+  total?: string;
+  page?: string;
+  search?: string;
+  flow?: Exclude<TFlow, 'eot'>;
+  global?: TContractStatus;
+  status?: TFlowStatus;
+  projectLife?: TProjectLife;
+};

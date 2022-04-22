@@ -233,7 +233,7 @@ function withPagination(
 
 async function withFilter(
   officeId: string,
-  props?: Partial<FindContractProps>
+  props?: Exclude<Partial<FindContractProps>, 'total' | 'page'>
 ): Promise<Prisma.ContractWhereInput> {
   let searchParty: Prisma.ContractWhereInput = props?.search
     ? {

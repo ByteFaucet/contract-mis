@@ -6,11 +6,12 @@ import XLSX from 'xlsx';
 import startCase from 'lodash/startCase';
 
 import { LoaderFunction } from 'remix';
-import { db } from '~/server/db/index.server';
+import { findContractsForReport } from '~/server/services/index.server';
 import { Contract } from '@prisma/client';
 import { toNepaliNumberString } from '~/shared/utils/form';
 import { requireUser } from '~/shared/utils/requireUser.server';
 import { getAllFiscalYears } from '~/shared/utils/reports.server';
+import { withFilter } from '~/server/services/contracts/utils';
 
 const DEFAULT_SELECTIONS = {
   contractNo: true,
@@ -114,6 +115,7 @@ function parseFiscal(fiscal?: string) {
       let [start, end] = fiscalYears[select];
 
       return {
+        // (todo): Later on add the fiscal year field
         pbgIssuedDate: {
           gte: new Date(start),
           lte: new Date(end),
@@ -127,19 +129,16 @@ function parseFiscal(fiscal?: string) {
 export let loader: LoaderFunction = async ({ request }) => {
   return requireUser(request, async ({ user }) => {
     let url = new URL(request.url);
+    let { total, page, ...filterProps } = Object.fromEntries(
+      new URL(request.url).searchParams
+    ) as Exclude<TSearchParamsProps, 'total' | 'page'>;
 
-    console.log({
-      fiscal: JSON.stringify(
-        parseFiscal(url.searchParams.get('fiscalYears') ?? undefined),
-        null,
-        2
-      ),
-    });
-
-    let contracts = await db.contract.findMany({
+    let contracts = await findContractsForReport(user.office.id, {
       where: {
-        officeId: user?.office.id,
         ...parseFiscal(url.searchParams.get('fiscalYears') ?? undefined),
+        ...(await withFilter(user.office.id, {
+          ...filterProps,
+        })),
       },
       select: parseSelections(url.searchParams.get('selections') ?? undefined),
     });
