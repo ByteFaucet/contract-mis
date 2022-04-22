@@ -54,7 +54,7 @@ async function reminderInsuranceFlow(
   // 1. ask for the invoice
   let invoice;
   let { transportInsurance } = office.settings;
-  if (transportInsurance === 'EMAIL' || transportInsurance === 'ALL') {
+  if (transportInsurance.includes('EMAIL_REMINDER')) {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -63,8 +63,8 @@ async function reminderInsuranceFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    transportInsurance === 'ALL' || transportInsurance === 'SMS',
-    transportInsurance === 'ALL' || transportInsurance === 'EMAIL',
+    transportInsurance.includes('SMS_REMINDER'),
+    transportInsurance.includes('EMAIL_REMINDER'),
   ];
 
   // 2. create renderers for sms and email
@@ -123,7 +123,7 @@ async function finalDeliveryInsuranceFlow(
   // 1. ask for the invoice
   let invoice;
   let { transportInsurance } = office.settings;
-  if (transportInsurance === 'EMAIL' || transportInsurance === 'ALL') {
+  if (transportInsurance.includes('EMAIL_FINAL')) {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -132,8 +132,8 @@ async function finalDeliveryInsuranceFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    transportInsurance === 'ALL' || transportInsurance === 'SMS',
-    transportInsurance === 'ALL' || transportInsurance === 'EMAIL',
+    transportInsurance.includes('SMS_FINAL'),
+    transportInsurance.includes('EMAIL_FINAL'),
   ];
 
   // 2. create renderers for sms and email
@@ -196,7 +196,7 @@ async function reminderLaborInsuranceFlow(
   // 1. ask for the invoice
   let invoice;
   let { transportInsurance } = office.settings;
-  if (transportInsurance === 'EMAIL' || transportInsurance === 'ALL') {
+  if (transportInsurance.includes('EMAIL_REMINDER')) {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -205,8 +205,8 @@ async function reminderLaborInsuranceFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    transportInsurance === 'ALL' || transportInsurance === 'SMS',
-    transportInsurance === 'ALL' || transportInsurance === 'EMAIL',
+    transportInsurance.includes('SMS_REMINDER'),
+    transportInsurance.includes('EMAIL_REMINDER'),
   ];
 
   // 2. create renderers for sms and email
@@ -265,7 +265,7 @@ async function finalDeliveryLaborInsuranceFlow(
   // 1. ask for the invoice
   let invoice;
   let { transportInsurance } = office.settings;
-  if (transportInsurance === 'EMAIL' || transportInsurance === 'ALL') {
+  if (transportInsurance.includes('EMAIL_FINAL')) {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -274,9 +274,10 @@ async function finalDeliveryLaborInsuranceFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    transportInsurance === 'ALL' || transportInsurance === 'SMS',
-    transportInsurance === 'ALL' || transportInsurance === 'EMAIL',
+    transportInsurance.includes('SMS_FINAL'),
+    transportInsurance.includes('EMAIL_FINAL'),
   ];
+
   // 2. create renderers for sms and email
   const [smsTemplate, emailTemplate] = await Promise.all([
     finalDeliverySMSRenderer({

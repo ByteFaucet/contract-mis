@@ -42,7 +42,7 @@ async function reminderPbgFlow(
   // 1. ask for the invoice
   let invoice;
   let { transportPbg } = office.settings;
-  if (transportPbg === 'EMAIL' || transportPbg === 'ALL') {
+  if (transportPbg.includes('EMAIL_REMINDER')) {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -51,8 +51,8 @@ async function reminderPbgFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    transportPbg === 'ALL' || transportPbg === 'SMS',
-    transportPbg === 'ALL' || transportPbg === 'EMAIL',
+    transportPbg.includes('SMS_REMINDER'),
+    transportPbg.includes('EMAIL_REMINDER'),
   ];
 
   // 2. create renderers for sms and email
@@ -109,7 +109,7 @@ async function finalDeliveryPbgFlow(
   // 1. ask for the invoice
   let invoice;
   let { transportPbg } = office.settings;
-  if (transportPbg === 'EMAIL' || transportPbg === 'ALL') {
+  if (transportPbg.includes('EMAIL_FINAL')) {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -118,8 +118,8 @@ async function finalDeliveryPbgFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    transportPbg === 'ALL' || transportPbg === 'SMS',
-    transportPbg === 'ALL' || transportPbg === 'EMAIL',
+    transportPbg.includes('SMS_FINAL'),
+    transportPbg.includes('EMAIL_FINAL'),
   ];
 
   // 2. create renderers for sms and email

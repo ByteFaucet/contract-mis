@@ -50,9 +50,10 @@ enum AssociatedPaymentsType {
 }
 
 enum TransportControlType {
-  EMAIL
-  SMS
-  ALL
+  EMAIL_REMINDER
+  SMS_REMINDER
+  EMAIL_FINAL
+  SMS_FINAL
 }
 
 enum FlowControlType {
@@ -281,11 +282,11 @@ model Settings {
   finalDeliveryInsuranceThreshold    Int @default(1)
 
   // transport control
-  transportApg          TransportControlType @default(ALL)
-  transportPbg          TransportControlType @default(ALL)
-  transportEot          TransportControlType @default(ALL)
-  transportWorkSchedule TransportControlType @default(ALL)
-  transportInsurance    TransportControlType @default(ALL)
+  transportApg          TransportControlType[]
+  transportPbg          TransportControlType[]
+  transportEot          TransportControlType[]
+  transportWorkSchedule TransportControlType[]
+  transportInsurance    TransportControlType[]
 
   // flow control
   sendApg          FlowControlType @default(ALL)

@@ -42,7 +42,7 @@ async function reminderWorkScheduleFlow(
   // 1. ask for the invoice
   let invoice;
   let { transportWorkSchedule } = office.settings;
-  if (transportWorkSchedule === 'EMAIL' || transportWorkSchedule === 'ALL') {
+  if (transportWorkSchedule.includes('EMAIL_REMINDER')) {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -51,8 +51,8 @@ async function reminderWorkScheduleFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    transportWorkSchedule === 'ALL' || transportWorkSchedule === 'SMS',
-    transportWorkSchedule === 'ALL' || transportWorkSchedule === 'EMAIL',
+    transportWorkSchedule.includes('SMS_REMINDER'),
+    transportWorkSchedule.includes('EMAIL_REMINDER'),
   ];
 
   // 2. create renderers for sms and email
@@ -109,7 +109,7 @@ async function finalDeliveryWorkScheduleFlow(
   // 1. ask for the invoice
   let invoice;
   let { transportWorkSchedule } = office.settings;
-  if (transportWorkSchedule === 'EMAIL' || transportWorkSchedule === 'ALL') {
+  if (transportWorkSchedule.includes('EMAIL_FINAL')) {
     invoice = await createInvoice({
       contractId: contract.id,
       officeId: office.id,
@@ -118,8 +118,8 @@ async function finalDeliveryWorkScheduleFlow(
 
   // (intermediate) condition checks
   const [canSendSMS, canSendEmail] = [
-    transportWorkSchedule === 'ALL' || transportWorkSchedule === 'SMS',
-    transportWorkSchedule === 'ALL' || transportWorkSchedule === 'EMAIL',
+    transportWorkSchedule.includes('SMS_FINAL'),
+    transportWorkSchedule.includes('EMAIL_FINAL'),
   ];
 
   // 2. create renderers for sms and email
