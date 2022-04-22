@@ -12,6 +12,7 @@ import {
   Popover,
   ThemeIcon,
   UnstyledButton,
+  Anchor,
 } from '@mantine/core';
 
 // third-party
@@ -19,32 +20,6 @@ import { PersonIcon, ChevronUpIcon, SignOutIcon } from '@primer/octicons-react';
 
 // hooks
 import { useUser } from '~/client/helpers/hooks';
-
-function UserSettingPopup() {
-  const [show, setShow] = useState(false);
-
-  return (
-    <Popover
-      opened={show}
-      onClose={() => setShow(false)}
-      withArrow
-      noFocusTrap
-      position='bottom'
-      placement='center'
-      noEscape
-      target={
-        <UnstyledButton
-          className='text-white rounded w-full'
-          onClick={() => setShow((show) => !show)}
-        >
-          <ChevronUpIcon />
-        </UnstyledButton>
-      }
-    >
-      <section className='w-64'>Ok</section>
-    </Popover>
-  );
-}
 
 export function UserCard() {
   const user = useUser();
@@ -77,10 +52,22 @@ export function UserCard() {
           <PersonIcon />
         </Avatar>
 
-        <section className='hidden  text-left sm:grid '>
+        <section className='hidden text-left sm:grid '>
           <Text className='text-white text-md'>{user.name}</Text>
           <Text className='text-gray-50 text-xs'>{user.email}</Text>
         </section>
+      </section>
+      <section className='px-4 py-2 text-white bg-gray-900'>
+        <p className='font-bold text-sm'>Built by:</p>
+        <Anchor
+          color='teal'
+          href='https://bytefaucet.com'
+          target='_blank'
+          rel='noopener'
+          className='font-bold underline'
+        >
+          Bytefaucet Pvt. Ltd
+        </Anchor>
       </section>
     </>
   );

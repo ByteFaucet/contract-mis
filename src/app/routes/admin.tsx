@@ -104,7 +104,7 @@ export default function AdminLayout() {
             </Group>
           </Navbar.Section>
 
-          <Navbar.Section className='text-center'>
+          <Navbar.Section>
             <UserCard />
           </Navbar.Section>
         </Navbar>
