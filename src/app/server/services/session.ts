@@ -4,11 +4,15 @@ import { createCookieSessionStorage } from 'remix';
 // config
 import { CONFIG } from '~/shared/config';
 
-const ONE_WEEK = 1000 * 60 * 60 * 24 * 7; // one week in ms
+const [ONE_HOUR, ONE_DAY, ONE_WEEK] = [
+  1000 * 60 * 60,
+  1000 * 60 * 60 * 24,
+  1000 * 60 * 60 * 24 * 7,
+];
 
 // (bug): With TTL notification is not working in production build
 // make sure to test it before using this
-const NOTIFICATION_TTL = 5; // 15 secs in ms
+const NOTIFICATION_TTL = 5;
 
 export const sessionStorage = createCookieSessionStorage({
   cookie: {
@@ -20,7 +24,9 @@ export const sessionStorage = createCookieSessionStorage({
     secure: CONFIG.NODE_ENV === 'production',
     // (note): bug after 1 week of inactivity there might a issue
     // because we are not properly logging out the user.
-    expires: new Date(Date.now() + ONE_WEEK),
+    // expires: new Date(Date.now() + ONE_WEEK),
+    expires: new Date(Date.now() + 15 * 1000),
+    maxAge: 15,
   },
 });
 

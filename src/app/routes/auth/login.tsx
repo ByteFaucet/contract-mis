@@ -8,6 +8,7 @@ import {
   useLoaderData,
   ActionFunction,
   LoaderFunction,
+  redirect,
 } from 'remix';
 
 // design-system
@@ -20,7 +21,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { LockClosedIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 
 // services
-import { authenticator } from '~/server/services/index.server';
+import {
+  authenticator,
+  getSession,
+  commitSession,
+} from '~/server/services/index.server';
 
 // helpers
 import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
@@ -35,23 +40,26 @@ export let action: ActionFunction = async ({ request }) => {
   const next = new URL(request.url).searchParams.get('next');
 
   try {
-    await authenticator.authenticate('form-based', request, {
-      successRedirect: '/admin/dashboard',
+    let user = await authenticator.authenticate('form-based', request, {
       throwOnError: true,
     });
-  } catch (errorOrResponse) {
-    if (errorOrResponse instanceof Response) {
-      notification.notify({
-        title: 'Login Succesful',
-        type: 'success',
-      });
-      errorOrResponse.headers.append('Set-Cookie', await notification.commit());
+    let session = await getSession(request.headers.get('cookie'));
+    session.set(authenticator.sessionKey, user);
 
-      if (next) errorOrResponse.headers.set('Location', next);
+    notification.notify({
+      title: 'Login Succesful',
+      type: 'success',
+    });
 
-      return errorOrResponse;
-    }
+    let headers = new Headers({ 'Set-Cookie': await commitSession(session) });
+    // headers.append('Set-Cookie', await notification.commit());
 
+    let response = redirect(next ?? '/admin/dashboard', {
+      headers,
+    });
+    console.log({ headers: response.headers.get('Set-Cookie') });
+    return response;
+  } catch (error) {
     notification.notify({
       title: 'Login Failed',
       type: 'error',
