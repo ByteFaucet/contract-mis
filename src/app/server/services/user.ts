@@ -32,9 +32,14 @@ function getUser(userId: string) {
 
 async function getUserFromRequest(request: Request) {
   let url = new URL(request.url);
-  let next = `${url.pathname}?${url.searchParams.toString()}`;
 
-  let user = await authenticator.isAuthenticated(request);
+  let next;
+  if (!url.pathname.includes('logout'))
+    next = `next=${url.pathname}?${url.searchParams.toString()}`;
+
+  let user = await authenticator.isAuthenticated(request, {
+    failureRedirect: next ? `/auth/logout?${next}` : '/auth/logout',
+  });
 
   return user as User & { office: Office };
 }
