@@ -45,8 +45,6 @@ function getActiveTransports(
   if (finder('EMAIL')) transports.push('Email');
   if (finder('SMS')) transports.push('Sms');
 
-  console.log({ type, transports, transport });
-
   return transports.join('/');
 }
 

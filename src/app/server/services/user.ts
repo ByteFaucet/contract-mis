@@ -34,9 +34,7 @@ async function getUserFromRequest(request: Request) {
   let url = new URL(request.url);
   let next = `${url.pathname}?${url.searchParams.toString()}`;
 
-  let user = await authenticator.isAuthenticated(request, {
-    failureRedirect: next ? `/auth/login?next=${next}` : '/auth/login',
-  });
+  let user = await authenticator.isAuthenticated(request);
 
   return user as User & { office: Office };
 }
