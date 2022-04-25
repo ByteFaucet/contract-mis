@@ -25,7 +25,7 @@ let ActionButton: React.FC<ActionButtonProps> = ({
   className,
   action,
   payload,
-  to = '?index',
+  to = '',
   color = 'indigo',
 }) => {
   let actionButtonFetcher = useFetcher();

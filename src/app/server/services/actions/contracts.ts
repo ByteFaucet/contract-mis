@@ -164,7 +164,7 @@ const editContract: TApplicationActionDispatcher<
       });
     }
 
-    return redirect(`/admin/contracts/${payload.id}/edit`, {
+    return redirect(`/admin/contracts/${payload.id}`, {
       headers: {
         'Set-Cookie': await notification.commit(),
       },
@@ -227,7 +227,7 @@ const createAPG: TApplicationActionDispatcher<
 const deleteAPG: TApplicationActionDispatcher<{
   id: string;
   contractId: string;
-}> = async ({ payload, notification, user }) => {
+}> = async ({ payload, notification, user, request }) => {
   try {
     await deleteAPGService({
       id: payload.id,
@@ -248,7 +248,8 @@ const deleteAPG: TApplicationActionDispatcher<{
       message: 'APG could not be deleted',
     });
   } finally {
-    return redirect(`/admin/contracts/${payload.contractId}/edit`, {
+    return redirectBack(request, {
+      fallback: `/admin/contracts/${payload.contractId}`,
       headers: {
         'Set-Cookie': await notification.commit(),
       },

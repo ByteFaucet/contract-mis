@@ -92,7 +92,6 @@ function ToggleProjectActionButton({
               icon={
                 isClosed ? <UnlockIcon size={12} /> : <LockIcon size={12} />
               }
-              to='/admin/contracts?index'
               action='toggleProjectClosing'
               payload={{
                 isClosed,

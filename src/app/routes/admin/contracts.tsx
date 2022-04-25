@@ -1,11 +1,12 @@
 // remix
-import { Outlet, useMatches } from 'remix';
+import { ActionFunction, Outlet, useMatches } from 'remix';
 
 // components
 import { AppHeader } from '~/client/components/common';
 
 // third-party
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
+import { handleApplicationAction } from '~/server/services/actions';
 
 export default function ContractsLayout() {
   let matches = useMatches();
@@ -34,5 +35,7 @@ export default function ContractsLayout() {
     </>
   );
 }
+
+export let action: ActionFunction = handleApplicationAction;
 
 export const ErrorBoundary = DefaultErrorBoundary;

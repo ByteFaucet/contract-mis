@@ -14,7 +14,7 @@ type ConfirmDeleteProps = {
 
 export function ConfirmContractDelete({
   id,
-  action = '?index',
+  action = '',
   size = 'small',
 }: ConfirmDeleteProps) {
   let { office } = useUser();

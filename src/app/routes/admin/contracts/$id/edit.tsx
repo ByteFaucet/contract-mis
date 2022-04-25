@@ -236,7 +236,6 @@ export default function ContractDetails() {
                         />
                         <ConfirmAPGDelete
                           size='large'
-                          action={`/admin/contracts/${contract.id}`}
                           id={apg.id}
                           contractId={contract.id}
                         />

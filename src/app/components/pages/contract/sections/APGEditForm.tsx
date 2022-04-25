@@ -115,7 +115,6 @@ function APGForm(props: APGFormProps) {
           <Form
             ref={formRef}
             method='post'
-            action={`/admin/contracts/${props.contractId}`}
             onSubmit={handleSubmit((values) => {
               submit(
                 toFormData({
@@ -127,7 +126,6 @@ function APGForm(props: APGFormProps) {
                 }),
                 {
                   method: 'post',
-                  action: `/admin/contracts/${props.contractId}`,
                 }
               );
             })}

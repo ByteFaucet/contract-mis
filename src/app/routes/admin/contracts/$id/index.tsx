@@ -103,11 +103,7 @@ export default function ContractDetailsRoute() {
             </Anchor>
           )}
 
-          <ConfirmContractDelete
-            id={contract.id}
-            size='large'
-            action='/admin/contracts?index'
-          />
+          <ConfirmContractDelete id={contract.id} size='large' />
         </section>
 
         <section className='mt-4'>

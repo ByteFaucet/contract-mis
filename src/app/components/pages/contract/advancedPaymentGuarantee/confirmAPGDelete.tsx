@@ -16,7 +16,7 @@ type ConfirmAPGDeleteProps = {
 export function ConfirmAPGDelete({
   id,
   contractId,
-  action = '?index',
+  action = '',
   size = 'small',
 }: ConfirmAPGDeleteProps) {
   let { office } = useUser();
@@ -27,7 +27,7 @@ export function ConfirmAPGDelete({
 
   let isDeleting =
     transition.state === 'submitting' &&
-    transition.submission?.formData.get('_action') === 'deletAPG' &&
+    transition.submission?.formData.get('_action') === 'deleteAPG' &&
     transition.submission?.formData.get('id') === id;
 
   useDidUpdate(() => {

@@ -3,6 +3,7 @@ import { Accordion, AccordionItem, Badge } from '@mantine/core';
 import { TelescopeIcon } from '@primer/octicons-react';
 // hooks
 import { useUser } from '~/client/helpers/hooks';
+import { useSessionStorage } from '~/client/shared/utils/sessionStorage';
 import { groupContractForUi } from '~/shared/utils/form';
 // utils
 import { mapDateToStatus } from '~/shared/utils/status';
@@ -31,6 +32,9 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
   let {
     office: { id: officeId, settings },
   } = useUser();
+
+  // for accordian to restore open items when mutation occurs.
+  let { position, setPosition } = useSessionStorage('_APG_POSITION_');
 
   let { pbg, basic, advancedPaymentGuarantees, insuranceAndWorkSchedule } =
     groupContractForUi({ contract });
@@ -116,7 +120,18 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
         {advancedPaymentGuarantees?.length !== 0 &&
         advancedPaymentGuarantees !== undefined ? (
           <section className='border rounded'>
-            <Accordion offsetIcon={false} iconPosition='right' initialItem={0}>
+            <Accordion
+              offsetIcon={false}
+              iconPosition='right'
+              initialItem={0}
+              onChange={(state) => {
+                let activePosition = Object.entries(state)
+                  .map(([_, value]) => value)
+                  .findIndex((value) => Boolean(value));
+
+                setPosition(activePosition === -1 ? 0 : activePosition);
+              }}
+            >
               {advancedPaymentGuarantees?.map((apg) => {
                 let status = mapDateToStatus(
                   apg.completionDate,
