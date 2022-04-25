@@ -25,8 +25,8 @@ export const sessionStorage = createCookieSessionStorage({
     // (note): bug after 1 week of inactivity there might a issue
     // because we are not properly logging out the user.
     // expires: new Date(Date.now() + ONE_WEEK),
-    expires: new Date(Date.now() + 15 * 1000),
-    maxAge: 15,
+    expires: new Date(Date.now() + ONE_WEEK),
+    maxAge: parseInt(`${ONE_WEEK / 1000}`),
   },
 });
 
