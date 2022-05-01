@@ -61,15 +61,18 @@
     </section>
     <section class='text-center flex justify-center mt-4'>
       <p>विषय :–</p>
-      <p class='ml-2'>Insurance को रकम जम्मा गरि जानकारी दिने सम्बन्धमा ।</p>
+      <p class='ml-2'>Insurance को म्याद थप सम्बन्धमा ।</p>
     </section>
 
     <section class='flex justify-between mt-8'>
       <p class='first-letter:ml-32 leading-loose text-justify'>
-        यस कार्यलयसंग तपाई
+        <!--यस कार्यलयसंग तपाई
         {{contractorName}} को भएको योजना {{projectName}} (Contract ID:{{contractNo}}
         ) को Insurance(Insurance No:{{insuranceNo}}) को म्याद मिति:{{insuranceEndDate}}
-        मा सकिन लागेकोले अबिलम्ब म्याद थप गरि पेश गर्नुहोला ।
+        मा सकिन लागेकोले अबिलम्ब म्याद थप गरि पेश गर्नुहोला ।-->
+        प्रस्तुत बिषयमा पूर्वाधार बिकास कार्यालय,{{ district }} मार्फत कार्यान्वयनमा रहेको योजना {{projectName}}
+        (Contract ID:{{contractNo}}
+        ) का लागि त्यहाँबाट जारि गरिएको तपसिल बमोजिमको insurance को म्याद थप गरिदिनुहुन अनुरोध छ ।
       </p>
     </section>
     <!-- Information Table Section -->
@@ -78,15 +81,18 @@
         <thead class="border border-black">
           <tr role="row" class="divide-x divide-black">
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">S.No.</th>
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">क्र.सं.</th>
+            <!--  <th colspan="1" role="columnheader"
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Contract No.</th> -->
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Contract No.</th>
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">ठेक्का.नं.</th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Project Name</th>
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Policy नं. </th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Insurance No.</th>
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">हाल कायम म्याद</th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Completion Date</th>
+              class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">थप गर्नु पर्ने नयाँ म्याद
+            </th>
           </tr>
         </thead>
         <tbody role="rowgroup" class="">
@@ -104,7 +110,10 @@
               <section class="line-clamp-2 w-full">{{insuranceNo}}</section>
             </td>
             <td role="cell" class="px-3 py-4">
-              <section class="line-clamp-2 w-full">{{insuranceEndDate}}</section>
+              <section class="line-clamp-2 w-full">{{insuranceEndDate}} सम्म</section>
+            </td>
+            <td role="cell" class="px-3 py-4">
+              <section class="line-clamp-2 w-full">{{NewDate}}</section>
             </td>
             </td>
           </tr>
@@ -112,7 +121,9 @@
       </table>
     </section>
     <section class='flex justify-between mt-6'>
-      <p>बोधार्थ: श्री {{contractorName}},{{contractorAddress}}</p>
+      <p>बोधार्थ: श्री {{contractorName}},{{contractorAddress}}, - यथासिघ्र insurance को म्याद थप आवश्यकता भएअनुसार
+        नविकरण गरी
+        ल्याउनुहुन ।</p>
     </section>
 
     <section class='leading-loose mt-2 grid justify-end text-center'>

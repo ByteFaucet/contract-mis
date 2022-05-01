@@ -1,4 +1,4 @@
-Contract expired!
+Contract is going to be expired!
 ContractNo:{{contractNo}}
 Remaining days: {{ remainingDays  }}
-Please update on time!
+Please update on time! along with PBG, Insurance, APG if required.

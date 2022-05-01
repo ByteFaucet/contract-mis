@@ -1,4 +1,4 @@
-APG expired!
+APG is going to be expired!
 APG No: {{ no }}
 ContractNo:{{contractNo}}
 Remaining days: {{ remainingDays }}

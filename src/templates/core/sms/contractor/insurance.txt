@@ -1,4 +1,4 @@
-Insurance expired!
+Insurance is going to be expired!
 Ins No: {{ insuranceNo }}
 ContractNo:{{contractNo}}
 Remaining days: {{ remainingDays }}

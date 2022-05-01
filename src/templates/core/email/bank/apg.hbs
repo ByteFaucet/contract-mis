@@ -59,11 +59,11 @@
     </section>
     <section class='text-center flex justify-center mt-4'>
       <p>विषय :–</p>
-      <p class='ml-2'>रकम जम्मा गरि जानकारी दिने सम्बन्धमा ।</p>
+      <p class='ml-2'>Advance Payment Bank Gurantee सम्बन्धमा ।</p>
     </section>
 
     <section class='flex justify-between mt-8'>
-      <p class='first-letter:ml-32 leading-loose text-justify'>
+      <!--  <p class='first-letter:ml-32 leading-loose text-justify'>
         यस बैंकमा जारी नं (APG.No:
         {{no}}
         ) भएको योजना
@@ -73,6 +73,15 @@
         मा सकिने भएकोले, म्याद थपको लागि सम्बन्धित कम्पनीसँग अनुरोध गरिएकोमा
         निजले हालसम्म पनि नविकरण गरि नल्याएको कारणले मिति:{{apgEndDate}}
         अगाडी यस कार्यालयको नाममा चेक बनाई पठाइदिनु हुन अनुरोध गरिन्छ ।
+      </p> -->
+      <p class='first-letter:ml-32 leading-loose text-justify'>
+        प्रस्तुत बिषयमा त्यहाँ बैंकबाट {{projectName}} (Contract ID:
+        {{contractNo}}
+        )आयोजनाको लागि {{contractorName}},{{contractorAddress}} को तर्फबाट यस कार्यालयको नाममा जारी गरिएको तपसिल
+        वमोजिमको Advance Payment Bank Guarantee को म्याद ५ दिन भित्र थप गरिदिनुहुन र यदि निर्माण व्यबसायीबाट म्याद थपको
+        लागि प्रक्रिया अगि नबढाईयमा यसै पत्रलाई आधार मानि निजले लगेको तपसिलमा उल्लेख वमोजिमको मोबिलाईजेसन पेश्कीको चेक
+        यस
+        कार्यालयलाई यथासिग्र उपलब्ध गराई दिनु हुन अनुरोध छ ।
       </p>
     </section>
     <section class="mt-2">
@@ -80,15 +89,21 @@
         <thead class="border border-black">
           <tr role="row" class="divide-x divide-black">
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">S.No.</th>
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">क्र.सं.</th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Contract No.</th>
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">ठेक्का.नं.</th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Project Name</th>
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">योजनाको नाम</th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">APG No.</th>
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">APG नं.</th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Completion Date</th>
+              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">हाल कायम म्याद</th>
+            <th colspan="1" role="columnheader"
+              class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">थप गर्नु पर्ने नयाँ म्याद
+            </th>
+            <th colspan="1" role="columnheader"
+              class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">रकम</th>
+
           </tr>
         </thead>
         <tbody role="rowgroup" class="">
@@ -106,7 +121,13 @@
               <section class="line-clamp-2 w-full">{{no}}</section>
             </td>
             <td role="cell" class="px-3 py-4">
-              <section class="line-clamp-2 w-full">{{apgEndDate}}</section>
+              <section class="line-clamp-2 w-full">{{apgEndDate}} सम्म</section>
+            </td>
+            <td role="cell" class="px-3 py-4">
+              <section class="w-full line-clamp-2">{{NewDate}}</section>
+            </td>
+            <td role="cell" class="px-3 py-4">
+              <section class="w-full line-clamp-2">{{NewAmount}}</section>
             </td>
             </td>
           </tr>

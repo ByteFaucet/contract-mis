@@ -1,4 +1,4 @@
-WorkSchedule expired!
+WorkSchedule is going to be expired!
 ContractNo:{{contractNo}}
 {{ projectName }}
 Remaining days: {{ remainingDays }}

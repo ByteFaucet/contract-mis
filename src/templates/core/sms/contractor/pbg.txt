@@ -1,4 +1,4 @@
-PBG expired
+PBG is going to be expired
 PBG No: {{ pbgNo }}
 ContractNo:{{contractNo}}
 Remaining days: {{ remainingDays }}
