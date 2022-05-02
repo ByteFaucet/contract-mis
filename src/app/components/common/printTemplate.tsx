@@ -40,8 +40,8 @@ function PrintTemplateWithDataButton({
   } = useForm({
     defaultValues: {
       chana: '',
-      newAmount: '',
-      newDate: '',
+      newAmount: undefined,
+      newDate: undefined,
     },
   });
 

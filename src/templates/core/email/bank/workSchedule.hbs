@@ -19,13 +19,13 @@
 </head>
 
 <body>
-  <main class='container p-4 mx-auto min-h-screen font-noto relative'>
+  <main class='container relative min-h-screen p-4 mx-auto font-noto'>
     <section class='flex items-center justify-between'>
 
-      <img class='h-full w-32' src='{{emblem}}' />
-      <section class='text-center relative'>
+      <img class='w-32 h-full' src='{{emblem}}' />
+      <section class='relative text-center'>
         {{#if officeStamp}}
-        <img class='h-64 w-64 absolute top-0 right-0 -mt-12 -mr-32' src='{{officeStamp}}' />
+        <img class='absolute top-0 right-0 w-64 h-64 -mt-12 -mr-32' src='{{officeStamp}}' />
         {{/if}}
         <p class='text-xs text-[red] font-semibold mb-2'>{{province}} सरकार</p>
         <p class='text-md text-[red]'>भौतिक पूर्वाधार विकास मन्त्रालय</p>
@@ -46,7 +46,7 @@
       </div>
       <div class='flex'>
         <p class='text-[red]'>मिति:</p>
-        <section class='ml-2 flex flex-col'>
+        <section class='flex flex-col ml-2'>
           <p>{{todayInNepali}}</p>
           <p class='-mt-4'>..................</p>
         </section>
@@ -55,13 +55,13 @@
     <section class='mt-6'>
       <p>श्री <span>{{workScheduleBankName}}</span>,</p>
     </section>
-    <section class='text-center flex justify-center mt-4'>
+    <section class='flex justify-center mt-4 text-center'>
       <p>विषय :–</p>
       <p class='ml-2'>नयाँ Work Schedule समयमै पेस गर्ने सम्बन्धमा ।</p>
     </section>
 
     <section class='flex justify-between mt-8'>
-      <p class='first-letter:ml-32 leading-loose text-justify'>
+      <p class='leading-loose text-justify first-letter:ml-32'>
         यस कार्यलयसंग भएको तपाई
         {{contractorName}}
         को योजना
@@ -77,28 +77,28 @@
         <thead class="border border-black">
           <tr role="row" class="divide-x divide-black">
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">S.No.</th>
+              class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">S.No.</th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Contract No.</th>
+              class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">Contract No.</th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Project Name</th>
+              class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">Project Name</th>
             <th colspan="1" role="columnheader"
-              class="px-4 py-4 text-left text-sm font-medium text-gray-800 capitalize m-0">Completion Date</th>
+              class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">Completion Date</th>
           </tr>
         </thead>
         <tbody role="rowgroup" class="">
           <tr role="row" class="px-6 py-4 text-sm border border-black divide-x divide-black">
             <td role="cell" class="px-3 py-4">
-              <section class="line-clamp-2 w-full">1</section>
+              <section class="w-full line-clamp-2">1</section>
             </td>
             <td role="cell" class="px-3 py-4">
-              <section class="line-clamp-2 w-full">{{ contractNo }}</section>
+              <section class="w-full line-clamp-2">{{ contractNo }}</section>
             </td>
             <td role="cell" class="px-3 py-4">
-              <section class="line-clamp-2 w-full">{{ projectName }}</section>
+              <section class="w-full line-clamp-2">{{ projectName }}</section>
             </td>
             <td role="cell" class="px-3 py-4">
-              <section class="line-clamp-2 w-full">{{ workScheduleEndDate }}</section>
+              <section class="w-full line-clamp-2">{{ workScheduleEndDate }}</section>
             </td>
             </td>
           </tr>
@@ -109,10 +109,10 @@
       <p>बोधार्थ: श्री {{contractorName}},{{contractorAddress}}</p>
     </section>
 
-    <section class='leading-loose mt-2 grid justify-end text-center'>
+    <section class='grid justify-end mt-2 leading-loose text-center'>
       {{#if officeSign}}
       <div class='flex justify-center'>
-        <img class='max-h-24 w-48 object-scale-down' src='{{officeSign}}' />
+        <img class='object-scale-down w-48 max-h-24' src='{{officeSign}}' />
       </div>
       {{/if}}
       <p>........................</p>
@@ -121,7 +121,7 @@
       {{/each}}
     </section>
     <footer
-      class="absolute -ml-4 bg-white bottom-0 mx-auto w-full container border-t-2 border-gray-800 pt-2 mt-2 flex justify-between">
+      class="container absolute bottom-0 flex justify-between w-full pt-2 mx-auto mt-2 -ml-4 bg-white border-t-2 border-gray-800">
       <section class='font-noto'>
         <span>फोन नं.:</span>
         {{officePhoneNumber}}
