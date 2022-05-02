@@ -1,6 +1,6 @@
 import { Button, Group } from '@mantine/core';
 import { FileDiffIcon } from '@primer/octicons-react';
-import { useTransition } from 'remix';
+import { useTransition } from "@remix-run/react";
 import { useMediaUploaderDetector } from '~/client/helpers/hooks';
 import { ContentEditSection } from './sections/ContentEditForm';
 

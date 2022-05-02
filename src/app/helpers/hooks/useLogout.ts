@@ -1,5 +1,5 @@
 // remix
-import { useSubmit } from 'remix';
+import { useSubmit } from "@remix-run/react";
 
 export function useLogout() {
   const submit = useSubmit();

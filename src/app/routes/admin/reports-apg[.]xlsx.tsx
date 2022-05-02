@@ -5,7 +5,7 @@ import XLSX from 'xlsx';
 
 import startCase from 'lodash/startCase';
 
-import { LoaderFunction } from 'remix';
+import { LoaderFunction } from "@remix-run/node";
 import { db } from '~/server/db/index.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
 

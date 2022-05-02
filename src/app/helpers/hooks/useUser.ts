@@ -1,5 +1,5 @@
 // remix
-import { useMatches } from 'remix';
+import { useMatches } from "@remix-run/react";
 
 // types
 import type { Office, UserRole, Settings } from '@prisma/client';

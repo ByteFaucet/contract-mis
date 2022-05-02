@@ -1,15 +1,6 @@
 // remix
-import {
-  Form,
-  json,
-  useSubmit,
-  useTransition,
-  useActionData,
-  useLoaderData,
-  ActionFunction,
-  LoaderFunction,
-  redirect,
-} from 'remix';
+import { ActionFunction, json, LoaderFunction, redirect } from "@remix-run/node";
+import { Form, useActionData, useLoaderData, useSubmit, useTransition } from "@remix-run/react";
 
 // design-system
 import { Group, Button, TextInput, PasswordInput } from '@mantine/core';

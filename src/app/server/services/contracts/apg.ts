@@ -2,8 +2,7 @@
 import { db } from '~/server/db/index.server';
 import type { Prisma } from '@prisma/client';
 
-// third-party
-import { redirect } from 'remix';
+import { redirect } from "@remix-run/node";
 import { getNotifySession } from '~/shared/utils/notification.server';
 
 type ApgBase = {

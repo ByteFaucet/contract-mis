@@ -4,7 +4,7 @@ import {
   officeUpdateSchema,
   OfficeUpdateSchemaProps,
 } from '~/shared/schema/settings';
-import { json } from 'remix';
+import { json } from "@remix-run/node";
 
 const updateOfficeInformation: TApplicationActionDispatcher<
   OfficeUpdateSchemaProps

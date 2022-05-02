@@ -17,8 +17,8 @@
       "~/assets/*": ["./public/assets/*"]
     },
     "types": ["vitest/globals"],
-
-    // Remix takes care of building everything in `remix build`.
-    "noEmit": false
+    "noEmit": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowJs": true
   }
 }

@@ -1,5 +1,5 @@
 // remix
-import { useFetcher } from 'remix';
+import { useFetcher } from "@remix-run/react";
 
 // third-party
 import clx from 'clsx';

@@ -3,7 +3,7 @@ import { Button, InputWrapper, Progress } from '@mantine/core';
 import { useId } from '@mantine/hooks';
 import clsx from 'clsx';
 import { useState, useRef, useEffect } from 'react';
-import { useFetcher } from 'remix';
+import { useFetcher } from "@remix-run/react";
 import { UPLOADER_FLOW_CONFIG } from '~/client/helpers/constants';
 import { ImageViewer } from './ImageViewer';
 import { TrashIcon } from '@primer/octicons-react';

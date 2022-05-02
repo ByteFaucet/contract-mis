@@ -1,4 +1,4 @@
-import { json } from 'remix';
+import { json } from "@remix-run/node";
 import { getNotifySession } from '~/client/shared/utils/notification.server';
 import { db } from '~/server/db/index.server';
 import { generatedHtmlToPdf } from '~/server/scheduling/generators/pdf';

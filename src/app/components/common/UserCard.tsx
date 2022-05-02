@@ -1,8 +1,7 @@
 // react
 import { useState } from 'react';
 
-// remix
-import { Form } from 'remix';
+import { Form } from "@remix-run/react";
 
 // design-system
 import {

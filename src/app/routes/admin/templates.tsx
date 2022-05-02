@@ -3,7 +3,8 @@ import { Button, Modal, SegmentedControl } from '@mantine/core';
 import { DuplicateIcon, EyeIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
 import { useRef, useState } from 'react';
-import { json, LoaderFunction, useLoaderData, useLocation } from 'remix';
+import { json, LoaderFunction } from "@remix-run/node";
+import { useLoaderData, useLocation } from "@remix-run/react";
 import { AppHeader } from '~/client/components/common';
 import { getAllTemplates } from '~/server/services/index.server';
 

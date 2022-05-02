@@ -21,16 +21,8 @@ import clsx from 'clsx';
 import { useMemo } from 'react';
 // third-party
 import { useTable } from 'react-table';
-// remix
-import {
-  ActionFunction,
-  json,
-  LoaderFunction,
-  useLoaderData,
-  useSearchParams,
-  useSubmit,
-  useTransition,
-} from 'remix';
+import { ActionFunction, json, LoaderFunction } from "@remix-run/node";
+import { useLoaderData, useSearchParams, useSubmit, useTransition } from "@remix-run/react";
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 // components
 import { Form, Link } from '~/client/components/common/remix';

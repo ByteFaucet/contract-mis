@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'remix';
+import { useLocation } from "@remix-run/react";
 
 export function useSessionStorage(key: string) {
   let location = useLocation();

@@ -1,7 +1,8 @@
 import { Badge, Button, Modal, Select } from '@mantine/core';
 import { ProjectLife } from '@prisma/client';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
-import { LoaderFunction, useSearchParams, useSubmit } from 'remix';
+import { LoaderFunction } from "@remix-run/node";
+import { useSearchParams, useSubmit } from "@remix-run/react";
 import { filterSchema } from '~/shared/schema/contract';
 
 const STATUS_COLOR_MAP = {

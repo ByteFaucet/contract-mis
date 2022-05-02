@@ -1,5 +1,6 @@
 // remix
-import { json, Outlet, LoaderFunction } from 'remix';
+import { json, LoaderFunction } from "@remix-run/node";
+import { Outlet } from "@remix-run/react";
 
 // design-system
 import { Group, Navbar, AppShell, ScrollArea } from '@mantine/core';

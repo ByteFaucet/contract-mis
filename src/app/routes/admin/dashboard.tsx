@@ -2,14 +2,8 @@
 import { Anchor, Button, Loader } from '@mantine/core';
 import { DownloadIcon, LinkIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
-import {
-  json,
-  Link,
-  LoaderFunction,
-  useLoaderData,
-  useLocation,
-  useTransition,
-} from 'remix';
+import { json, LoaderFunction } from "@remix-run/node";
+import { Link, useLoaderData, useLocation, useTransition } from "@remix-run/react";
 import { AppHeader } from '~/client/components/common';
 import { DownloadReportsButton } from '~/client/components/pages/dashboard/downloadReport';
 import { generateDashboardReports } from '~/server/services/index.server';

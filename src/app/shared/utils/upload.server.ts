@@ -1,7 +1,4 @@
-import {
-  unstable_createFileUploadHandler,
-  unstable_parseMultipartFormData,
-} from 'remix';
+import { unstable_createFileUploadHandler, unstable_parseMultipartFormData } from "@remix-run/node";
 import path from 'path';
 import { generateEtag } from './etag.server';
 

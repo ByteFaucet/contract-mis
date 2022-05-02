@@ -1,14 +1,6 @@
 // remix
-import {
-  Form,
-  json,
-  redirect,
-  useSubmit,
-  useTransition,
-  useActionData,
-  ActionFunction,
-  LoaderFunction,
-} from 'remix';
+import { ActionFunction, json, LoaderFunction, redirect } from "@remix-run/node";
+import { Form, useActionData, useSubmit, useTransition } from "@remix-run/react";
 
 // design-system
 import {

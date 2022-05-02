@@ -7,16 +7,8 @@ import {
   TelescopeIcon,
 } from '@primer/octicons-react';
 import { useForm } from 'react-hook-form';
-import {
-  ActionFunction,
-  Form,
-  json,
-  LoaderFunction,
-  redirect,
-  useLoaderData,
-  useSubmit,
-  useTransition,
-} from 'remix';
+import { ActionFunction, json, LoaderFunction, redirect } from "@remix-run/node";
+import { Form, useLoaderData, useSubmit, useTransition } from "@remix-run/react";
 import { notFound } from 'remix-utils';
 import { ContractEditForm } from '~/client/components/pages/contract';
 import { ConfirmAPGDelete } from '~/client/components/pages/contract/advancedPaymentGuarantee/confirmAPGDelete';

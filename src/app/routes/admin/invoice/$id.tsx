@@ -10,14 +10,8 @@ import clsx from 'clsx';
 import NepaliDate from 'nepali-date-converter';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTable } from 'react-table';
-import {
-  ActionFunction,
-  json,
-  LoaderFunction,
-  useCatch,
-  useLoaderData,
-  useLocation,
-} from 'remix';
+import { ActionFunction, json, LoaderFunction } from "@remix-run/node";
+import { useCatch, useLoaderData, useLocation } from "@remix-run/react";
 import { notFound } from 'remix-utils';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 import { Link } from '~/client/components/common/remix';

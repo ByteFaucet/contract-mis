@@ -1,5 +1,5 @@
 // remix
-import { LoaderFunction, redirect } from 'remix';
+import { LoaderFunction, redirect } from "@remix-run/node";
 
 // services
 import { getSession, destroySession } from '~/server/services/index.server';

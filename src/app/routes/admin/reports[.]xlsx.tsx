@@ -5,7 +5,7 @@ import XLSX from 'xlsx';
 
 import startCase from 'lodash/startCase';
 
-import { LoaderFunction } from 'remix';
+import { LoaderFunction } from "@remix-run/node";
 import { findContractsForReport } from '~/server/services/index.server';
 import { Contract } from '@prisma/client';
 import { toNepaliNumberString } from '~/shared/utils/form';

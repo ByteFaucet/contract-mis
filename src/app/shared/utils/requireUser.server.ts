@@ -1,4 +1,4 @@
-import { redirect } from 'remix';
+import { redirect } from "@remix-run/node";
 import { getUser, getUserFromRequest } from '~/server/services/index.server';
 
 type RequireUserProps = {

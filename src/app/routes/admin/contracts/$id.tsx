@@ -3,7 +3,8 @@ import { useNotifications } from '@mantine/notifications';
 import { ArrowLeftIcon, TelescopeIcon } from '@primer/octicons-react';
 import { CatchBoundaryComponent } from '@remix-run/server-runtime/routeModules';
 import { useEffect } from 'react';
-import { ActionFunction, Outlet, useCatch, useNavigate } from 'remix';
+import { ActionFunction } from "@remix-run/node";
+import { Outlet, useCatch, useNavigate } from "@remix-run/react";
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 // components
 import { Link } from '~/client/components/common/remix';

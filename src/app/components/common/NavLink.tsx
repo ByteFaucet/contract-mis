@@ -1,8 +1,5 @@
 // remix
-import {
-  NavLink as RemixNavlink,
-  NavLinkProps as RemixNavLinkProps,
-} from 'remix';
+import { NavLink as RemixNavlink, NavLinkProps as RemixNavLinkProps } from "@remix-run/react";
 
 // design-system
 import { Group, ThemeIcon, Text, UnstyledButton } from '@mantine/core';

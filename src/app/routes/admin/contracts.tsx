@@ -1,5 +1,6 @@
 // remix
-import { ActionFunction, Outlet, useMatches } from 'remix';
+import { ActionFunction } from "@remix-run/node";
+import { Outlet, useMatches } from "@remix-run/react";
 
 // components
 import { AppHeader } from '~/client/components/common';

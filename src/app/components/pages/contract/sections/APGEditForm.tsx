@@ -13,7 +13,7 @@ import {
   EditAPGValidationSchema,
   CreateAPGValidationSchema,
 } from '~/shared/schema/contract';
-import { Form, useSubmit, useTransition } from 'remix';
+import { Form, useSubmit, useTransition } from "@remix-run/react";
 import { useDidUpdate } from '@mantine/hooks';
 
 type APGEditProps = {

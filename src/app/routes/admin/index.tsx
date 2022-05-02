@@ -1,5 +1,5 @@
 // remix
-import { LoaderFunction, redirect } from 'remix';
+import { LoaderFunction, redirect } from "@remix-run/node";
 
 export const loader: LoaderFunction = () => {
   // /admin or /admin/ route should redirect

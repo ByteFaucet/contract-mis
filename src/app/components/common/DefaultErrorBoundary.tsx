@@ -1,6 +1,7 @@
 import { Button } from '@mantine/core';
 import { HistoryIcon } from '@primer/octicons-react';
-import { ErrorBoundaryComponent, Form } from 'remix';
+import { ErrorBoundaryComponent } from "@remix-run/node";
+import { Form } from "@remix-run/react";
 
 export let DefaultErrorBoundary: ErrorBoundaryComponent = ({ error }) => {
   // (todo): add sentry error tracking

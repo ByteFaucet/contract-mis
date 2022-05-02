@@ -1,5 +1,5 @@
 import { ArrowLeftIcon } from '@primer/octicons-react';
-import { useLocation } from 'remix';
+import { useLocation } from "@remix-run/react";
 import { RefreshButton } from './RefershButton';
 import { Link } from './remix';
 

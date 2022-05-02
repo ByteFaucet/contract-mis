@@ -1,5 +1,5 @@
 // remix
-import { createCookieSessionStorage } from 'remix';
+import { createCookieSessionStorage } from "@remix-run/node";
 
 // config
 import { CONFIG } from '~/shared/config';

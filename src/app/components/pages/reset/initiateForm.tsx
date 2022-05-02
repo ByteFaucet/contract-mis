@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Group, TextInput, Button } from '@mantine/core';
 import { EnvelopeClosedIcon } from '@radix-ui/react-icons';
 import { useForm } from 'react-hook-form';
-import { Form, useActionData, useSubmit, useTransition } from 'remix';
+import { Form, useActionData, useSubmit, useTransition } from "@remix-run/react";
 import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
 import * as z from 'zod';
 import {

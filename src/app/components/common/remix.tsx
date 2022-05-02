@@ -1,11 +1,11 @@
 // remix
 import {
-  useSearchParams,
-  Link as RemixLink,
   Form as RemixForm,
-  LinkProps as RemixLinkProps,
   FormProps as RemixFormProps,
-} from 'remix';
+  Link as RemixLink,
+  LinkProps as RemixLinkProps,
+  useSearchParams,
+} from "@remix-run/react";
 
 type PreserveParamsProps = {
   preserveParams?: boolean;

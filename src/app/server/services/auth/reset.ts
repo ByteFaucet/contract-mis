@@ -1,4 +1,4 @@
-import { json, redirect } from 'remix';
+import { json, redirect } from "@remix-run/node";
 import { getNotifySession } from '~/client/shared/utils/notification.server';
 import { db } from '~/server/db/index.server';
 import { sign, verify } from '~/server/services/jwt';

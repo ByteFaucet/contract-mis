@@ -1,4 +1,4 @@
-import { useFetchers } from 'remix';
+import { useFetchers } from "@remix-run/react";
 import { UPLOADER_FLOW_CONFIG } from '~/client/helpers/constants';
 
 export function useMediaUploaderDetector() {

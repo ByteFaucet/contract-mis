@@ -2,7 +2,7 @@ import { ActionIcon, Button, Modal } from '@mantine/core';
 import { useDidUpdate } from '@mantine/hooks';
 import { TrashIcon } from '@primer/octicons-react';
 import { useState } from 'react';
-import { useTransition } from 'remix';
+import { useTransition } from "@remix-run/react";
 import { HiddenInputFieldset } from '~/client/components/common';
 import { Form } from '~/client/components/common/remix';
 import { useUser } from '~/client/helpers/hooks';

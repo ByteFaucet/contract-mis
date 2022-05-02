@@ -4,7 +4,7 @@ import { useDidUpdate } from '@mantine/hooks';
 import { PlusIcon } from '@primer/octicons-react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useSubmit, useTransition } from 'remix';
+import { useSubmit, useTransition } from "@remix-run/react";
 import { HiddenInputFieldset } from '~/client/components/common';
 import { Form } from '~/client/components/common/remix';
 import {

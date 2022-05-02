@@ -1,11 +1,6 @@
 // remix
-import {
-  json,
-  redirect,
-  useLoaderData,
-  ActionFunction,
-  LoaderFunction,
-} from 'remix';
+import { ActionFunction, json, LoaderFunction, redirect } from "@remix-run/node";
+import { useLoaderData } from "@remix-run/react";
 import invariant from 'tiny-invariant';
 
 // components

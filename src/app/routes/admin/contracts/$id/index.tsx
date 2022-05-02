@@ -2,7 +2,8 @@
 import { Anchor, Button, Group } from '@mantine/core';
 import { PencilIcon } from '@primer/octicons-react';
 import { useEffect } from 'react';
-import { ActionFunction, json, LoaderFunction, useLoaderData } from 'remix';
+import { ActionFunction, json, LoaderFunction } from "@remix-run/node";
+import { useLoaderData } from "@remix-run/react";
 import { notFound } from 'remix-utils';
 import { Link } from '~/client/components/common/remix';
 // components

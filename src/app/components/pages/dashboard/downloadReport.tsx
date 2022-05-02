@@ -2,7 +2,7 @@ import { Button, Modal, MultiSelect } from '@mantine/core';
 import { DownloadIcon } from '@primer/octicons-react';
 import startCase from 'lodash/startCase';
 import { useEffect, useState } from 'react';
-import { useLocation } from 'remix';
+import { useLocation } from "@remix-run/react";
 
 function getGroupInformation(column: string): string {
   if (

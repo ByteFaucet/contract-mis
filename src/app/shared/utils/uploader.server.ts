@@ -1,6 +1,5 @@
-import { unstable_parseMultipartFormData } from 'remix';
-
-import type { UploadHandler } from 'remix';
+import type { UploadHandler } from "@remix-run/node";
+import { unstable_parseMultipartFormData } from "@remix-run/node";
 import type {
   UploadApiErrorResponse,
   UploadApiOptions,

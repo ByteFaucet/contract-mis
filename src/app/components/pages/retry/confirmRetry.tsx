@@ -2,7 +2,7 @@ import { ActionIcon, Button, Modal } from '@mantine/core';
 import { useDidUpdate } from '@mantine/hooks';
 import { LockIcon, UnlockIcon } from '@primer/octicons-react';
 import { useState } from 'react';
-import { useFetchers } from 'remix';
+import { useFetchers } from "@remix-run/react";
 import { ActionButton } from '~/client/components/common/ActionButton';
 import { useUser } from '~/client/helpers/hooks';
 

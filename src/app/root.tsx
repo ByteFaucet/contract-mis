@@ -1,18 +1,18 @@
 // remix
+import type { MetaFunction } from "@remix-run/node";
+import { LinksFunction, LoaderFunction } from "@remix-run/node";
+
 import {
-  Meta,
   Links,
+  LiveReload,
+  Meta,
   Outlet,
   Scripts,
-  useCatch,
-  LiveReload,
-  useMatches,
-  LinksFunction,
-  useLoaderData,
-  LoaderFunction,
   ScrollRestoration,
-} from 'remix';
-import type { MetaFunction } from 'remix';
+  useCatch,
+  useLoaderData,
+  useMatches,
+} from "@remix-run/react";
 
 // styles
 import tailwindCss from './styles/generated/tailwind.css';

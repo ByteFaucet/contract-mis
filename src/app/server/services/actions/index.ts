@@ -1,4 +1,4 @@
-import { ActionFunction, json } from 'remix';
+import { ActionFunction, json } from "@remix-run/node";
 import invariant from 'tiny-invariant';
 import { getNotifySession } from '~/client/shared/utils/notification.server';
 import { requireUser } from '~/shared/utils/requireUser.server';

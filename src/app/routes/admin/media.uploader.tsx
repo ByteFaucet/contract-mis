@@ -1,4 +1,4 @@
-import { ActionFunction, LoaderFunction, redirect } from 'remix';
+import { ActionFunction, LoaderFunction, redirect } from "@remix-run/node";
 import { UPLOADER_FLOW_CONFIG } from '~/client/helpers/constants';
 import { requireUser } from '~/shared/utils/requireUser.server';
 import { parseMultiPartFormWithFile } from '~/shared/utils/uploader.server';

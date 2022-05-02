@@ -3,14 +3,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Group } from '@mantine/core';
 import { FileDiffIcon } from '@primer/octicons-react';
 import { useForm } from 'react-hook-form';
-// types
-import {
-  ActionFunction,
-  Form,
-  useActionData,
-  useSubmit,
-  useTransition,
-} from 'remix';
+import { ActionFunction } from "@remix-run/node";
+import { Form, useActionData, useSubmit, useTransition } from "@remix-run/react";
 import { z } from 'zod';
 import { DefaultErrorBoundary } from '~/client/components/common/DefaultErrorBoundary';
 import { ContractCreateForm } from '~/client/components/pages/contract/create';

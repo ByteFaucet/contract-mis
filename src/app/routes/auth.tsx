@@ -1,5 +1,6 @@
 // remix
-import { Link, LoaderFunction, Outlet, useLoaderData, useMatches } from 'remix';
+import { LoaderFunction } from "@remix-run/node";
+import { Link, Outlet, useLoaderData, useMatches } from "@remix-run/react";
 
 // design-system
 import { Anchor, Group, Paper, Text } from '@mantine/core';

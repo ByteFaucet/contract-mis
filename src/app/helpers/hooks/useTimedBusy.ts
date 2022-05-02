@@ -1,5 +1,5 @@
 // remix
-import { useTransition } from 'remix';
+import { useTransition } from "@remix-run/react";
 
 // third-party
 import { useDebouncedValue } from '@mantine/hooks';

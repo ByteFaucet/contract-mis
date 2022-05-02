@@ -23,7 +23,7 @@ import {
   updateApg as updateAPGService,
   deleteApg as deleteAPGService,
 } from '../contracts';
-import { json, redirect } from 'remix';
+import { json, redirect } from "@remix-run/node";
 import { ZodError } from 'zod';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime';
 import { redirectBack } from 'remix-utils';

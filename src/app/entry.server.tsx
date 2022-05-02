@@ -1,5 +1,5 @@
-import { RemixServer } from 'remix';
-import type { EntryContext } from 'remix';
+import type { EntryContext } from "@remix-run/node";
+import { RemixServer } from "@remix-run/react";
 import { renderToString } from 'react-dom/server';
 import { injectStylesIntoStaticMarkup, getSSRStyles } from '@mantine/ssr';
 

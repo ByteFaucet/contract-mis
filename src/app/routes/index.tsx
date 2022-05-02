@@ -1,5 +1,5 @@
 // remix
-import { LoaderFunction, redirect } from 'remix';
+import { LoaderFunction, redirect } from "@remix-run/node";
 
 // services
 import { authenticator } from '~/server/services/index.server';

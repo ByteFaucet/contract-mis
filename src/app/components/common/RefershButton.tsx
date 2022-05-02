@@ -1,6 +1,6 @@
 import { Button } from '@mantine/core';
 import { IssueReopenedIcon } from '@primer/octicons-react';
-import { useNavigate, useTransition } from 'remix';
+import { useNavigate, useTransition } from "@remix-run/react";
 
 function RefreshButton({ refreshPath }: { refreshPath: string }) {
   let transition = useTransition();
