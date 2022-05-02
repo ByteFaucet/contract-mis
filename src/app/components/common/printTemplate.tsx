@@ -2,7 +2,7 @@ import { Alert, Button, Modal, TextInput } from '@mantine/core';
 import { AlertFillIcon, DuplicateIcon } from '@primer/octicons-react';
 import { useRef, useState } from 'react';
 import hbs from 'handlebars';
-import { Form } from 'remix';
+import { Form } from '@remix-run/react';
 import { useForm } from 'react-hook-form';
 import { mapErrorToMessage, toNepaliNumberString } from '~/shared/utils/form';
 
@@ -40,6 +40,8 @@ function PrintTemplateWithDataButton({
   } = useForm({
     defaultValues: {
       chana: '',
+      newAmount: '',
+      newDate: '',
     },
   });
 
@@ -62,10 +64,12 @@ function PrintTemplateWithDataButton({
     close();
   };
 
-  let chana = watch('chana');
+  let [chana, newDate, newAmount] = watch(['chana', 'newDate', 'newAmount']);
 
   let parsedTemplate = hbs.compile(template)({
     chanaNo: toNepaliNumberString(chana),
+    newDate,
+    newAmount,
     downloadTitle: pdfTitle ?? `Contract Management Information System`,
   });
 
@@ -93,7 +97,7 @@ function PrintTemplateWithDataButton({
             title='Warning!'
             variant='light'
           >
-            <div className='text-yellow-600 font-bold'>
+            <div className='font-bold text-yellow-600'>
               Manual <span className='font-noto'>चलानी नम्बर</span> will not be
               tracked by the system. Only use with office administration{' '}
               <span className='font-noto'>चलानी नम्बर</span>
@@ -108,7 +112,23 @@ function PrintTemplateWithDataButton({
             })}
             error={errors?.chana}
           />
-          <div className='sm:flex sm:flex-row-reverse mt-4'>
+          <section className='flex gap-2'>
+            <TextInput
+              label={'New Date'}
+              data-autofocus
+              description={'Please add New Date'}
+              {...register('newDate')}
+              error={errors?.newDate}
+            />
+            <TextInput
+              label={'New Amount'}
+              data-autofocus
+              description={'Please add New Amount'}
+              {...register('newAmount')}
+              error={errors?.newAmount}
+            />
+          </section>
+          <div className='mt-4 sm:flex sm:flex-row-reverse'>
             <Button
               fullWidth
               disabled={

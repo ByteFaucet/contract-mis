@@ -119,6 +119,8 @@ async function getEmailTemplatesForContract(
           contract.laborInsuranceCompanyName
         ),
         // dates,
+        newDate: '{{ newDate }}',
+        newAmount: '{{ newAmount }}',
         apgEndDate: '{{ apgEndDate }}',
         pbgEndDate: formatDate(contract?.pbgCompletionDate),
         eotEndDate: formatDate(contract.intendedCompletionDate),
@@ -219,6 +221,8 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         bankAccountNumber: office.bankAccountNumber,
         downloadTitle: `${output}-${flow}-${to} email template`,
         // dates
+        newDate: '...........................',
+        newAmount: '...........................',
         apgEndDate: '...........................',
         pbgEndDate: '...........................',
         eotEndDate: '...........................',
