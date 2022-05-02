@@ -31,7 +31,7 @@ export default function PaymentTable({
         Cell: ({ row }: TableCell) => {
           let { original } = row;
           return (
-            <section className='text-gray-800 grid py-2'>
+            <section className='grid py-2 text-gray-800'>
               <p className='text-sm'>
                 {format(new Date(original.createdAt), 'cccc dd, LLLL yyyy')}
               </p>
@@ -54,7 +54,7 @@ export default function PaymentTable({
               <p className='text-md'>
                 Rs. {new Intl.NumberFormat('hi').format(original.amount)}
               </p>
-              <p className='font-bold text-lg'>
+              <p className='text-lg font-bold'>
                 रु.
                 {toNepaliNumberString(
                   new Intl.NumberFormat('hi').format(original.amount)
@@ -93,7 +93,6 @@ export default function PaymentTable({
   }, []);
 
   const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
-    // @ts-ignore
     useTable({ columns, data: payments });
 
   return (
@@ -103,7 +102,7 @@ export default function PaymentTable({
       </div>
       <table
         {...getTableProps()}
-        className='w-full  divide-y divide-gray-200 border rounded border-gray-200 shadow '
+        className='w-full border border-gray-200 divide-y divide-gray-200 rounded shadow '
       >
         <thead className='bg-gray-100 '>
           {headerGroups.map((headerGroup) => (
@@ -111,7 +110,7 @@ export default function PaymentTable({
               {headerGroup.headers.map((column) => (
                 <th
                   {...column.getHeaderProps()}
-                  className='px-4 py-4 text-left font-bold text-gray-800 capitalize m-0'
+                  className='px-4 py-4 m-0 font-bold text-left text-gray-800 capitalize'
                 >
                   {column.render('Header')}
                 </th>
@@ -119,7 +118,7 @@ export default function PaymentTable({
             </tr>
           ))}
         </thead>
-        <tbody {...getTableBodyProps()} className=' divide-y divide-gray-800'>
+        <tbody {...getTableBodyProps()} className='divide-y divide-gray-800 '>
           {payments.length ? (
             rows.map((row) => {
               prepareRow(row);
@@ -128,8 +127,8 @@ export default function PaymentTable({
                 <tr {...row.getRowProps()}>
                   {row.cells.map((cell) => {
                     return (
-                      <td {...cell.getCellProps()} className='px-3 py-4 w-48'>
-                        <section className='line-clamp-2 w-full'>
+                      <td {...cell.getCellProps()} className='w-48 px-3 py-4'>
+                        <section className='w-full line-clamp-2'>
                           {cell.render('Cell')}
                         </section>
                       </td>
@@ -139,7 +138,7 @@ export default function PaymentTable({
               );
             })
           ) : (
-            <tr className='w-full text-center h-24'>
+            <tr className='w-full h-24 text-center'>
               <td colSpan={columns.length}>
                 <p>No Payments Found!</p>
               </td>
