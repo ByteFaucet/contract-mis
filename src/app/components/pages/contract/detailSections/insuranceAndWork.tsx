@@ -40,6 +40,7 @@ function InsuranceAndWork(
     bankWorkScheduleTemplate?: string;
     contractId: string;
     workScheduleDocs: TRelatedDocument[]
+    insuranceDocs: TRelatedDocument[]
   }
 ) {
   let user = useUser();
@@ -74,7 +75,8 @@ function InsuranceAndWork(
     laborInsuranceTemplate,
     laborInsuranceContractorTempalte,
     contractId,
-    workScheduleDocs
+    workScheduleDocs,
+    insuranceDocs
 
   } = insuranceAndWorkProps;
 
@@ -252,6 +254,10 @@ function InsuranceAndWork(
             </section>
           </section>
         </section>
+        <section>
+          <h2 className='text-gray-800 text-lg font-semibold'>Insurance Related Documents</h2>
+          <RelatedDocumentTable contractId={contractId} type="INSURANCE_DOC" documents={insuranceDocs} />
+        </section>
       </section>
       {/* Work Schedule Information */}
       <section>
@@ -305,7 +311,7 @@ function InsuranceAndWork(
           )}
         </section>
         <section>
-          <h2 className='text-gray-800 text-lg font-semibold'>Related Documents</h2>
+          <h2 className='text-gray-800 text-lg font-semibold'>WorkSchedule Related Documents</h2>
           <RelatedDocumentTable contractId={contractId} type="WORK_SCHEDULE_DOC" documents={workScheduleDocs} />
         </section>
         <section className='my-4'>

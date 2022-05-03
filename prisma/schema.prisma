@@ -53,6 +53,7 @@ enum RelatedDocumentType {
   PBG_DOC
   APG_DOC
   WORK_SCHEDULE_DOC
+  INSURANCE_DOC
 }
 
 enum TransportControlType {

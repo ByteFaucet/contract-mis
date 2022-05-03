@@ -83,6 +83,7 @@ function groupContractForUi({ contract }: { contract: TContractDetails }) {
   // group related documents
   const pbgDocs = relatedDocuments.filter((doc) => doc.type === 'PBG_DOC')
   const workScheduleDocs = relatedDocuments.filter((doc) => doc.type === 'WORK_SCHEDULE_DOC')
+  const insuranceDocs = relatedDocuments.filter(doc => doc.type === 'INSURANCE_DOC')
 
   return {
     pbg: {
@@ -133,6 +134,7 @@ function groupContractForUi({ contract }: { contract: TContractDetails }) {
       laborInsuranceIssuedDate,
       workScheduleImage: workScheduleImage ?? undefined,
       workScheduleDocs,
+      insuranceDocs,
       contractId: id,
     },
     advancedPaymentGuarantees,
