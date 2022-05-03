@@ -51,6 +51,8 @@ function APGDetails(
       ),
       chanaNo: '{{ chanaNo }}',
       downloadTitle: '{{ downloadTitle }}',
+      newDate: '{{ newDate }}',
+      newAmount: '{{ newAmount }}',
     })
     : undefined;
 
@@ -64,6 +66,8 @@ function APGDetails(
       ),
       chanaNo: '{{ chanaNo }}',
       downloadTitle: '{{ downloadTitle }}',
+      newDate: '{{ newDate }}',
+      newAmount: '{{ newAmount }}',
     })
     : undefined;
 
