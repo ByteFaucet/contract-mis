@@ -12,7 +12,7 @@ const newDocumentSchema = zfd.formData({
 
     type: z.enum(['PBG_DOC', 'APG_DOC', 'WORK_SCHEDULE_DOC']),
 
-    _action: z.literal('createPayment'),
+    _action: z.literal('createDocument'),
 });
 
 

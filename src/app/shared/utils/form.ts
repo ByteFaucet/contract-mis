@@ -70,12 +70,19 @@ function groupContractForUi({ contract }: { contract: TContractDetails }) {
     workScheduleImage,
     contractInsuranceNo,
     projectLife,
+    relatedDocuments,
+    id,
   } = Object.fromEntries(
     Object.entries(contract).map(([key, value]) => {
       if (value === null) return [key, undefined];
       return [key, value];
     })
   ) as TContractDetails;
+
+
+  // group related documents
+  const pbgDocs = relatedDocuments.filter((doc) => doc.type === 'PBG_DOC')
+  const workScheduleDocs = relatedDocuments.filter((doc) => doc.type === 'WORK_SCHEDULE_DOC')
 
   return {
     pbg: {
@@ -86,6 +93,8 @@ function groupContractForUi({ contract }: { contract: TContractDetails }) {
       pbgDescription: pbgDescription ?? undefined,
       pbgIssuedDate,
       pbgNo,
+      pbgDocs,
+      contractId: id,
     },
     basic: {
       amount,
@@ -99,6 +108,8 @@ function groupContractForUi({ contract }: { contract: TContractDetails }) {
       projectLocation,
       projectName,
       projectLife,
+      contractId: id,
+
     },
     insuranceAndWorkSchedule: {
       contractInsuranceAmount,
@@ -121,6 +132,8 @@ function groupContractForUi({ contract }: { contract: TContractDetails }) {
       laborInsuranceDescription: laborInsuranceDescription ?? undefined,
       laborInsuranceIssuedDate,
       workScheduleImage: workScheduleImage ?? undefined,
+      workScheduleDocs,
+      contractId: id,
     },
     advancedPaymentGuarantees,
   };

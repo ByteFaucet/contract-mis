@@ -12,6 +12,7 @@ import paymentDispatchers from './payments';
 import contractDispatchers from './contracts';
 import invoiceActionDispatchers from './invoice';
 import settingsActionDispatchers from './settings';
+import relatedDocumentDispatchers from "./relatedDocuments"
 
 const ACTION_TYPES: TActions[] = [
   'deleteContract',
@@ -42,6 +43,7 @@ const ACTION_TO_DISPATCHERS: PartialRecord<
   ...invoiceActionDispatchers,
   ...paymentDispatchers,
   ...settingsActionDispatchers,
+  ...relatedDocumentDispatchers,
 };
 
 // handleApplicationAction, deals with all the actions, validates and call appropriacte action functions

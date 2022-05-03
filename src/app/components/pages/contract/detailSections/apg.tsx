@@ -6,11 +6,13 @@ import { PrintTemplateWithDataButton } from '~/client/components/common';
 import { useUser } from '~/client/helpers/hooks';
 import { mapDateToStatus } from '~/shared/utils/status';
 import { PaymentTable } from '../advancedPaymentGuarantee/payments';
+import { RelatedDocumentTable } from '../relatedDocuments';
 import { ContentSection } from '../sections/ContentSection';
 
 function APGDetails(
   apg: TAdvancedPaymentGuarantee & {
     associatedPayments: TAssociatedPayments[];
+    RelatedDocument: TRelatedDocument[]
   } & {
     contractorApgEmailTemplate?: string;
     bankApgEmailTemplate?: string;
@@ -28,6 +30,7 @@ function APGDetails(
     bankApgEmailTemplate,
     contractorApgEmailTemplate,
     contractId,
+    RelatedDocument
   } = apg;
 
   let user = useUser();
@@ -40,28 +43,28 @@ function APGDetails(
   // templates need to compile with apg data
   let contractorAPGEmailTemplate = contractorApgEmailTemplate
     ? hbs.compile(contractorApgEmailTemplate)({
-        no,
-        bankName,
-        apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
-          'YYYY/MM/DD',
-          'np'
-        ),
-        chanaNo: '{{ chanaNo }}',
-        downloadTitle: '{{ downloadTitle }}',
-      })
+      no,
+      bankName,
+      apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
+        'YYYY/MM/DD',
+        'np'
+      ),
+      chanaNo: '{{ chanaNo }}',
+      downloadTitle: '{{ downloadTitle }}',
+    })
     : undefined;
 
   let bankAPGEmailTemplate = bankApgEmailTemplate
     ? hbs.compile(bankApgEmailTemplate)({
-        no,
-        bankName,
-        apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
-          'YYYY/MM/DD',
-          'np'
-        ),
-        chanaNo: '{{ chanaNo }}',
-        downloadTitle: '{{ downloadTitle }}',
-      })
+      no,
+      bankName,
+      apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
+        'YYYY/MM/DD',
+        'np'
+      ),
+      chanaNo: '{{ chanaNo }}',
+      downloadTitle: '{{ downloadTitle }}',
+    })
     : undefined;
 
   let paidAmount = apg.associatedPayments.reduce(
@@ -122,6 +125,10 @@ function APGDetails(
           content={completionDate}
           type='date'
         />
+      </section>
+      <section>
+        <h2 className='text-gray-800 text-lg font-semibold'>Related Documents</h2>
+        <RelatedDocumentTable apgId={id} contractId={contractId} type="APG_DOC" documents={RelatedDocument} />
       </section>
       <section className='my-4 grid grid-cols-1 lg:grid-cols-2 gap-4'>
         <section>

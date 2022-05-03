@@ -5,6 +5,7 @@ import { mapDateToStatus } from '~/shared/utils/status';
 import { useUser } from '~/client/helpers/hooks';
 import { PrintTemplateWithDataButton } from '~/client/components/common';
 import NepaliDate from 'nepali-date-converter';
+import { RelatedDocumentTable } from '../relatedDocuments';
 
 function InsuranceAndWork(
   insuranceAndWorkProps: Pick<
@@ -37,6 +38,8 @@ function InsuranceAndWork(
     laborInsuranceContractorTempalte?: string;
     contractorWorkScheduleTemplate?: string;
     bankWorkScheduleTemplate?: string;
+    contractId: string;
+    workScheduleDocs: TRelatedDocument[]
   }
 ) {
   let user = useUser();
@@ -70,6 +73,9 @@ function InsuranceAndWork(
     contractorInsuranceTemplate,
     laborInsuranceTemplate,
     laborInsuranceContractorTempalte,
+    contractId,
+    workScheduleDocs
+
   } = insuranceAndWorkProps;
 
   let insuranceCompletion = mapDateToStatus(
@@ -298,7 +304,10 @@ function InsuranceAndWork(
             </section>
           )}
         </section>
-
+        <section>
+          <h2 className='text-gray-800 text-lg font-semibold'>Related Documents</h2>
+          <RelatedDocumentTable contractId={contractId} type="WORK_SCHEDULE_DOC" documents={workScheduleDocs} />
+        </section>
         <section className='my-4'>
           <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
           <section className='grid grid-cols-2 gap-2 py-2'>
