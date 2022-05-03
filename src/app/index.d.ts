@@ -92,6 +92,8 @@ type TActions =
   | 'createPayment'
   | 'updatePayment'
   | 'deletePayment'
+  | 'createDocument'
+  | 'deleteDocument'
   | '__testAction__';
 
 type TSearchParamsProps = {
@@ -102,4 +104,8 @@ type TSearchParamsProps = {
   global?: TContractStatus;
   status?: TFlowStatus;
   projectLife?: TProjectLife;
+};
+
+type PartialRecord<K extends keyof any, T> = {
+  [P in K]?: T;
 };

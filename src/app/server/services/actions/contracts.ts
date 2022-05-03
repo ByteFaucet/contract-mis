@@ -342,8 +342,7 @@ const toggleProjectClosing: TApplicationActionDispatcher<{
   }
 };
 
-// @ts-ignore
-const ACTION_DISPATCHERS: Record<
+const ACTION_DISPATCHERS: PartialRecord<
   TActions,
   TApplicationActionDispatcher<any>
 > = {

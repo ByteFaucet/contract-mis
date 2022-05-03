@@ -114,8 +114,7 @@ const deletePayment: TApplicationActionDispatcher<{
 };
 
 // (action dispatchers)
-// @ts-ignore
-const ACTION_DISPATCHERS: Record<
+const ACTION_DISPATCHERS: PartialRecord<
   TActions,
   TApplicationActionDispatcher<any>
 > = {
