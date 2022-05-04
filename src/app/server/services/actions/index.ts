@@ -1,4 +1,4 @@
-import { ActionFunction, json } from "@remix-run/node";
+import { ActionFunction, json } from '@remix-run/node';
 import invariant from 'tiny-invariant';
 import { getNotifySession } from '~/client/shared/utils/notification.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
@@ -12,6 +12,7 @@ import paymentDispatchers from './payments';
 import contractDispatchers from './contracts';
 import invoiceActionDispatchers from './invoice';
 import settingsActionDispatchers from './settings';
+import relatedDocumentDispatchers from "./relatedDocuments"
 
 const ACTION_TYPES: TActions[] = [
   'deleteContract',
@@ -28,11 +29,13 @@ const ACTION_TYPES: TActions[] = [
   'createPayment',
   'updatePayment',
   'deletePayment',
+  'createDocument',
+  'deleteDocument',
   '__testAction__',
 ];
 
 // (note): This are only the allow action dispatchers
-const ACTION_TO_DISPATCHERS: Record<
+const ACTION_TO_DISPATCHERS: PartialRecord<
   TActions,
   TApplicationActionDispatcher<any>
 > = {
@@ -40,6 +43,7 @@ const ACTION_TO_DISPATCHERS: Record<
   ...invoiceActionDispatchers,
   ...paymentDispatchers,
   ...settingsActionDispatchers,
+  ...relatedDocumentDispatchers,
 };
 
 // handleApplicationAction, deals with all the actions, validates and call appropriacte action functions

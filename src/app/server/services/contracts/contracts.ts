@@ -104,12 +104,14 @@ async function getContractForId(id: string, officeId: string) {
       officeId,
     },
     include: {
+      relatedDocuments: true,
       advancedPaymentGuarantees: {
         orderBy: {
           completionDate: 'desc',
         },
         include: {
           associatedPayments: true,
+          RelatedDocument: true
         },
       },
     },

@@ -4,7 +4,7 @@ import {
   officeUpdateSchema,
   OfficeUpdateSchemaProps,
 } from '~/shared/schema/settings';
-import { json } from "@remix-run/node";
+import { json } from '@remix-run/node';
 
 const updateOfficeInformation: TApplicationActionDispatcher<
   OfficeUpdateSchemaProps
@@ -41,8 +41,7 @@ const updateOfficeInformation: TApplicationActionDispatcher<
 };
 
 // (action dispatchers)
-// @ts-ignore
-const ACTION_DISPATCHERS: Record<
+const ACTION_DISPATCHERS: PartialRecord<
   TActions,
   TApplicationActionDispatcher<any>
 > = {

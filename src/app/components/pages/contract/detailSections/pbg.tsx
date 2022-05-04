@@ -6,6 +6,7 @@ import { mapDateToStatus } from '~/shared/utils/status';
 import { ContentSection } from '../sections/ContentSection';
 
 import NepaliDate from 'nepali-date-converter';
+import { RelatedDocumentTable } from '../relatedDocuments';
 
 function PBGDetails(
   pbg: Pick<
@@ -16,9 +17,12 @@ function PBGDetails(
     | 'pbgCompletionDate'
     | 'pbgIssuedDate'
     | 'pbgNo'
-  > & { pbgDescription?: string | null } & {
+  > & {
+    pbgDescription?: string | null;
     contractorPbgTemplate?: string;
     bankPbgTemplate?: string;
+    pbgDocs: TRelatedDocument[];
+    contractId: string;
   }
 ) {
   let {
@@ -31,6 +35,8 @@ function PBGDetails(
     pbgNo,
     contractorPbgTemplate,
     bankPbgTemplate,
+    pbgDocs,
+    contractId
   } = pbg;
 
   let user = useUser();
@@ -87,6 +93,10 @@ function PBGDetails(
           content={pbgCompletionDate}
           type='date'
         />
+      </section>
+      <section>
+        <h2 className='text-gray-800 text-lg font-semibold'>Related Documents</h2>
+        <RelatedDocumentTable contractId={contractId} type="PBG_DOC" documents={pbgDocs} />
       </section>
       <section className='my-4'>
         <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>

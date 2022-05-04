@@ -2,8 +2,8 @@
 import { Anchor, Button, Group } from '@mantine/core';
 import { PencilIcon } from '@primer/octicons-react';
 import { useEffect } from 'react';
-import { ActionFunction, json, LoaderFunction } from "@remix-run/node";
-import { useLoaderData } from "@remix-run/react";
+import { ActionFunction, json, LoaderFunction } from '@remix-run/node';
+import { useLoaderData } from '@remix-run/react';
 import { notFound } from 'remix-utils';
 import { Link } from '~/client/components/common/remix';
 // components
@@ -74,8 +74,8 @@ export default function ContractDetailsRoute() {
 
   return (
     <section>
-      <Group position='apart' className='mb-4 -mt-2 items-center mx-2'>
-        <section className='mt-4 flex items-center'>
+      <Group position='apart' className='items-center mx-2 mb-4 -mt-2'>
+        <section className='flex items-center mt-4'>
           {contract.isContractClosed ? (
             <Button
               disabled

@@ -1,7 +1,9 @@
-import { Image, Modal, Avatar } from '@mantine/core';
+import { Image, Modal, Avatar, Button } from '@mantine/core';
 import { EyeIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
 import { useState } from 'react';
+
+type ImageViewType = 'CLICK_TO_VIEW' | 'BUTTON_VIEW';
 
 type ImageViewerProps = {
   src: string;
@@ -9,7 +11,9 @@ type ImageViewerProps = {
   className?: string;
   width?: number | string;
   height?: number | string;
-  clickToView?: boolean;
+  label?: string;
+
+  viewType?: ImageViewType;
 };
 
 export function ImageViewer(props: ImageViewerProps) {
@@ -17,29 +21,33 @@ export function ImageViewer(props: ImageViewerProps) {
 
   return (
     <>
-      <section className='relative text-gray-200 isolate'>
-        {props.clickToView && (
-          <>
-            <div className='absolute w-full  h-full bg-gray-50 z-10 opacity-70 grid place-content-center cursor-pointer'></div>
-            <div
-              className='absolute z-20  w-full h-full grid place-content-center cursor-pointer rounded'
-              onClick={() => setIsExpanded(true)}
-            >
-              <div className='text-gray-700  font-bold text-xs flex items-center '>
-                <EyeIcon size={18} />
-                <span className='ml-2'>Click to enlarge</span>
+      {props.viewType === 'BUTTON_VIEW' ? (
+        <Button  onClick={() => setIsExpanded(true)} color='indigo'>{props.label ?? 'View'}</Button>
+      ) : (
+        <section className='relative text-gray-200 isolate'>
+          {props.viewType === 'CLICK_TO_VIEW' && (
+            <>
+              <div className='absolute z-10 grid w-full h-full cursor-pointer bg-gray-50 opacity-70 place-content-center'></div>
+              <div
+                className='absolute z-20 grid w-full h-full rounded cursor-pointer place-content-center'
+                onClick={() => setIsExpanded(true)}
+              >
+                <div className='flex items-center text-xs font-bold text-gray-700 '>
+                  <EyeIcon size={18} />
+                  <span className='ml-2'>Click to enlarge</span>
+                </div>
               </div>
-            </div>
-          </>
-        )}
+            </>
+          )}
 
-        <img
-          src={props.src}
-          alt={props.alt}
-          onClick={() => setIsExpanded(true)}
-          className={clsx('cursor-pointer object-contain', props.className)}
-        ></img>
-      </section>
+          <img
+            src={props.src}
+            alt={props.alt}
+            onClick={() => setIsExpanded(true)}
+            className={clsx('cursor-pointer object-contain', props.className)}
+          ></img>
+        </section>
+      )}
 
       <Modal
         opened={isExpanded}

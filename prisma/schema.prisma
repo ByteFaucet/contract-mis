@@ -49,6 +49,13 @@ enum AssociatedPaymentsType {
   ADVANCED_PAYMENT_GUARANTEE
 }
 
+enum RelatedDocumentType {
+  PBG_DOC
+  APG_DOC
+  WORK_SCHEDULE_DOC
+  INSURANCE_DOC
+}
+
 enum TransportControlType {
   EMAIL_REMINDER
   SMS_REMINDER
@@ -116,6 +123,7 @@ model Office {
   events             Events[]
   invoices           Invoice[]
   associatedPayments AssociatedPayments[]
+  RelatedDocument    RelatedDocument[]
 }
 
 model User {
@@ -199,6 +207,7 @@ model Contract {
   laborInsuranceCompletionDate    DateTime?
   laborInsuranceDescription       String?
 
+
   // work schedule
   workScheduleStart     DateTime?
   workScheduleEnd       DateTime?
@@ -213,6 +222,7 @@ model Contract {
 
   associatedPayments AssociatedPayments[]
   invoices           Invoice[]
+  relatedDocuments   RelatedDocument[]
   @@unique([id, officeId])
 }
 
@@ -238,6 +248,7 @@ model AdvancedPaymentGuarantee {
   officeId String
 
 
+  RelatedDocument RelatedDocument[]
   @@unique([id, contractId, officeId])
 }
 
@@ -362,4 +373,26 @@ model ServerEvents {
   totalSuccessEvents Int @default(0)
   totalPendingEvents Int @default(0)
   totalFailedEvents  Int @default(0)
+}
+
+model RelatedDocument {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  type RelatedDocumentType
+  name String
+  url  String
+
+
+  office   Office @relation(fields: [officeId], references: [id], onDelete: Cascade)
+  officeId String
+
+  apg   AdvancedPaymentGuarantee? @relation(fields: [apgId], references: [id])
+  apgId String?
+
+  contract   Contract? @relation(fields: [contractId], references: [id])
+  contractId String?
+
+  @@unique([id, officeId])
 }

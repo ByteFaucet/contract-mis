@@ -106,6 +106,8 @@ async function getEmailTemplatesForContract(
         no: '{{ no }}',
         bankName: '{{ bankName }}',
         chanaNo: '{{ chanaNo }}',
+        newDate: '{{ newDate }}',
+        newAmount: '{{ newAmount }}',
         downloadTitle: '{{ downloadTitle }}',
         insuranceCompanyName: handleEmptyStates(
           contract.contractInsuranceCompanyName
@@ -119,8 +121,7 @@ async function getEmailTemplatesForContract(
           contract.laborInsuranceCompanyName
         ),
         // dates,
-        newDate: '{{ newDate }}',
-        newAmount: '{{ newAmount }}',
+
         apgEndDate: '{{ apgEndDate }}',
         pbgEndDate: formatDate(contract?.pbgCompletionDate),
         eotEndDate: formatDate(contract.intendedCompletionDate),

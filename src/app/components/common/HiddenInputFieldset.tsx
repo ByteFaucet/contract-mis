@@ -1,13 +1,15 @@
 export function HiddenInputFieldset({
   values,
 }: {
-  values: Record<string, string>;
+  values: PartialRecord<string, string>;
 }) {
   return (
     <>
-      {Object.entries(values).map(([key, value]) => (
-        <input key={key} name={key} value={value} type='hidden' />
-      ))}
+      {Object.entries(values)
+        .filter(([key, value]) => value !== null || value !== undefined)
+        .map(([key, value]) => (
+          <input key={key} name={key} value={value} type='hidden' />
+        ))}
     </>
   );
 }

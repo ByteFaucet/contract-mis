@@ -10,6 +10,7 @@ type TUserRole = import('@prisma/client').UserRole;
 type TOffice = import('@prisma/client').Office;
 type TSettings = import('@prisma/client').Settings;
 type TProjectLife = import('@prisma/client').ProjectLife;
+type TRelatedDocument = import('@prisma/client').RelatedDocument
 // #endregion
 
 // #region (Auth)
@@ -58,8 +59,10 @@ type InitiateResetPasswordProps = {
 
 // #region (Contract)
 type TContractDetails = TContract & {
+  relatedDocuments: TRelatedDocument[],
   advancedPaymentGuarantees: (TAdvancedPaymentGuarantee & {
     associatedPayments: TAssociatedPayments[];
+    RelatedDocument: TRelatedDocument[];
   })[];
 };
 // #endregion
@@ -92,6 +95,8 @@ type TActions =
   | 'createPayment'
   | 'updatePayment'
   | 'deletePayment'
+  | 'createDocument'
+  | 'deleteDocument'
   | '__testAction__';
 
 type TSearchParamsProps = {
@@ -102,4 +107,8 @@ type TSearchParamsProps = {
   global?: TContractStatus;
   status?: TFlowStatus;
   projectLife?: TProjectLife;
+};
+
+type PartialRecord<K extends keyof any, T> = {
+  [P in K]?: T;
 };

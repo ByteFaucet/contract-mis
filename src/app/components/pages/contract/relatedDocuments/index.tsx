@@ -1,0 +1,1 @@
+export { RelatedDocumentTable } from './table';
