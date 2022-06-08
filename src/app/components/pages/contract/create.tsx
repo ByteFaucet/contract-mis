@@ -119,7 +119,7 @@ export function ContractCreateForm({
                 />
                 <ContentEditSection
                   name='contractorEmail'
-                  description='The address of the contractor. Multiple emails must be separated by pressing Enter'
+                  description='The email address of the contractor. Multiple emails must be separated by pressing Enter'
                   errorMessage={formErrors?.contractorEmail}
                   control={control}
                   label='Contractor Email'
@@ -136,7 +136,7 @@ export function ContractCreateForm({
                 />
                 <ContentEditSection
                   name='contractorAddress'
-                  description='The email address of the contractor'
+                  description='The office address of the contractor'
                   errorMessage={formErrors?.contractorAddress}
                   control={control}
                   required
