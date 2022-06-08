@@ -8,6 +8,7 @@ import { mapDateToStatus } from '~/shared/utils/status';
 import { PaymentTable } from '../advancedPaymentGuarantee/payments';
 import { RelatedDocumentTable } from '../relatedDocuments';
 import { ContentSection } from '../sections/ContentSection';
+import { ToggleApgActionButton } from '../toggleApg';
 
 function APGDetails(
   apg: TAdvancedPaymentGuarantee & {
@@ -30,6 +31,7 @@ function APGDetails(
     bankApgEmailTemplate,
     contractorApgEmailTemplate,
     contractId,
+    isClosed,
     RelatedDocument
   } = apg;
 
@@ -79,7 +81,15 @@ function APGDetails(
   return (
     <section className='w-full border rounded p-4'>
       <Group position='apart' style={{ marginBottom: 5 }}>
-        <p className='font-bold text-lg'>APG Information</p>
+        <section className="flex items-center gap-2">
+          <h2 className="font-bold text-lg">APG Information</h2>
+          <ToggleApgActionButton
+            id={id}
+            contractId={contractId}
+            isClosed={isClosed}
+            size="large"
+           />
+        </section>
         <Badge size='lg' color={completionStatus.color} variant='filled'>
           {completionStatus.label}
         </Badge>

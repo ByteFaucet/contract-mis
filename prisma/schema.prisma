@@ -239,6 +239,8 @@ model AdvancedPaymentGuarantee {
   bankName       String
   bankEmail      String
 
+  isClosed       Boolean @default(false)
+
   associatedPayments AssociatedPayments[]
 
   contract   Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)

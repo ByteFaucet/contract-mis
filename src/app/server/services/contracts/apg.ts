@@ -2,9 +2,6 @@
 import { db } from '~/server/db/index.server';
 import type { Prisma } from '@prisma/client';
 
-import { redirect } from "@remix-run/node";
-import { getNotifySession } from '~/shared/utils/notification.server';
-
 type ApgBase = {
   id: string;
   contractId: string;
@@ -55,4 +52,17 @@ async function deleteApg({ id, contractId, officeId }: ApgBase) {
   });
 }
 
-export { createApg, updateApg, deleteApg };
+async function toggleApgClosing({ id, contractId, currentStatus, officeId }: ApgBase & {currentStatus: boolean}) {
+  return await db.advancedPaymentGuarantee.update({
+      where: {
+      id_contractId_officeId: {
+        id,
+        contractId,
+        officeId
+      }
+    },
+    data : { isClosed: !currentStatus  }
+    });
+}
+
+export { createApg, updateApg, deleteApg, toggleApgClosing };

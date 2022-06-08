@@ -31,6 +31,7 @@ const ACTION_TYPES: TActions[] = [
   'deletePayment',
   'createDocument',
   'deleteDocument',
+  'toggleApgClosing',
   '__testAction__',
 ];
 

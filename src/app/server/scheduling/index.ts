@@ -375,6 +375,7 @@ async function fetchAPGWithThresholds(office: Office, settings: Settings) {
     let allApgs = await db.advancedPaymentGuarantee.findMany({
       where: {
         ...where,
+        isClosed: false,
         officeId: office.id,
         contract: {
           isContractClosed: false,

@@ -97,6 +97,7 @@ type TActions =
   | 'deletePayment'
   | 'createDocument'
   | 'deleteDocument'
+  | 'toggleApgClosing'
   | '__testAction__';
 
 type TSearchParamsProps = {

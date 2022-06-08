@@ -22,6 +22,7 @@ import {
   createApg as createAPGService,
   updateApg as updateAPGService,
   deleteApg as deleteAPGService,
+  toggleApgClosing as toggleApgClosingService
 } from '../contracts';
 import { json, redirect } from "@remix-run/node";
 import { ZodError } from 'zod';
@@ -341,6 +342,45 @@ const toggleProjectClosing: TApplicationActionDispatcher<{
     );
   }
 };
+const toggleApgClosing: TApplicationActionDispatcher<{
+  id: string;
+  contractId: string;
+  officeId: string;
+  isClosed: 'true' | 'false';
+}> = async ({ payload, notification, user }) => {
+  try {
+    let currentStatus = payload.isClosed === 'true';
+
+    await toggleApgClosingService({
+      id: payload.id,
+      contractId: payload.contractId,
+      officeId: user.office.id,
+      currentStatus,
+    });
+
+    notification.notify({
+      title: `APG is ${currentStatus ? 'opened' : 'closed'}`,
+      type: 'success',
+      message: 'APG Status has been changed!',
+    });
+  } catch (error) {
+    console.log('Error handling project status: ', error);
+    notification.notify({
+      title: "APG Status couldn't be changed",
+      type: 'error',
+      message: "APG Status couldn't be changed",
+    });
+  } finally {
+    return json(
+      { ok: true },
+      {
+        headers: {
+          'Set-Cookie': await notification.commit(),
+        },
+      }
+    );
+  }
+};
 
 const ACTION_DISPATCHERS: PartialRecord<
   TActions,
@@ -353,6 +393,7 @@ const ACTION_DISPATCHERS: PartialRecord<
   createAPG,
   deleteAPG,
   editAPG,
+  toggleApgClosing,
 };
 
 export default ACTION_DISPATCHERS;
