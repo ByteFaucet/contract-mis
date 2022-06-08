@@ -387,6 +387,9 @@ async function fetchAPGWithThresholds(office: Office, settings: Settings) {
           select: {
             amount: true,
           },
+          where: {
+            isDraft: false
+          }
         },
       },
     });

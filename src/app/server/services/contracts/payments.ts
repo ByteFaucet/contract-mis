@@ -3,13 +3,14 @@ import { db } from '~/server/db/index.server';
 
 const PaymentService = {
   async create(
-    args: { amount: number; apgId: string; officeId: string },
+    args: { amount: number; apgId: string; officeId: string, isDraft: boolean },
     type: AssociatedPaymentsType = 'ADVANCED_PAYMENT_GUARANTEE'
   ) {
     return await db.associatedPayments.create({
       data: {
         amount: args.amount,
         type,
+        isDraft: args.isDraft,
         apg: {
           connect: {
             id: args.apgId,
@@ -29,6 +30,7 @@ const PaymentService = {
     amount: number;
     apgId: string;
     officeId: string;
+    isDraft: boolean;
   }) {
     return await db.associatedPayments.update({
       where: {
@@ -39,6 +41,7 @@ const PaymentService = {
       },
       data: {
         amount: args.amount,
+        isDraft: args.isDraft
       },
     });
   },

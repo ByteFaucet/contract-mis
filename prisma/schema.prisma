@@ -262,6 +262,8 @@ model AssociatedPayments {
   type   AssociatedPaymentsType
   amount Float
 
+  isDraft Boolean @default(false)
+
   office   Office @relation(fields: [officeId], references: [id], onDelete: Cascade)
   officeId String
 

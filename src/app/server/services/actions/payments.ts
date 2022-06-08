@@ -13,13 +13,14 @@ const createPayment: TApplicationActionDispatcher<
   CreatePaymentSchema
 > = async ({ user, payload, notification, request, form }) => {
   try {
-    let { amount, apgId } = newPaymentSchema.parse(form);
-
+    let { amount, apgId, paymentMode} = newPaymentSchema.parse(form);
+    
     await PaymentService.create(
       {
         amount,
         apgId,
         officeId: user.office.id,
+        isDraft: paymentMode === 'DRAFT_PAYMENT'
       },
       'ADVANCED_PAYMENT_GUARANTEE'
     );
@@ -50,13 +51,14 @@ const updatePayment: TApplicationActionDispatcher<
   UpdatePaymentScehma
 > = async ({ user, payload, notification, request, form }) => {
   try {
-    let { amount, apgId, id } = updatePaymentSchema.parse(form);
+    let { amount, apgId, id, paymentMode } = updatePaymentSchema.parse(form);
 
     await PaymentService.update({
       id,
       amount,
       apgId,
       officeId: user.office.id,
+      isDraft: paymentMode === 'DRAFT_PAYMENT'
     });
     notification.notify({
       title: 'Successfully Updated',

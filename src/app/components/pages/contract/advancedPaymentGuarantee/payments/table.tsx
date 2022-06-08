@@ -6,6 +6,8 @@ import { toNepaliNumberString } from '~/client/shared/utils/form';
 import { CreatePayment } from './actions/create';
 import { ConfirmPaymentDelete } from './actions/delete';
 import { EditPayment } from './actions/edit';
+import clsx from 'clsx';
+import { Badge } from '@mantine/core';
 
 type APGAssociatedPaymentsProps = {
   payments: TAssociatedPayments[];
@@ -89,6 +91,20 @@ export default function PaymentTable({
           );
         },
       },
+      {
+        Header: "Payment Mode",
+        Cell: ({ row }: TableCell) => {
+          let { original } = row;
+          
+          return (
+            <div className="grid place-content-center">
+              <Badge color={original.isDraft ? "gray" : "green"} variant="filled">
+                {original.isDraft ? "draft" : "default"}
+              </Badge>
+            </div>
+          );
+        }
+      }
     ];
   }, []);
 

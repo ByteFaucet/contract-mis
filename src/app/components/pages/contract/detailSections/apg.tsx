@@ -73,7 +73,7 @@ function APGDetails(
     })
     : undefined;
 
-  let paidAmount = apg.associatedPayments.reduce(
+  let paidAmount = apg.associatedPayments.filter(ap => !ap.isDraft).reduce(
     (acc, ap) => acc + ap.amount,
     0
   );

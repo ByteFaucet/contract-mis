@@ -44,6 +44,7 @@ export function EditPayment({
       apgId,
       contractId,
       _action: 'updatePayment',
+      paymentMode: payment.isDraft ? 'DRAFT_PAYMENT' : 'DEFAULT_PAYMENT',
     },
     resolver: zodResolver(updatePaymentSchema),
   });
@@ -132,6 +133,27 @@ export function EditPayment({
                 type='amount'
                 control={control}
                 name='amount'
+              />
+
+              <ContentEditSection 
+                label='Payment Mode'
+                description='Indicates whether the payment should be used for calculations.'
+                errorMessage={errors?.paymentMode?.message}
+                type="select"
+                control={control}
+                name="paymentMode"
+                selectOptions={
+                  [
+                    {
+                       label: "Default Payment",
+                       value: "DEFAULT_PAYMENT"
+                    },
+                    {
+                      label: "Draft Payment",
+                      value: "DRAFT_PAYMENT"
+                    }
+                  ]
+                }
               />
 
               <section className='mt-4 sm:flex sm:flex-row-reverse '>
