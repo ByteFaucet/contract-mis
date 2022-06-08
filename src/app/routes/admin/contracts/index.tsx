@@ -347,10 +347,6 @@ export default function ContractsLayout() {
         Header: 'Project Location',
         accessor: 'projectLocation',
       },
-      {
-        Header: 'Project Completion Date',
-        accessor: 'humanizedCompletion',
-      },
     ];
 
     if (shouldShowStatus)
@@ -377,6 +373,10 @@ export default function ContractsLayout() {
               </div>
             );
           },
+        },
+        {
+          Header: 'Project Completion Date',
+          accessor: 'humanizedCompletion',
         },
       ];
 
@@ -496,7 +496,7 @@ export default function ContractsLayout() {
               className=' divide-y divide-gray-800'
             >
               {contracts.length ? (
-                rows.map((row, i) => {
+                rows.map((row) => {
                   prepareRow(row);
                   return <ContractRow key={row.original.id} row={row} />;
                 })
