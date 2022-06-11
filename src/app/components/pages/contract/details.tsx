@@ -133,7 +133,7 @@ export function ContractDetails({ contract, templates }: ContractDetailsProps) {
               }}
             >
               {advancedPaymentGuarantees?.map((apg) => {
-                let status = mapDateToStatus(
+                let status = apg.isClosed ? { color: "red", label: "APG Closed"} : mapDateToStatus(
                   apg.completionDate,
                   settings.reminderApgThreshold
                 );

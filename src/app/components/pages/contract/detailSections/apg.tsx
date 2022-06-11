@@ -38,7 +38,7 @@ function APGDetails(
   let user = useUser();
   let settings = user.office.settings;
 
-  let completionStatus = mapDateToStatus(
+  let completionStatus = isClosed ?  { color: "red", label: "APG Closed"  } : mapDateToStatus(
     completionDate,
     settings.reminderApgThreshold
   );

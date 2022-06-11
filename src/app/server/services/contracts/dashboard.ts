@@ -43,6 +43,7 @@ async function countAPG(
   return await db.advancedPaymentGuarantee.count({
     where: {
       ...filters,
+      isClosed: false,
       officeId,
     },
   });
