@@ -1,6 +1,17 @@
 // remix
-import { ActionFunction, json, LoaderFunction, redirect } from "@remix-run/node";
-import { Form, useActionData, useLoaderData, useSubmit, useTransition } from "@remix-run/react";
+import {
+  ActionFunction,
+  json,
+  LoaderFunction,
+  redirect,
+} from '@remix-run/node';
+import {
+  Form,
+  useActionData,
+  useLoaderData,
+  useSubmit,
+  useTransition,
+} from '@remix-run/react';
 
 // design-system
 import { Group, Button, TextInput, PasswordInput } from '@mantine/core';
@@ -43,12 +54,10 @@ export let action: ActionFunction = async ({ request }) => {
     });
 
     let headers = new Headers({ 'Set-Cookie': await commitSession(session) });
-    // headers.append('Set-Cookie', await notification.commit());
 
     let response = redirect(next ?? '/admin/dashboard', {
       headers,
     });
-    console.log({ headers: response.headers.get('Set-Cookie') });
     return response;
   } catch (error) {
     notification.notify({

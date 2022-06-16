@@ -1,6 +1,11 @@
 // remix
-import { ActionFunction, json, LoaderFunction, redirect } from "@remix-run/node";
-import { useLoaderData } from "@remix-run/react";
+import {
+  ActionFunction,
+  json,
+  LoaderFunction,
+  redirect,
+} from '@remix-run/node';
+import { useLoaderData } from '@remix-run/react';
 import invariant from 'tiny-invariant';
 
 // components
@@ -55,7 +60,6 @@ export const action: ActionFunction = async ({ request, context }) => {
         formData
       ) as unknown as InitiatePasswordSchema;
 
-      console.log({ initiateForm });
       return initiateResetPassword(
         request,
         {
