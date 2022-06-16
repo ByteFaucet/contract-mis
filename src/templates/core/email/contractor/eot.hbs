@@ -86,6 +86,11 @@
               class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">योजनाको नाम</th>
             <th colspan="1" role="columnheader"
               class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">हाल कायम म्याद</th>
+            {{#if newDate}}
+            <th colspan="1" role="columnheader"
+              class="px-4 py-4 m-0 text-sm font-medium text-left text-gray-800 capitalize">थप गर्नु पर्ने नयाँ म्याद
+            </th>
+            {{/if}}
           </tr>
         </thead>
         <tbody role="rowgroup" class="">
@@ -102,6 +107,11 @@
             <td role="cell" class="px-3 py-4">
               <section class="w-full line-clamp-2">{{eotEndDate}} सम्म</section>
             </td>
+            {{#if newDate}}
+            <td role="cell" class="px-3 py-4">
+              <section class="w-full line-clamp-2">{{newDate}}</section>
+            </td>
+            {{/if}}
             </td>
           </tr>
         </tbody>
