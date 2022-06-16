@@ -110,7 +110,7 @@ function PBGDetails(
           {contractorPbgTemplate && (
             <PrintTemplateWithDataButton
               template={contractorPbgTemplate}
-              label='PBG को म्याद थपबारे बैंकलाई चिठी'
+              label='PBG को म्याद थप'
               pdfTitle={`Contractor PBG: [${pbgNo}]-[${new NepaliDate(
                 new Date()
               ).format('ddd DD, MMMM YYYY', 'np')}]`}
@@ -119,7 +119,7 @@ function PBGDetails(
           {bankPbgTemplate && (
             <PrintTemplateWithDataButton
               template={bankPbgTemplate}
-              label='PBG को मोबिलाईजेसन पेश्की पठाईदिन बैंकलाई चिठी'
+              label='PBG को मोबिलाईजेसन पेश्की'
               pdfTitle={`Bank PBG: [${pbgNo}]-[${new NepaliDate(
                 new Date()
               ).format('ddd DD, MMMM YYYY', 'np')}]`}

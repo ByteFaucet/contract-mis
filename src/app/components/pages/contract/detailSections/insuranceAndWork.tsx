@@ -158,7 +158,7 @@ function InsuranceAndWork(
               {contractorInsuranceTemplate && (
                 <PrintTemplateWithDataButton
                   template={contractorInsuranceTemplate}
-                  label='Insurance को म्याद थप चिठी Contractor लाई'
+                  label='Insurance को म्याद थप(Contractor)'
                   pdfTitle={`Contractor Insurance [${contractInsuranceNo}]-[${new NepaliDate(
                     new Date()
                   ).format('ddd DD, MMMM YYYY', 'np')}]`}
@@ -167,7 +167,7 @@ function InsuranceAndWork(
               {insuranceTemplate && (
                 <PrintTemplateWithDataButton
                   template={insuranceTemplate}
-                  label='Insurance को म्याद थप चिठी Insurance लाई'
+                  label='Insurance को म्याद थप ( Ins Company)'
                   pdfTitle={`Insurance [${contractInsuranceNo}]-[${new NepaliDate(
                     new Date()
                   ).format('ddd DD, MMMM YYYY', 'np')}]`}
@@ -235,7 +235,7 @@ function InsuranceAndWork(
               {laborInsuranceContractorTempalte && (
                 <PrintTemplateWithDataButton
                   template={laborInsuranceContractorTempalte}
-                  label='Insurance को म्याद थप चिठी Contractor लाई'
+                  label='Insurance को म्याद थप(Contractor)'
                   pdfTitle={`Contractor Insurance [${contractInsuranceNo}]-[${new NepaliDate(
                     new Date()
                   ).format('ddd DD, MMMM YYYY', 'np')}]`}
@@ -244,7 +244,7 @@ function InsuranceAndWork(
               {laborInsuranceTemplate && (
                 <PrintTemplateWithDataButton
                   template={laborInsuranceTemplate}
-                  label='Insurance को म्याद थप चिठी Insurance लाई'
+                  label='Insurance को म्याद थप ( Ins Company)'
                   pdfTitle={`Insurance [${contractInsuranceNo}]-[${new NepaliDate(
                     new Date()
                   ).format('ddd DD, MMMM YYYY', 'np')}]`}
@@ -331,7 +331,7 @@ function InsuranceAndWork(
             {contractorWorkScheduleTemplate && (
               <PrintTemplateWithDataButton
                 template={contractorWorkScheduleTemplate}
-                label='WorkSchedule पेश गर्न चिठी Contractor लाई'
+                label='WorkSchedule पेश'
                 pdfTitle={`Contractor WorkSchedule [Rs. ${workFineAmount}]-[${new NepaliDate(
                   new Date()
                 ).format('ddd DD, MMMM YYYY', 'np')}]`}
@@ -340,7 +340,7 @@ function InsuranceAndWork(
             {bankWorkScheduleTemplate && (
               <PrintTemplateWithDataButton
                 template={bankWorkScheduleTemplate}
-                label='WorkSchedule पेश गर्न चिठी Contractor लाई'
+                label='WorkSchedule पेश'
                 pdfTitle={`Contractor Bank WorkSchedule [Rs. ${workFineAmount}]-[${new NepaliDate(
                   new Date()
                 ).format('ddd DD, MMMM YYYY', 'np')}]`}

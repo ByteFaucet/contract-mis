@@ -164,7 +164,7 @@ function APGDetails(
             {contractorAPGEmailTemplate && (
               <PrintTemplateWithDataButton
                 template={contractorAPGEmailTemplate}
-                label='APG को म्याद थपबारे बैंकलाई चिठी'
+                label='APG को म्याद थप'
                 pdfTitle={`Contractor APG [${no}]-[${new NepaliDate(
                   new Date()
                 ).format('ddd DD, MMMM YYYY', 'np')}]`}
@@ -173,7 +173,7 @@ function APGDetails(
             {bankAPGEmailTemplate && (
               <PrintTemplateWithDataButton
                 template={bankAPGEmailTemplate}
-                label='APG को मोबिलाईजेसन पेश्की पठाईदिन  बैंकलाई चिठी'
+                label='APG को मोबिलाईजेसन पेश्की'
                 pdfTitle={`Contract Bank APG [${no}]-[${new NepaliDate(
                   new Date()
                 ).format('ddd DD, MMMM YYYY', 'np')}]`}
