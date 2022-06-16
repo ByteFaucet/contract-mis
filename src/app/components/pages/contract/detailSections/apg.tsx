@@ -13,7 +13,7 @@ import { ToggleApgActionButton } from '../toggleApg';
 function APGDetails(
   apg: TAdvancedPaymentGuarantee & {
     associatedPayments: TAssociatedPayments[];
-    RelatedDocument: TRelatedDocument[]
+    RelatedDocument: TRelatedDocument[];
   } & {
     contractorApgEmailTemplate?: string;
     bankApgEmailTemplate?: string;
@@ -32,63 +32,61 @@ function APGDetails(
     contractorApgEmailTemplate,
     contractId,
     isClosed,
-    RelatedDocument
+    RelatedDocument,
   } = apg;
 
   let user = useUser();
   let settings = user.office.settings;
 
-  let completionStatus = isClosed ?  { color: "red", label: "APG Closed"  } : mapDateToStatus(
-    completionDate,
-    settings.reminderApgThreshold
-  );
+  let completionStatus = isClosed
+    ? { color: 'red', label: 'APG Closed' }
+    : mapDateToStatus(completionDate, settings.reminderApgThreshold);
   // templates need to compile with apg data
   let contractorAPGEmailTemplate = contractorApgEmailTemplate
     ? hbs.compile(contractorApgEmailTemplate)({
-      no,
-      bankName,
-      apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
-        'YYYY/MM/DD',
-        'np'
-      ),
-      chanaNo: '{{ chanaNo }}',
-      downloadTitle: '{{ downloadTitle }}',
-      newDate: '{{ newDate }}',
-      newAmount: '{{ newAmount }}',
-    })
+        no,
+        bankName,
+        apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
+          'YYYY/MM/DD',
+          'np'
+        ),
+        chanaNo: '{{ chanaNo }}',
+        downloadTitle: '{{ downloadTitle }}',
+        newDate: '{{ newDate }}',
+        newAmount: '{{ newAmount }}',
+      })
     : undefined;
 
   let bankAPGEmailTemplate = bankApgEmailTemplate
     ? hbs.compile(bankApgEmailTemplate)({
-      no,
-      bankName,
-      apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
-        'YYYY/MM/DD',
-        'np'
-      ),
-      chanaNo: '{{ chanaNo }}',
-      downloadTitle: '{{ downloadTitle }}',
-      newDate: '{{ newDate }}',
-      newAmount: '{{ newAmount }}',
-    })
+        no,
+        bankName,
+        apgEndDate: new NepaliDate(new Date(apg.completionDate)).format(
+          'YYYY/MM/DD',
+          'np'
+        ),
+        chanaNo: '{{ chanaNo }}',
+        downloadTitle: '{{ downloadTitle }}',
+        newDate: '{{ newDate }}',
+        newAmount: '{{ newAmount }}',
+      })
     : undefined;
 
-  let paidAmount = apg.associatedPayments.filter(ap => !ap.isDraft).reduce(
-    (acc, ap) => acc + ap.amount,
-    0
-  );
+  let paidAmount = apg.associatedPayments
+    .filter((ap) => !ap.isDraft)
+    .reduce((acc, ap) => acc + ap.amount, 0);
 
   return (
     <section className='w-full border rounded p-4'>
       <Group position='apart' style={{ marginBottom: 5 }}>
-        <section className="flex items-center gap-2">
-          <h2 className="font-bold text-lg">APG Information</h2>
+        <section className='flex items-center gap-2'>
+          <h2 className='font-bold text-lg'>APG Information</h2>
           <ToggleApgActionButton
             id={id}
             contractId={contractId}
             isClosed={isClosed}
-            size="large"
-           />
+            size='large'
+          />
         </section>
         <Badge size='lg' color={completionStatus.color} variant='filled'>
           {completionStatus.label}
@@ -141,8 +139,15 @@ function APGDetails(
         />
       </section>
       <section>
-        <h2 className='text-gray-800 text-lg font-semibold'>Related Documents</h2>
-        <RelatedDocumentTable apgId={id} contractId={contractId} type="APG_DOC" documents={RelatedDocument} />
+        <h2 className='text-gray-800 text-lg font-semibold'>
+          Related Documents
+        </h2>
+        <RelatedDocumentTable
+          apgId={id}
+          contractId={contractId}
+          type='APG_DOC'
+          documents={RelatedDocument}
+        />
       </section>
       <section className='my-4 grid grid-cols-1 lg:grid-cols-2 gap-4'>
         <section>
@@ -159,7 +164,7 @@ function APGDetails(
             {contractorAPGEmailTemplate && (
               <PrintTemplateWithDataButton
                 template={contractorAPGEmailTemplate}
-                label='Print Contractor APG Email'
+                label='APG को म्याद थपबारे बैंकलाई चिठी'
                 pdfTitle={`Contractor APG [${no}]-[${new NepaliDate(
                   new Date()
                 ).format('ddd DD, MMMM YYYY', 'np')}]`}
@@ -168,7 +173,7 @@ function APGDetails(
             {bankAPGEmailTemplate && (
               <PrintTemplateWithDataButton
                 template={bankAPGEmailTemplate}
-                label='Print Bank APG Email'
+                label='APG को मोबिलाईजेसन पेश्की पठाईदिन  बैंकलाई चिठी'
                 pdfTitle={`Contract Bank APG [${no}]-[${new NepaliDate(
                   new Date()
                 ).format('ddd DD, MMMM YYYY', 'np')}]`}

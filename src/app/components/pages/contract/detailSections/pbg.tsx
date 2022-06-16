@@ -36,7 +36,7 @@ function PBGDetails(
     contractorPbgTemplate,
     bankPbgTemplate,
     pbgDocs,
-    contractId
+    contractId,
   } = pbg;
 
   let user = useUser();
@@ -95,8 +95,14 @@ function PBGDetails(
         />
       </section>
       <section>
-        <h2 className='text-gray-800 text-lg font-semibold'>Related Documents</h2>
-        <RelatedDocumentTable contractId={contractId} type="PBG_DOC" documents={pbgDocs} />
+        <h2 className='text-gray-800 text-lg font-semibold'>
+          Related Documents
+        </h2>
+        <RelatedDocumentTable
+          contractId={contractId}
+          type='PBG_DOC'
+          documents={pbgDocs}
+        />
       </section>
       <section className='my-4'>
         <h2 className='text-gray-800 text-lg font-semibold'>Actions</h2>
@@ -104,7 +110,7 @@ function PBGDetails(
           {contractorPbgTemplate && (
             <PrintTemplateWithDataButton
               template={contractorPbgTemplate}
-              label='Print Contractor PBG Email'
+              label='PBG को म्याद थपबारे बैंकलाई चिठी'
               pdfTitle={`Contractor PBG: [${pbgNo}]-[${new NepaliDate(
                 new Date()
               ).format('ddd DD, MMMM YYYY', 'np')}]`}
@@ -113,7 +119,7 @@ function PBGDetails(
           {bankPbgTemplate && (
             <PrintTemplateWithDataButton
               template={bankPbgTemplate}
-              label='Print Bank PBG Email'
+              label='PBG को मोबिलाईजेसन पेश्की पठाईदिन बैंकलाई चिठी'
               pdfTitle={`Bank PBG: [${pbgNo}]-[${new NepaliDate(
                 new Date()
               ).format('ddd DD, MMMM YYYY', 'np')}]`}

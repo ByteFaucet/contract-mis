@@ -83,7 +83,9 @@ function PrintTemplateWithDataButton({
         leftIcon={<DuplicateIcon />}
         onClick={() => setModalOpen(true)}
       >
-        {label ?? 'Print Template'}
+        <span className='font-noto text-xs font-thin max-w-sm'>
+          {label ?? 'Print Template'}
+        </span>
       </Button>
       <Modal title='Please add च. नं ' opened={isModalOpen} onClose={close}>
         <Form

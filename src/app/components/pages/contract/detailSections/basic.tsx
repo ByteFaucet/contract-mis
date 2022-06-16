@@ -130,7 +130,7 @@ function BasicDetails(
           <section className='grid grid-cols-2 gap-2 py-2'>
             <PrintTemplateWithDataButton
               template={contractorEotTemplate}
-              label='Print Contractor Eot Email'
+              label='योजनाको म्याद थप चिठी'
               pdfTitle={`Intendend Completion [${contractNo}]-[${new NepaliDate(
                 new Date()
               ).format('ddd DD, MMMM YYYY', 'np')}]`}
