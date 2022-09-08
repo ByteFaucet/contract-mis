@@ -1,6 +1,16 @@
 // remix
-import { ActionFunction, json, LoaderFunction, redirect } from "@remix-run/node";
-import { Form, useActionData, useSubmit, useTransition } from "@remix-run/react";
+import {
+  ActionFunction,
+  json,
+  LoaderFunction,
+  redirect,
+} from '@remix-run/node';
+import {
+  Form,
+  useActionData,
+  useSubmit,
+  useTransition,
+} from '@remix-run/react';
 
 // design-system
 import {
@@ -25,6 +35,14 @@ import { authenticator, register } from '~/server/services/index.server';
 import { mapErrorToMessage, toFormData } from '~/shared/utils/form';
 import { getNotifySession } from '~/shared/utils/notification.server';
 import { registerSchema, RegisterSchema } from '~/shared/schema/auth';
+
+function trimMultiline(str: string) {
+  return str
+    .trim()
+    .split('\n')
+    .map((s) => s.trim())
+    .join('\n');
+}
 
 export let action: ActionFunction = async ({ request }) => {
   let notification = await getNotifySession(request);
@@ -104,6 +122,13 @@ export default function RegisterRoute() {
     handleSubmit,
     formState: { errors: formErrors },
   } = useForm<RegisterSchema>({
+    defaultValues: {
+      letterHeadSubtitle: `पूर्वाधार विकास कार्यालय`,
+      letterHeadTitle: trimMultiline(`
+        भौतिक पूर्वाधार विकास मन्त्रालय
+        यातायात पूर्वाधार निर्देशनालय
+      `),
+    },
     resolver: zodResolver(registerSchema),
   });
 
@@ -270,6 +295,23 @@ export default function RegisterRoute() {
             description='Please add the cloudinary link for stamp'
             error={errors?.officeStamp}
             {...register('officeStamp')}
+          />
+
+          <Textarea
+            minRows={4}
+            label='Office Letter Head Title'
+            required
+            error={errors?.letterHeadTitle}
+            description='Office Letter Head Title'
+            {...register('letterHeadTitle')}
+          />
+          <Textarea
+            minRows={4}
+            label='Office Letter Head Subtitle'
+            required
+            error={errors?.letterHeadSubtitle}
+            description='Office Letter Head Subtitle'
+            {...register('letterHeadSubtitle')}
           />
 
           <Button loading={isBusy} type='submit'>

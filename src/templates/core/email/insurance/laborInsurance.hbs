@@ -31,11 +31,13 @@
         <img class='absolute top-0 right-0 w-64 h-64 -mt-12 -mr-32' src='{{officeStamp}}' />
         {{/if}}
         <p class='text-xs text-[red] font-semibold mb-2'>{{province}} सरकार</p>
-        <p class='text-md text-[red]'>भौतिक पूर्वाधार विकास मन्त्रालय</p>
-        <p class='text-md text-[red] mb-2'>यातायात पूर्वाधार निर्देशनालय</p>
-        <p class='text-2xl text-[red] font-bold mb-2'>
-          पूर्वाधार विकास कार्यालय
-        </p>
+        {{#each letterHeadTitle}}
+        <p class='text-md text-[red]'>{{this}}</p>
+        {{/each}}
+
+        {{#each letterHeadSubtitle}}
+        <p class='text-2xl text-[red] font-bold mb-2'>{{ this }}</p>
+        {{/each}}
         <p class='text-sm text-[red]'>{{district}},नेपाल </p>
       </section>
 

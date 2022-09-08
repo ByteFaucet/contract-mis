@@ -43,6 +43,18 @@ const registerSchema = zfd
       .string()
       .nonempty({ message: 'Please add the cloudinary url ' })
       .url(),
+    letterHeadTitle: z
+      .string()
+      .nonempty({
+        message: 'Please add the office letter head title (smaller)',
+      })
+      .url(),
+    letterHeadSubtitle: z
+      .string()
+      .nonempty({
+        message: 'Please add the office letter head subtitle (large) ',
+      })
+      .url(),
   })
   .refine((data) => data.confirmPassword === data.password, {
     message: 'Password and confirm password do not match',

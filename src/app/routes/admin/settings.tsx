@@ -6,8 +6,8 @@ import { PencilIcon } from '@primer/octicons-react';
 import { TransportControlType } from '@prisma/client';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { ActionFunction } from "@remix-run/node";
-import { Form, useSubmit, useTransition } from "@remix-run/react";
+import { ActionFunction } from '@remix-run/node';
+import { Form, useSubmit, useTransition } from '@remix-run/react';
 import { AppHeader } from '~/client/components/common';
 import { ImageViewer } from '~/client/components/common/ImageViewer';
 import { ContentEditSection } from '~/client/components/pages/contract/sections/ContentEditForm';
@@ -116,6 +116,8 @@ export default function SettingsLayout() {
     bankAccountNumber,
     keyPersonPhoneNumbers,
     officeEmail,
+    letterHeadSubtitle,
+    letterHeadTitle,
   } = office;
   let submit = useSubmit();
 
@@ -139,6 +141,8 @@ export default function SettingsLayout() {
       bankAccountNumber,
       keyPersonPhoneNumbers,
       officeEmail: officeEmail ?? undefined,
+      letterHeadSubtitle,
+      letterHeadTitle,
       _action: 'updateOfficeInformation',
     },
     resolver: zodResolver(officeUpdateSchema),
@@ -210,6 +214,31 @@ export default function SettingsLayout() {
                 </section>
               }
             />
+            <SettingContentSection
+              label='Office Letter Head'
+              description='Configuration related to office letter head for templates'
+              content={
+                <section className='grid gap-4'>
+                  <SettingContentSection
+                    label='Title'
+                    description='Office Letter Head Title'
+                    content={office.letterHeadTitle.split('\n').map((para) => (
+                      <p key={para}>{para}</p>
+                    ))}
+                  />
+                  <SettingContentSection
+                    label='SubTitle'
+                    description='Office Letter Head Subtitle'
+                    content={office.letterHeadSubtitle
+                      .split('\n')
+                      .map((para) => (
+                        <p key={para}>{para}</p>
+                      ))}
+                  />
+                </section>
+              }
+            />
+
             <SettingContentSection
               label='Pa. Sha '
               description='Pa. Sha'
@@ -580,6 +609,27 @@ export default function SettingsLayout() {
                 required
               />
             </section>
+          </section>
+
+          <section className='col-span-2'>
+            <ContentEditSection
+              control={control}
+              errorMessage={errors?.officeHead}
+              label='Office Letter Head Title'
+              description='Office Letter Head Title'
+              name='letterHeadTitle'
+              type='description'
+              required
+            />
+            <ContentEditSection
+              control={control}
+              errorMessage={errors?.postOfficeHead}
+              label='Office Letter Head SubTitle'
+              description='Office Letter Head SubTitle'
+              name='letterHeadSubtitle'
+              type='description'
+              required
+            />
           </section>
 
           <div className='py-3 sm:flex sm:flex-row-reverse mt-4'>

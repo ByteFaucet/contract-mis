@@ -6,7 +6,6 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-
 }
 
 enum UserRole {
@@ -105,10 +104,13 @@ model Office {
   municipality String
   ward         String
 
+  // template configuration
+  letterHeadTitle    String @default("भौतिक पूर्वाधार विकास मन्त्रालय यातायात पूर्वाधार निर्देशनालय")
+  letterHeadSubtitle String @default("पूर्वाधार विकास कार्यालय")
+
   // basic control for sms and email sending total amount
   remainingSMS   Int @default(1000)
   remainingEmail Int @default(1000)
-
 
   // by default only maintainece team can start the automation
   isAutomationBlocked Boolean @default(true)
@@ -207,7 +209,6 @@ model Contract {
   laborInsuranceCompletionDate    DateTime?
   laborInsuranceDescription       String?
 
-
   // work schedule
   workScheduleStart     DateTime?
   workScheduleEnd       DateTime?
@@ -223,6 +224,7 @@ model Contract {
   associatedPayments AssociatedPayments[]
   invoices           Invoice[]
   relatedDocuments   RelatedDocument[]
+
   @@unique([id, officeId])
 }
 
@@ -239,7 +241,7 @@ model AdvancedPaymentGuarantee {
   bankName       String
   bankEmail      String
 
-  isClosed       Boolean @default(false)
+  isClosed Boolean @default(false)
 
   associatedPayments AssociatedPayments[]
 
@@ -249,8 +251,8 @@ model AdvancedPaymentGuarantee {
   office   Office @relation(fields: [officeId], references: [id], onDelete: Cascade)
   officeId String
 
-
   RelatedDocument RelatedDocument[]
+
   @@unique([id, contractId, officeId])
 }
 
@@ -309,8 +311,6 @@ model Settings {
   sendEot          FlowControlType @default(ALL)
   sendWorkSchedule FlowControlType @default(ALL)
   sendInsurance    FlowControlType @default(ALL)
-
-
 
   officeId String? @unique
 }
@@ -387,7 +387,6 @@ model RelatedDocument {
   type RelatedDocumentType
   name String
   url  String
-
 
   office   Office @relation(fields: [officeId], references: [id], onDelete: Cascade)
   officeId String

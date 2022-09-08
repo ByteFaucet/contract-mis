@@ -103,6 +103,8 @@ async function getEmailTemplatesForContract(
         pbgNo: handleEmptyStates(contract.pbgNo),
         insuranceNo: handleEmptyStates(contract.contractInsuranceNo),
         contractNo: handleEmptyStates(contract.contractNo),
+        letterHeadTitle: office.letterHeadTitle.split('\n'),
+        letterHeadSubtitle: office.letterHeadSubtitle.split('\n'),
         no: '{{ no }}',
         bankName: '{{ bankName }}',
         chanaNo: '{{ chanaNo }}',
@@ -221,6 +223,8 @@ async function getAllTemplates(office: Office & { settings: Settings }) {
         contractorAddress: '...........................',
         bankAccountNumber: office.bankAccountNumber,
         downloadTitle: `${output}-${flow}-${to} email template`,
+        letterHeadTitle: office.letterHeadTitle.split('\n'),
+        letterHeadSubtitle: office.letterHeadSubtitle.split('\n'),
         // dates
         newDate: '...........................',
         newAmount: '...........................',

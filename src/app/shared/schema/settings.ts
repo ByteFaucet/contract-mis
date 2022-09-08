@@ -54,6 +54,9 @@ const officeUpdateSchema = zfd.formData({
   ),
   officeHead: z.string({ required_error: 'Required' }).nonempty(),
 
+  letterHeadTitle: z.string({ required_error: 'Required' }).nonempty(),
+  letterHeadSubtitle: z.string({ required_error: 'Required' }).nonempty(),
+
   // hidden
   id: z.string().optional(),
   _action: z.literal('updateOfficeInformation'),

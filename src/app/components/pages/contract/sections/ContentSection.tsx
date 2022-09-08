@@ -127,7 +127,7 @@ function ContentSection({
           <section className='max-w-[16rem] max-h-[24rem]'>
             <ImageViewer
               className='rounded max-w-[16rem] max-h-[24rem]'
-              clickToView
+              viewType='CLICK_TO_VIEW'
               src={content}
               alt={title}
             />
