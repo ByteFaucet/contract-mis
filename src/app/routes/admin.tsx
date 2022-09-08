@@ -1,6 +1,6 @@
 // remix
-import { json, LoaderFunction } from "@remix-run/node";
-import { Outlet } from "@remix-run/react";
+import { json, LoaderFunction } from '@remix-run/node';
+import { Outlet } from '@remix-run/react';
 
 // design-system
 import { Group, Navbar, AppShell, ScrollArea } from '@mantine/core';
@@ -75,10 +75,15 @@ export default function AdminLayout() {
             </div>
             <div className='h-32 overflow-hidden'>
               <div className='font-noto text-center text-blue-100 text-sm'>
-                <p>प्रदेश सरकार</p>
-                <p>भौतिक पूर्वाधार विकास मन्त्रालय</p>
-                <p>यातायात पूर्वाधार निर्देशनालय</p>
-                <p className='font-bold text-lg'>पूर्वाधार विकास कार्यालय</p>
+                <p>{user.office.province} सरकार</p>
+                {user.office.letterHeadTitle.split('\n').map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+                {user.office.letterHeadSubtitle.split('\n').map((para) => (
+                  <p key={para} className='font-bold text-lg'>
+                    {para}
+                  </p>
+                ))}
                 <p className='font-semibold'>
                   {user.office.province}, {user.office.district}
                 </p>
