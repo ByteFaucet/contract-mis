@@ -1,6 +1,6 @@
 // remix
-import { LoaderFunction } from "@remix-run/node";
-import { Link, Outlet, useLoaderData, useMatches } from "@remix-run/react";
+import { LoaderFunction } from '@remix-run/node';
+import { Link, Outlet, useLoaderData, useMatches } from '@remix-run/react';
 
 // design-system
 import { Anchor, Group, Paper, Text } from '@mantine/core';
@@ -79,10 +79,26 @@ export default function AdminLayout() {
           </div>
           <div className='ml-4'>
             <div className='font-noto text-center text-gray-700 text-sm'>
-              <p>प्रदेश सरकार</p>
-              <p>भौतिक पूर्वाधार विकास मन्त्रालय</p>
-              <p>यातायात पूर्वाधार निर्देशनालय</p>
-              <p className='font-bold text-lg'>पूर्वाधार विकास कार्यालय</p>
+              {office ? (
+                <>
+                  <p>{office.province} सरकार</p>
+                  {office.letterHeadTitle.split('\n').map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
+                  {office.letterHeadSubtitle.split('\n').map((para) => (
+                    <p className='font-bold text-lg' key={para}>
+                      {para}
+                    </p>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <p>प्रदेश सरकार</p>
+                  <p>भौतिक पूर्वाधार विकास मन्त्रालय</p>
+                  <p>यातायात पूर्वाधार निर्देशनालय</p>
+                  <p className='font-bold text-lg'>पूर्वाधार विकास कार्यालय</p>
+                </>
+              )}
               {office && (
                 <section>
                   <span>{office.ward}</span>-<span>{office.municipality}</span>,
