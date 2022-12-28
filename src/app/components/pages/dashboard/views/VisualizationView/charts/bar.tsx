@@ -7,8 +7,9 @@ import {
   Tooltip,
   CartesianGrid,
   ResponsiveContainer,
-  Legend,
+  Cell,
 } from 'recharts';
+import { COLORS } from './constants';
 
 export function BarChart(props: ChartProps) {
   const { data, dataKey, valueKey } = props;
@@ -16,11 +17,15 @@ export function BarChart(props: ChartProps) {
     <ResponsiveContainer>
       <ReBarChart data={data}>
         <CartesianGrid strokeDasharray='3 3' />
-        <Bar dataKey={valueKey} label='No of projects' fill='#8884d8' />
+        <Bar dataKey={valueKey} label='No of projects'>
+          {data.map((props, index) => {
+            const fillColor = COLORS[props.name as keyof typeof COLORS];
+            return <Cell key={`cell-${index}`} fill={fillColor} />;
+          })}
+        </Bar>
         <XAxis dataKey={dataKey} />
         <YAxis />
         <Tooltip />
-        <Legend values='Linear Graph' />
       </ReBarChart>
     </ResponsiveContainer>
   );

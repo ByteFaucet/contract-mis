@@ -35,8 +35,8 @@ export default function VisualizationView(data: DashboardViewsData) {
           <section className='p-4 border rounded my-4'>
             <h2 className='text-xl font-bold text-gray-600 mb-4'>{label}</h2>
             <section
-              style={{ width: '100%', height: '800px' }}
-              className='grid grid-cols-2 divide-x-2 divide-y-2'
+              style={{ width: '100%', height: '600px' }}
+              className='grid grid-cols-2'
             >
               <BarChart data={data} dataKey='name' valueKey='value' />
               <PieChart data={data} dataKey='name' valueKey='value' />

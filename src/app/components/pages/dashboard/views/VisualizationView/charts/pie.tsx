@@ -7,6 +7,7 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { ChartProps } from '../../types';
+import { COLORS } from './constants';
 
 const ActiveShapeComponent = (props: any) => {
   const RADIAN = Math.PI / 180;
@@ -102,13 +103,13 @@ export function PieChart(props: ChartProps) {
             cy='50%'
             innerRadius={100}
             outerRadius={125}
-            fill='#8884d8'
             paddingAngle={5}
             dataKey={valueKey}
           >
-            {data.map((_, index) => (
-              <Cell key={`cell-${index}`} />
-            ))}
+            {data.map((props, index) => {
+              const fillColor = COLORS[props.name as keyof typeof COLORS];
+              return <Cell key={`cell-${index}`} fill={fillColor} />;
+            })}
           </Pie>
         </RePieChart>
       </ResponsiveContainer>
