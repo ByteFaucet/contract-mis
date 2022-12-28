@@ -1,36 +1,6 @@
-import { Anchor, Loader } from '@mantine/core';
-import { LinkIcon } from '@primer/octicons-react';
-import { Link, useTransition } from '@remix-run/react';
+import { Link } from '@remix-run/react';
 import clsx from 'clsx';
 import { DashboardViewsData } from './types';
-
-function QuickLink({ to, label }: { to: string; label: string }) {
-  let transition = useTransition();
-
-  let isLoading =
-    transition.state === 'loading' &&
-    `${transition.location?.pathname}${transition.location?.search}` === to;
-
-  return (
-    <Anchor
-      component={Link}
-      to={to}
-      prefetch='intent'
-      className={clsx({
-        '!opacity-25': isLoading,
-      })}
-    >
-      <section className='flex items-center'>
-        {isLoading ? (
-          <Loader size='xs' className='mr-2' />
-        ) : (
-          <LinkIcon size={18} className='mr-2' />
-        )}
-        <p>{label}</p>
-      </section>
-    </Anchor>
-  );
-}
 
 function Stat({
   label,

@@ -106,7 +106,7 @@ export default function DashboardLayout() {
   let data = useLoaderData<LoaderData>();
   let location = useLocation();
 
-  let [viewMode, setViewMode] = useState<TViewModes>('REPORT_VIEW');
+  let [viewMode, setViewMode] = useState<TViewModes>('VIZ_VIEW');
 
   return (
     <>

@@ -76,6 +76,7 @@
     "react-hook-form": "^7.22.5",
     "react-i18next": "^11.15.2",
     "react-table": "^7.7.0",
+    "recharts": "^2.2.0",
     "remix-auth": "^3.1.2",
     "remix-i18next": "^2.1.4",
     "remix-utils": "^2.4.0",
