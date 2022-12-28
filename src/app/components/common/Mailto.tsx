@@ -1,7 +1,7 @@
 import { Modal } from '@mantine/core';
 import { MailIcon } from '@primer/octicons-react';
 import { useState } from 'react';
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from '@remix-run/react';
 import { useUser } from '~/client/helpers/hooks';
 
 type MailToProps = {
