@@ -1,14 +1,24 @@
 // components
-import { Anchor, Button, Loader } from '@mantine/core';
+import { Anchor, Button, Loader, SegmentedControl } from '@mantine/core';
 import { DownloadIcon, LinkIcon } from '@primer/octicons-react';
 import clsx from 'clsx';
-import { json, LoaderFunction } from "@remix-run/node";
-import { Link, useLoaderData, useLocation, useTransition } from "@remix-run/react";
+import { json, LoaderFunction } from '@remix-run/node';
+import {
+  Link,
+  useLoaderData,
+  useLocation,
+  useTransition,
+} from '@remix-run/react';
 import { AppHeader } from '~/client/components/common';
 import { DownloadReportsButton } from '~/client/components/pages/dashboard/downloadReport';
 import { generateDashboardReports } from '~/server/services/index.server';
 import { getAllFiscalYears } from '~/shared/utils/reports.server';
 import { requireUser } from '~/shared/utils/requireUser.server';
+import {
+  ReportsView,
+  VisualizationView,
+} from '~/client/components/pages/dashboard/views';
+import { useState } from 'react';
 
 function QuickLink({ to, label }: { to: string; label: string }) {
   let transition = useTransition();
@@ -84,10 +94,19 @@ export let loader: LoaderFunction = async ({ request }) => {
   });
 };
 
-export default function DashboardLayout() {
-  let { reports, fiscalYears } = useLoaderData<LoaderData>();
+const VIEW_MODES = {
+  REPORT_VIEW: 'Report View',
+  VIZ_VIEW: 'Visualization View',
+} as const;
 
+type TViewModes = keyof typeof VIEW_MODES;
+
+export default function DashboardLayout() {
+  // TODO: Quality of life, can sync the viewMode with the query params if need be
+  let data = useLoaderData<LoaderData>();
   let location = useLocation();
+
+  let [viewMode, setViewMode] = useState<TViewModes>('REPORT_VIEW');
 
   return (
     <>
@@ -96,7 +115,10 @@ export default function DashboardLayout() {
       </h2>
       <AppHeader title='Dashboard' />
       <section className='grid place-content-end'>
-        <DownloadReportsButton fiscalYears={fiscalYears} key={location.key} />
+        <DownloadReportsButton
+          fiscalYears={data.fiscalYears}
+          key={location.key}
+        />
         <a href={`/admin/reports-apg.xlsx?`} download>
           <Button
             fullWidth
@@ -117,286 +139,21 @@ export default function DashboardLayout() {
           <QuickLink to='/admin/contracts/new' label='Create New Contract' />
         </section>
       </section>
-      <section className='grid grid-cols-2 gap-4 mb-4'>
-        <Link
-          to={`/admin/contracts?${new URLSearchParams({
-            global: 'project opened',
-          })}`}
-        >
-          <Stat
-            color='text-green-700'
-            label='opened project'
-            value={reports.contractReports['openProjects']}
-          />
-        </Link>
-        <Link
-          to={`/admin/contracts?${new URLSearchParams({
-            global: 'project closed',
-          })}`}
-        >
-          <Stat
-            color='text-red-700'
-            label='closed project'
-            value={reports.contractReports['closedProjects']}
-          />
-        </Link>
+      <section className='flex justify-end mb-4'>
+        <SegmentedControl
+          color='indigo'
+          onChange={(value: TViewModes) => setViewMode(value)}
+          value={viewMode}
+          size='lg'
+          data={Object.keys(VIEW_MODES).map((value) => ({
+            label: VIEW_MODES[value as unknown as TViewModes],
+            value,
+          }))}
+        />
       </section>
 
-      <section className='grid gap-4'>
-        {/* Stats Grid */}
-        <section className='grid grid-cols-1 lg:grid-cols-2 gap-2 '>
-          <section className='p-4 border rounded'>
-            <h2 className='text-xl font-bold text-gray-600 mb-4'>
-              Contract Reports
-            </h2>
-            <section>
-              <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'eot',
-                    status: 'on time',
-                  })}`}
-                >
-                  <Stat
-                    color='text-green-700'
-                    label='on time'
-                    value={reports.contractReports['on time']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'eot',
-                    status: 'about to expire',
-                  })}`}
-                >
-                  <Stat
-                    color='text-yellow-700'
-                    label='about to expire'
-                    value={reports.contractReports['about to expire']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'eot',
-                    status: 'expired',
-                  })}`}
-                >
-                  <Stat
-                    color='text-red-700'
-                    label='expired'
-                    value={reports.contractReports['expired']}
-                  />
-                </Link>
-              </section>
-            </section>
-          </section>
-          <section className='p-4 border rounded'>
-            <h2 className='text-xl font-bold text-gray-600 mb-4'>
-              PBG Reports
-            </h2>
-            <section>
-              <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'pbg',
-                    status: 'on time',
-                  })}`}
-                >
-                  <Stat
-                    color='text-green-700'
-                    label='on time'
-                    value={reports.pbgReports['on time']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'pbg',
-                    status: 'about to expire',
-                  })}`}
-                >
-                  <Stat
-                    color='text-yellow-700'
-                    label='about to expire'
-                    value={reports.pbgReports['about to expire']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'pbg',
-                    status: 'expired',
-                  })}`}
-                >
-                  <Stat
-                    color='text-red-700'
-                    label='expired'
-                    value={reports.pbgReports['expired']}
-                  />
-                </Link>
-              </section>
-            </section>
-          </section>
-          <section className='p-4 border rounded'>
-            <h2 className='text-xl font-bold text-gray-600 mb-4'>
-              APG Reports
-            </h2>
-            <section>
-              <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'apg',
-                    status: 'on time',
-                  })}`}
-                >
-                  <Stat
-                    color='text-green-700'
-                    label='on time'
-                    value={reports.apgReports['on time']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'apg',
-                    status: 'about to expire',
-                  })}`}
-                >
-                  <Stat
-                    color='text-yellow-700'
-                    label='about to expire'
-                    value={reports.apgReports['about to expire']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'apg',
-                    status: 'expired',
-                  })}`}
-                >
-                  <Stat
-                    color='text-red-700'
-                    label='expired'
-                    value={reports.apgReports['expired']}
-                  />
-                </Link>
-              </section>
-            </section>
-          </section>
-          <section className='p-4 border rounded'>
-            <h2 className='text-xl font-bold text-gray-600 mb-4'>
-              Insurance Reports
-            </h2>
-            <section>
-              <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'insurance',
-                    status: 'on time',
-                  })}`}
-                >
-                  <Stat
-                    color='text-green-700'
-                    label='on time'
-                    value={reports.insuranceReports['on time']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'insurance',
-                    status: 'about to expire',
-                  })}`}
-                >
-                  <Stat
-                    color='text-yellow-700'
-                    label='about to expire'
-                    value={reports.insuranceReports['about to expire']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'insurance',
-                    status: 'expired',
-                  })}`}
-                >
-                  <Stat
-                    color='text-red-700'
-                    label='expired'
-                    value={reports.insuranceReports['expired']}
-                  />
-                </Link>
-              </section>
-            </section>
-          </section>
-          <section className='p-4 border rounded'>
-            <h2 className='text-xl font-bold text-gray-600 mb-4'>
-              Work Schedule Reports
-            </h2>
-            <section>
-              <section className='grid grid-cols-2 gap-4 max-w-lg'>
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'workSchedule',
-                    status: 'on time',
-                  })}`}
-                >
-                  <Stat
-                    color='text-green-700'
-                    label='on time'
-                    value={reports.workScheduleReports['on time']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'workSchedule',
-                    status: 'about to expire',
-                  })}`}
-                >
-                  <Stat
-                    color='text-yellow-700'
-                    label='about to expire'
-                    value={reports.workScheduleReports['about to expire']}
-                  />
-                </Link>
-
-                <Link
-                  to={`/admin/contracts?${new URLSearchParams({
-                    global: 'project opened',
-                    flow: 'workSchedule',
-                    status: 'expired',
-                  })}`}
-                >
-                  <Stat
-                    color='text-red-700'
-                    label='expired'
-                    value={reports.workScheduleReports['expired']}
-                  />
-                </Link>
-              </section>
-            </section>
-          </section>
-        </section>
-      </section>
+      {viewMode === 'REPORT_VIEW' && <ReportsView {...data} />}
+      {viewMode === 'VIZ_VIEW' && <VisualizationView {...data} />}
     </>
   );
 }
